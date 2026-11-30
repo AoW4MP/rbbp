@@ -2396,7 +2396,8 @@
    {
     "resid": 5003636902934
    }
-  ]
+  ],
+  "description": "Hero gains:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Charge Resistance[/hyperlink]</bullet></bulletlist><br>When the unit enters [hyperlink,GLOBAL.DefenseModeConcept]Defense Mode[/hyperlink] these bonuses are given to adjacent allies."
  },
  {
   "group_name": "Defender - Hero Skill Group",
@@ -2431,7 +2432,7 @@
   "tree_pos_x": 100.0,
   "tree_pos_y": 450.0,
   "id": "hs_defender_bladestorm",
-  "description": "When entering <hyperlink>Defense Mode</hyperlink>, all adjacent enemy units gain:<bulletlist><bullet>Bleeding</bullet><bullet>Immobilized</bullet></bulletlist>",
+  "description": "When entering [hyperlink,GLOBAL.DefenseModeConcept]Defense Mode[/hyperlink], all adjacent enemy units gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.BLEEDING]Bleeding[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.IMMOBILIZED]Immobilized[/hyperlink]</bullet></bulletlist>",
   "required_skills": [
    {
     "resid": 5003636903785
@@ -2951,7 +2952,7 @@
   "tree_pos_x": 550.0,
   "tree_pos_y": 50.0,
   "id": "hs_defender_shieldbearer",
-  "description": "When entering <hyperlink>Defense Mode</hyperlink>, this unit and all adjacent allies receive +2 <defense></defense> <hyperlink>Defense</hyperlink> until the start of the next turn.<br></br><br></br>While in <hyperlink>Defense Mode</hyperlink>, this unit gains Charge Resistance."
+  "description": "When entering [hyperlink,GLOBAL.DefenseModeConcept]Defense Mode[/hyperlink], this unit and all adjacent allies receive +2 [hyperlink,GLOBAL.DefenseConcept]Defense[/hyperlink] until the start of the next turn.<br><br>While in [hyperlink,GLOBAL.DefenseModeConcept]Defense Mode[/hyperlink], this unit gains [hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Charge Resistance[/hyperlink]."
  },
  {
   "group_name": "Defender - Hero Skill Group",
@@ -8926,7 +8927,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Sylvan Wolf",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Forest, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_WOLF]Sylvan Wolf's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_WOLF]Fury of the Sylvan Wolf[/hyperlink]."
  },
  {
   "abilities": [
@@ -8940,7 +8942,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Mire Crocodile",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Swamp, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_CROCODILE]Mire Crocodile's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_CROCODILE]Fury of the Mire Crocodile[/hyperlink]."
  },
  {
   "abilities": [
@@ -8954,7 +8957,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Ash Sabertooth",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Ashlands, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SABERTOOTH]Ash Sabertooth's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_SABERTOOTH]Fury of the Ash Sabertooth[/hyperlink]."
  },
  {
   "abilities": [
@@ -8968,7 +8972,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Dune Serpent",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Sand, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SERPENT]Dune Serpent's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_SERPENT]Fury of the Dune Serpent[/hyperlink]."
  },
  {
   "abilities": [
@@ -8982,7 +8987,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Storm Crow",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Grasslands, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_CROW]Storm Crow's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_CROW]Fury of the Storm Crow[/hyperlink]."
  },
  {
   "abilities": [
@@ -8996,7 +9002,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Glacial Mammoth",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Snow, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_MAMMOTH]Glacial Mammoth's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_MAMMOTH]Fury of the Glacial Mammoth[/hyperlink]."
  },
  {
   "abilities": [
@@ -9010,7 +9017,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Avatar of the Tunneling Spider",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "At the start of combat in a province with Mushroom Forest, all friendly heroes with [hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SPIDER]Tunneling Spider's Boon[/hyperlink] start combat with 3 [hyperlink,GLOBAL.PROPERTIES.FURY_SPIDER]Fury of the Tunneling Spider[/hyperlink]."
  },
  {
   "group_name": "Eldritch Sovereign - Hero Skill Group",

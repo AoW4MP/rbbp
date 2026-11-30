@@ -24,11 +24,18 @@ document.addEventListener("DOMContentLoaded", function () {
                             requireAjax("/rbbp/Data/Search.js", function () {
                                 requireAjax("/rbbp/Data/Faction.js", function () {
                                     requireAjax("/rbbp/Data/Builder.js", function () {
-                                        CheckData();
-                                        // wait for a while and then  HandleExtraTooltips();
-                                        setTimeout(function () {
+                                        CheckData().then(() => {
                                             HandleExtraTooltips();
-                                        }, 2000);
+                                            new MutationObserver((records) => {
+                                                for (const record of records) {
+                                                    for (const node of record.addedNodes) {
+                                                        if (node.nodeType === Node.ELEMENT_NODE) HandleExtraTooltips(node);
+                                                        else if (node.nodeType === Node.TEXT_NODE && /\[(?:hyperlink|spellref),/.test(node.data)
+                                                            && node.parentElement) HandleExtraTooltips(node.parentElement);
+                                                    }
+                                                }
+                                            }).observe(document.body, { childList: true, subtree: true });
+                                        });
                                     });
                                 });
                             });

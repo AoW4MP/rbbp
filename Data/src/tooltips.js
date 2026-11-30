@@ -1,8 +1,11 @@
 const tooltipTouchLayout = window.matchMedia("(max-width: 800px), (hover: none)");
 
 function closeTooltips() {
-    document.getElementById("hoverDiv").close();
-    document.getElementById("hoverDiv2").close();
+    clearTimeout(tooltipSettleTimer);
+    clearTimeout(tooltipSwitchTimer);
+    closeNestedTooltips();
+    document.getElementById("hoverDiv")?.close();
+    document.getElementById("hoverDiv2")?.close();
 }
 
 document.addEventListener("pointerdown", event => {
@@ -18,7 +21,7 @@ function positionTouchTooltip(dialog) {
     if (!viewport) return;
     dialog.style.left = `${viewport.offsetLeft}px`;
     dialog.style.width = `${viewport.width}px`;
-    dialog.style.maxHeight = `${viewport.height * 0.55}px`;
+    dialog.style.maxHeight = `${viewport.height * 0.45}px`;
     dialog.style.top = `${viewport.offsetTop + viewport.height - dialog.offsetHeight}px`;
 }
 
@@ -29,141 +32,171 @@ for (const event of ["resize", "scroll"]) {
     });
 }
 
-function addTooltipListeners(tooltip, span, secondary) {
-    let hoverDiv2 = document.getElementById("hoverDiv2");
-    let hoverDiv = document.getElementById("hoverDiv");
+const nestedTooltips = [];
+const tooltipOrigins = new WeakMap();
+const initializedTooltipDialogs = new WeakSet();
+const TOOLTIP_HOVER_DELAY = 150;
+let tooltipSettleTimer;
+let tooltipSwitchTimer;
 
-    if (secondary != undefined) {
-        tooltip.addEventListener("mouseenter", function (event) {
-            TurnOnTooltip(span, secondary);
-            //  FillToolTip(span, secondary);
-
-            hoverDiv2.style.visibility = "hidden"; // make it invisible
-            hoverDiv2.inert = true;
-            hoverDiv2.show();
-            hoverDiv2.inert = false;
-            if (tooltip != hoverDiv2) {
-                 try { updateHoverDivPosition(event, secondary); } catch(e) {}
-                //updateHoverDivPosition(event, secondary);
-            }
-            hoverDiv2.close(); // close and reset visiblity
-            hoverDiv2.style.visibility = "";
-            hoverDiv2.inert = true;
-            hoverDiv2.show();
-            hoverDiv2.inert = false;
-        });
-
-        tooltip.addEventListener("mouseleave", function () {
-            // if (altHeld == false) {
-            // Only hide if ALT is NOT active
-            TurnOffTooltip(secondary, tooltip);
-            //}
-        });
-    } else {
-        tooltip.addEventListener("mouseenter", function (event) {
-            TurnOnTooltip(span, secondary);
-            // hoverDiv.show();
-            hoverDiv.style.visibility = "hidden";
-            hoverDiv.inert = true;
-            hoverDiv.show();
-            hoverDiv.inert = false;
-            if (tooltip != hoverDiv) {
-                    try { updateHoverDivPosition(event, secondary); } catch(e) {}
-              //  updateHoverDivPosition(event, secondary);
-            }
-            hoverDiv.close();
-            hoverDiv.style.visibility = "";
-            hoverDiv.inert = true;
-            hoverDiv.show();
-            hoverDiv.inert = false;
-        });
-
-        tooltip.addEventListener("mouseleave", function () {
-            //  if (altHeld == false) {
-            TurnOffTooltip(secondary);
-            //  }
-        });
+function closeNestedTooltips(from = 0) {
+    while (nestedTooltips.length > from) {
+        const dialog = nestedTooltips.pop();
+        dialog.previousElementSibling?.classList.remove("tooltip-covered");
+        dialog.remove();
     }
 }
 
-function removeToolTipListeners(tooltip) {
-    tooltip.removeEventListener("mouseenter", tooltip);
-
-    tooltip.removeEventListener("mouseleave", tooltip);
+function selectableTooltips() {
+    return checkboxTooltip.checked || tooltipTouchLayout.matches;
 }
 
-function TurnOnTooltip(spa, secondary) {
-    // Configuration of the observer: observe changes to child nodes
-    let hoverDiv2 = document.getElementById("hoverDiv2");
-    let hoverDiv = document.getElementById("hoverDiv");
-    if (secondary != undefined) {
-        if (spa != null) {
-            hoverDiv2.innerHTML = spa.innerHTML;
-        }
-    } else {
-        if (spa != null) {
-            hoverDiv.innerHTML = spa.innerHTML;
-            HandleExtraTooltips(hoverDiv);
+function scheduleTooltipSettlement() {
+    if (tooltipTouchLayout.matches) return;
+    clearTimeout(tooltipSettleTimer);
+    tooltipSettleTimer = setTimeout(settleTooltipChain, TOOLTIP_HOVER_DELAY);
+}
+
+function settleTooltipChain() {
+    const hovered = (element) => element?.isConnected && element.matches(":hover");
+    while (nestedTooltips.length) {
+        const dialog = nestedTooltips.at(-1);
+        if (hovered(dialog) || hovered(tooltipOrigins.get(dialog))) break;
+        closeNestedTooltips(nestedTooltips.length - 1);
+    }
+    for (const id of ["hoverDiv", "hoverDiv2"]) {
+        const dialog = document.getElementById(id);
+        const hasChild = nestedTooltips.some((child) => dialog.contains(tooltipOrigins.get(child)));
+        if (dialog?.open && !hasChild && !hovered(dialog) && !hovered(tooltipOrigins.get(dialog))) {
+            dialog.close();
         }
     }
-    if (spa && tooltipTouchLayout.matches) {
-        const dialog = secondary != undefined ? hoverDiv2 : hoverDiv;
+}
+
+function fillTooltip(dialog, content, origin) {
+    tooltipOrigins.set(dialog, origin);
+    dialog.innerHTML = content.innerHTML;
+    if (!initializedTooltipDialogs.has(dialog)) {
+        dialog.addEventListener("mouseleave", scheduleTooltipSettlement);
+        initializedTooltipDialogs.add(dialog);
+    }
+    if (origin?.dataset.key) {
+        for (const link of dialog.querySelectorAll(".gameReference")) {
+            if (link.dataset.key === origin.dataset.key) link.dataset.tooltipSkip = "true";
+        }
+    }
+    if (selectableTooltips() || dialog.id === "hoverDiv") {
+        HandleExtraTooltips(dialog);
+    }
+    if (tooltipTouchLayout.matches) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "tooltip-close";
         button.setAttribute("aria-label", getUserSettings()?.language?.toLowerCase() === "ru" ? "Закрыть подсказку" : "Close tooltip");
         button.textContent = "×";
-        button.addEventListener("click", closeTooltips);
+        button.addEventListener("click", () => {
+            const depth = nestedTooltips.indexOf(dialog);
+            if (depth >= 0) closeNestedTooltips(depth);
+            else closeTooltips();
+        });
         dialog.prepend(button);
     }
 }
 
+function showTooltipDialog(dialog) {
+    if (dialog.open) return;
+    dialog.inert = true;
+    dialog.show();
+    dialog.inert = false;
+}
+
+function openNestedTooltip(parent, origin, content) {
+    const depth = nestedTooltips.indexOf(parent) + 1;
+    if (tooltipOrigins.get(nestedTooltips[depth]) === origin) return;
+    closeNestedTooltips(depth);
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "tooltiptextnew";
+    // Later dialogs paint above the base windows when their bounds overlap.
+    dialog.style.zIndex = 1001 + depth;
+    dialog.style.pointerEvents = "auto";
+    parent.after(dialog);
+    nestedTooltips.push(dialog);
+    fillTooltip(dialog, content, origin);
+    showTooltipDialog(dialog);
+    if (tooltipTouchLayout.matches) {
+        parent.classList.add("tooltip-covered");
+        positionTouchTooltip(dialog);
+    } else placeTooltipBesideOrigin(dialog, origin);
+}
+
+function placeTooltipBesideOrigin(dialog, origin) {
+    const anchor = origin.getBoundingClientRect();
+    const box = dialog.getBoundingClientRect();
+    const viewportHeight = window.innerHeight - 8;
+    if (anchor.bottom + box.height + 3 <= viewportHeight || anchor.top - box.height - 3 >= 8) {
+        const top = anchor.bottom + box.height + 3 <= viewportHeight ? anchor.bottom + 3 : anchor.top - box.height - 3;
+        clampToViewport(dialog, anchor.left, top);
+        return;
+    }
+    const right = anchor.right + box.width + 3 <= window.innerWidth - 8;
+    clampToViewport(dialog, right ? anchor.right + 3 : anchor.left - box.width - 3, anchor.top);
+}
+
+function addTooltipListeners(tooltip, span, secondary) {
+    if (!span) return;
+
+    function open(event) {
+        clearTimeout(tooltipSwitchTimer);
+        const parent = tooltip.closest("dialog.tooltiptextnew");
+        if (parent?.open && selectableTooltips()) {
+            openNestedTooltip(parent, tooltip, span);
+            return;
+        }
+        const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
+        if (dialog.open && tooltipOrigins.get(dialog) === tooltip) return;
+        const show = () => {
+            TurnOnTooltip(span, secondary, tooltip);
+            showTooltipDialog(dialog);
+            updateHoverDivPosition(event, secondary, tooltip);
+        };
+
+        if (checkboxTooltip.checked && !tooltipTouchLayout.matches
+            && document.querySelector("#hoverDiv[open], #hoverDiv2[open]")) {
+            // The pointer can cross a neighboring trigger in the gap before it reaches the active dialog.
+            tooltipSwitchTimer = setTimeout(() => {
+                if (tooltip.isConnected && tooltip.matches(":hover")) show();
+            }, TOOLTIP_HOVER_DELAY);
+            return;
+        }
+        show();
+    }
+
+    tooltip.addEventListener("mouseenter", (event) => {
+        if (!tooltipTouchLayout.matches) open(event);
+    });
+    tooltip.addEventListener("click", (event) => {
+        if (!tooltipTouchLayout.matches || tooltip.closest("a[href]")) return;
+        open(event);
+    });
+    tooltip.addEventListener("mouseleave", () => TurnOffTooltip(secondary, tooltip));
+}
+
+function TurnOnTooltip(span, secondary, origin) {
+    if (!span) return;
+    closeNestedTooltips();
+    const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
+    fillTooltip(dialog, span, origin);
+}
 
 function TurnOffTooltip(secondary, origin) {
-    let hoverDiv2 = document.getElementById("hoverDiv2");
-    let hoverDiv = document.getElementById("hoverDiv");
-
-    if (tooltipTouchLayout.matches) return;
-    if (secondary != undefined) {
-        if (checkboxTooltip.checked) {
-            if (origin == hoverDiv2 && hoverDiv2.open) hoverDiv2.close();
-        } else {
-            if (hoverDiv2.open) hoverDiv2.close();
-        }
-    } else {
-        // Close hoverDiv on its own terms — don't let hoverDiv2's state block this indefinitely.
-        if (hoverDiv.open) hoverDiv.close();
-    }
+    const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
+    if (!origin) {
+        closeNestedTooltips();
+        dialog.close();
+    } else if (selectableTooltips()) scheduleTooltipSettlement();
+    else dialog.close();
 }
-/*function TurnOffTooltip(secondary, origin) {
-    hoverDiv2 = document.getElementById("hoverDiv2");
-    hoverDiv = document.getElementById("hoverDiv");
-
-    // console.log("dialog 2 is open? " + hoverDiv2.open);
-    if (secondary != undefined) {
-        if (checkboxTooltip.checked) {
-            if (origin == hoverDiv2) {
-                 hoverDiv2.innerHTML = "";
-                hoverDiv2.close();
-            }
-        } else {
-              hoverDiv2.innerHTML = "";
-            hoverDiv2.close();
-        }
-
-        // console.log("closed dialog 2");
-    } else {
-        if (hoverDiv2.open) {
-            //   console.log("dialog is open ");
-        } else {
-              hoverDiv.innerHTML = "";
-
-            hoverDiv.close();
-
-            //  console.log("closed dialog 1");
-        }
-    }
-}*/
 
 function getNormalizedPosition(event) {
     const screenWidth = window.innerWidth;
@@ -182,7 +215,7 @@ function getNormalizedPosition(event) {
         y: normalizedY
     };
 }
-function updateHoverDivPosition(event, secondary) {
+function updateHoverDivPosition(event, secondary, origin = event.currentTarget) {
     const settings = getUserSettings();
 
     let hoverDiv = secondary != undefined
@@ -214,7 +247,12 @@ function updateHoverDivPosition(event, secondary) {
         return;
     }
 
-    var offset = secondary != undefined ? -5 : (settings.tooltipselectable ? 2 : 10);
+    if (settings.tooltipselectable && origin) {
+        placeTooltipBesideOrigin(hoverDiv, origin);
+        return;
+    }
+
+    var offset = secondary != undefined ? -5 : 10;
     clampToViewport(hoverDiv, event.clientX + offset, event.clientY + offset);
 }
 function getNormalizedHeight(element) {

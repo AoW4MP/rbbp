@@ -1,0 +1,402 @@
+{
+  "Magic Victory": {
+    "name": "Магическая победа",
+    "icon": "Text/victory_magic.png",
+    "referenceKey": "GLOBAL.MagicVictoryConcept"
+  },
+  "Secret Scrolls": {
+    "name": "Секретные свитки",
+    "referenceKey": "RBBP.SECRET_SCROLLS"
+  },
+  "Arcanium Ore": {
+    "name": "Арканитовая руда",
+    "icon": "WorldStructures/arcanium_ore.png",
+    "descriptionId": "MAGICMATERIALS@ARCANIUM_ORE"
+  },
+  "Focus Crystals": {
+    "name": "Фокусирующие кристаллы",
+    "icon": "WorldStructures/focus_crystals.png",
+    "descriptionId": "MAGICMATERIALS@FOCUS_CRYSTALS"
+  },
+  "Overharvesting Essence": {
+    "name": "Эксплуатация",
+    "referenceKey": "GLOBAL.OverharvestingConcept"
+  },
+  "Negative Status Effects": {
+    "name": "Отрицательный эффект",
+    "referenceKey": "GLOBAL.NegativeStatusEffectConcept"
+  },
+  "Retaliation Attacks": {
+    "name": "Ответный удар",
+    "referenceKey": "GLOBAL.RetaliationConcept"
+  },
+  "Opportunity Attacks": {
+    "name": "Неплановая атака",
+    "referenceKey": "GLOBAL.OpportunityAttackConcept"
+  },
+  "Defense Bypass": {
+    "name": "Неблокируемый урон",
+    "icon": "UnitIcons/0000041B000017B2.png",
+    "descriptionId": "UPGRADES@TRUE_DAMAGE",
+    "descriptionField": "modifier"
+  },
+  "Isolation Slayer": {
+    "name": "Разделитель",
+    "icon": "Interface/Header/isolation_slayer.png",
+    "descriptionId": "UNITPROPERTIES@ISOLATION_SLAYER"
+  },
+  "Piercing": {
+    "name": "Бронебойная атака",
+    "abilitySlug": "disrupting_sting_ability_000004E000000033"
+  },
+  "Radiant Slash": {
+    "name": "Сияющий удар",
+    "icon": "Interface/Header/radiant_slash.png",
+    "referenceKey": "RBBP.ABILITIES.RADIANT_SLASH"
+  },
+  "Arrow of Harmony": {
+    "name": "Стрела гармонии",
+    "icon": "Interface/Header/arrow_of_harmony.png",
+    "referenceKey": "RBBP.ABILITIES.ARROW_OF_HARMONY"
+  },
+  "Aggressive Annexation": {
+    "name": "Агрессивный захват провинций",
+    "referenceKey": "GLOBAL.AggressiveExpansionConcept"
+  },
+  "Consume Flora": {
+    "name": "Поглотить растительность",
+    "icon": "Interface/Header/consume_flora.png",
+    "referenceKey": "RBBP.ABILITIES.CONSUME_FLORA"
+  },
+  "Free Action": {
+    "name": "Свободное действие",
+    "icon": "Text/rbbp_action_free.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_free"
+  },
+  "Infernal Fiend": {
+    "name": "Чудовищный демон",
+    "icon": "Interface/Header/infernal_fiend.png",
+    "referenceKey": "GLOBAL.PROPERTIES.INFERNAL_FIEND"
+  },
+  "Undead": {
+    "name": "Нежить",
+    "icon": "Interface/Header/undead.png",
+    "referenceKey": "GLOBAL.PROPERTIES.UNDEAD"
+  },
+  "Celestial": {
+    "name": "Ангел",
+    "icon": "Interface/Header/celestial.png",
+    "referenceKey": "GLOBAL.PROPERTIES.CELESTIAL"
+  },
+  "Umbral Demon": {
+    "name": "Демон мрака",
+    "icon": "Interface/Header/umbral_demon.png",
+    "referenceKey": "GLOBAL.PROPERTIES.UMBRAL_DEMON"
+  },
+  "Ethereal": {
+    "name": "Бесплотный",
+    "icon": "Interface/Header/ethereal.png",
+    "referenceKey": "GLOBAL.PROPERTIES.ETHEREAL"
+  },
+  "Liege Lord": {
+    "name": "Сюзерен",
+    "icon": "Interface/Header/liege_lord.png",
+    "referenceKey": "GLOBAL.PROPERTIES.LIEGE_LORD"
+  },
+  "Liege lord": {
+    "name": "Сюзерен",
+    "icon": "Interface/Header/liege_lord.png",
+    "referenceKey": "GLOBAL.PROPERTIES.LIEGE_LORD"
+  },
+  "Construct": {
+    "name": "Конструкция",
+    "icon": "Interface/Header/construct.png",
+    "referenceKey": "GLOBAL.PROPERTIES.CONSTRUCT"
+  },
+  "Sacred Oath Neutral": {
+    "name": "Нейтралитет",
+    "referenceKey": "GLOBAL.Devotion0Concept"
+  },
+  "Indestructible Defense": {
+    "name": "Нерушимая защита",
+    "icon": "UnitIcons/000003E1000013CA.png",
+    "referenceKey": "GLOBAL.PROPERTIES.INDESTRUCTIBLE_DEFENSE"
+  },
+  "Indestructible Resistance": {
+    "name": "Нерушимое сопротивление",
+    "icon": "UnitIcons/000003E10000140E.png",
+    "referenceKey": "GLOBAL.PROPERTIES.INDESTRUCTIBLE_RESISTANCE"
+  },
+  "Potential of Efficiency": {
+    "name": "Потенциал эффективности",
+    "icon": "Text/mana.png",
+    "referenceKey": "RBBP.PROPERTIES.POTENTIAL_OF_EFFICIENCY"
+  },
+  "Potential of Gilding": {
+    "name": "Потенциал позолоты",
+    "icon": "Text/gold.png",
+    "referenceKey": "RBBP.PROPERTIES.POTENTIAL_OF_GILDING"
+  },
+  "Exploit Vulnerability": {
+    "name": "Поиск слабого места",
+    "icon": "Interface/Header/exploit_vulnerability.png",
+    "abilitySlug": "melee_charge_strike_(base)_ability_000003E300005305_0000048d000019de"
+  },
+  "Avatar of the Primal Beast": {
+    "name": "Дар первобытного зверя",
+    "icon": "Interface/Header/avatar_primal_beast.png"
+  },
+  "Summon Primal Animal": {
+    "name": "Призыв первобытного зверя",
+    "icon": "Interface/Header/summon_primal_animal.png"
+  },
+  "Echo Infusion": {
+    "name": "Усиление Эха",
+    "icon": "Text/astral_echoes.png",
+    "referenceKey": "GLOBAL.EchoInfusionConcept"
+  },
+  "Arcane Inspiration": {
+    "name": "Магическое вдохновение",
+    "referenceKey": "GLOBAL.ArcaneInspirationConcept"
+  },
+  "Single Action": {
+    "name": "Одиночное действие",
+    "icon": "Text/rbbp_action_single.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_single"
+  },
+  "Repeating Action": {
+    "name": "Повторяющееся действие",
+    "icon": "Text/rbbp_action_repeating.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_repeating"
+  },
+  "Full Action": {
+    "name": "Полное действие",
+    "icon": "Text/rbbp_action_full.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_full"
+  },
+  "Full Action Continue": {
+    "name": "Полное действие с сохранением очка",
+    "icon": "Text/rbbp_action_full_continue.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_full_action_continue"
+  },
+  "Leave One Action Point": {
+    "name": "Оставляет одно очко действия",
+    "icon": "Text/rbbp_action_leave_one.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_leave_one"
+  },
+  "Primal Fury": {
+    "name": "Первобытная ярость",
+    "icon": "Interface/Header/fury_of_the_spirit.png",
+    "referenceKey": "GLOBAL.PROPERTIES.PRIMAL_FURY_STACK"
+  },
+  "Siegecraft": {
+    "name": "Осадное орудие",
+    "icon": "Interface/Header/siegecraft.png",
+    "referenceKey": "GLOBAL.PROPERTIES.SIEGECRAFT_UNIT"
+  },
+  "Tower": {
+    "name": "Башня",
+    "icon": "Interface/Header/tower.png",
+    "referenceKey": "GLOBAL.PROPERTIES.TOWER_UNIT"
+  },
+  "Seals Victory": {
+    "name": "Победа за счёт Печатей силы",
+    "icon": "Text/victory_seals.png",
+    "referenceKey": "GLOBAL.SealsVictoryConcept"
+  },
+  "Heroes": {
+    "name": "Герой",
+    "icon": "Text/hero.png",
+    "referenceKey": "GLOBAL.HeroConcept"
+  },
+  "Expansion Victory": {
+    "name": "Победа за счёт экспансии",
+    "icon": "Text/victory_expansion.png",
+    "referenceKey": "GLOBAL.ExpansionVictoryConcept"
+  },
+  "Combat Casting Points": {
+    "name": "Очки боевых заклинаний",
+    "referenceKey": "GLOBAL.CombatCastingPointConcept"
+  },
+  "Combat Summons": {
+    "name": "Призванный на бой",
+    "icon": "Text/combat_summons.png",
+    "referenceKey": "GLOBAL.PROPERTIES.COMBAT_SUMMON"
+  },
+  "Mark of Nature": {
+    "name": "Знак природы",
+    "icon": "Interface/Header/mark_of_nature.png",
+    "referenceKey": "GLOBAL.PROPERTIES.PROPHECY_MARK_OF_NATURE"
+  },
+  "Rising Fury": {
+    "name": "Растущая ярость",
+    "icon": "Interface/Header/rising_fury.png",
+    "referenceKey": "GLOBAL.PROPERTIES.PRIMAL_FURY"
+  },
+  "Spirit Summon": {
+    "name": "Призыв духов: скрытый навык",
+    "icon": "UnitIcons/0000048D00000728.png",
+    "referenceKey": "GLOBAL.PROPERTIES.SPIRIT_SUMMON_ABILITY_DORMANT"
+  },
+  "Free cities": {
+    "name": "Свободный город",
+    "icon": "Text/free_city.png",
+    "referenceKey": "GLOBAL.IndependentCityConcept"
+  },
+  "Free Cities": {
+    "name": "Свободный город",
+    "icon": "Text/free_city.png",
+    "referenceKey": "GLOBAL.IndependentCityConcept"
+  },
+  "Pale Tidebloom": {
+    "name": "Бледный волноцвет",
+    "icon": "WorldStructures/pale_tidebloom.png",
+    "descriptionId": "DLC@SILVERSEAS@NODES_STRATEGIC@PALE_TIDEBLOOM"
+  },
+  "Rainbow Clover": {
+    "name": "Радужный клевер",
+    "icon": "WorldStructures/rainbow_clover.png",
+    "descriptionId": "MAGICMATERIALS@RAINBOW_CLOVER"
+  },
+  "Silvertongue Fruit": {
+    "name": "Плод среброуста",
+    "icon": "WorldStructures/silvertongue_fruit.png",
+    "descriptionId": "MAGICMATERIALS@SILVERTONGUE_FRUIT"
+  },
+  "Haste Berries": {
+    "name": "Быстряника",
+    "icon": "WorldStructures/haste_berries.png",
+    "descriptionId": "MAGICMATERIALS@HASTE_BERRIES"
+  },
+  "Tranquility Pool": {
+    "name": "Пруд покоя",
+    "icon": "WorldStructures/tranquility_pool.png",
+    "descriptionId": "MAGICMATERIALS@TRANQUILITY_POOL"
+  },
+  "Astral Dew": {
+    "name": "Астральная роса",
+    "icon": "WorldStructures/astral_dew.png",
+    "descriptionId": "MAGICMATERIALS@ASTRAL_DEW"
+  },
+  "Archon Blood": {
+    "name": "Кровь архонта",
+    "icon": "WorldStructures/archon_blood.png",
+    "descriptionId": "MAGICMATERIALS@ARCHON_BLOOD"
+  },
+  "Fireforge Stone": {
+    "name": "Кузнечный камень",
+    "icon": "WorldStructures/fireforge_stone.png",
+    "descriptionId": "MAGICMATERIALS@FIREFORGE_STONE"
+  },
+  "Blood Glass": {
+    "name": "Кровавое стекло",
+    "icon": "WorldStructures/blood_glass.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@NODES_STRATEGIC@BLOOD_GLASS"
+  },
+  "Void Stones": {
+    "name": "Камни Пустоты",
+    "icon": "WorldStructures/void_stones.png",
+    "descriptionId": "DLC@ELDRITCHREALMS@NODES_STRATEGIC@VOID_STONES"
+  },
+  "Champion": {
+    "name": "Champion",
+    "icon": "FactionCreation/champion.png",
+    "descriptionId": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@RACIAL_LEADER"
+  },
+  "Wizard King": {
+    "name": "Wizard King",
+    "icon": "FactionCreation/wizard_king.png",
+    "descriptionId": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@WIZARD_KING"
+  },
+  "Dragon Lord": {
+    "name": "Dragon Lord",
+    "icon": "FactionCreation/dragon_lord.png",
+    "descriptionId": "DLC@DRAGONLORDS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@DRAGON_LEADER"
+  },
+  "Elder Vampire": {
+    "name": "Elder Vampire",
+    "icon": "FactionCreation/elder_vampire.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD"
+  },
+  "Eldritch Sovereign": {
+    "name": "Тёмный повелитель",
+    "icon": "FactionCreation/eldritch_sovereign.png",
+    "descriptionId": "DLC@ELDRITCHREALMS@ELDRITCH_RULER_TYPE"
+  },
+  "Giant King": {
+    "name": "Giant King",
+    "icon": "FactionCreation/giant_king.png",
+    "descriptionId": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING"
+  },
+  "Oathsworn": {
+    "name": "Присягнувшиеl",
+    "icon": "FactionCreation/oathsworn.png",
+    "descriptionId": "DLC@WAYSOFWAR@CULTURE_OATHSWORN"
+  },
+  "Oathsworn - Oath of Strife": {
+    "name": "Раздор",
+    "icon": "FactionCreation/oathsworn_oath_of_strife.png",
+    "descriptionId": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@BRAVERY"
+  },
+  "Oathsworn - Oath of Righteousness": {
+    "name": "Праведность",
+    "icon": "FactionCreation/oathsworn_oath_of_righteousness.png",
+    "descriptionId": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@RIGHTEOUSNESS"
+  },
+  "Oathsworn - Oath of Harmony": {
+    "name": "Единство",
+    "icon": "FactionCreation/oathsworn_oath_of_harmony.png",
+    "descriptionId": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@WISDOM"
+  },
+  "Astral Dragon": {
+    "name": "<arcana></arcana> Дракон астрала —  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@ASTRAL@CLAW"
+  },
+  "Chaos Dragon": {
+    "name": "<chaos></chaos> Дракон хаоса —  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@CHAOS@CLAW"
+  },
+  "Materium Dragon": {
+    "name": "<matter></matter> Дракон материи —  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@MATERIUM@CLAW"
+  },
+  "Nature Dragon": {
+    "name": "<nature></nature> Дракон природы —  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@NATURE@CLAW"
+  },
+  "Order Dragon": {
+    "name": "<order></order> Дракон порядка —  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@ORDER@CLAW"
+  },
+  "Shadow Dragon": {
+    "name": "<shadow></shadow> Дракон тени —  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@SHADOW@CLAW"
+  },
+  "Elder Vampire Pureblood": {
+    "name": "Elder Vampire Pureblood",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_PUREBLOOD"
+  },
+  "Elder Vampire Hybrid": {
+    "name": "Elder Vampire Hybrid",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_HYBRID"
+  },
+  "Rot Away": {
+    "name": "Могильное гниение",
+    "icon": "Interface/Header/rot_away.png",
+    "descriptionId": "DLC@ELDRITCHREALMS@FORBIDDEN_TOME@PESTILENCE@ABILITY01"
+  }
+}

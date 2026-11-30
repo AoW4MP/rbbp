@@ -382,7 +382,7 @@
     "icon": null,
     "globalName": "GLOBAL.NegativeStatusEffectConcept",
     "displayHtml": "Negative Status Effect",
-    "description": "A negative status effect is a temporary condition that weakens a unit in some way. They are often applied by <<<span style=\"\">Debuff Spell</span>>> and <span style=\"\">Debuff</span> abilities.<br><br>Examples include:<bulletlist><bullet><span style=\"\">P R O P E R T I E S. S U N D E R E D_ R E S I S T A N C E</span></bullet><bullet><span style=\"\">P R O P E R T I E S. P O I S O N E D</span></bullet><bullet><span style=\"\">P R O P E R T I E S. D O M I N A T E D</span></bullet><bullet><span style=\"\">P R O P E R T I E S. D E C A Y I N G</span></bullet></bulletlist><br><br>All cultures have a unit ability or spell that can remove negative status effects.<br><br>Additionally, some negative status effects have <span style=\"\">counters</span>—for example, <span style=\"\">P R O P E R T I E S. P O I S O N E D</span> can be removed by applying <span style=\"\">P R O P E R T I E S. R E G E N E R A T I O N</span>."
+    "description": "A negative status effect is a temporary condition that weakens a unit in some way. They are often applied by <span style=\"\">Debuff Spell</span> and <span style=\"\">Debuff</span> abilities.<br><br>Examples include:<bulletlist><bullet><span style=\"\">P R O P E R T I E S. S U N D E R E D_ R E S I S T A N C E</span></bullet><bullet><span style=\"\">P R O P E R T I E S. P O I S O N E D</span></bullet><bullet><span style=\"\">P R O P E R T I E S. D O M I N A T E D</span></bullet><bullet><span style=\"\">P R O P E R T I E S. D E C A Y I N G</span></bullet></bulletlist><br><br>All cultures have a unit ability or spell that can remove negative status effects.<br><br>Additionally, some negative status effects have <span style=\"\">counters</span>—for example, <span style=\"\">P R O P E R T I E S. P O I S O N E D</span> can be removed by applying <span style=\"\">P R O P E R T I E S. R E G E N E R A T I O N</span>."
   },
   "GLOBAL.NoRefreshConcept": {
     "name": "Can't be refreshed",
@@ -1320,28 +1320,28 @@
     "icon": null,
     "globalName": "GLOBAL.FireGiantKingConcept",
     "displayHtml": "Fire Giant King",
-    "description": "<br><bulletlist><bullet>Capital city starts with <span style=\"\">S T R U C T U R E_ U P G R A D E S. W I Z A R D_ T O W E R_ I T E M_ F O R G E</span>.</bullet><bullet>Has the <span style=\"\">S P E C I A L_ O P E R A T I O N S. L A V A_ F L O W</span> spell.</bullet><bullet>Can build <span style=\"\">Farm</span> on Ashlands.</bullet><bullet>Provinces with Lava or Lava Chasms provide +{amount} <span style=\"\">Structure Production</span> and don't apply the extra <span style=\"\">City Stability</span> penalty normally found in these.</bullet><bullet>Giant Kings are <span style=\"\">P R O P E R T I E S. H E R O T R A I T_ G O V E R N A N C E_ G I A N T_ G O V E R N O R_ F I R E</span>.</bullet><bullet>Giant Kings have a {amount2} <span style=\"\">Mana</span> <span style=\"\">Unit Upkeep</span> and cannot equip Mount items.</bullet></bulletlist>"
+    "descriptionId": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_FIRE"
   },
   "GLOBAL.FrostGiantKingConcept": {
     "name": "Frost Giant King",
     "icon": null,
     "globalName": "GLOBAL.FrostGiantKingConcept",
     "displayHtml": "Frost Giant King",
-    "description": "<br><bulletlist><bullet>Capital city starts with <span style=\"\">S T R U C T U R E_ U P G R A D E S. W I Z A R D_ T O W E R_ I T E M_ F O R G E</span>.</bullet><bullet>Has the <span style=\"\">S P E C I A L_ O P E R A T I O N S. S U M M O N_ I C E_ R U N E S T E L E</span> spell.</bullet><bullet>Can build <span style=\"\">Farm</span> on Snow.</bullet><bullet>Provinces with Snow or Ice provide +{amount} <span style=\"\">Mana</span>.</bullet><bullet>Giant Kings are <span style=\"\">P R O P E R T I E S. H E R O T R A I T_ G O V E R N A N C E_ G I A N T_ G O V E R N O R_ F R O S T</span>.</bullet><bullet>Giant Kings have a {amount2} <span style=\"\">Mana</span> <span style=\"\">Unit Upkeep</span> and cannot equip Mount items.</bullet></bulletlist>"
+    "descriptionId": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_FROST"
   },
   "GLOBAL.StoneGiantKingConcept": {
     "name": "Rock Giant King",
     "icon": null,
     "globalName": "GLOBAL.StoneGiantKingConcept",
     "displayHtml": "Rock Giant King",
-    "description": "<br><bulletlist><bullet>Capital city starts with <span style=\"\">S T R U C T U R E_ U P G R A D E S. W I Z A R D_ T O W E R_ I T E M_ F O R G E</span>.</bullet><bullet>Has the <span style=\"\">S P E C I A L_ O P E R A T I O N S. S H A P E_ R O C K</span> spell.</bullet><bullet>Provinces with Mountains or Stalagmites provide +{amount} <span style=\"\">Structure Production</span>.</bullet><bullet>Giant Kings are <span style=\"\">P R O P E R T I E S. H E R O T R A I T_ G O V E R N A N C E_ G I A N T_ G O V E R N O R_ R O C K</span>.</bullet><bullet>Giant Kings have a {amount2} <span style=\"\">Mana</span> <span style=\"\">Unit Upkeep</span> and cannot equip Mount items.</bullet></bulletlist>"
+    "descriptionId": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_STONE"
   },
   "GLOBAL.StormGiantKingConcept": {
     "name": "Storm Giant King",
     "icon": null,
     "globalName": "GLOBAL.StormGiantKingConcept",
     "displayHtml": "Storm Giant King",
-    "description": "<br><bulletlist><bullet>Capital city starts with <span style=\"\">S T R U C T U R E_ U P G R A D E S. W I Z A R D_ T O W E R_ I T E M_ F O R G E</span>.</bullet><bullet>Has the <span style=\"\">S P E C I A L_ O P E R A T I O N S. A B R A D E_ M O U N T A I N</span> spell.</bullet><bullet>Provinces with Rivers or Water provide +{amount} <span style=\"\">Food</span> and +{amount2} <span style=\"\">Mana</span>.</bullet><bullet>Giant Kings are <span style=\"\">P R O P E R T I E S. H E R O T R A I T_ G O V E R N A N C E_ G I A N T_ G O V E R N O R</span>.</bullet><bullet>Giant Kings have a {amount3} <span style=\"\">Mana</span> <span style=\"\">Unit Upkeep</span> and cannot equip Mount items.</bullet></bulletlist>"
+    "descriptionId": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_STORM"
   },
   "GLOBAL.FavoredTerrainConcept": {
     "name": "Favored Terrain",
@@ -1376,7 +1376,7 @@
     "icon": null,
     "globalName": "GLOBAL.AggressiveExpansionConcept",
     "displayHtml": "Aggressive Expansion",
-    "description": "Aggressive Expansion rewards <span style=\"\">Province Annexation</span> of provinces belonging to other factions.<br><br>Annexing a hostile province to a city grants a one time reward of <span style=\"\">Structure Production</span>, <span style=\"\">Unit Production</span>, and <span style=\"\">Gold</span>.<br><br>These rewards scale with the population of the city the province was taken from."
+    "description": "Aggressive Expansion rewards [hyperlink,GLOBAL.ProvinceAnnexationConcept]Province Annexation[/hyperlink] of provinces belonging to other factions.<br><br>Annexing a hostile province to a city grants a one time reward of [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink], [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink], and [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].<br><br>These rewards scale with the population of the city the province was taken from."
   },
   "GLOBAL.EssenceConcept": {
     "name": "Essence",
@@ -1516,7 +1516,7 @@
     "icon": null,
     "globalName": "GLOBAL.SunlessConcept",
     "displayHtml": "Sunless",
-    "description": "A <span style=\"\">Province Feature</span><br><br>The absence of sunlight has spread thorny and dark flora dotted with crimson roses.<br><bulletlist><bullet><span style=\"\">City</span> annexing this <span style=\"\">Province</span> suffer {stabilitypenalty} <span style=\"\">City Stability</span>.</bullet><bullet><span style=\"\">Unit</span> regenerate {regen} <span style=\"\">Hit Point</span> per <span style=\"\">Turn</span> in the <span style=\"\">World Map</span>.</bullet><bullet><span style=\"\">Unit</span> receive {percentage} less <span style=\"\">Temporary Hit Point</span> when healed in <span style=\"\">Combat</span>.</bullet><bullet>Units and Cities that have <span style=\"\">P R O P E R T I E S. H E A R T L E S S</span> or are of an empire led by a <span style=\"\">Vampire Lord</span> are immune to these effects.</bullet></bulletlist>"
+    "description": "A <span style=\"\">Province Feature</span><br><br>The absence of sunlight has spread thorny and dark flora dotted with crimson roses.<br><bulletlist><bullet><span style=\"\">City</span> annexing this <span style=\"\">Province</span> suffer -5 <span style=\"\">City Stability</span>.</bullet><bullet><span style=\"\">Unit</span> regenerate -5 <span style=\"\">Hit Point</span> per <span style=\"\">Turn</span> in the <span style=\"\">World Map</span>.</bullet><bullet><span style=\"\">Unit</span> receive 25% less <span style=\"\">Temporary Hit Point</span> when healed in <span style=\"\">Combat</span>.</bullet><bullet>Units and Cities that have <span style=\"\">P R O P E R T I E S. H E A R T L E S S</span> or are of an empire led by a <span style=\"\">Vampire Lord</span> are immune to these effects.</bullet></bulletlist>"
   },
   "GLOBAL.VampireLordConcept": {
     "name": "Elder Vampire",
@@ -1530,7 +1530,7 @@
     "icon": null,
     "globalName": "GLOBAL.DevotionConcept",
     "displayHtml": "Devotion",
-    "description": "Reflects how devoted to its oath your empire is based on its actions. Devotion influences:<bulletlist><bullet>The strength of the <span style=\"\">P R O P E R T I E S. H A R M O N I Z E</span>, <span style=\"\">P R O P E R T I E S. N O B I L I T Y</span> and <span style=\"\">P R O P E R T I E S. W A R R I O R S_ S O U L</span> culture unit abilities.</bullet><bullet><span style=\"\">City Stability</span> in your cities.</bullet></bulletlist><br><br>Levels of Devotion:<bulletlist><bullet>{Devo3Min} to {Devo3Max}: <span style=\"\">Devotion3</span></bullet><bullet>{Devo2Min} to {Devo2Max}: <span style=\"\">Devotion2</span></bullet><bullet>{Devo1Min} to {Devo1Max}: <span style=\"\">Devotion1</span></bullet><bullet>{Devo0Min} to {Devo0Max}: <span style=\"\">Devotion0</span></bullet><bullet>{Devo-1Min} to {Devo-1Max}: <span style=\"\">Devotion-1</span></bullet></bulletlist>"
+    "description": "Reflects how devoted to its oath your empire is based on its actions. Devotion influences:<bulletlist><bullet>The strength of the <span style=\"\">P R O P E R T I E S. H A R M O N I Z E</span>, <span style=\"\">P R O P E R T I E S. N O B I L I T Y</span> and <span style=\"\">P R O P E R T I E S. W A R R I O R S_ S O U L</span> culture unit abilities.</bullet><bullet><span style=\"\">City Stability</span> in your cities.</bullet></bulletlist><br><br>Levels of Devotion:<bulletlist><bullet>120 to 130: <span style=\"\">Devotion3</span></bullet><bullet>70 to 119: <span style=\"\">Devotion2</span></bullet><bullet>20 to 69: <span style=\"\">Devotion1</span></bullet><bullet>0 to 19: <span style=\"\">Devotion0</span></bullet><bullet>-40 to -1: <span style=\"\">Devotion-1</span></bullet></bulletlist>"
   },
   "GLOBAL.MistConcept": {
     "name": "Mist",
@@ -1565,7 +1565,7 @@
     "icon": null,
     "globalName": "GLOBAL.AlignmentAgendaConcept",
     "displayHtml": "Alignment Agenda",
-    "description": "The <span style=\"\">High</span> Culture has an <span style=\"\">Alignment</span> Agenda, which grants bonuses for the following alignment levels:<bulletlist><bullet><reputation8></reputation8> Pure Good: {citystabilitybonus} <span style=\"\">City Stability</span> in all <span style=\"\">City</span>.</bullet><bullet><reputation4></reputation4> Neutral: {foodbonus} <span style=\"\">Food</span> and {productionbonus} <span style=\"\">Structure Production</span> per <span style=\"\">City Stability</span> level above Neutral in all <span style=\"\">City</span>.</bullet><bullet><reputation0></reputation0> Pure Evil: <span style=\"\">Unit</span> start <span style=\"\">Combat</span> in an <span style=\"\">P R O P E R T I E S. A W A K E N E D</span> state.</bullet></bulletlist>"
+    "description": "The <span style=\"\">High</span> Culture has an <span style=\"\">Alignment</span> Agenda, which grants bonuses for the following alignment levels:<bulletlist><bullet><reputation8></reputation8> Pure Good: +25 <span style=\"\">City Stability</span> in all <span style=\"\">City</span>.</bullet><bullet><reputation4></reputation4> Neutral: +10 <span style=\"\">Food</span> and +10 <span style=\"\">Structure Production</span> per <span style=\"\">City Stability</span> level above Neutral in all <span style=\"\">City</span>.</bullet><bullet><reputation0></reputation0> Pure Evil: <span style=\"\">Unit</span> start <span style=\"\">Combat</span> in an <span style=\"\">P R O P E R T I E S. A W A K E N E D</span> state.</bullet></bulletlist>"
   },
   "GLOBAL.AlignmentConcept": {
     "name": "Alignment",
@@ -1824,7 +1824,7 @@
     "icon": null,
     "globalName": "GLOBAL.ExpansionVictoryConcept",
     "displayHtml": "Expansion Victory",
-    "description": "To achieve an Expansion Victory, an <span style=\"\">Empire</span> needs to control enough provinces to unlock the <span style=\"\">S T R U C T U R E_ U P G R A D E S. B E A C O N O F U N I T Y</span>. After building three beacons in different cities, you can light the Beacons, during which hostile armies are spawned in an attempt to destroy them. If you can defend the Beacons for {amount} <span style=\"\">Turn</span>, you will be victorious.<br><br>Provinces count when they belong to your <span style=\"\">City</span> directly, or when they belong to your <span style=\"\">Independent City</span> with at least a <span style=\"\">Pact Of Vassalage Lvl1</span>."
+    "description": "To achieve an Expansion Victory, an [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] needs to control enough provinces to unlock the [hyperlink,GLOBAL.STRUCTURE_UPGRADES.BEACONOFUNITY]Beacon of Unity[/hyperlink]. After building three beacons in different cities, you can light the Beacons, during which hostile armies are spawned in an attempt to destroy them. If you can defend the Beacons for 15 [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink], you will be victorious.<br><br>Provinces count when they belong to your [hyperlink,GLOBAL.CityConcept]City[/hyperlink] directly, or when they belong to your [hyperlink,GLOBAL.IndependentCityConcept]Free City[/hyperlink] with at least a [hyperlink,GLOBAL.PactOfVassalageLvl1Concept]Bonded Vassalage[/hyperlink]."
   },
   "GLOBAL.ResourceConcept": {
     "name": "Resource",

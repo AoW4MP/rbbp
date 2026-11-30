@@ -1,0 +1,402 @@
+{
+  "Magic Victory": {
+    "name": "Magic Victory",
+    "icon": "Text/victory_magic.png",
+    "referenceKey": "GLOBAL.MagicVictoryConcept"
+  },
+  "Secret Scrolls": {
+    "name": "Secret Scrolls",
+    "referenceKey": "RBBP.SECRET_SCROLLS"
+  },
+  "Arcanium Ore": {
+    "name": "Arcanium Ores",
+    "icon": "WorldStructures/arcanium_ore.png",
+    "descriptionId": "MAGICMATERIALS@ARCANIUM_ORE"
+  },
+  "Focus Crystals": {
+    "name": "Focus Crystals",
+    "icon": "WorldStructures/focus_crystals.png",
+    "descriptionId": "MAGICMATERIALS@FOCUS_CRYSTALS"
+  },
+  "Overharvesting Essence": {
+    "name": "Overharvesting",
+    "referenceKey": "GLOBAL.OverharvestingConcept"
+  },
+  "Negative Status Effects": {
+    "name": "Negative Status Effect",
+    "referenceKey": "GLOBAL.NegativeStatusEffectConcept"
+  },
+  "Retaliation Attacks": {
+    "name": "Retaliation Attack",
+    "referenceKey": "GLOBAL.RetaliationConcept"
+  },
+  "Opportunity Attacks": {
+    "name": "Opportunity Attack",
+    "referenceKey": "GLOBAL.OpportunityAttackConcept"
+  },
+  "Defense Bypass": {
+    "name": "Defense Bypass",
+    "icon": "UnitIcons/0000041B000017B2.png",
+    "descriptionId": "UPGRADES@TRUE_DAMAGE",
+    "descriptionField": "modifier"
+  },
+  "Isolation Slayer": {
+    "name": "Isolation Slayer",
+    "icon": "Interface/Header/isolation_slayer.png",
+    "descriptionId": "UNITPROPERTIES@ISOLATION_SLAYER"
+  },
+  "Piercing": {
+    "name": "Piercing",
+    "abilitySlug": "disrupting_sting_ability_000004E000000033"
+  },
+  "Radiant Slash": {
+    "name": "Radiant Slash",
+    "icon": "Interface/Header/radiant_slash.png",
+    "referenceKey": "RBBP.ABILITIES.RADIANT_SLASH"
+  },
+  "Arrow of Harmony": {
+    "name": "Arrow of Harmony",
+    "icon": "Interface/Header/arrow_of_harmony.png",
+    "referenceKey": "RBBP.ABILITIES.ARROW_OF_HARMONY"
+  },
+  "Aggressive Annexation": {
+    "name": "Aggressive Annexation",
+    "referenceKey": "GLOBAL.AggressiveExpansionConcept"
+  },
+  "Consume Flora": {
+    "name": "Consume Flora",
+    "icon": "Interface/Header/consume_flora.png",
+    "referenceKey": "RBBP.ABILITIES.CONSUME_FLORA"
+  },
+  "Free Action": {
+    "name": "Free Action",
+    "icon": "Text/rbbp_action_free.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_free"
+  },
+  "Infernal Fiend": {
+    "name": "Infernal Fiend",
+    "icon": "Interface/Header/infernal_fiend.png",
+    "referenceKey": "GLOBAL.PROPERTIES.INFERNAL_FIEND"
+  },
+  "Undead": {
+    "name": "Undead",
+    "icon": "Interface/Header/undead.png",
+    "referenceKey": "GLOBAL.PROPERTIES.UNDEAD"
+  },
+  "Celestial": {
+    "name": "Celestial",
+    "icon": "Interface/Header/celestial.png",
+    "referenceKey": "GLOBAL.PROPERTIES.CELESTIAL"
+  },
+  "Umbral Demon": {
+    "name": "Umbral Demon",
+    "icon": "Interface/Header/umbral_demon.png",
+    "referenceKey": "GLOBAL.PROPERTIES.UMBRAL_DEMON"
+  },
+  "Ethereal": {
+    "name": "Ethereal",
+    "icon": "Interface/Header/ethereal.png",
+    "referenceKey": "GLOBAL.PROPERTIES.ETHEREAL"
+  },
+  "Liege Lord": {
+    "name": "Liege Lord",
+    "icon": "Interface/Header/liege_lord.png",
+    "referenceKey": "GLOBAL.PROPERTIES.LIEGE_LORD"
+  },
+  "Liege lord": {
+    "name": "Liege Lord",
+    "icon": "Interface/Header/liege_lord.png",
+    "referenceKey": "GLOBAL.PROPERTIES.LIEGE_LORD"
+  },
+  "Construct": {
+    "name": "Construct",
+    "icon": "Interface/Header/construct.png",
+    "referenceKey": "GLOBAL.PROPERTIES.CONSTRUCT"
+  },
+  "Sacred Oath Neutral": {
+    "name": "Neutral",
+    "referenceKey": "GLOBAL.Devotion0Concept"
+  },
+  "Indestructible Defense": {
+    "name": "Indestructible Defense",
+    "icon": "UnitIcons/000003E1000013CA.png",
+    "referenceKey": "GLOBAL.PROPERTIES.INDESTRUCTIBLE_DEFENSE"
+  },
+  "Indestructible Resistance": {
+    "name": "Indestructible Resistance",
+    "icon": "UnitIcons/000003E10000140E.png",
+    "referenceKey": "GLOBAL.PROPERTIES.INDESTRUCTIBLE_RESISTANCE"
+  },
+  "Potential of Efficiency": {
+    "name": "Potential of Efficiency",
+    "icon": "Text/mana.png",
+    "referenceKey": "RBBP.PROPERTIES.POTENTIAL_OF_EFFICIENCY"
+  },
+  "Potential of Gilding": {
+    "name": "Potential of Gilding",
+    "icon": "Text/gold.png",
+    "referenceKey": "RBBP.PROPERTIES.POTENTIAL_OF_GILDING"
+  },
+  "Exploit Vulnerability": {
+    "name": "Exploit Vulnerability",
+    "icon": "Interface/Header/exploit_vulnerability.png",
+    "abilitySlug": "melee_charge_strike_(base)_ability_000003E300005305_0000048d000019de"
+  },
+  "Avatar of the Primal Beast": {
+    "name": "Avatar of the Primal Beast",
+    "icon": "Interface/Header/avatar_primal_beast.png"
+  },
+  "Summon Primal Animal": {
+    "name": "Summon Primal Animal",
+    "icon": "Interface/Header/summon_primal_animal.png"
+  },
+  "Echo Infusion": {
+    "name": "Echo Infusion",
+    "icon": "Text/astral_echoes.png",
+    "referenceKey": "GLOBAL.EchoInfusionConcept"
+  },
+  "Arcane Inspiration": {
+    "name": "Arcane Inspiration",
+    "referenceKey": "GLOBAL.ArcaneInspirationConcept"
+  },
+  "Single Action": {
+    "name": "Single Action",
+    "icon": "Text/rbbp_action_single.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_single"
+  },
+  "Repeating Action": {
+    "name": "Repeating Action",
+    "icon": "Text/rbbp_action_repeating.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_repeating"
+  },
+  "Full Action": {
+    "name": "Full Action",
+    "icon": "Text/rbbp_action_full.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_full"
+  },
+  "Full Action Continue": {
+    "name": "Full Action Continue",
+    "icon": "Text/rbbp_action_full_continue.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_full_action_continue"
+  },
+  "Leave One Action Point": {
+    "name": "Leave One Action Point",
+    "icon": "Text/rbbp_action_leave_one.png",
+    "descriptionId": "CONCEPT@ACTION_POINTS",
+    "descriptionField": "description_leave_one"
+  },
+  "Primal Fury": {
+    "name": "Primal Fury",
+    "icon": "Interface/Header/fury_of_the_spirit.png",
+    "referenceKey": "GLOBAL.PROPERTIES.PRIMAL_FURY_STACK"
+  },
+  "Siegecraft": {
+    "name": "Siegecraft",
+    "icon": "Interface/Header/siegecraft.png",
+    "referenceKey": "GLOBAL.PROPERTIES.SIEGECRAFT_UNIT"
+  },
+  "Tower": {
+    "name": "Tower",
+    "icon": "Interface/Header/tower.png",
+    "referenceKey": "GLOBAL.PROPERTIES.TOWER_UNIT"
+  },
+  "Seals Victory": {
+    "name": "Seals Victory",
+    "icon": "Text/victory_seals.png",
+    "referenceKey": "GLOBAL.SealsVictoryConcept"
+  },
+  "Heroes": {
+    "name": "Hero",
+    "icon": "Text/hero.png",
+    "referenceKey": "GLOBAL.HeroConcept"
+  },
+  "Expansion Victory": {
+    "name": "Expansion Victory",
+    "icon": "Text/victory_expansion.png",
+    "referenceKey": "GLOBAL.ExpansionVictoryConcept"
+  },
+  "Combat Casting Points": {
+    "name": "Combat Casting Point",
+    "referenceKey": "GLOBAL.CombatCastingPointConcept"
+  },
+  "Combat Summons": {
+    "name": "Combat Summon",
+    "icon": "Text/combat_summons.png",
+    "referenceKey": "GLOBAL.PROPERTIES.COMBAT_SUMMON"
+  },
+  "Mark of Nature": {
+    "name": "Mark of Nature",
+    "icon": "Interface/Header/mark_of_nature.png",
+    "referenceKey": "GLOBAL.PROPERTIES.PROPHECY_MARK_OF_NATURE"
+  },
+  "Rising Fury": {
+    "name": "Rising Fury",
+    "icon": "Interface/Header/rising_fury.png",
+    "referenceKey": "GLOBAL.PROPERTIES.PRIMAL_FURY"
+  },
+  "Spirit Summon": {
+    "name": "Spirit Summon: Dormant",
+    "icon": "UnitIcons/0000048D00000728.png",
+    "referenceKey": "GLOBAL.PROPERTIES.SPIRIT_SUMMON_ABILITY_DORMANT"
+  },
+  "Free cities": {
+    "name": "Free City",
+    "icon": "Text/free_city.png",
+    "referenceKey": "GLOBAL.IndependentCityConcept"
+  },
+  "Free Cities": {
+    "name": "Free City",
+    "icon": "Text/free_city.png",
+    "referenceKey": "GLOBAL.IndependentCityConcept"
+  },
+  "Pale Tidebloom": {
+    "name": "Pale Tideblooms",
+    "icon": "WorldStructures/pale_tidebloom.png",
+    "descriptionId": "DLC@SILVERSEAS@NODES_STRATEGIC@PALE_TIDEBLOOM"
+  },
+  "Rainbow Clover": {
+    "name": "Rainbow Clovers",
+    "icon": "WorldStructures/rainbow_clover.png",
+    "descriptionId": "MAGICMATERIALS@RAINBOW_CLOVER"
+  },
+  "Silvertongue Fruit": {
+    "name": "Silvertongue Fruits",
+    "icon": "WorldStructures/silvertongue_fruit.png",
+    "descriptionId": "MAGICMATERIALS@SILVERTONGUE_FRUIT"
+  },
+  "Haste Berries": {
+    "name": "Haste Berries",
+    "icon": "WorldStructures/haste_berries.png",
+    "descriptionId": "MAGICMATERIALS@HASTE_BERRIES"
+  },
+  "Tranquility Pool": {
+    "name": "Tranquility Pool",
+    "icon": "WorldStructures/tranquility_pool.png",
+    "descriptionId": "MAGICMATERIALS@TRANQUILITY_POOL"
+  },
+  "Astral Dew": {
+    "name": "Astral Dews",
+    "icon": "WorldStructures/astral_dew.png",
+    "descriptionId": "MAGICMATERIALS@ASTRAL_DEW"
+  },
+  "Archon Blood": {
+    "name": "Archon Bloods",
+    "icon": "WorldStructures/archon_blood.png",
+    "descriptionId": "MAGICMATERIALS@ARCHON_BLOOD"
+  },
+  "Fireforge Stone": {
+    "name": "Fireforge Stones",
+    "icon": "WorldStructures/fireforge_stone.png",
+    "descriptionId": "MAGICMATERIALS@FIREFORGE_STONE"
+  },
+  "Blood Glass": {
+    "name": "Blood Glasss",
+    "icon": "WorldStructures/blood_glass.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@NODES_STRATEGIC@BLOOD_GLASS"
+  },
+  "Void Stones": {
+    "name": "Void Stones",
+    "icon": "WorldStructures/void_stones.png",
+    "descriptionId": "DLC@ELDRITCHREALMS@NODES_STRATEGIC@VOID_STONES"
+  },
+  "Champion": {
+    "name": "Champion",
+    "icon": "FactionCreation/champion.png",
+    "descriptionId": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@RACIAL_LEADER"
+  },
+  "Wizard King": {
+    "name": "Wizard King",
+    "icon": "FactionCreation/wizard_king.png",
+    "descriptionId": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@WIZARD_KING"
+  },
+  "Dragon Lord": {
+    "name": "Dragon Lord",
+    "icon": "FactionCreation/dragon_lord.png",
+    "descriptionId": "DLC@DRAGONLORDS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@DRAGON_LEADER"
+  },
+  "Elder Vampire": {
+    "name": "Elder Vampire",
+    "icon": "FactionCreation/elder_vampire.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD"
+  },
+  "Eldritch Sovereign": {
+    "name": "Eldritch Sovereign",
+    "icon": "FactionCreation/eldritch_sovereign.png",
+    "descriptionId": "DLC@ELDRITCHREALMS@ELDRITCH_RULER_TYPE"
+  },
+  "Giant King": {
+    "name": "Giant King",
+    "icon": "FactionCreation/giant_king.png",
+    "descriptionId": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING"
+  },
+  "Oathsworn": {
+    "name": "Oathsworn",
+    "icon": "FactionCreation/oathsworn.png",
+    "descriptionId": "DLC@WAYSOFWAR@CULTURE_OATHSWORN"
+  },
+  "Oathsworn - Oath of Strife": {
+    "name": "Strife",
+    "icon": "FactionCreation/oathsworn_oath_of_strife.png",
+    "descriptionId": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@BRAVERY"
+  },
+  "Oathsworn - Oath of Righteousness": {
+    "name": "Righteousness",
+    "icon": "FactionCreation/oathsworn_oath_of_righteousness.png",
+    "descriptionId": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@RIGHTEOUSNESS"
+  },
+  "Oathsworn - Oath of Harmony": {
+    "name": "Harmony",
+    "icon": "FactionCreation/oathsworn_oath_of_harmony.png",
+    "descriptionId": "DLC@WAYSOFWAR@SUBCULTURE_OATHSWORN@WISDOM"
+  },
+  "Astral Dragon": {
+    "name": "<arcana></arcana> Astral Dragon -  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@ASTRAL@CLAW"
+  },
+  "Chaos Dragon": {
+    "name": "<chaos></chaos> Chaos Dragon -  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@CHAOS@CLAW"
+  },
+  "Materium Dragon": {
+    "name": "<matter></matter> Materium Dragon -  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@MATERIUM@CLAW"
+  },
+  "Nature Dragon": {
+    "name": "<nature></nature> Nature Dragon -  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@NATURE@CLAW"
+  },
+  "Order Dragon": {
+    "name": "<order></order> Order Dragon -  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@ORDER@CLAW"
+  },
+  "Shadow Dragon": {
+    "name": "<shadow></shadow> Shadow Dragon -  ",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@DRAGONLORDS@SHADOW@CLAW"
+  },
+  "Elder Vampire Pureblood": {
+    "name": "Elder Vampire Pureblood",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_PUREBLOOD"
+  },
+  "Elder Vampire Hybrid": {
+    "name": "Elder Vampire Hybrid",
+    "icon": "FactionCreation/.png",
+    "descriptionId": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_HYBRID"
+  },
+  "Rot Away": {
+    "name": "Rot Away",
+    "icon": "Interface/Header/rot_away.png",
+    "descriptionId": "DLC@ELDRITCHREALMS@FORBIDDEN_TOME@PESTILENCE@ABILITY01"
+  }
+}

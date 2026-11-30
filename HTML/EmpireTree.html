@@ -154,9 +154,9 @@ if (!isRepeatable) {
                                     jsonEmpireLocalized[i].category +
                                     "</span>" +
                                     "<br>";
-                                spa.innerHTML += jsonEmpireLocalized[i].description + "<br>";
+                                spa.innerHTML += AddTagIconsForStatusEffects(jsonEmpireLocalized[i].description) + "<br>";
                                 spa.innerHTML +=
-                                    "Cost: <br>" +
+                                    (getUserSettings().language === "RU" ? "Стоимость: <br>" : "Cost: <br>") +
                                     '<span style="color:  aquamarine;"> <bullet>' +
                                     jsonEmpire[i].cost +
                                     "</span></bullet><br>";
@@ -165,7 +165,7 @@ if (!isRepeatable) {
                                     affinity = "<general></general>";
                                 }
                                 spa.innerHTML +=
-                                    "Requirement: <br>" +
+                                    (getUserSettings().language === "RU" ? "Требование: <br>" : "Requirement: <br>") +
                                     '<span style="color:  aquamarine;"> <bullet>' +
                                     jsonEmpire[i].required_xp +
                                     " " +
@@ -175,7 +175,7 @@ if (!isRepeatable) {
                                 //repeatable/cooldown
                                 if (jsonEmpire[i].repeat_cost_increase){
                                       spa.innerHTML +=
-                                    "Repeat Cost Increase: <br>" +
+                                    (getUserSettings().language === "RU" ? "Увеличение стоимости: <br>" : "Repeat Cost Increase: <br>") +
                                     '<span style="color:  aquamarine;"> <bullet>' +
                                     jsonEmpire[i].repeat_cost_increase +
                                     "</span></bullet>";
@@ -183,7 +183,7 @@ if (!isRepeatable) {
                                 
                                  if (jsonEmpire[i].cooldown){
                                       spa.innerHTML +=
-                                    "Cooldown: <br>" +
+                                    (getUserSettings().language === "RU" ? "Перезарядка: <br>" : "Cooldown: <br>") +
                                     '<span style="color:  aquamarine;"> <bullet>' +
                                     jsonEmpire[i].cooldown +
                                     "</span></bullet>";
@@ -248,7 +248,7 @@ if (!isRepeatable) {
 
                                 spa.innerHTML = '<span style="color:  #d7c297;">' + name + "</span>";
 
-                                spa.innerHTML += jsonEmpireLocalized[i].description;
+                                spa.innerHTML += AddTagIconsForStatusEffects(jsonEmpireLocalized[i].description);
 
                                 //newNode.appendChild(spa);
 

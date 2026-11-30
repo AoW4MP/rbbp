@@ -15,8 +15,8 @@ function highlightNumbersInDiv(text) {
     if (!text) return;
 
     text = text.replace(
-        /(?<!\d)([+-]?\d+(?:\.\d+)?%?|%\d+(?:\.\d+)?)(?!-)/g,
-        '<span class="number-highlight">[$1]</span>'
+        /<[^>]+>|(?<!\d)([+-]?\d+(?:\.\d+)?%?|%\d+(?:\.\d+)?)(?!-)/g,
+        (match, number) => number === undefined ? match : '<span class="number-highlight">[' + number + ']</span>'
     );
     return text;
 }
@@ -28,6 +28,7 @@ let abilityTagCombinedRegex = null;
 
 function buildAbilityTagCache() {
     abilityTagCache = new Map();
+    const ambiguousNames = new Set();
 
     const underline = '<span style="color:white; text-decoration:underline">';
     const endtag = "</span>";
@@ -57,7 +58,9 @@ function buildAbilityTagCache() {
 
     for (const ability of jsonUnitAbilitiesLocalized) {
         if (ability.slug === "0000041b000013b4") continue;
-        addTagCacheEntry(ability.name.split("^")[0]);
+        const name = ability.name.split("^")[0];
+        if (abilityTagCache.has(name)) ambiguousNames.add(name);
+        addTagCacheEntry(name);
     }
 
     // A handful of unit-property status effects (e.g. Taunted/"Оскорблён")
@@ -81,6 +84,7 @@ function buildAbilityTagCache() {
     // alternative. Longer names are listed first so that, when multiple
     // alternatives could start at the same position, the longest one wins
     // (regex alternation is first-match-wins, not longest-match-wins).
+    for (const name of ambiguousNames) abilityTagCache.delete(name);
     const names = Array.from(abilityTagCache.keys()).sort((a, b) => b.length - a.length);
     const alternatives = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
     // Plain \b word boundaries only recognize ASCII word characters, so they
@@ -96,10 +100,10 @@ function extractHyperlinks(text) {
     const links = [];
     let index = 0;
 
-    text = text.replace(/<hyperlink>(.*?)<\/hyperlink>|\[(hyperlink|spellref),([\w.@:-]+)\]([\s\S]*?)\[\/\2\]/g,
-        (_, inner, kind, key, label) => {
+    text = text.replace(/<hyperlink(?:\s[^>]*)?>([\s\S]*?)<\/hyperlink>|\[(hyperlink|spellref),([\w.@:-]+)\]([\s\S]*?)\[\/\2\]/g,
+        (markup, inner, kind, key, label) => {
         const token = `__HYPERLINK_${index}__`;
-        links.push({ token, inner: inner ?? label, kind, key });
+        links.push({ token, markup, inner: inner ?? label, kind, key: key?.replace(/\.Hyperlink$/, "") });
         index++;
         return token;
     });
@@ -111,6 +115,14 @@ function extractHyperlinks(text) {
 function AddTagIconsForStatusEffects(text) {
     if (!text) return text;
     text = cleanTranslation(text);
+    const leadingRule = text.startsWith("<hr>") ? "<hr>" : "";
+    const descriptions = window.jsonReferenceDescriptionsLocalized;
+    const description = text.slice(leadingRule.length);
+    if (descriptions && Object.hasOwn(descriptions, description)) {
+        text = leadingRule + descriptions[description];
+    }
+    text = sanitizeLocalizationMacros(text);
+    text = text.replace(/<hyperlink>((?:(?!<\/?hyperlink>)[\s\S])*?\[hyperlink,[\w.@:-]+\][\s\S]*?\[\/hyperlink\])<\/hyperlink>/g, "$1");
     if (!abilityTagCache) buildAbilityTagCache();
 
     const extracted = extractHyperlinks(text);
@@ -118,17 +130,19 @@ function AddTagIconsForStatusEffects(text) {
 
     if (abilityTagCombinedRegex) {
         abilityTagCombinedRegex.lastIndex = 0; // reset since the regex has the "g" flag
-        text = text.replace(abilityTagCombinedRegex, (match) => abilityTagCache.get(match));
+        text = text.replace(/<(a|span)\b[^>]*>[\s\S]*?<\/\1>|<[^>]*>|[^<]+/gi, (part) =>
+            part.startsWith("<") ? part : part.replace(abilityTagCombinedRegex, (match) => abilityTagCache.get(match))
+        );
     }
 
     for (const link of extracted.links) {
-        let restored = `<hyperlink>${link.inner}</hyperlink>`;
+        let restored = link.markup;
         if (link.kind) {
             restored = `<hyperlink class="gameReference" data-kind="${link.kind}" data-key="${link.key}">${link.inner}</hyperlink>`;
-        } else if (abilityTagCache.has(link.inner)) {
+        } else if (link.markup.startsWith("<hyperlink>") && abilityTagCache.has(link.inner)) {
             restored = abilityTagCache.get(link.inner);
         }
-        text = text.replace(link.token, restored);
+        text = text.replace(link.token, () => restored);
     }
 
     if (getUserSettings().isolateNumber) {
@@ -206,7 +220,7 @@ function createStatusEffectTooltip(effectData, handlerType = "status") {
     // let tag = jsonUnitAbilitiesLocalized[i].description;
     // all.json fallback entries (see lookupStatusEffect) don't always carry
     // a "description" field, e.g. STATUSEFFECTS_UNITPROPERTIES@GENERAL_JUGGERNAUGHT.
-    let tag = maybeHighlight(effectData.description || "");
+    let tag = AddTagIconsForStatusEffects(effectData.description || "");
 
     // all.json fallback entries also don't carry an "icon" field - skip the
     // image instead of pointing it at a nonexistent "undefined.png".
@@ -228,37 +242,149 @@ function createStatusEffectTooltip(effectData, handlerType = "status") {
     return span.outerHTML;
 }
 
-function HandleExtraTooltips(specificDiv) {
-    (specificDiv ?? document).querySelectorAll(".gameReference").forEach((el) => {
-        if (el.dataset.tooltipBound) return;
-        const name = el.textContent.trim();
-        const entry = el.dataset.kind === "hyperlink"
-            ? jsonConceptTooltipsLocalized?.[el.dataset.key]
-            : findBy(jsonUnitAbilitiesLocalized, "name", name) ?? findBy(jsonSpellsLocalized, "name", name);
-        if (!entry?.description) return;
+const boundTooltipLinks = new WeakSet();
+let tooltipKeysByLabel;
 
+function tooltipReference(key) {
+    const reference = window.jsonReferenceTooltipsLocalized?.[key] ?? window.jsonConceptTooltipsLocalized?.[key];
+    if (!reference?.descriptionId) return reference;
+    const source = window.jsonAllFromPOLocalized?.find(({ id }) => id === reference.descriptionId);
+    return source?.description ? { ...reference, description: source.description } : undefined;
+}
+
+function tooltipLabel(value) {
+    return cleanTranslation(sanitizeLocalizationMacros(value).replace(/<[^>]*>/g, ""))
+        ?.toLocaleLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+}
+
+function findTooltipReferenceKey(value) {
+    if (!tooltipKeysByLabel) {
+        tooltipKeysByLabel = new Map();
+        const register = (label, key) => {
+            if (!tooltipReference(key)?.description) return;
+            const text = tooltipLabel(label);
+            if (!text) return;
+            if (!tooltipKeysByLabel.has(text)) tooltipKeysByLabel.set(text, key);
+            else if (tooltipKeysByLabel.get(text) !== key) tooltipKeysByLabel.set(text, null);
+        };
+        const catalogs = { ...window.jsonConceptTooltipsLocalized, ...window.jsonReferenceTooltipsLocalized };
+        for (const [key, entry] of Object.entries(catalogs)) {
+            if (entry.name) register(entry.name, key);
+            if (entry.displayHtml) register(entry.displayHtml, key);
+        }
+        const references = /\[(hyperlink|spellref),([\w.@:-]+)\]([\s\S]*?)\[\/\1\]/g;
+        register("Inspiring killer", "GLOBAL.PROPERTIES.INSPIRING_KILLER");
+        register("Летающий", "GLOBAL.PROPERTIES.FLYING_MOVEMENT");
+        const descriptions = [
+            ...Object.values(window.jsonReferenceDescriptionsLocalized ?? {}),
+            ...Object.values(catalogs).map((entry) => entry.description ?? "")
+        ];
+        for (const description of descriptions) {
+            for (const match of description.matchAll(references)) register(match[3], match[2]);
+        }
+        // Older RbBP descriptions include inflected captions without object keys.
+        for (const caption of ["свободными городами", "свободных городов", "свободному городу"]) {
+            register(caption, "GLOBAL.IndependentCityConcept");
+        }
+    }
+    return tooltipKeysByLabel.get(tooltipLabel(value));
+}
+
+function prepareTooltipLinks(root) {
+    if (!(root.textContent?.includes("[hyperlink,") || root.textContent?.includes("[spellref,"))) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.parentElement.closest("script, style, textarea, a, hyperlink.gameReference")
+            && /\[(?:hyperlink|spellref),/.test(node.data)) nodes.push(node);
+    }
+    for (const node of nodes) {
+        const matches = [...node.data.matchAll(/\[(hyperlink|spellref),([\w.@:-]+)\]([^[]*?)\[\/\1\]/g)];
+        if (!matches.length) {
+            const opening = /\[(hyperlink|spellref),([\w.@:-]+)\]([^[]*)$/.exec(node.data);
+            if (!opening) continue;
+            const closing = "[/" + opening[1] + "]";
+            let end = node.nextSibling;
+            while (end && end.nodeType === Node.ELEMENT_NODE && !end.textContent.trim()
+                && !end.matches("a, br, hr, div, p, button")) end = end.nextSibling;
+            if (end?.nodeType !== Node.TEXT_NODE) continue;
+            const endOffset = end.data.indexOf(closing);
+            if (endOffset < 0 || end.data.slice(0, endOffset).includes("[")) continue;
+            const range = document.createRange();
+            range.setStart(node, opening.index + opening[0].length - opening[3].length);
+            range.setEnd(end, endOffset);
+            const content = range.extractContents();
+            end.deleteData(0, closing.length);
+            node.deleteData(opening.index, node.length - opening.index);
+            const link = document.createElement("hyperlink");
+            link.className = "gameReference";
+            link.dataset.key = opening[2].replace(/\.Hyperlink$/, "");
+            link.append(content);
+            node.after(link);
+            continue;
+        }
+        const fragment = document.createDocumentFragment();
+        let start = 0;
+        for (const match of matches) {
+            fragment.append(node.data.slice(start, match.index));
+            const link = document.createElement("hyperlink");
+            link.className = "gameReference";
+            link.dataset.key = match[2].replace(/\.Hyperlink$/, "");
+            link.textContent = match[3];
+            fragment.append(link);
+            start = match.index + match[0].length;
+        }
+        fragment.append(node.data.slice(start));
+        node.replaceWith(fragment);
+    }
+}
+
+function HandleExtraTooltips(specificDiv = document) {
+    prepareTooltipLinks(specificDiv);
+    const selector = ".gameReference, .statusEffectHandler, hyperlink:not([data-tooltip-skip])";
+    const links = [...specificDiv.querySelectorAll(selector)];
+    if (specificDiv.matches?.(selector)) links.unshift(specificDiv);
+    for (const el of links) {
+        if (boundTooltipLinks.has(el) || el.closest("a, [data-tooltip-skip]") || el.querySelector("a, .gameReference, .statusEffectHandler")) continue;
+        const name = el.textContent.trim();
+        if (el.matches("hyperlink:not(.gameReference)")) {
+            const key = findTooltipReferenceKey(name);
+            if (key) {
+                el.dataset.key = key;
+                el.classList.add("gameReference");
+                if (key === "GLOBAL.PROPERTIES.INSPIRING_KILLER" && name === "Inspiring killer"
+                    && getUserSettings().language === "RU") el.textContent = tooltipReference(key).name;
+            } else {
+                if (!abilityTagCache) buildAbilityTagCache();
+                if (!abilityTagCache.has(name)) continue;
+                el.classList.add("statusEffectHandler");
+            }
+        }
         const content = document.createElement("span");
-        const title = document.createElement("strong");
-        title.textContent = sanitizeLocalizationMacros(entry.name || name);
-        const description = document.createElement("div");
-        description.innerHTML = cleanTranslation(sanitizeLocalizationMacros(entry.description));
-        content.append(title, description);
+        if (el.classList.contains("gameReference")) {
+            const reference = window.jsonReferenceTooltipsLocalized?.[el.dataset.key];
+            const entry = tooltipReference(el.dataset.key);
+            if (!entry?.description) continue;
+
+            const title = document.createElement("strong");
+            title.textContent = sanitizeLocalizationMacros(entry.name || name);
+            const description = document.createElement("div");
+            description.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(entry.description));
+            if (reference?.icon) {
+                const icon = document.createElement("img");
+                icon.src = "/rbbp/Icons/UnitIcons/" + reference.icon + ".png";
+                icon.width = icon.height = 30;
+                content.append(icon, " ");
+            }
+            content.append(title, description);
+        } else {
+            // The wrapper of a status tooltip is its heading, not another link.
+            if (el.parentElement?.matches("dialog.tooltiptextnew")) continue;
+            content.innerHTML = lookupStatusEffect(name);
+        }
         addTooltipListeners(el, content, "something");
+        boundTooltipLinks.add(el);
         el.dataset.tooltipBound = "true";
-    });
-    // Add event listeners after elements exist in the DOM
-    if (specificDiv != undefined) {
-        specificDiv.querySelectorAll(".statusEffectHandler").forEach((el) => {
-            let spantest = document.createElement("span");
-            spantest.innerHTML = lookupStatusEffect(el.innerText);
-            addTooltipListeners(el, spantest, "something");
-        });
-    } else {
-        document.querySelectorAll(".statusEffectHandler").forEach((el) => {
-            let spantest = document.createElement("span");
-            spantest.innerHTML = lookupStatusEffect(el.innerText);
-            addTooltipListeners(el, spantest, "something");
-        });
     }
 }
 
@@ -2801,6 +2927,23 @@ function showUnit(unitID, subcultureCheck, resID, divOrigin) {
         unitCard.setAttribute("id", "unitCard" + unitID + subcultureCheck);
     }
 
+    const lore = unitCard.querySelector(".unit-lore");
+    const unitDescription = unitLoc.description?.trim();
+    if (lore && unitDescription) {
+        const description = unitDescription.replace(/\\(?=[<>])/g, "").replace(
+            /\{(GLOBAL\.[\w.@:-]+)\.Hyperlink\}/g,
+            (_, key) => {
+                const label = tooltipReference(key)?.name;
+                return label ? `[hyperlink,${key}]${label}[/hyperlink]` : "…";
+            }
+        );
+        lore.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(description));
+        lore.hidden = !lore.textContent.trim();
+    } else if (lore) {
+        lore.hidden = true;
+        lore.replaceChildren();
+    }
+
     let activeEnchantList;
     if (!unitCard.hasOwnProperty("activeEnchantList")) {
         activeEnchantList = [];
@@ -4708,7 +4851,7 @@ function showStructure(a, showOrigin, divOrigin) {
     let description = "";
     if (structureLoc.requirement_description != "") {
         description += "<yellowText>Requirement: </yellowText><br>";
-        description += structureLoc.requirement_description + "<br><br>";
+        description += AddTagIconsForStatusEffects(structureLoc.requirement_description) + "<br><br>";
     }
 
     if (structureLoc.prediction_description != "") {
@@ -4716,11 +4859,12 @@ function showStructure(a, showOrigin, divOrigin) {
     } else {
         description += "<yellowText> Description: </yellowText><br>";
     }
-    description += structureLoc.description;
+    description += AddTagIconsForStatusEffects(structureLoc.description);
 
     if (structureLoc.prediction_description != "") {
         description +=
-            "<br><br><yellowText> Base Income Description:</yellowText><br>" + structureLoc.prediction_description;
+            "<br><br><yellowText> Base Income Description:</yellowText><br>" +
+            AddTagIconsForStatusEffects(structureLoc.prediction_description);
     }
 
     let imagelink = divOrigin.querySelector("#modicon");
@@ -6338,6 +6482,7 @@ function showItem(itemLoc, divOrigin) {
 
 function showTraitSetup(currentTrait, divOrigin, loc) {
     const originalTrait = currentTrait;
+    const ru = getUserSettings().language === "RU";
     if (loc == "loc") {
         const traitLoc = findBy(jsonFactionCreation2Localized, "icon", currentTrait.icon);
         if (traitLoc == undefined) {
@@ -6362,10 +6507,17 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     }
 
     if ("effect_descriptions" in currentTrait) {
-        descriptionDiv.innerHTML += '<br><br><span class="mod_name">EFFECTS: </span><bulletlist>';
+        descriptionDiv.innerHTML += '<br><br><span class="mod_name">' + (ru ? "Эффекты" : "EFFECTS") + ': </span><bulletlist>';
 
         for (let k = 0; k < currentTrait.effect_descriptions.length; k++) {
-            descriptionDiv.innerHTML += "<bullet>" + currentTrait.effect_descriptions[k].name + "</bullet>";
+            const effect = currentTrait.effect_descriptions[k].name.replace(
+                /«(Летающий)»|“(Flying)”/g,
+                (match, ruName, enName) => match[0] + "[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]" +
+                    (ruName || enName) + "[/hyperlink]" + match.at(-1)
+            );
+            const key = findTooltipReferenceKey(effect);
+            const linkedEffect = key && !effect.includes("<") ? "[hyperlink," + key + "]" + effect + "[/hyperlink]" : effect;
+            descriptionDiv.innerHTML += "<bullet>" + AddTagIconsForStatusEffects(linkedEffect) + "</bullet>";
         }
         descriptionDiv.innerHTML += "</bulletlist>";
     }
@@ -6402,20 +6554,20 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
                 modName.innerHTML = valueLookup.name;
             }
             if ("description_short" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.description_short;
+                descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.description_short);
             }
             if ("lore" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.lore;
+                descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.lore);
             }
             if ("bio" in valueLookup) {
                 descriptionDiv.innerHTML += (originalTrait.type === "Culture" ? " " : "") + valueLookup.bio;
             }
             if (originalTrait.type === "SubCulture" && valueLookup.description) {
-                descriptionDiv.innerHTML += valueLookup.description;
+                descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.description);
             } else if ("fpg_description" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.fpg_description;
+                descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.fpg_description);
             } else if ("description" in valueLookup) {
-                descriptionDiv.innerHTML += valueLookup.description;
+                descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.description);
             }
 
             if ("extraLookup2" in currentTrait) {
@@ -6446,7 +6598,7 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     }
 
     if ("starting_bonuses" in currentTrait) {
-        descriptionDiv.innerHTML += '<br><br><span class="mod_name">STARTING BONUS: </span><bulletlist>';
+        descriptionDiv.innerHTML += '<br><br><span class="mod_name">' + (ru ? "Стартовый бонус" : "STARTING BONUS") + ': </span><bulletlist>';
 
         for (let k = 0; k < currentTrait.starting_bonuses.length; k++) {
             if ("structure_upgrade_slug" in currentTrait.starting_bonuses[k]) {
@@ -6465,7 +6617,7 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     }
 
     if ("incompatible_society_traits" in currentTrait) {
-        descriptionDiv.innerHTML += '<br><br><span class="mod_name">INCOMPATIBLE WITH: </span><bulletlist>';
+        descriptionDiv.innerHTML += '<br><br><span class="mod_name">' + (ru ? "Несовместимо с" : "INCOMPATIBLE WITH") + ': </span><bulletlist>';
 
         for (let k = 0; k < currentTrait.incompatible_society_traits.length; k++) {
             descriptionDiv.innerHTML += "<bullet>" + currentTrait.incompatible_society_traits[k].name + "</bullet>";
@@ -6473,7 +6625,6 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
         descriptionDiv.innerHTML += "</bulletlist>";
     }
 
-    const ru = getUserSettings().language === "RU";
     if ("objective" in currentTrait) {
         const objective = findBy(jsonAllFromPOLocalized, "id", currentTrait.objective);
         if (objective) {
@@ -6505,7 +6656,12 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
                 descriptionDiv.innerHTML += valueLookup.war_houses
                     ? "<bullet>" + valueLookup.war_houses + "</bullet>"
                     : "";
-                const reward = [valueLookup.name, valueLookup.description].filter(Boolean);
+                const rewardDescription = valueLookup.description?.replace(
+                    /<hyperlink>Inspiring killer<\/hyperlink>/gi,
+                    "[hyperlink,GLOBAL.PROPERTIES.INSPIRING_KILLER]" +
+                        tooltipReference("GLOBAL.PROPERTIES.INSPIRING_KILLER").name + "[/hyperlink]"
+                );
+                const reward = [valueLookup.name, AddTagIconsForStatusEffects(rewardDescription)].filter(Boolean);
                 if (reward.length) descriptionDiv.innerHTML += "<bullet>" + reward.join("<br>") + "</bullet>";
             }
         }
@@ -6545,9 +6701,9 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     let cost = divOrigin.querySelector("#modcost");
     cost.innerHTML = "";
     if (currentTrait.type == "form") {
-        cost.innerHTML = "Form- " + currentTrait.point_cost + " Points";
+        cost.textContent = ru ? "Облик · " + currentTrait.point_cost + " очк." : "Form · " + currentTrait.point_cost + " pts";
     } else if (currentTrait.type == "society") {
-        cost.innerHTML = "Society";
+        cost.textContent = ru ? "Общество" : "Society";
     }
 
     let imagelink = divOrigin.querySelector("#modicon");

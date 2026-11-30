@@ -105,7 +105,7 @@
   },
   {
     "id": "DLC@SILVERSEAS@NODES_STRATEGIC@PALE_TIDEBLOOM",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet>cтоимость <<gen,cm:[hyperlink,GLOBAL.EmpireSkillConcept]Умение империиn{1}x{2}[/hyperlink]>> снижается на 10%.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>стоимость [hyperlink,GLOBAL.EmpireSkillConcept]Умение империи[/hyperlink] снижается на 10.</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.IMPERIAL_ESSENCE]Эссенция власти[/hyperlink]",
     "DLC": "SILVERSEAS",
     "lore": "«Способ, которым бледный волноцвет достигает зрелости, по-прежнему вызывает споры среди учёных и служит предметом многих легенд. Эта светящаяся водоросль излучает огромное количество жизненной энергии уже с первых дней роста, но только при соприкосновении с проклятыми демонами начинает гореть страшным огнём».<br><br>— Родерик Плавнокрыл, «Местная флора и её применение, часть четвёртая: размножение и сбор урожая».",
     "name": "Бледный волноцветa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
@@ -19969,7 +19969,7 @@
   },
   {
     "id": "DLC@ARCHONPROPHECY@SPAWNERS_STRATEGIC@CRUSADER_HOST",
-    "description": "Группа ангелов и ревнителей, посвятивших себя борьбе со злом.<br>Если не разобраться с ними немедленно, они будут становиться всё сильнее и со временем начнут рассылать армии, чтобы расширить свою территорию.<br><br>Эти силы вторжения соблюдают <<acc,c:<hyperlink>Нейтралитет</hyperlink>>> в отношении правителей с <<ins,c:<hyperlink>Мировоззрение</hyperlink>>> «<eventColor>{GLOBAL.PROPERTIES.GOOD_2_UNIT_PROPERTY.Name}</eventColor>» и выше.",
+    "description": "Группа ангелов и ревнителей, посвятивших себя борьбе со злом.<br>Если не разобраться с ними немедленно, они будут становиться всё сильнее и со временем начнут рассылать армии, чтобы расширить свою территорию.<br><br>Эти силы вторжения соблюдают <<acc,c:<hyperlink>Нейтралитет</hyperlink>>> в отношении правителей с <<ins,c:<hyperlink>Мировоззрение</hyperlink>>> «<eventColor>Добро</eventColor>» и выше.",
     "DLC": "ARCHONPROPHECY",
     "lore": "Если бы камень мог говорить, трещины в стенах этой постройки поведали бы немало историй о крестовых походах против Уррата. Спустя многие века это воинство крестоносцев всё ещё продолжает свою войну, в его рядах сражаются <hyperlink>архонты</hyperlink> и другие воины света. Впрочем, долг крестоносцев не сводится к борьбе с Мраком — честь обязывает их уничтожать всякого, чья власть жестока и порочна.",
     "name": "Воинство крестоносцевn<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>"
@@ -29768,7 +29768,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@FORBIDDEN_TOME@PESTILENCE@ABILITY01",
-    "description": "Выбранный воин:<bulletlist><bullet>получает урон;</bullet><bullet>на 4 <turn></turn> х. получает:<bulletlist></bullet><bullet>эффект «<hyperlink>Decaying</hyperlink>» (<eventColor>4</eventColor>);</bullet><bullet>эффект «<hyperlink>Poisoned</hyperlink>»;</bullet><bullet>эффект «<hyperlink>Diseased</hyperlink>».</bullet></bulletlist>[/bulletlist]",
+    "description": "Выбранный воин:<bulletlist><bullet>получает урон;</bullet><bullet>на 4 <turn></turn> х. получает:<bulletlist><bullet>эффект «[hyperlink,GLOBAL.PROPERTIES.DECAYING]Разлагается[/hyperlink]» (<eventColor>4</eventColor>);</bullet><bullet>эффект «[hyperlink,GLOBAL.PROPERTIES.POISONED]Отравление[/hyperlink]»;</bullet><bullet>эффект «[hyperlink,GLOBAL.PROPERTIES.DISEASED]Болезнь[/hyperlink]».</bullet></bulletlist></bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "Могильное гниение"
   },
@@ -36092,7 +36092,7 @@
   },
   {
     "id": "DLC@EMPIRESANDASHES@EXPLORATIONSITES_STRATEGIC@ STRUCTURE_VAULTSPHERE",
-    "description": "<bulletlist><bullet>Открывает действие «Взлом хранилища», которое можно использовать лишь однажды (даёт: 500 <hyperlink>Исследованияn</hyperlink>, стоимость: 500 <mana></mana> <hyperlink>Мана</hyperlink>);</bullet><bullet>открывает боевое заклинание «<hyperlink><eventColor>{GLOBAL.SPECIAL_OPERATIONS.SUMMON_VAULT_GUARDIAN}</eventColor></hyperlink>».</bullet></bulletlist>",
+    "description": "<bulletlist><bullet>Открывает действие «Взлом хранилища», которое можно использовать лишь однажды (даёт: 500 <hyperlink>Исследованияn</hyperlink>, стоимость: 500 <mana></mana> <hyperlink>Мана</hyperlink>);</bullet><bullet>открывает боевое заклинание «<hyperlink><eventColor>[hyperlink,GLOBAL.SPECIAL_OPERATIONS.SUMMON_VAULT_GUARDIAN]Призыв стража хранилища[/hyperlink]</eventColor></hyperlink>».</bullet></bulletlist>",
     "DLC": "EMPIRESANDASHES",
     "lore": "Загадочная куполообразная постройка, возведённая народом <<c:<hyperlink>Древние крадзураla{1}n{2}</hyperlink>>>. Внутри в магическом поле стазиса заморожен фрагмент целого мира — последний отблеск давно минувших времён. Изначальное предназначение Сферы-хранилища давно позабыто, однако находится немало честолюбцев, стремящихся использовать запечатанные в ней фрагменты миров для собственных экспериментов.",
     "name": "Сфера-хранилищеn<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>",
@@ -45421,34 +45421,34 @@
   },
   {
     "id": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING",
-    "description": " <br><bulletlist><bullet>В столице в начале игры присутствует <<c:<hyperlink>Башня мага: Кзница предметов</hyperlink>>>.</bullet><bullet>Доступ к заклинанию рунной стелы, которое постепенно трансформирует ландшафт в местность, предпочтительную для этого вида великанов.</bullet><bullet>Экономические бонусы от предпочтительного ландшафта.</bullet><bullet>Короли великанов обладают свойством «<hyperlink>Губернатор-Король Великанов</hyperlink>».</bullet><bullet><hyperlink>Содержание</hyperlink> короля великанов обходится в 4 <<gen,c:<mana></mana> <hyperlink>Мана</hyperlink>>> и 4 ед. <<gen,c:<gold></gold> <hyperlink>Золото</hyperlink>>> за уровень. Он не может использовать ездовых животных.</bullet></bulletlist>",
+    "description": "Могучий великан, использующий стихийные силы Огня, Камня, Бури или Холода, чтобы изменять облик миров.<br><bulletlist><bullet>В столице в начале игры присутствует [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Башня мага: кузница предметов[/hyperlink].</bullet><bullet>Доступ к заклинанию рунной стелы, которое постепенно трансформирует ландшафт в местность, предпочтительную для этого вида великанов.</bullet><bullet>Экономические бонусы от предпочтительного ландшафта.</bullet><bullet>Короли великанов обладают свойством «Губернатор-король великанов».</bullet><bullet>[hyperlink,GLOBAL.UnitUpkeepConcept]Содержание[/hyperlink] короля великанов обходится в 5 ед. [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink]. Он не может использовать ездовых животных.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "description_short": "<helpcolor>Могучий великан, использующий стихийные силы Огня, Камня, Бури или Холода, чтобы изменять облик миров.</helpcolor>"
   },
   {
     "id": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_FIRE",
-    "description": " <br><bulletlist><bullet>В столице в начале игры присутствует <<c:<hyperlink>Wizard tower item forge</hyperlink>>>.</bullet><bullet>Доступ к заклинанию «<hyperlink>Lava flow</hyperlink>».</bullet><bullet>Можно строить <<acc,cm:<farm></farm> <hyperlink>Ферма</hyperlink>>> на пепелище.</bullet><bullet>Провинции с лавой и огненными пропастями дают +2 к очкам <<gen,c:<structureprod></structureprod> <hyperlink>Производство</hyperlink>>> и не вызывают характерных для них штрафов к <<dat,c:<happiness></happiness> <hyperlink>Стабильность городаn{1}x{2}</hyperlink>>>.</bullet><bullet>Короли великанов обладают свойством «<hyperlink>Herotrait governance giant governor fire</hyperlink>».</bullet><bullet><hyperlink>Содержание</hyperlink> короля великанов обходится в 5 ед. <<gen,c:<mana></mana> <hyperlink>Мана</hyperlink>>>. Он не может использовать ездовых животных.</bullet></bulletlist>",
+    "description": "Пламенный великан, способный рассекать ландшафт миров, направляя потоки лавы.<br><bulletlist><bullet>В столице в начале игры присутствует [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Башня мага: кузница предметов[/hyperlink].</bullet><bullet>Доступ к заклинанию «[hyperlink,GLOBAL.SPECIAL_OPERATIONS.LAVA_FLOW]Создать рунную стелу лавы[/hyperlink]».</bullet><bullet>Можно строить [hyperlink,GLOBAL.FarmConcept]Ферма[/hyperlink] на пепелище.</bullet><bullet>Провинции с лавой и огненными пропастями дают +2 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink] и не вызывают характерных для них штрафов к [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet><bullet>Короли великанов обладают свойством «Губернатор-король великанов».</bullet><bullet>[hyperlink,GLOBAL.UnitUpkeepConcept]Содержание[/hyperlink] королей великанов обходится в 4 ед. [hyperlink,GLOBAL.GoldConcept]Золото[/hyperlink] и 4 ед. [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink] за каждый уровень. </bullet><bullet>Не могут использовать ездовых животных.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "description_short": "<helpcolor>Пламенный великан, способный рассекать ландшафт миров, направляя потоки лавы.</helpcolor>",
     "hyperlink": "<hyperlink>Король огненных великановln<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor></hyperlink>"
   },
   {
     "id": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_FROST",
-    "description": " <br><bulletlist><bullet>В столице в начале игры присутствует <<c:<hyperlink>Wizard tower item forge</hyperlink>>>.</bullet><bullet>Доступ к заклинанию «<hyperlink>Summon ice runestele</hyperlink>».</bullet><bullet>Можно строить <<acc,cm:<farm></farm> <hyperlink>Ферма</hyperlink>>> в снегах.</bullet><bullet>Провинции со снегами или льдом дают +2 к <<dat,c:<mana></mana> <hyperlink>Мана</hyperlink>>>.</bullet><bullet>Короли великанов обладают свойством «<hyperlink>Herotrait governance giant governor frost</hyperlink>».</bullet><bullet><hyperlink>Содержание</hyperlink> короля великанов обходится в 5 ед. <<gen,c:<mana></mana> <hyperlink>Мана</hyperlink>>>. Он не может использовать ездовых животных.</bullet></bulletlist>",
+    "description": "Ледяной великан, способный изменять облик миров, управляя снегами.<br><bulletlist><bullet>В столице в начале игры присутствует [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Башня мага: кузница предметов[/hyperlink].</bullet><bullet>Доступ к заклинанию «[hyperlink,GLOBAL.SPECIAL_OPERATIONS.SUMMON_ICE_RUNESTELE]Создать рунную стелу льда[/hyperlink]».</bullet><bullet>Можно строить [hyperlink,GLOBAL.FarmConcept]Ферма[/hyperlink] в снегах.</bullet><bullet>Провинции со снегами или льдом дают +2 к [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink].</bullet><bullet>Короли великанов обладают свойством «Губернатор-король великанов».</bullet><bullet>[hyperlink,GLOBAL.UnitUpkeepConcept]Содержание[/hyperlink] королей великанов обходится в 4 ед. [hyperlink,GLOBAL.GoldConcept]Золото[/hyperlink] и 4 ед. [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink] за каждый уровень. </bullet><bullet>Не могут использовать ездовых животных.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "description_short": "<helpcolor>Ледяной великан, замораживающий миры сотворёнными им ледниками.</helpcolor>",
     "hyperlink": "<hyperlink>Король ледяных великановln<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor></hyperlink>"
   },
   {
     "id": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_STONE",
-    "description": " Гранитный великан, способный видоизменять рельеф миров, создавая горы.<br><bulletlist><bullet>В столице в начале игры присутствует <<c:<hyperlink>Wizard tower item forge</hyperlink>>>.</bullet><bullet>Доступ к заклинанию «<hyperlink>Shape rock</hyperlink>».</bullet><bullet>Провинции с горами и сталагмитами дают +3 к очкам <<gen,c:<structureprod></structureprod> <hyperlink>Производство</hyperlink>>>.</bullet><bullet>Короли великанов обладают свойством «<hyperlink>Herotrait governance giant governor rock</hyperlink>».</bullet><bullet><hyperlink>Содержание</hyperlink> короля великанов обходится в 5 ед. <<gen,c:<mana></mana> <hyperlink>Мана</hyperlink>>>. Он не может использовать ездовых животных.</bullet></bulletlist>",
+    "description": "Гранитный великан, способный видоизменять рельеф миров, создавая горы.<br><bulletlist><bullet>В столице в начале игры присутствует [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Башня мага: кузница предметов[/hyperlink].</bullet><bullet>Доступ к заклинанию «[hyperlink,GLOBAL.SPECIAL_OPERATIONS.SHAPE_ROCK]Создать рунную стелу камня[/hyperlink]».</bullet><bullet>Провинции с горами и сталагмитами дают +2 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink].</bullet><bullet>Короли великанов обладают свойством «Губернатор-король великанов».</bullet><bullet>[hyperlink,GLOBAL.UnitUpkeepConcept]Содержание[/hyperlink] королей великанов обходится в 4 ед. [hyperlink,GLOBAL.GoldConcept]Золото[/hyperlink] и 4 ед. [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink] за каждый уровень. </bullet><bullet>Не могут использовать ездовых животных.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "description_short": "<helpcolor>Гранитный великан, способный видоизменять рельеф миров, создавая горы.</helpcolor>",
     "hyperlink": "<hyperlink>Король каменных великановln<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor></hyperlink>"
   },
   {
     "id": "DLC@GIANTKINGS@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@GIANT_KING_STORM",
-    "description": " <br><bulletlist><bullet>В столице в начале игры присутствует <<c:<hyperlink>Wizard tower item forge</hyperlink>>>.</bullet><bullet>Доступ к заклинанию «<hyperlink>Abrade mountain</hyperlink>».</bullet><bullet>Водные провинции и провинции с реками дают +1 к <<dat,c:<food></food> <hyperlink>Пища</hyperlink>>> и +1 к <<dat,c:<mana></mana> <hyperlink>Мана</hyperlink>>>.</bullet><bullet>Короли великанов обладают свойством «<hyperlink>Herotrait governance giant governor</hyperlink>».</bullet><bullet><hyperlink>Содержание</hyperlink> короля великанов обходится в 5 ед. <<gen,c:<mana></mana> <hyperlink>Мана</hyperlink>>>. Он не может использовать ездовых животных.</bullet></bulletlist>",
+    "description": "Неудержимый великан, способный сглаживать поверхность миров, ровняя горы с землёй.<br><bulletlist><bullet>В столице в начале игры присутствует [hyperlink,GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_ITEM_FORGE]Башня мага: кузница предметов[/hyperlink].</bullet><bullet>Доступ к заклинанию «[hyperlink,GLOBAL.SPECIAL_OPERATIONS.ABRADE_MOUNTAIN]Создать рунную стелу бури[/hyperlink]».</bullet><bullet>Водные провинции и провинции с реками дают +2 к [hyperlink,GLOBAL.FoodConcept]Пища[/hyperlink] и +1 к [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink].</bullet><bullet>Короли великанов обладают свойством «[hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR]Губернатор-король великанов[/hyperlink]».</bullet><bullet>[hyperlink,GLOBAL.UnitUpkeepConcept]Содержание[/hyperlink] королей великанов обходится в 4 ед. [hyperlink,GLOBAL.GoldConcept]Золото[/hyperlink] и 4 ед. [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink] за каждый уровень. </bullet><bullet>Не могут использовать ездовых животных.</bullet></bulletlist>",
     "DLC": "GIANTKINGS",
     "description_short": "<helpcolor>Неудержимый великан, способный сглаживать поверхность миров, ровняя горы с землёй.</helpcolor>",
     "hyperlink": "<hyperlink>Король штормовых великановln<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor></hyperlink>"
@@ -62211,7 +62211,7 @@
   },
   {
     "id": "DLC@THRONESOFBLOOD@NODES_STRATEGIC@BLOOD_GLASS",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet><hyperlink>Воинl</hyperlink> получают +5 к регенерации <<gen,c:<hp></hp> <hyperlink>Здоровье</hyperlink>>> за <<acc,c:<turn></turn> <hyperlink>Ход</hyperlink>>> на <<pre,c:<hyperlink>Глобальная картаa{1}n{2}</hyperlink>>>.</bullet></bulletlist>",
+    "description": "Местный эффект:<bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>[hyperlink,GLOBAL.UnitConcept]Воинl[/hyperlink] получают +5 к регенерации [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink] за [hyperlink,GLOBAL.TurnConcept]Ход[/hyperlink] на [hyperlink,GLOBAL.WorldMapConcept]Глобальная карта[/hyperlink].</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.RINGS_OF_BINDING]Связующие кольца[/hyperlink]",
     "DLC": "THRONESOFBLOOD",
     "lore": "«Этот соблазнительный цветок заманивает своих жертв в капкан из покрытых шипами побегов. Из крови несчастных, впоследствии вырастают кристаллы Кровавого стекла. Мои друиды делают из них ожерелья. Они утверждают, что на рассвете испытывают необычайный прилив энергии — будто кристаллы передают им жизненную силу жертв. Ночами, однако, они шёпотом взывают к <hyperlink>Бледному князю</hyperlink>, и я не устаю себя спрашивать — вправе ли мы пользоваться плодами его проклятия?»<br><br>Сильвани Лавровый Венец, «Как выжить в стране вечной ночи»",
     "name": "Кровавое стеклоa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
@@ -64581,13 +64581,13 @@
   },
   {
     "id": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_HYBRID",
-    "description": " <br><bulletlist><bullet>Может иметь любую форму.</bullet></bulletlist><br>",
+    "description": "Вампир, происходящий от одного из множества народов, населяющих Астральное море.<br><bulletlist><bullet>Может иметь любую форму.</bullet></bulletlist><br>",
     "DLC": "THRONESOFBLOOD",
     "description_short": "<helpcolor>Вампир, происходящий от одного из множества народов, населяющих Астральное море.</helpcolor>"
   },
   {
     "id": "DLC@THRONESOFBLOOD@TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@VAMPIRE_LORD_PUREBLOOD",
-    "description": " <br><bulletlist><bullet>Обладает уникальными внешними особенностями.</bullet></bulletlist><br>",
+    "description": "Вампир, ведущий свой род от архивампиров Древании.<br><bulletlist><bullet>Обладает уникальными внешними особенностями.</bullet></bulletlist><br>",
     "DLC": "THRONESOFBLOOD",
     "description_short": "<helpcolor>Вампир, ведущий свой род от архивампиров Древании.</helpcolor>"
   },
@@ -89140,19 +89140,19 @@
   },
   {
     "id": "MAGICMATERIALS@ARCANIUM_ORE",
-    "description": "Уникальный глобальный эффект: <bulletlist><bullet>стоимость ускоренного найма <<gen,cm:<hyperlink>Воинl</hyperlink>>> снижается на 25%.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект: <bulletlist><bullet>стоимость ускоренного найма [hyperlink,GLOBAL.UnitConcept]Воинl[/hyperlink] снижается на 25%.</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.RINGS_OF_BINDING]Связующие кольца[/hyperlink].",
     "lore": "«Когда титаны древности творили мир, капли их пота падали на первозданную материю земли и превращались в сырой арканит. Там, где на поверхность выходят арканитовые жилы, всегда клубится удивительный призрачный пар, привлекающий внимание старателей. Благодаря своему уникальному составу этот металл отличается необыкновенной ковкостью и восприимчивостью к магии, работа с ним идёт быстро и споро».<br><br>Фангир Камнерождённый, «Дневники второй эпохи, часть вторая»",
     "name": "Арканитовая рудаa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
   },
   {
     "id": "MAGICMATERIALS@ARCHON_BLOOD",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet>+15 к <<dat,c:<optactical></optactical> <hyperlink>Очки боевых заклинанийn{1}x{2}x{3}</hyperlink>>>.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>+15 к [hyperlink,GLOBAL.CombatCastingPointConcept]Очки боевых заклинаний[/hyperlink].</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.COSMICFLUX_ELIXIR]Эликсир космических потоков[/hyperlink].",
     "lore": "«В давние времена, когда могущественные и загадочные архонты пали жертвами этого мира, кровь их кое-где впиталась в почву и навсегда изменила её структуру. Многие путешественники рассказывают о необычайном приливе сил, который они испытали, когда пересекали освящённую кровью архонтов землю. Там часто встречается удивительное вещество, содержащее чистую магическую энергию. При должном умении его можно собирать и использовать».<br><br>Неизвестный учёный, «Следы архонтов, часть вторая»",
     "name": "Кровь архонтаn<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>"
   },
   {
     "id": "MAGICMATERIALS@ASTRAL_DEW",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet>+15 к <<dat,c:<caststrategic></caststrategic> <hyperlink>Очки глобальных заклинанийn{1}x{2}x{3}</hyperlink>>>.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>+15 к [hyperlink,GLOBAL.WorldMapCastingPointConcept]Очки глобальных заклинаний[/hyperlink].</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.COSMICFLUX_ELIXIR]Эликсир космических потоков[/hyperlink].",
     "lore": "«Там, где происходит взаимное проникновение материального мира и Астрального моря, некоторые виды флоры в силу особой природной восприимчивости начинают проявлять магические свойства. Собранная с таких растений роса пользуется немалым спросом среди практикующих волшебников — она не только служит катализатором для заклинаний, но и играет важную роль в магических исследованиях».<br><br>Эдвард Портсмит, «Новые исследования феномена добавочной маны»",
     "name": "Астральная росаa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
   },
@@ -89167,19 +89167,19 @@
   },
   {
     "id": "MAGICMATERIALS@FIREFORGE_STONE",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet>стоимость <unitprod></unitprod><hyperlink>создания</hyperlink> <<gen,cm:<hyperlink>Воинl</hyperlink>>> снижается на 20%.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>стоимость <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]создания[/hyperlink] [hyperlink,GLOBAL.UnitConcept]Воинl[/hyperlink] снижается на 20%.</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.RINGS_OF_BINDING]Связующие кольца[/hyperlink].",
     "lore": "«Кузнечные камни называют \"осколками сердца вулкана\". Они постоянно излучают тепло, стойко сопротивляясь любым попыткам их охладить. Используя магический жар этих камней в кузнечном деле, можно заметно повысить эффективность производства оружия».<br><br>Фангир Камнерождённый, «Дневники второй эпохи, часть первая»",
     "name": "Кузнечный каменьa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
   },
   {
     "id": "MAGICMATERIALS@FOCUS_CRYSTALS",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet><<cm:<hyperlink>Воинl</hyperlink>>> получают на +10%<xp></xp> больше опыта в бою.</bullet></bulletlist>",
+    "description": "Местный эффект:<bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>[hyperlink,GLOBAL.UnitConcept]Воинl[/hyperlink] получают на +10%<xp></xp> больше опыта.</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.RINGS_OF_BINDING]Связующие кольца[/hyperlink].",
     "lore": "«Когда звёздный свет падает на капсулу кристаллической астральной субстанции, образовавшуюся на поверхности земли, она раскрывается подобно цветку, обнажая сверкающий кристалл. Такие кристаллы содержат большие объёмы магической энергии и могут усиливать волшебные способности владельца».<br><br>Эдвард Портсмит, «Новые исследования феномена добавочной маны»",
     "name": "Фокусирующие кристаллыa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
   },
   {
     "id": "MAGICMATERIALS@HASTE_BERRIES",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet>основание, миграция и поглощение <<gen,cm:<hyperlink>Город</hyperlink>>> проходит на -2 х. быстрее.</bullet></bulletlist>",
+    "description": "Местный эффект:<bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>основание, миграция и поглощение [hyperlink,GLOBAL.CityConcept]Город[/hyperlink] проходит на -2 х. быстрее.</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.IMPERIAL_ESSENCE]Эссенция власти[/hyperlink].",
     "lore": "«Ягоды на кустах быстряники вырастают в мгновение ока, при этом раздаётся отрывистый, но при этом мелодичный звук. Те, кто пробовал быстрянику, описывают шипучее ощущение на языке, пикантный и терпкий вкус, а также необычное чувство лёгкости в конечностях».<br><br>Родерик Плавнокрыл, «Местная флора и её применение, часть первая: медицина и телесное здоровье»",
     "name": "Быстряника"
   },
@@ -89202,7 +89202,7 @@
   },
   {
     "id": "MAGICMATERIALS@RAINBOW_CLOVER",
-    "description": "Уникальный глобальный эффект: <bulletlist><bullet>+100 <goodRelation></goodRelation> к отношениям со <<ins,cm:<minorcity></minorcity> <hyperlink>Свободный городa{1}n{2}</hyperlink>>> и <<ins,cm:<hyperlink>Правительl</hyperlink>>>.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект: <bulletlist><bullet>+300 <goodRelation></goodRelation> к отношениям со [hyperlink,GLOBAL.IndependentCityConcept]Свободный город[/hyperlink] и [hyperlink,GLOBAL.LeaderConcept]Правительl[/hyperlink].</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.IMPERIAL_ESSENCE]Эссенция власти[/hyperlink].",
     "lore": "«Радужный клевер всегда создаёт ощущение праздника. Глядя на этот цветок, сразу испытываешь чувство близости ко всем, кто тебя окружает. В былые времена радужный клевер неизменно присутствовал на пирах полуросликов и часто использовался в качестве декоративного элемента на праздниках».<br><br>Хэм Бингер, «Мёд и медовуха: как веселятся полурослики»",
     "name": "Радужный клеверa<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>"
   },
@@ -89213,7 +89213,7 @@
   },
   {
     "id": "MAGICMATERIALS@SILVERTONGUE_FRUIT",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet><whisperingStone></whisperingStone> <hyperlink>Шепчущий камень</hyperlink> дают +1 к <allegiance></allegiance> <hyperlink>Благосклонность</hyperlink>;</bullet><bullet>Даёт <whisperingStone></whisperingStone> <hyperlink>Шепчущий камень</hyperlink> (+1).</bullet></bulletlist>",
+    "description": "Местный эффект:<bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>[hyperlink,GLOBAL.DiplomaticTokenConcept]Шепчущий камень[/hyperlink] дают +1 к [hyperlink,GLOBAL.HouseInfluenceConcept]Благосклонность[/hyperlink]</bullet><bullet>Даёт [hyperlink,GLOBAL.DiplomaticTokenConcept]Шепчущий камень[/hyperlink] (+1).</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.IMPERIAL_ESSENCE]Эссенция власти[/hyperlink].",
     "lore": "«Вкушая этот волшебный плод, мы чувствуем желание найти общий язык и покончить с разногласиями. Его нередко подносят в качестве угощения на важных переговорах, чтобы поскорее прийти к соглашению, которое устроит всех».<br><br>Джулия из дома Иниох, «Личный дневник Первой эпохи»",
     "name": "Плод среброустаn<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>"
   },
@@ -89223,7 +89223,7 @@
   },
   {
     "id": "MAGICMATERIALS@TRANQUILITY_POOL",
-    "description": "Уникальный глобальный эффект:<bulletlist><bullet>стоимость изучения <<gen,cm:<hyperlink>Заклинание</hyperlink>>> снижается на -10% ед. <<gen,c:<knowledge></knowledge> <hyperlink>Знанияn</hyperlink>>>.</bullet></bulletlist>",
+    "description": "Местный эффект: <bulletlist><bullet>+5 к очкам [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink];</bullet><bullet>+5 к очкам [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist><br>Уникальный глобальный эффект:<bulletlist><bullet>стоимость изучения [hyperlink,GLOBAL.SpellConcept]Заклинание[/hyperlink] снижается на -10% ед. [hyperlink,GLOBAL.KnowledgeConcept]Знанияn[/hyperlink].</bullet></bulletlist><br>Набор: [hyperlink,GLOBAL.TOKENSETBONUS.COSMICFLUX_ELIXIR]Эликсир космических потоков[/hyperlink].",
     "lore": "«Считается, что вода в этих редких и удивительных прудах содержит коллективные знания всех людей, когда-либо ходивших по земле. Глядя на спокойную гладь пруда и погрузившись в медитацию, можно добиться необычайной ясности мышления».<br><br>Ларисса Мирабилис, «Правда и мифы: тайные истоки фольклора»",
     "name": "Пруд покояn<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>"
   },
@@ -110491,7 +110491,7 @@
   },
   {
     "id": "TRAITS_BACKGROUND_CHARACTERS@MAIN_TYPE@RACIAL_LEADER",
-    "description": " <br><bulletlist><bullet>Смертные правители имеют доступ к уникальным навыкам командования для героев.</bullet><bullet>Смертные правители получают +20% к <<dat,c:<xp></xp> <hyperlink>Опыт</hyperlink>>>.</bullet><bullet>Получают +100 к отношениям со <hyperlink>свободными городами</hyperlink> в начале игры.</bullet><bullet>Все <hyperlink>Города</hyperlink> вашей <hyperlink>Империи</hyperlink> получают +10% к доходу <gold></gold> <hyperlink>Золото</hyperlink>.</bullet><bullet>Все <hyperlink>Города</hyperlink> вашей <hyperlink>Империи</hyperlink> получают +20 <happiness></happiness> <hyperlink>Стабильность города</hyperlink>.</bullet><bullet>+20 <unitprod></unitprod> <hyperlink>Наём</hyperlink> в вашем <hyperlink>Тронный город</hyperlink>.</bullet><bullet>В <<pre,c:<hyperlink>Сражение</hyperlink>>> смертные правители обладают способностью «<hyperlink>Побуждение к действию</hyperlink>» с начала игры.</bullet><bullet>Смертные правители обладают свойством «<hyperlink>Губернатор-герой</hyperlink>».</bullet></bulletlist>",
+    "description": "Правитель, проявивший себя среди своего народа и ставший его лидером.<br><bulletlist><bullet>Смертные правители имеют доступ к уникальным навыкам командования для героев.</bullet><bullet>Смертные правители получают +20% к [hyperlink,GLOBAL.ExperienceConcept]Опыт[/hyperlink].</bullet><bullet>Получают +100 к отношениям со [hyperlink,GLOBAL.IndependentCityRelationConcept]свободными городами[/hyperlink] в начале игры.</bullet><bullet>Все [hyperlink,GLOBAL.CityConcept]Город[/hyperlink] вашей [hyperlink,GLOBAL.EmpireConcept]Империя[/hyperlink] получают +10% [hyperlink,GLOBAL.GoldConcept]Золото[/hyperlink].</bullet><bullet>Все [hyperlink,GLOBAL.CityConcept]Город[/hyperlink] вашей [hyperlink,GLOBAL.EmpireConcept]Империя[/hyperlink] получают +20 [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet><bullet>+20 [hyperlink,GLOBAL.UnitProductionConcept]Наём[/hyperlink] в вашем [hyperlink,GLOBAL.ThroneCityConcept]Тронный город[/hyperlink].</bullet><bullet>В [hyperlink,GLOBAL.CombatConcept]Сражение[/hyperlink] смертные правители обладают способностью «[hyperlink,GLOBAL.PROPERTIES.SPUR_TO_ACTION]Командование[/hyperlink]» с начала игры.</bullet><bullet>Смертные правители обладают свойством «[hyperlink,GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_CHAMPION_GOVERNOR]Губернатор-герой[/hyperlink]».</bullet></bulletlist>",
     "description_short": "<helpcolor>Правитель, проявивший себя среди своего народа и ставший его лидером.</helpcolor>",
     "hyperlink": "<hyperlink>Геройl</hyperlink>",
     "relation_modifier": "Происхождение правителя: народный герой"
@@ -113215,7 +113215,7 @@
   },
   {
     "id": "UNITPROPERTIES@ISOLATION_SLAYER",
-    "description": "Воин дополнительно наносит <eventColor>{ISOLATION_SLAYER_MODIFIER>DAMAGE>Physical}</eventColor> ед. <<gen,c:<damagePhysical></damagePhysical> <hyperlink>Физический уронa{1}n{2}</hyperlink>>>, если по соседству с целью стоит ещё один враг.",
+    "description": "Воин наносит <eventColor>−6</eventColor> <damagephysical></damagephysical> физического урона, если рядом с целью стоит другой враг.",
     "modifier_name": "В группе",
     "name": "Разделитель"
   },
@@ -116519,5 +116519,17 @@
   {
     "id": "WILDLIFE_UNITPROPERTIES@WYVERN_BURST_05",
     "name": "Малый взрыв"
+  },
+  {
+    "id": "RBBP@EMPIRE_CORE@REALM_TRAITS@CONSEQUENCES_OF_DEFEAT",
+    "name": "Последствия поражения",
+    "description": "При поражении игрока все принадлежащие ему и его вассалам города мгновенно уничтожаются (без руин).<br>Исключение - города под осадой.",
+    "icon": "Interface/Header/RbbP_RealmTraits_ConsequencesofDefeat.png"
+  },
+  {
+    "id": "RBBP@EMPIRE_CORE@REALM_TRAITS@MARTIAL_DISCIPLINE",
+    "name": "Воинская дисциплина",
+    "description": "В сражениях с участием живых игроков каждая сторона может использовать не более 5 юнитов одного типа и 4 героев. В конце первого раунда случайно выбранные избыточные юниты отступают. Лимиты общие для всех игроков на одной стороне и не распространяются на нейтральные армии и защитников чудес.",
+    "icon": "Interface/Header/RbbP_RealmTraits_MartialDiscipline.png"
   }
 ]
