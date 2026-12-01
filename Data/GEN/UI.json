@@ -227,7 +227,7 @@
       "lookup" : "INTERFACE@TEXT@SIEGE_PROJECT&name"
   },
   "menu-world": {
-   "lookup" : "INTERFACE@TEXT&strategic_map"
+   "label": "Map"
   },
   "world-city": {
       "lookup" : "INTERFACE@CITY&colony_upgrades"
@@ -263,7 +263,7 @@
         "lookup" : "INTERFACE@TEXT&governor_bonus"
   },
   "hero-skill": {
-   "lookup": "INTERFACE@TOME_OF_WONDERS_TABS&hero_skills"
+   "label": "Skills"
   },
   "menu-empire": {
     "lookup" : "INTERFACE@TEXT&empire"

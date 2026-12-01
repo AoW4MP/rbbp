@@ -17,14 +17,143 @@
 
        <script src="/rbbp/Data/Init.js"></script>
         <style>
-            #buttonHolder .w3-bar-item {
-                height: auto;
-                min-height: 36px;
-                padding: 5px 8px;
+            @media (hover: hover) and (width > 800px) {
+                .faction-page .header-img {
+                    height: auto;
+                    min-height: 150px;
+                }
             }
 
-            #dataHolder .mod_card {
-                padding: 2px;
+            .faction-layout {
+                display: grid;
+                grid-template-columns: minmax(200px, 250px) minmax(0, 500px);
+                justify-content: center;
+                gap: 16px;
+                padding: 0 12px;
+            }
+
+            .faction-nav {
+                display: grid;
+                align-content: start;
+                gap: 5px;
+            }
+
+            .faction-nav .faction-control {
+                display: grid;
+                grid-template-columns: 1em minmax(0, 1fr);
+                align-items: start;
+                gap: 0.4em;
+            }
+
+            .faction-nav .faction-control > img {
+                width: 1em;
+                height: 1em;
+                margin-top: 0.1em;
+                object-fit: contain;
+            }
+
+            .faction-control,
+            #dataHolder .faction-card-body {
+                background-origin: border-box;
+                background-repeat: no-repeat;
+            }
+
+            .faction-control {
+                padding: 2px 4px;
+                background-color: transparent;
+                font-family: inherit;
+                font-weight: lighter;
+                cursor: pointer;
+            }
+
+            .faction-nav button[aria-pressed="true"],
+            .trait-affinities button[aria-pressed="true"],
+            .trait-group[open] > summary {
+                filter: brightness(1.25);
+                outline: 1px solid #b49362;
+                outline-offset: -2px;
+            }
+
+            .trait-group {
+                margin-bottom: 5px;
+            }
+
+            .trait-group > summary {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .trait-group > summary::before {
+                content: "";
+                width: 9px;
+                height: 9px;
+                flex: none;
+                border-top: 2px solid #e5c482;
+                border-right: 2px solid #e5c482;
+                transform: rotate(45deg);
+            }
+
+            .trait-group[open] > summary::before {
+                transform: rotate(135deg);
+            }
+
+            .trait-group[open] > summary {
+                margin-bottom: 6px;
+            }
+
+            .trait-affinities {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 10px;
+            }
+
+            .trait-affinities button {
+                display: grid;
+                place-items: center;
+                min-width: 40px;
+                min-height: 40px;
+                padding: 0 2px;
+            }
+
+            @media (hover: hover) {
+                .faction-control:hover {
+                    filter: brightness(1.35);
+                }
+            }
+
+            .trait-affinities img {
+                width: 23px;
+                height: 23px;
+                object-fit: contain;
+            }
+
+            .faction-layout :is(button, summary):focus-visible {
+                outline: 2px solid #e5c482;
+                outline-offset: 2px;
+            }
+
+            @media (max-width: 720px) {
+                .faction-layout {
+                    grid-template-columns: minmax(0, 500px);
+                    gap: 10px;
+                }
+
+                .faction-nav {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            #dataHolder .trait-group > .mod_card {
+                box-sizing: border-box;
+                width: 100%;
+                padding: 2px 0;
+            }
+
+            #dataHolder .trait-group > .mod_card > .faction-card-body {
+                width: 100%;
+                min-width: 0;
             }
 
             #dataHolder .faction-card-body {
@@ -39,7 +168,7 @@
                 align-items: start;
             }
 
-            #Cultures .faction-card-body:has(> .culture-options) {
+            #dataHolder .faction-card-body:has(> .culture-options) {
                 grid-template-columns: 52px minmax(0, 1fr);
             }
 
@@ -73,6 +202,10 @@
                 margin: 0;
             }
 
+            #form-trait .faction-card-heading .spell_cost {
+                font-size: 18px !important;
+            }
+
             .faction-card-heading .spell_cost:empty {
                 display: none;
             }
@@ -88,6 +221,18 @@
                 display: flex;
                 flex: none;
                 gap: 2px;
+            }
+
+            .trait-affinity-gain {
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+            }
+
+            .trait-affinity-gain img {
+                width: 15px;
+                height: 15px;
+                object-fit: contain;
             }
 
             .faction-card-header .mountToolTip {
@@ -113,6 +258,20 @@
                 display: none;
             }
 
+            .ruler-classes {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 4px;
+                margin-bottom: 8px;
+            }
+
+            .ruler-classes img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+            }
+
             .culture-options {
                 grid-column: 1;
                 grid-row: 2;
@@ -131,6 +290,10 @@
                 border: 0;
                 border-radius: 50%;
                 cursor: pointer;
+            }
+
+            #ruler-origins .culture-options button {
+                border-radius: 0;
             }
 
             .culture-options button:hover,
@@ -168,20 +331,20 @@
                 object-fit: contain;
             }
 
-            #Cultures [data-subculture-card] {
+            #dataHolder [data-variant-card] {
                 box-sizing: border-box;
                 width: 100%;
                 padding: 0;
                 margin-top: 6px;
             }
 
-            #Cultures [data-subculture-card] .faction-card-body {
+            #dataHolder [data-variant-card] .faction-card-body {
                 float: none;
                 width: 100%;
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            #Cultures [data-subculture-card] .faction-card-content {
+            #dataHolder [data-variant-card] .faction-card-content {
                 grid-column: 1;
             }
         </style>
@@ -213,52 +376,217 @@
                 return content;
             }
 
-            async function HandlePage() {
+            function HandlePage() {
                 const ru = getUserSettings().language === "RU";
-                const sections = [
-                    ["Form", "Form Trait", "", "Особенности облика"],
-                    ["society", "Order Society Traits", "order", "Социальные особенности порядка"],
-                    ["society", "Chaos Society Traits", "chaos", "Социальные особенности хаоса"],
-                    ["society", "Nature Society Traits", "nature", "Социальные особенности природы"],
-                    ["society", "Shadow Society Traits", "shadow", "Социальные особенности тени"],
-                    ["society", "Materium Society Traits", "matter", "Социальные особенности материи"],
-                    ["society", "Astral Society Traits", "arcana", "Социальные особенности астрала"],
-                    ["Visions", "Prophecy Traits", "visions", "Пророчества"],
-                    ["Ruler Origin", "Ruler Origins", "", "Происхождение правителя"],
-                    ["Culture", "Cultures", "", "Культуры"],
+                const text = (en, localized) => ru ? localized : en;
+                const affinities = [
+                    ["order", "order", "Order", "Порядок"],
+                    ["chaos", "chaos", "Chaos", "Хаос"],
+                    ["nature", "nature", "Nature", "Природа"],
+                    ["shadow", "shadow", "Shadow", "Тень"],
+                    ["matter", "materium", "Materium", "Материя"],
+                    ["arcana", "astral", "Astral", "Астрал"],
                 ];
-                for (const [type, tab, affinity, localized] of sections) {
-                    await showTraitsWithArgument(type, tab, affinity);
-                    if (type !== "Culture") {
-                        const panel = document.getElementById(tab);
-                        for (const card of panel.querySelectorAll(".mod_card")) layoutFactionCard(card);
-                    }
-                    if (ru) {
-                        const button = document.getElementById(tab + "-button");
-                        button.textContent = button.textContent.replace(tab, localized);
-                    }
+                const forms = findTraitsWithArgument("Form", "");
+                const prophecyIds = [...new Set(findTraitsWithArgument("Visions", ""))];
+                const prophecyVariants = jsonFactionCreation.filter(trait => trait.type === "SubSociety");
+                const variantIds = new Set(prophecyVariants.map(trait => trait.id));
+                const prophecies = prophecyIds.filter(id => !variantIds.has(id));
+                const society = [...new Set(findTraitsWithArgument("society", ""))]
+                    .filter(id => !prophecyIds.includes(id));
+                const sections = [
+                    ["Form Trait", "Form Traits", "Особенности облика", forms.length, "Interface/Header/faction_traits.png"],
+                    ["Society Traits", "Society Traits", "Социальные особенности", society.length + prophecyIds.length, "Interface/Header/society_traits.png"],
+                    ["Cultures", "Cultures", "Культуры", findTraitsWithArgument("Culture", "").length, "Text/feudal.png"],
+                    ["Ruler Origins", "Rulers", "Правители", findTraitsWithArgument("Ruler Origin", "").length, "Text/throne.png"],
+                ];
+                const panels = new Map();
+                const entries = [];
+                const traits = new Map([...jsonFactionCreation2, ...jsonFactionCreation].map(trait => [trait.id, trait]));
+                const nav = document.getElementById("faction-nav");
+                const main = document.getElementById("dataHolder");
+                for (const [key, en, localized, count, iconPath] of sections) {
+                    const button = document.createElement("button");
+                    const panel = document.createElement("section");
+                    button.type = "button";
+                    button.className = "faction-control";
+                    const icon = document.createElement("img");
+                    icon.src = `/rbbp/Icons/${iconPath}`;
+                    icon.alt = "";
+                    const label = document.createElement("span");
+                    label.textContent = `${text(en, localized)} (${count})`;
+                    button.append(icon, label);
+                    panel.id = key === "Cultures" ? key : key.toLowerCase().replaceAll(" ", "-");
+                    button.setAttribute("aria-controls", panel.id);
+                    button.addEventListener("click", () => selectSection(key));
+                    nav.append(button);
+                    main.append(panel);
+                    panels.set(key, { button, panel });
                 }
 
-                const cultures = jsonFactionCreation.filter(trait => trait.type === "Culture");
+                function renderGroup(parent, ids, title, disclosure = false) {
+                    if (!ids.length) return;
+                    const group = document.createElement(disclosure ? "details" : "div");
+                    group.className = "trait-group";
+                    if (title) {
+                        const heading = document.createElement(disclosure ? "summary" : "h2");
+                        if (disclosure) heading.className = "faction-control";
+                        heading.textContent = title;
+                        group.append(heading);
+                    }
+                    for (const id of ids) {
+                        const card = spell_card_template.content.firstElementChild.cloneNode(true);
+                        group.append(card);
+                        showTrait(id, card);
+                        const trait = traits.get(id);
+                        if (trait.type === "form") {
+                            card.querySelector("#modcost").textContent = `${trait.point_cost} ${text("pts", "очк.")}`;
+                        } else if (trait.type === "society") {
+                            const slot = card.querySelector("#modtier");
+                            for (const { name } of trait.affinities ?? []) {
+                                const match = name.match(/^([+-]?\d+)\s*<([a-z]+)>/i);
+                                const affinity = match && affinities.find(([key]) => key === match[2].toLowerCase());
+                                if (!affinity) continue;
+                                const [, icon, en, localized] = affinity;
+                                const points = Number(match[1]);
+                                if (points <= 0) continue;
+                                const gain = document.createElement("span");
+                                gain.className = "trait-affinity-gain";
+                                gain.title = `${text(en, localized)} +${points}`;
+                                gain.setAttribute("role", "img");
+                                gain.setAttribute("aria-label", gain.title);
+                                for (let point = 0; point < points; point++) {
+                                    const image = document.createElement("img");
+                                    image.src = `/rbbp/Icons/Text/${icon}.png`;
+                                    image.alt = "";
+                                    gain.append(image);
+                                }
+                                slot.append(gain);
+                            }
+                        }
+                        layoutFactionCard(card);
+                        entries.push({ card, group, id });
+                    }
+                    parent.append(group);
+                }
+
+                const formGroups = [
+                    ["Adaptations", "Адаптации"],
+                    ["Offense", "Нападение"],
+                    ["Defense", "Защита"],
+                    ["Utility", "Преимущества"],
+                    ["Mounts", "Ездовые животные"],
+                    ["Flaws", "Недостатки"],
+                ];
+                const formPanel = panels.get("Form Trait").panel;
+                for (const [group, localized] of formGroups) {
+                    renderGroup(formPanel, forms.filter(id => traits.get(id).group_name === group), text(group, localized), true);
+                }
+                const knownGroups = new Set(formGroups.map(([group]) => group));
+                renderGroup(formPanel, forms.filter(id => !knownGroups.has(traits.get(id).group_name)), text("Other", "Прочее"), true);
+
+                const societyPanel = panels.get("Society Traits").panel;
+                const viewButtons = document.createElement("div");
+                viewButtons.className = "trait-affinities";
+                societyPanel.append(viewButtons);
+
+                const url = new URL(location.href);
+                const oldType = url.searchParams.get("type");
+                const legacyAffinity = affinities.find(([, , en]) => oldType === en + " Society Traits")?.[0];
+                let activeView = oldType === "Prophecy Traits" || url.searchParams.get("view") === "prophecies"
+                    ? "prophecies" : "traits";
+                const requestedAffinity = url.searchParams.get("affinity") || legacyAffinity;
+                let activeAffinity = affinities.some(([key]) => key === requestedAffinity) ? requestedAffinity : "";
+                const societyViews = new Map();
+                for (const [view, ids] of [["traits", society], ["prophecies", prophecies]]) {
+                    const panel = document.createElement("div");
+                    panel.id = "society-" + view + "-list";
+                    const empty = document.createElement("p");
+                    empty.textContent = text("No matches.", "Ничего не найдено.");
+                    societyViews.set(view, { panel, empty });
+                    renderGroup(panel, ids);
+                    panel.append(empty);
+                    societyPanel.append(panel);
+                }
+                viewButtons.setAttribute("role", "group");
+                viewButtons.setAttribute("aria-label", text("Filter society traits", "Фильтр социальных особенностей"));
+                const affinityButtons = new Map();
+                for (const [key, icon, en, localized] of [["", "", "All", "Все"], ...affinities]) {
+                    const button = document.createElement("button");
+                    const affinityLabel = text(en, localized);
+                    button.type = "button";
+                    button.className = "faction-control";
+                    if (icon) {
+                        const image = document.createElement("img");
+                        image.src = `/rbbp/Icons/Text/${icon}.png`;
+                        image.alt = "";
+                        button.append(image);
+                        button.setAttribute("aria-label", affinityLabel);
+                        button.title = affinityLabel;
+                    } else {
+                        button.textContent = affinityLabel;
+                    }
+                    button.addEventListener("click", () => {
+                        activeView = "traits";
+                        activeAffinity = key;
+                        applyFilters();
+                        updateUrl();
+                    });
+                    viewButtons.append(button);
+                    affinityButtons.set(key, button);
+                }
+                const prophecyButton = document.createElement("button");
+                const prophecyLabel = text("Prophecies", "Пророчества");
+                prophecyButton.type = "button";
+                prophecyButton.className = "faction-control";
+                prophecyButton.setAttribute("aria-label", prophecyLabel);
+                prophecyButton.setAttribute("aria-controls", "society-prophecies-list");
+                prophecyButton.title = prophecyLabel;
+                const prophecyIcon = document.createElement("img");
+                prophecyIcon.src = "/rbbp/Icons/Interface/Header/unknown_affinity.png";
+                prophecyIcon.alt = "";
+                prophecyButton.append(prophecyIcon);
+                prophecyButton.addEventListener("click", () => {
+                    activeView = "prophecies";
+                    applyFilters();
+                    updateUrl();
+                });
+                viewButtons.append(prophecyButton);
+                const traitPanel = societyViews.get("traits").panel;
+
+                renderGroup(panels.get("Cultures").panel, findTraitsWithArgument("Culture", ""));
+                renderGroup(panels.get("Ruler Origins").panel, findTraitsWithArgument("Ruler Origin", ""));
+
+                const eldritchClasses = new Set(["mage", "ritualist", "warlock", "battlesaint"]);
+                const heroClasses = jsonFactionCreation.filter(trait => trait.type === "Class").map(trait => {
+                    const source = findBy(jsonAllFromPOLocalized, "id", trait.extraLookup);
+                    const label = source?.hyperlink?.replace(/<[^>]*>/g, "") || trait.name;
+                    const classKey = trait.id === "deathknight" ? "DeathKnight" : trait.id[0].toUpperCase() + trait.id.slice(1);
+                    return { id: trait.id, icon: trait.icon, label, tooltipKey: `GLOBAL.HeroClass${classKey}` };
+                });
+
                 const subcultures = jsonFactionCreation.filter(trait => trait.type === "SubCulture");
-                const cards = document.querySelectorAll("#Cultures > .mod_card");
-                const cultureFilters = new Map();
-                cultures.forEach((culture, index) => {
-                    const children = subcultures.filter(trait => trait.requirement === culture.name);
-                    const card = cards[index];
-                    const content = layoutFactionCard(card);
+                const variantFilters = new Map();
+                function matchesAffinity(trait, affinity) {
+                    return !affinity ||
+                        (trait.affinities ?? []).some(({ name }) => name.includes(`<${affinity}>`)) ||
+                        Boolean(trait.affinity?.includes(`<empire${affinity}>`));
+                }
+
+                function addVariants(card, children, label) {
+                    const content = card.querySelector(".faction-card-content");
                     if (!children.length) return;
                     const parentText = card.textContent.toLocaleLowerCase();
                     const picker = document.createElement("div");
                     picker.className = "culture-options";
                     picker.setAttribute("role", "group");
-                    picker.setAttribute("aria-label", ru ? "Подкультуры" : "Subcultures");
+                    picker.setAttribute("aria-label", label);
                     content.before(picker);
 
                     const choices = children.map(trait => {
                         const fragment = spell_card_template.content.cloneNode(true);
                         const preview = fragment.firstElementChild;
-                        preview.dataset.subcultureCard = trait.id;
+                        preview.dataset.variantCard = trait.id;
                         showTrait(trait.id, preview);
                         layoutFactionCard(preview);
                         preview.style.display = "none";
@@ -269,7 +597,10 @@
                         button.setAttribute("aria-label", name);
                         button.setAttribute("aria-pressed", "false");
                         const icon = document.createElement("img");
-                        icon.src = preview.querySelector("#modicon").src;
+                        const affinityIcon = trait.type === "SubSociety"
+                            ? affinities.find(([key]) => trait.affinity?.includes(`<empire${key}>`))?.[1]
+                            : null;
+                        icon.src = affinityIcon ? `/rbbp/Icons/Text/${affinityIcon}Inv.png` : preview.querySelector("#modicon").src;
                         icon.alt = "";
                         button.append(icon);
                         picker.append(button);
@@ -288,18 +619,40 @@
                             showSelected(choice.button.getAttribute("aria-pressed") === "true" ? null : choice);
                         });
                     }
-                    cultureFilters.set(card, query => {
-                        if (!query || parentText.includes(query)) return true;
+                    variantFilters.set(card, query => {
+                        if (parentText.includes(query)) return true;
                         const match = choices.find(({ preview }) => preview.textContent.toLocaleLowerCase().includes(query));
                         if (match) showSelected(match);
                         return Boolean(match);
                     });
-                });
+                }
 
-                const url = new URL(location.href);
-                if (url.searchParams.get("type") === "Subcultures") {
-                    url.searchParams.set("type", "Cultures");
-                    history.replaceState({}, "", url);
+                for (const { card, id } of entries) {
+                    const trait = traits.get(id);
+                    if (trait.type === "Ruler Origin") {
+                        const classes = document.createElement("div");
+                        classes.className = "ruler-classes";
+                        classes.append(text("Hero classes", "Классы героя"));
+                        for (const { id: classId, icon, label, tooltipKey } of heroClasses) {
+                            if (id === "eldritch_sovereign" && !eldritchClasses.has(classId)) continue;
+                            if ((id === "dragon_lord" || id === "giant_king") && classId === "ranger") continue;
+                            const image = document.createElement("img");
+                            image.src = `/rbbp/Icons/FactionCreation/${icon}.png`;
+                            image.alt = label;
+                            image.className = "gameReference";
+                            image.dataset.key = tooltipKey;
+                            classes.append(image);
+                        }
+                        card.querySelector(".faction-card-content").prepend(classes);
+                    }
+                    if (trait.type === "Culture") {
+                        addVariants(card, subcultures.filter(child => child.requirement === trait.name), text("Subcultures", "Подкультуры"));
+                    } else if (id === "giant_king") {
+                        const subtypes = jsonFactionCreation.filter(child => child.type === "SubType" && child.requirement === trait.name);
+                        addVariants(card, subtypes, text("Giant King variants", "Подтипы короля великанов"));
+                    } else if (prophecies.includes(id)) {
+                        addVariants(card, prophecyVariants.filter(child => child.requirement === trait.name), text("Prophecy variants", "Варианты пророчества"));
+                    }
                 }
 
                 if (ru) {
@@ -309,38 +662,106 @@
                     document.getElementById("name-button").textContent = "Название";
                 }
                 SetLevelUpStuff();
-                SetCollapsibleStuff();
                 const filter = document.getElementById("filterInput");
-                filter.addEventListener("input", () => {
+                function applyFilters() {
                     const query = filter.value.trim().toLocaleLowerCase();
-                    for (const card of document.querySelectorAll("#dataHolder .mod_card:not([data-subculture-card])")) {
-                        const matches = cultureFilters.get(card)?.(query) ?? card.textContent.toLocaleLowerCase().includes(query);
-                        card.style.display = matches ? "table" : "none";
+                    const visibleGroups = new Set();
+                    for (const { card, group, id } of entries) {
+                        const trait = traits.get(id);
+                        const affinity = group.parentElement === traitPanel ? activeAffinity : "";
+                        const visible = variantFilters.get(card)?.(query) ??
+                            (matchesAffinity(trait, affinity) && card.textContent.toLocaleLowerCase().includes(query));
+                        card.style.display = visible ? "table" : "none";
+                        if (visible) visibleGroups.add(group);
                     }
+                    for (const group of main.querySelectorAll(".trait-group")) {
+                        group.hidden = !visibleGroups.has(group);
+                        if (query && !group.hidden && group.tagName === "DETAILS") group.open = true;
+                    }
+                    for (const [view, state] of societyViews) {
+                        state.panel.hidden = view !== activeView;
+                        state.empty.hidden = [...visibleGroups].some(group => group.parentElement === state.panel);
+                    }
+                    for (const [key, button] of affinityButtons) {
+                        button.setAttribute("aria-pressed", activeView === "traits" && key === activeAffinity);
+                    }
+                    prophecyButton.setAttribute("aria-pressed", activeView === "prophecies");
+                }
+
+                const nameButton = document.getElementById("name-button");
+                const collator = new Intl.Collator(ru ? "ru" : "en", { numeric: true, sensitivity: "base" });
+                const requestedSort = url.searchParams.get("sort");
+                let sortOrder = ["name:true", "name:false"].includes(requestedSort) ? requestedSort : "";
+                function sortSection() {
+                    if (!sortOrder) return;
+                    const ascending = sortOrder === "name:true";
+                    nameButton.classList.toggle("activeDown", ascending);
+                    nameButton.classList.toggle("activeUp", !ascending);
+                    const panel = panels.get(activeSection).panel;
+                    const cardName = card => card.querySelector(".mod_name").textContent.trim();
+                    for (const group of panel.querySelectorAll(".trait-group")) {
+                        const cards = [...group.querySelectorAll(":scope > .mod_card")];
+                        cards.sort((a, b) => collator.compare(cardName(a), cardName(b)) * (ascending ? 1 : -1));
+                        group.append(...cards);
+                    }
+                }
+
+                let activeSection;
+                function updateUrl() {
+                    url.searchParams.set("type", activeSection);
+                    const inSociety = activeSection === "Society Traits";
+                    if (inSociety && activeView === "prophecies") url.searchParams.set("view", activeView);
+                    else url.searchParams.delete("view");
+                    url.searchParams.delete("prophecyAffinity");
+                    if (inSociety && activeView === "traits" && activeAffinity) url.searchParams.set("affinity", activeAffinity);
+                    else url.searchParams.delete("affinity");
+                    if (sortOrder) url.searchParams.set("sort", sortOrder);
+                    history.replaceState({}, "", url);
+                }
+
+                function selectSection(key) {
+                    activeSection = key;
+                    for (const [name, { button, panel }] of panels) {
+                        panel.hidden = name !== key;
+                        button.setAttribute("aria-pressed", name === key);
+                    }
+                    sortSection();
+                    updateUrl();
+                }
+
+                nameButton.addEventListener("click", () => {
+                    sortOrder = sortOrder === "name:true" ? "name:false" : "name:true";
+                    sortSection();
+                    updateUrl();
                 });
+                filter.addEventListener("input", applyFilters);
+                selectSection(panels.has(oldType) ? oldType :
+                    legacyAffinity || oldType === "Prophecy Traits" ? "Society Traits" :
+                    oldType === "Subcultures" ? "Cultures" : "Form Trait");
+                applyFilters();
             }
         </script>
 
         <title>Age of Wonders 4 RbbP - Faction Traits</title>
     </head>
 
-    <body>
+    <body class="faction-page">
         <div id="header"></div>
 
         <div class="textblocktitle" id="faction-title">Faction Traits</div>
         <div style="height: auto; color: white; text-align: center">
             <br />
             <label for="filterInput" id="faction-filter-label">Filter</label><br />
-            <div style="margin-right: auto; margin-left: auto; width: 500px">
+            <div style="margin: 0 auto; width: min(500px, calc(100% - 24px))">
                 <input type="text" class="searchbar" id="filterInput" />
             </div>
         </div>
         <div style="display: table; margin: 5px; margin-left: auto; margin-right: auto">
-            <button class="sortingButton" id="name-button" onclick="sortDivs('name')">Name</button>
+            <button class="sortingButton" id="name-button" type="button">Name</button>
         </div>
 
-        <div class="w3-container">
-            <div class="w3-bar w3-black" id="buttonHolder"></div>
+        <div class="faction-layout">
+            <nav class="faction-nav" id="faction-nav" aria-labelledby="faction-title"></nav>
             <div id="dataHolder"></div>
         </div>
     </body>

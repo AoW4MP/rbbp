@@ -484,7 +484,7 @@ async function CheckData() {
             setUserSettings({
                 tooltipselectable: true,
                 fontSize: "16px",
-                showSecretSpells : false,
+                showSecretSpells: true,
                 showBeta: false,
                 language: "EN"
             });
@@ -492,7 +492,7 @@ async function CheckData() {
         }
         //checkboxTooltip = document.getElementById("tooltipCheckbox");
         checkboxTooltip.checked = storedSettings.tooltipselectable ?? true;
-            showSecretSpells.checked = storedSettings.showSecretSpells;
+        showSecretSpells.checked = storedSettings.showSecretSpells ?? true;
 
         //checkboxNumbers = document.getElementById("numbersCheckbox");
         //checkboxNumbers = document.getElementById("numbersCheckbox");

@@ -539,21 +539,25 @@ p {
     max-width: 600px;
 }
 
-.mod_image_holder {
-    position: relative;
-    width: 500px;
-    min-width: 400px;
-    float: left;
+.mod_image_holder,
+.faction-control {
     background-image: url(/rbbp/Icons/tooltipBG.png);
     background-size: cover;
-    font-size: 15px;
-    color: #bbcdf6;
-    text-align: left;
     border-width: 10px;
     border-style: solid;
     border-image: url(/rbbp/Icons/9slicetooltip.png);
     border-image-slice: 10 10 10 10;
     text-shadow: 2px 2px 3px black;
+}
+
+.mod_image_holder {
+    position: relative;
+    width: 500px;
+    min-width: 400px;
+    float: left;
+    font-size: 15px;
+    color: #bbcdf6;
+    text-align: left;
     box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.3);
 
     padding: 10px;
@@ -1162,13 +1166,17 @@ tab {
     justify-items: center;
 }
 
-.mod_name {
+.mod_name,
+.faction-control {
     font-size: 18px;
+    color: #deb887;
+    text-align: left;
+}
+
+.mod_name {
     width: auto;
     display: inline-block;
     position: relative;
-    color: #deb887;
-    text-align: left;
     padding-left: 10px;
 }
 

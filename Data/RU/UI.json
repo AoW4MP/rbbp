@@ -1,12 +1,42 @@
 {
+  "hero-skill": {
+    "label": "Навыки"
+  },
+  "menu-world": {
+    "label": "Карта"
+  },
+  "hero-ascension": {
+    "label": "Вознесение"
+  },
+  "hero-governance": {
+    "label": "Губернатор"
+  },
   "submenu-class": {
     "label": "Классы"
   },
+  "tomes-astral": {
+    "label": "Астрал"
+  },
+  "tomes-nature": {
+    "label": "Природа"
+  },
+  "tomes-shadow": {
+    "label": "Тень"
+  },
+  "tomes-order": {
+    "label": "Порядок"
+  },
+  "tomes-chaos": {
+    "label": "Хаос"
+  },
+  "tomes-materium": {
+    "label": "Материя"
+  },
   "tomes-dual": {
-    "label": "Двойная приверженность"
+    "label": "Двойные"
   },
   "tomes-general": {
-    "label": "Общие исследования и культура"
+    "label": "Общие и культурные"
   },
   "menu-abilities": {
     "label": "Способности"
@@ -32,11 +62,11 @@
   "world-spawner": {
     "label": "Логова"
   },
-  "empire-pantheon": {
-    "label": "Награды Пантеона"
+  "empire-tree": {
+    "label": "Дерево империи"
   },
   "empire-relics": {
-    "label": "Артефакты и тайные заклинания"
+    "label": "Реликты"
   },
   "class-magicfighter": {
     "label": "Магический боец"

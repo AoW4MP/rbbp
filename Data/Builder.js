@@ -369,7 +369,8 @@ function HandleExtraTooltips(specificDiv = document) {
             const title = document.createElement("strong");
             title.textContent = sanitizeLocalizationMacros(entry.name || name);
             const description = document.createElement("div");
-            description.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(entry.description));
+            description.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(entry.description)
+                .replace(/\[white\]([\s\S]*?)\[\/white\]/gi, '<span style="color: white">$1</span>'));
             if (reference?.icon) {
                 const icon = document.createElement("img");
                 icon.src = "/rbbp/Icons/UnitIcons/" + reference.icon + ".png";
@@ -6553,8 +6554,14 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
             } else if ("name" in valueLookup) {
                 modName.innerHTML = valueLookup.name;
             }
+            const rulerOrigin = originalTrait.type === "Ruler Origin" ||
+                (originalTrait.type === "SubType" && originalTrait.requirement === "Giant King");
+            if (rulerOrigin) modName.textContent = modName.textContent;
             if ("description_short" in valueLookup) {
-                descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.description_short);
+                const intro = valueLookup.description_short.replace(/<\/?helpcolor>/g, "");
+                if (!rulerOrigin || !valueLookup.description?.trimStart().startsWith(intro)) {
+                    descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.description_short);
+                }
             }
             if ("lore" in valueLookup) {
                 descriptionDiv.innerHTML += AddTagIconsForStatusEffects(valueLookup.lore);
