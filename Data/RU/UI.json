@@ -174,8 +174,8 @@
   "tomesU-ap": {
     "label": "Пророчество архонтов"
   },
-  "menu-donate": {
-    "label": "Поддержать проект"
+  "menu-language-label": {
+    "label": "Язык"
   },
   "menu-original-wiki": {
     "label": "Оригинальная вики ↗"

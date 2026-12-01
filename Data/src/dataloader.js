@@ -690,7 +690,7 @@ function LocalizeUI(specific) {
 function localizeSectionHeadings() {
     document.documentElement.lang = "ru";
     const route = location.pathname;
-    const link = [...document.querySelectorAll("#menu a[href], #menu-donate")]
+    const link = [...document.querySelectorAll("#menu a[href]")]
         .find((anchor) => new URL(anchor.href).pathname === route);
     let section = link?.textContent.trim();
     if (link?.id.startsWith("tomesU-")) {

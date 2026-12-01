@@ -190,16 +190,6 @@ a:hover {
     text-decoration: underline;
 }
 
-#topButtonContainer {
-    position: fixed;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-image: url(/rbbp/Icons/9slicetooltip%20-%20Copy.png);
-    z-index: 999;
-    /* keeps it above other elements */
-}
-
 .spinner {
     border: 6px solid #00f5cf;
     border-top: 6px solid #0a363f;
@@ -215,12 +205,6 @@ a:hover {
     100% {
         transform: rotate(360deg);
     }
-}
-
-#myCenteredButton {
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
 }
 
 #menu {
@@ -2152,10 +2136,6 @@ span.number-highlight {
         gap: 8px;
         padding: 12px 0;
     }
-    #menuExtras .donate {
-        right: 0; /* was right:-152px, meant for the old wide desktop bar */
-        text-align: center;
-    }
     #menuExtras .dropdown-content {
         display: none;           /* closed by default now, not forced open */
         position: static;
@@ -2165,11 +2145,6 @@ span.number-highlight {
     }
     #menuExtras .dropdown-content.open {
         display: block;
-    }
-
-    /* undo the desktop-only inline offset on the language select */
-    #menuExtras label[style] {
-        left: 0 !important;
     }
 
     .w3-container {

@@ -31,26 +31,17 @@
                     </div>
                 </div>
             </div>
-            <label style="display: block">
-              
-                <select id="languageSelect" style="display:block" class="button-random" onchange="SwitchToBeta()">
+            <label class="language-picker" for="languageSelect">
+                <span id="menu-language-label">Language</span>
+                <select id="languageSelect" aria-labelledby="menu-language-label" class="button-random" onchange="SwitchToBeta()">
                     <option value="EN">English</option>
-                    <option value="RU">Pусский</option>
+                    <option value="RU">Русский</option>
                 </select>
             </label>
-            <div class="donate" >
-                <a id="menu-donate" class="prett" href="/rbbp/HTML/Donate.html">
-                    Donate<img src="/rbbp/Icons/Text/health.png" width="20px" />
-                </a>
-            </div>
 
             <a id="menu-original-wiki" class="prett" href="https://minionsart.github.io/aow4db/" target="_blank" rel="noopener noreferrer">Original Wiki ↗</a>
         </div>
         <div class="header-img">
-            <div id="topButtonContainer" style="display: none">
-                <div id="myCenteredButton"><a href="/rbbp/HTML/Donate.html">Donate</a></div>
-            </div>
-
             <div class="header-brand">
                 <a href="/rbbp/" style="text-decoration: none;"><div class="hero-text">Age of Wonders 4 RbbP</div></a>
                 <img src="/rbbp/Icons/Text/SilverSeasLogo.png" alt="Silver Seas" width="250" />
@@ -766,21 +757,10 @@
             display: inline-block;
         }
 
-        .donate {
-          
-    position: relative;
-    display: inline-block;
-    background-color: #4b1d63;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    position: relative;
-    /* height: 30px; */
-    border-width: 5px;
-    border-style: solid;
-    border-image: url(/rbbp/Icons/9slicetooltip.png);
-    border-image-slice: 10 10 10 10;
+        .language-picker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .dropdown-title {
