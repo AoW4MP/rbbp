@@ -13,10 +13,10 @@
             gtag("config", "G-CC3NE8PT7K");
         </script>
         <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
-        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico" />
+        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
         <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
         <meta charset="UTF-8" />
-        <title>Age of Wonders 4 RbbP - RBBP Patch Notes</title>
+        <title>AoW4 RbbP - RBBP Patch Notes</title>
 
         <style>
             .rbbp-page {
@@ -503,7 +503,7 @@
                 ApplyRbbpUiStrings(lang, { mode: "index" });
                 document.getElementById("rbbpToc").style.display = "none";
                 document.getElementById("rbbpNotice").style.display = "none";
-                document.title = "Age of Wonders 4 RbbP - RBBP " + (RBBP_OLD ? "Old " : "") + "Patch Notes";
+                document.title = "AoW4 RbbP - RBBP " + (RBBP_OLD ? "Old " : "") + "Patch Notes";
 
                 const article = document.getElementById("rbbpContent");
                 const strings = RBBP_UI_STRINGS[lang] || RBBP_UI_STRINGS.RU;
@@ -598,7 +598,7 @@
                     article.innerHTML = html;
                     BuildOldRbbpToc(article);
                     ScrollToRbbpHash();
-                    document.title = "Age of Wonders 4 RbbP - Old patch " + patch.version;
+                    document.title = "AoW4 RbbP - Old patch " + patch.version;
                     return;
                 }
                 // сайтовая AddTagIconsForStatusEffects() тут НЕ используется: она матчит
@@ -633,7 +633,7 @@
                 BuildRbbpToc(article);
                 ScrollToRbbpHash();
 
-                document.title = "Age of Wonders 4 RbbP - Patch " + patch.version;
+                document.title = "AoW4 RbbP - Patch " + patch.version;
             }
 
             // Автосвязывание (см. LinkRbbpEntitiesByEnglishName ниже) вставляет иконку

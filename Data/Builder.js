@@ -520,7 +520,7 @@ function ShowUnitFromLink() {
         return;
     }
     const localized = findBy(jsonUnitsLocalized, "resid", unit.resid) ?? unit;
-    document.title = "Age of Wonders 4 RbbP - " + localized.name;
+    document.title = "AoW4 RbbP - " + localized.name;
     showUnitFromString(unitId, "dataHolder");
 }
 
@@ -567,7 +567,7 @@ function ShowSpellFromLink() {
         const id = searchParams.get(key);
         if (id) {
             const titleText = typeof title === "function" ? title(id) : title;
-            document.title = `Age of Wonders 4 RbbP - ${titleText}`;
+            document.title = `AoW4 RbbP - ${titleText}`;
             action(id, "dataHolder");
             return;
         }
