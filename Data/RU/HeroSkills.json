@@ -2396,7 +2396,8 @@
    {
     "resid": 5003636902934
    }
-  ]
+  ],
+  "description": "Герой получает:<bulletlist><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Стойкость перед натиском[/hyperlink]».</bullet></bulletlist><br>Когда воин встаёт в [hyperlink,GLOBAL.DefenseModeConcept]Защитная позиция[/hyperlink], эти бонусы также применяются к союзникам по соседству."
  },
  {
   "group_name": "Defender - Hero Skill Group",
@@ -2431,7 +2432,7 @@
   "tree_pos_x": 100.0,
   "tree_pos_y": 450.0,
   "id": "hs_defender_bladestorm",
-  "description": "Встав в <hyperlink>защитную позицию</hyperlink>, все враги по соседству получают эффект:<bulletlist><bullet>«Кровотечение»;</bullet><bullet>«Обездвижен»</bullet></bulletlist>",
+  "description": "Встав в [hyperlink,GLOBAL.DefenseModeConcept]Защитная позиция[/hyperlink], все враги по соседству получают эффект:<bulletlist><bullet>«[hyperlink,GLOBAL.PROPERTIES.BLEEDING]Кровотечение[/hyperlink]»;</bullet><bullet>«[hyperlink,GLOBAL.PROPERTIES.IMMOBILIZED]Обездвижен[/hyperlink]»</bullet></bulletlist>",
   "required_skills": [
    {
     "resid": 5003636903785
@@ -2951,7 +2952,7 @@
   "tree_pos_x": 550.0,
   "tree_pos_y": 50.0,
   "id": "hs_defender_shieldbearer",
-  "description": "Встав в <hyperlink>защитную позицию</hyperlink>, этот воин и все союзники по соседству получают +2 к <defense></defense> <hyperlink>защите</hyperlink> до начала следующего хода.<br></br><br></br>Пока этот воин стоит в <hyperlink>защитной позиции</hyperlink>, он получает эффект «Стойкость перед натиском»."
+  "description": "Встав в [hyperlink,GLOBAL.DefenseModeConcept]Защитная позиция[/hyperlink], этот воин и все союзники по соседству получают +2 к [hyperlink,GLOBAL.DefenseConcept]Защита[/hyperlink] до начала следующего хода.<br><br>Пока этот воин стоит в [hyperlink,GLOBAL.DefenseModeConcept]Защитная позиция[/hyperlink], он получает эффект «[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Стойкость перед натиском[/hyperlink]»."
  },
  {
   "group_name": "Defender - Hero Skill Group",
@@ -8926,7 +8927,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Лесного волка",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции с лесами все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_WOLF]Дар Лесного волка[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_WOLF]Ярость Лесного волка[/hyperlink]."
  },
  {
   "abilities": [
@@ -8940,7 +8942,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Болотного крокодила",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции с болотами все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_CROCODILE]Дар Болотного крокодила[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_CROCODILE]Ярость Болотного крокодила[/hyperlink]."
  },
  {
   "abilities": [
@@ -8954,7 +8957,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Пепельного смилодона",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции с пепелищами все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SABERTOOTH]Дар Пепельного смилодона[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_SABERTOOTH]Ярость Пепельного смилодона[/hyperlink]."
  },
  {
   "abilities": [
@@ -8968,7 +8972,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Песчаного змея",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции с песками все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SERPENT]Дар Песчаного змея[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_SERPENT]Ярость Песчаного змея[/hyperlink]."
  },
  {
   "abilities": [
@@ -8982,7 +8987,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Штормового ворона",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции с лугами все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_CROW]Дар Штормового ворона[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_CROW]Ярость Штормового ворона[/hyperlink]."
  },
  {
   "abilities": [
@@ -8996,7 +9002,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Ледового мамонта",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции со снегами все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_MAMMOTH]Дар Ледового мамонта[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_MAMMOTH]Ярость Ледового мамонта[/hyperlink]."
  },
  {
   "abilities": [
@@ -9010,7 +9017,8 @@
   "icon": "0000049700000796",
   "type": "normal",
   "name": "Аватар Подземного паука",
-  "DLC": "PRIMALFURY "
+  "DLC": "PRIMALFURY ",
+  "description": "В начале боя в провинции с грибными лесами все дружественные герои со способностью «[hyperlink,GLOBAL.PROPERTIES.PRIMAL_FURY_MOD_GROUP_SPIDER]Дар Подземного паука[/hyperlink]» получают 3 ур. [hyperlink,GLOBAL.PROPERTIES.FURY_SPIDER]Ярость Подземного паука[/hyperlink]."
  },
  {
   "group_name": "Eldritch Sovereign - Hero Skill Group",

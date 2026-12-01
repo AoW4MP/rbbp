@@ -1720,7 +1720,7 @@
   "id": "Неустанная_мощь",
   "DLC": "RISEFROMRUIN ",
   "tactical": false,
-  "description": "Воины под действием чар получают:<bulletlist><bullet>способность «Чудовищная сила» при атаке.</bullet></bulletlist>",
+  "description": "Воины под действием чар получают:<bulletlist><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.INFERNAL_MIGHT]Чудовищная сила[/hyperlink]» при атаке.</bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "<unitShield></unitShield> Воин со щитом"
@@ -2064,7 +2064,7 @@
   "id": "Ритуал_осквернения",
   "DLC": "THRONESOFBLOOD ",
   "tactical": false,
-  "description": "Выбранная <hyperlink>провинция</hyperlink> на поверхности:<bulletlist><bullet>погружаются в <hyperlink>вечную ночь</hyperlink> на 3 <hyperlink>х.</hyperlink>;</bullet><bullet>вражеские армии получают 3 ед. <damageFrost></damageFrost> <hyperlink>урона от холода</hyperlink>.</bullet></bulletlist>",
+  "description": "Выбранная [hyperlink,GLOBAL.ProvinceConcept]Провинция[/hyperlink] на поверхности:<bulletlist><bullet>погружаются в [hyperlink,GLOBAL.SunlessConcept]Вечная ночь[/hyperlink] на 3 [hyperlink,GLOBAL.TurnConcept]х.[/hyperlink];</bullet><bullet>вражеские армии получают 3 ед. [hyperlink,GLOBAL.FrostDamageConcept]Урон от холода[/hyperlink].</bullet></bulletlist>",
   "name": "Ритуал осквернения",
   "operation_point_cost": 220,
   "icon": "0000049700002E5B"
@@ -3991,7 +3991,7 @@
   "id": "Переместить_портал",
   "DLC": "SECRETSOFTHEARCHMAGES ",
   "tactical": false,
-  "description": "Переместить эту постройку на свободную клетку в провинции с вашим городом.<br></br>Для перемещения постройка должна быть связана и находиться под контролем вашей <hyperlink>империи</hyperlink>.",
+  "description": "Переместить эту постройку на свободную клетку в провинции с вашим городом.<br>Для перемещения постройка должна быть связана и находиться под контролем вашей [hyperlink,GLOBAL.EmpireConcept]Империя[/hyperlink].",
   "name": "Переместить портал",
   "operation_point_cost": 0,
   "icon": "00000493000015AA"
@@ -4559,7 +4559,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание для дружественной армии</hyperlink>",
   "id": "Мрачное_жертвоприношение",
   "tactical": false,
-  "description": "Воины в выбранной дружественной армии:<bulletlist><bullet>восстанавливают всё <hp></hp> <hyperlink>здоровье</hyperlink>;</bullet><bullet>на 3 <turn></turn> х. получают свойство «Универсальный камуфляж»;</bullet><bullet>получают +15 к <happiness></happiness> <hyperlink>боевому духу</hyperlink> до конца своего следующего боя;</bullet><bullet>получают +20 к <hp></hp> <hyperlink>здоровью</hyperlink> до конца своего следующего боя.</bullet></bulletlist>",
+  "description": "Воины в выбранной дружественной армии:<bulletlist><bullet>восстанавливают всё [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink];</bullet><bullet>на 3 <turn></turn> х. получают свойство «[hyperlink,GLOBAL.PROPERTIES.UNIVERSAL_CAMOUFLAGE]Универсальный камуфляж[/hyperlink]»;</bullet><bullet>получают +15 к [hyperlink,GLOBAL.UnitMoraleConcept]Боевой дух[/hyperlink] до конца своего следующего боя;</bullet><bullet>получают +20 к [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink] до конца своего следующего боя.</bullet></bulletlist>",
   "name": "Мрачное жертвоприношение",
   "operation_point_cost": 60,
   "icon": "0000048D00001A6E"
@@ -4836,7 +4836,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание для города</hyperlink>",
   "id": "Магические_изыскания",
   "tactical": false,
-  "description": "Выбранный принадлежащий вам город:<bulletlist><bullet>раз в <turn></turn> ход даёт +1 ед. <hyperlink>магического вдохновения</hyperlink> к случайно выбранному заклинанию.</bullet></bulletlist>",
+  "description": "Выбранный принадлежащий вам город:<bulletlist><bullet>раз в [hyperlink,GLOBAL.TurnConcept]Ход[/hyperlink] даёт +1 ед. [hyperlink,GLOBAL.ArcaneInspirationConcept]магического вдохновения[/hyperlink] к случайно выбранному заклинанию.</bullet></bulletlist>",
   "name": "Магические изыскания",
   "operation_point_cost": 45,
   "icon": "0000048D0000077B"
@@ -5280,7 +5280,7 @@
   "id": "Повышенная_концентрация",
   "DLC": "WAYSOFWAR ",
   "tactical": false,
-  "description": "Воины под действием чар получают:<bulletlist><bullet>способность «Повышенная концентрация».</bullet></bulletlist>",
+  "description": "Воины под действием чар получают:<bulletlist><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.FOCUS]Повышенная концентрация[/hyperlink]».</bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "<unitRanged></unitRanged> Стрелок"
@@ -6051,7 +6051,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание для города</hyperlink>",
   "id": "Фанатичные_рабочие",
   "tactical": false,
-  "description": "Выбранный принадлежащий вам город получает:<bulletlist><bullet>+20 оч. <structureprod></structureprod> <hyperlink>производства</hyperlink>;</bullet><bullet>+10 к <happiness></happiness> <hyperlink>стабильности города</hyperlink>.</bullet></bulletlist>",
+  "description": "Выбранный принадлежащий вам город получает:<bulletlist><bullet>+20 оч. [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+10 к [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города[/hyperlink].</bullet></bulletlist>",
   "name": "Фанатичные рабочие",
   "operation_point_cost": 45,
   "icon": "0000041B00001935"
@@ -6754,7 +6754,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Постоянное заклинание для города</hyperlink>",
   "id": "Ожившие_инструменты",
   "tactical": false,
-  "description": "Выбранный принадлежащий вам город получает:<bulletlist><bullet>+20 к <structureprod></structureprod> <hyperlink>производству</hyperlink>;</bullet><bullet>+10 к <unitprod></unitprod> <hyperlink>на́йму</hyperlink>.</bullet></bulletlist>",
+  "description": "Выбранный принадлежащий вам город получает:<bulletlist><bullet>+20 к [hyperlink,GLOBAL.StructureProductionConcept]Производство[/hyperlink];</bullet><bullet>+10 к [hyperlink,GLOBAL.UnitProductionConcept]Наём[/hyperlink].</bullet></bulletlist>",
   "name": "Ожившие инструменты",
   "operation_point_cost": 45,
   "icon": "000003BD00002E9E"
@@ -7763,7 +7763,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание усиления</hyperlink>",
   "id": "Держать_строй",
   "tactical": true,
-  "description": "Дружественные воины в радиусе 1 кл. на 1 <turn></turn> х. получают:<bulletlist><bullet>«Мастер обороны».</bullet></bulletlist>",
+  "description": "Дружественные воины в радиусе 1 кл. на 1 <turn></turn> х. получают:<bulletlist><bullet>«[hyperlink,GLOBAL.PROPERTIES.DEFENSIVE_MASTERS]Мастер обороны[/hyperlink]».</bullet></bulletlist>",
   "name": "Держать строй",
   "operation_point_cost": 15,
   "icon": "0000048D00001246"
@@ -8896,7 +8896,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание ослабления</hyperlink>",
   "id": "Ментальная_метка",
   "tactical": true,
-  "description": "Выбранные враги в радиусе 1 кл. получают:<bulletlist><bullet>«Помечен» (2);</bullet><bullet>с базовой вероятностью % получают эффект «Пробитое сопротивление» (2).</bullet></bulletlist>",
+  "description": "Выбранные враги в радиусе 1 кл. получают:<bulletlist><bullet>«Помечен» (2);</bullet><bullet>с базовой вероятностью 90% получают эффект «[hyperlink,GLOBAL.PROPERTIES.SUNDERED_RESISTANCE]Пробитое сопротивление[/hyperlink]» (2).</bullet></bulletlist>",
   "name": "Ментальная метка",
   "operation_point_cost": 20,
   "icon": "0000041B00001251"
@@ -9870,7 +9870,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание усиления</hyperlink>",
   "id": "Песнь_стальной_ярости",
   "tactical": true,
-  "description": "Дружественные воины в радиусе 2  кл. теряют все накопленные уровни эффектов «Усиленная защита» и «Усиленное сопротивление». За каждый потраченный эффект они получают:<bulletlist><bullet>«Дополнительная сила»;</bullet><bullet>«Удача»</bullet></bulletlist>",
+  "description": "Дружественные воины в радиусе 2  кл. теряют все накопленные уровни эффектов «[hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Усиленная защита[/hyperlink]» и «[hyperlink,GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE]Усиленное сопротивление[/hyperlink]». За каждый потраченный эффект они получают:<bulletlist><bullet>«[hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Дополнительная сила[/hyperlink]»;</bullet><bullet>«[hyperlink,GLOBAL.PROPERTIES.FORTUNE]Удача[/hyperlink]»</bullet></bulletlist>",
   "name": "Песнь стальной ярости",
   "operation_point_cost": 20,
   "icon": "0000041B00000115"

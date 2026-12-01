@@ -95,7 +95,7 @@ async function AddRbbpReleaseEntities(index, lang, abilitiesEN, abilitiesLoc, sk
         "Icons/StatusEffects/insanity.png", "HTML/StatusEffects.html#0000041b00000b17btn");
     fromPO("Status Resistance", "CONCEPT@STATUS_RESISTANCE", "Icons/Text/status_resistance.png");
     const ruler = jsonFactionCreation.find(({ id }) => id === "eldritch_sovereign");
-    fromPO(ruler.name, ruler.extraLookup, "Icons/FactionCreation/" + ruler.icon + ".png",
+    fromPO(ruler.name, ruler.extraLookup, "Icons/FactionCreation/" + (ruler.icon || "eldritch_sovereign") + ".png",
         "HTML/FactionCreation.html");
 
     for (const [name, id, icon] of [

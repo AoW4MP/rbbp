@@ -55,7 +55,8 @@
                 const realmTraits = new Set();
                 for (const entry of jsonAllFromPOLocalized) {
                     // console.log(entry);
-                    if (entry.id.indexOf("META_EMPIRE@TRAIT") != -1) {
+                    if (entry.id.includes("META_EMPIRE@TRAIT") ||
+                        entry.id.startsWith("RBBP@EMPIRE_CORE@REALM_TRAITS@")) {
                         realmTraits.add(entry);
                     }
                 }
@@ -93,10 +94,11 @@
                     description = description ? description :traitEN.desc;
                     const imagelink = divOrigin.querySelector("#modicon");
 
-                    imagelink.setAttribute("src", "/rbbp/Icons/EmpireProgressionIcons/" + traitEN.id + ".png");
+                    imagelink.setAttribute("src", "/rbbp/Icons/" +
+                        (traitEN.icon || "EmpireProgressionIcons/" + traitEN.id + ".png"));
 
                     imagelink.setAttribute("style", "background-image: none");
-                    descriptionDiv.innerHTML = description;
+                    descriptionDiv.innerHTML = description ? AddTagIconsForStatusEffects(description) : "";
                     descriptionDiv.setAttribute("style", "max-width: 380px");
 
                     const unitTypesDiv = divOrigin.querySelector("#affectUnitTypes");

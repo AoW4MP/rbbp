@@ -262,7 +262,9 @@ async function GetAllData(selectedLang) {
         // non-ingame-dump-json-files
         "UI.json",
         "all.json",
-        "concept_tooltips.json"
+        "concept_tooltips.json",
+        "reference_descriptions.json",
+        "reference_tooltips.json"
     ];
 
     // Create file paths
@@ -320,7 +322,9 @@ async function GetAllData(selectedLang) {
              "jsonItemForgeUpgrades",
             "jsonUI",
             "jsonAllFromPO",
-            "jsonConceptTooltips"
+            "jsonConceptTooltips",
+            "jsonReferenceDescriptions",
+            "jsonReferenceTooltips"
         ];
 
         // Assign data to global vars
@@ -444,7 +448,9 @@ function sanitizeLocalizationMacros(value) {
     }
 
     value = value.split("||")[0];
-    value = value.replace(/<<[a-zA-Z,]*:(.*?)>>/g, "$1");
+    value = value.replace(/<<[a-zA-Z,]*:([\s\S]*?)(?<=\S)>{2,3}/g, (macro, body) =>
+        body.endsWith("</hyperlink") || /<\/[a-z][\w-]*$/i.test(body) ? body + ">" : body
+    );
     value = value.replace(
         /(?<=[а-яёА-ЯЁ])(?:[a-zA-Z]{1,3}(?:<eventColor>\{\d+\}<\/eventColor>|\{\d+\}))+/g,
         ""
@@ -476,7 +482,7 @@ async function CheckData() {
         let storedSettings = getUserSettings();
         if (storedSettings === null) {
             setUserSettings({
-                tooltipselectable: false,
+                tooltipselectable: true,
                 fontSize: "16px",
                 showSecretSpells : false,
                 showBeta: false,
@@ -485,7 +491,7 @@ async function CheckData() {
             storedSettings = getUserSettings();
         }
         //checkboxTooltip = document.getElementById("tooltipCheckbox");
-        checkboxTooltip.checked = storedSettings.tooltipselectable;
+        checkboxTooltip.checked = storedSettings.tooltipselectable ?? true;
             showSecretSpells.checked = storedSettings.showSecretSpells;
 
         //checkboxNumbers = document.getElementById("numbersCheckbox");
@@ -500,15 +506,6 @@ async function CheckData() {
         //  languageSelect = document.getElementById("languageSelect");
         languageSelect.value = storedSettings.language;
         //languageSelect.value = "EN";
-        let hoverDiv = document.getElementById("hoverDiv");
-        let hoverDiv2 = document.getElementById("hoverDiv2");
-        if (checkboxTooltip.checked === true) {
-            addTooltipListeners(hoverDiv, null);
-            addTooltipListeners(hoverDiv2, null, "something");
-        } else {
-            removeToolTipListeners(hoverDiv);
-            removeToolTipListeners(hoverDiv2);
-        }
         CheckBoxTooltips();
 
    /*  if (storedSettings.showBeta) {

@@ -1720,7 +1720,7 @@
   "id": "relentless_might",
   "DLC": "RISEFROMRUIN ",
   "tactical": false,
-  "description": "Enchanted units gain:<bulletlist><bullet>Infernal Might when it attacks.</bullet></bulletlist>",
+  "description": "Enchanted units gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.INFERNAL_MIGHT]Infernal Might[/hyperlink] when it attacks.</bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "<unitShield></unitShield> Shield Unit"
@@ -2064,7 +2064,7 @@
   "id": "desecration_ritual",
   "DLC": "THRONESOFBLOOD ",
   "tactical": false,
-  "description": "Target surface <hyperlink>Provinces</hyperlink>:<bulletlist><bullet>Gain <hyperlink>Sunless</hyperlink> for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Enemy armies sustain 3 <damageFrost></damageFrost> <hyperlink>Frost Damage</hyperlink>.</bullet></bulletlist>",
+  "description": "Target surface [hyperlink,GLOBAL.ProvinceConcept]Province[/hyperlink]:<bulletlist><bullet>Gain [hyperlink,GLOBAL.SunlessConcept]Sunless[/hyperlink] for 3 [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Enemy armies sustain 3 [hyperlink,GLOBAL.FrostDamageConcept]Frost Damage[/hyperlink].</bullet></bulletlist>",
   "name": "Desecration Ritual",
   "operation_point_cost": 220,
   "icon": "0000049700002E5B"
@@ -3991,7 +3991,7 @@
   "id": "move_portal",
   "DLC": "SECRETSOFTHEARCHMAGES ",
   "tactical": false,
-  "description": "Move this structure to an unoccupied target position within the province containing your city.<br></br>Requires the <hyperlink>Empire</hyperlink> to own and have bound this structure.",
+  "description": "Move this structure to an unoccupied target position within the province containing your city.<br>Requires the [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink] to own and have bound this structure.",
   "name": "Move Portal",
   "operation_point_cost": 0,
   "icon": "00000493000015AA"
@@ -4559,7 +4559,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Friendly Army Spell</hyperlink>",
   "id": "morbid_sacrifice",
   "tactical": false,
-  "description": "Units in target friendly army:<bulletlist><bullet>Restore all <hyperlink><hp></hp> Hit Points</hyperlink>.</bullet><bullet>Gain Universal Camouflage for 3 <turn></turn> Turns.</bullet><bullet>Gain +15 <happiness></happiness> <hyperlink>Morale</hyperlink> until the end of their next combat.</bullet><bullet>Gain +20 <hyperlink><hp></hp> Hit Points</hyperlink> until the end of their next combat.</bullet></bulletlist>",
+  "description": "Units in target friendly army:<bulletlist><bullet>Restore all [hyperlink,GLOBAL.HitPointConcept]Hit Point[/hyperlink].</bullet><bullet>Gain [hyperlink,GLOBAL.PROPERTIES.UNIVERSAL_CAMOUFLAGE]Universal Camouflage[/hyperlink] for 3 [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gain +15 [hyperlink,GLOBAL.UnitMoraleConcept]Morale[/hyperlink] until the end of their next combat.</bullet><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]Hit Point[/hyperlink] until the end of their next combat.</bullet></bulletlist>",
   "name": "Morbid Sacrifice",
   "operation_point_cost": 60,
   "icon": "0000048D00001A6E"
@@ -4836,7 +4836,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>City Spell</hyperlink>",
   "id": "arcane_studies",
   "tactical": false,
-  "description": "Target owned city:<bulletlist><bullet>Contributes 1 <hyperlink>Arcane Inspiration</hyperlink> to a random spell each <turn></turn> Turn.</bullet></bulletlist>",
+  "description": "Target owned city:<bulletlist><bullet>Contributes 1 [hyperlink,GLOBAL.ArcaneInspirationConcept]Arcane Inspiration[/hyperlink] to a random spell each [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>",
   "name": "Arcane Studies",
   "operation_point_cost": 45,
   "icon": "0000048D0000077B"
@@ -5280,7 +5280,7 @@
   "id": "focus_aim",
   "DLC": "WAYSOFWAR ",
   "tactical": false,
-  "description": "Grants enchanted units:<bulletlist><bullet>The Focus Aim ability</bullet></bulletlist>",
+  "description": "Grants enchanted units:<bulletlist><bullet>The [hyperlink,GLOBAL.PROPERTIES.FOCUS]Focus Aim[/hyperlink] ability</bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "<unitRanged></unitRanged> Ranged Unit"
@@ -6051,7 +6051,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>City Spell</hyperlink>",
   "id": "fanatical_workforce",
   "tactical": false,
-  "description": "Target owned city has:<bulletlist><bullet>+20 <structureprod></structureprod> <hyperlink>Production</hyperlink> income.</bullet><bullet>+10 <happiness></happiness> <hyperlink>City Stability</hyperlink>.</bullet></bulletlist>",
+  "description": "Target owned city has:<bulletlist><bullet>+20 [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink] income.</bullet><bullet>+10 [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink].</bullet></bulletlist>",
   "name": "Fanatical Workforce",
   "operation_point_cost": 45,
   "icon": "0000041B00001935"
@@ -6754,7 +6754,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Sustained City Spell</hyperlink>",
   "id": "awakened_tools",
   "tactical": false,
-  "description": "Target owned city has:<bulletlist><bullet>+20 <structureprod></structureprod> <hyperlink>Production</hyperlink></bullet><bullet>+10 <unitprod></unitprod> <hyperlink>Draft</hyperlink></bullet></bulletlist>",
+  "description": "Target owned city has:<bulletlist><bullet>+20 [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink]</bullet><bullet>+10 [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink]</bullet></bulletlist>",
   "name": "Awakened Tools",
   "operation_point_cost": 45,
   "icon": "000003BD00002E9E"
@@ -7763,7 +7763,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Buff Spell</hyperlink>",
   "id": "hold_the_line",
   "tactical": true,
-  "description": "Friendly units in a 1-hex radius for 1 <turn></turn> Turn gain:<bulletlist><bullet>Defensive Masters</bullet></bulletlist>",
+  "description": "Friendly units in a 1-hex radius for 1 [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] gain:<bulletlist><bullet>[hyperlink,GLOBAL.PROPERTIES.DEFENSIVE_MASTERS]Defensive Masters[/hyperlink]</bullet></bulletlist>",
   "name": "Hold the Line",
   "operation_point_cost": 15,
   "icon": "0000048D00001246"
@@ -8896,7 +8896,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Debuff Spell</hyperlink>",
   "id": "mental_mark",
   "tactical": true,
-  "description": "Target Enemies in a 1-hex radius gain:<bulletlist><bullet>2 Marked.</bullet><bullet>Have a base % chance of gaining 2 Sundered Resistance.</bullet></bulletlist>",
+  "description": "Target Enemies in a 1-hex radius gain:<bulletlist><bullet>2 Marked.</bullet><bullet>Have a base 90% chance of gaining 2 [hyperlink,GLOBAL.PROPERTIES.SUNDERED_RESISTANCE]Sundered Resistance[/hyperlink].</bullet></bulletlist>",
   "name": "Mental Mark",
   "operation_point_cost": 20,
   "icon": "0000041B00001251"
@@ -9870,7 +9870,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Buff Spell</hyperlink>",
   "id": "steelfury_chant",
   "tactical": true,
-  "description": "Friendly units in a 2-hex radius lose all stacks of Bolstered Defense and Bolstered Resistance. For each stack lost they gain:<bulletlist><bullet> Strengthened</bullet><bullet> Fortune</bullet></bulletlist>",
+  "description": "Friendly units in a 2-hex radius lose all stacks of [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE]Bolstered Resistance[/hyperlink]. For each stack lost they gain:<bulletlist><bullet> [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink]</bullet><bullet> [hyperlink,GLOBAL.PROPERTIES.FORTUNE]Fortune[/hyperlink]</bullet></bulletlist>",
   "name": "Steelfury Chant",
   "operation_point_cost": 20,
   "icon": "0000041B00000115"

@@ -25,11 +25,11 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
 
 # Victory conditions
 
-## [victoryseals] Seals Victory
+## [victoryseals] {{Seals Victory}}
 
 - Reduced points required
 
-## [victorymagic] Magic Victory
+## [victorymagic] {{Magic Victory}}
 
 - Ancient Wonder ritual spell
   - Available upon unlocking a T3 tome
@@ -40,7 +40,7 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
   - Reduced cast cost
   - Reduced [knowledge] required 3000 -> 500
 
-## [victoryexpansion] Expansion Victory
+## [victoryexpansion] {{Expansion Victory}}
 
 - Reduced number of sectors required
 - Reduced build cost of the Unity Beacon
@@ -75,22 +75,20 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
   - Can now only target a tile within a province that has a city
 
 ## [untouched] Untouched
-- Map generation now also excludes handcrafted regions on water.
-- Map generation can now include regions with Landmarks.
+- Map generation now also excludes {{handcrafted regions}} on water.
+- Map generation can now include regions with {{Landmarks}}.
 
-## [consequencesofdefeat] (New) Consequences of Defeat
+## [consequencesofdefeat] (New) {{Consequences of Defeat}}
 
 - Optional realm trait
 - When a player is defeated or surrenders, all cities belonging to them and their vassals are instantly destroyed (no ruins left behind). Exception: cities currently under siege.
 
-## [martialdiscipline] (New) Martial Discipline
+## [martialdiscipline] (New) {{Martial Discipline}}
 
 - Optional realm trait
 - In battles involving human players, each side can field up to 5 units of each type and 4 heroes. At the end of the first round, randomly selected excess units retreat. These limits are shared by all players on the same side and do not apply to neutral armies or wonder defenders.
 
 # Strategic map
-
-## Theme
 
 ## Map generation (RMG)
 
@@ -116,9 +114,9 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
 
 ## Strategic resources
 
-### [secretscrollsheading] Secret Scrolls
+### [secretscrollsheading] {{Secret Scrolls}}
 
-- Created a strategic resource - Secret Scrolls
+- Created a strategic resource - {{Secret Scrolls}}
   - The resource is required for some high-tier Tome spells
 - The resource is unlocked for the player upon learning the first spell that requires it
 - Maximum resource amount (2)
@@ -127,63 +125,63 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
 
 ## Magic Materials
 
-### [arcaniumore] Arcanium Ore
+### [arcaniumore] {{Arcanium Ore}}
 
 - Replaced the annexation bonus
   - +5 [production], +5 [mana], +5 [knowledge], +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [focuscrystals] Focus Crystals
+### [focuscrystals] {{Focus Crystals}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [fireforgestone] Fireforge Stone
+### [fireforgestone] {{Fireforge Stone}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [bloodglass] Blood Glass
+### [bloodglass] {{Blood Glass}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [archonblood] Archon Blood
+### [archonblood] {{Archon Blood}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [astraldew] Astral Dew
+### [astraldew] {{Astral Dew}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [tranquilitypool] Tranquility Pool
+### [tranquilitypool] {{Tranquility Pool}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [hasteberries] Haste Berries
+### [hasteberries] {{Haste Berries}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
 - Guard strength increased
   - Medium -> Strong
 
-### [silvertonguefruit] Silvertongue Fruit
+### [silvertonguefruit] {{Silvertongue Fruit}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
@@ -192,7 +190,7 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
 - Added a unique strategic bonus
   - +1 [whisperingstone] Whispering Stone
 
-### [rainbowclover] Rainbow Clover
+### [rainbowclover] {{Rainbow Clover}}
 
 - Replaced the annexation bonus
   - +5 [production] +5 [mana] +5 [knowledge] +5 [happiness]
@@ -201,19 +199,19 @@ This mod is built for MULTIPLAYER games; balance changes are aimed at a comforta
 - Increased the unique strategic bonus
   - Relations with Free Cities and Rulers 100 → 300 [relation]
 
-### [voidstones] Void Stones
+### [voidstones] {{Void Stones}}
 
 - Guard strength increased
   - Medium -> Strong
 
-### [pale_tidebloom] Pale Tidebloom
+### [pale_tidebloom] {{Pale Tidebloom}}
 
 - Replaced the annexation bonus
   - +5 [production], +5 [mana], +5 [knowledge], +5 [happiness]
 - Strengthened the defending army
   - Medium -> Strong
 
-## Free cities
+## {{Free cities}}
 
 All free cities have walls
 
@@ -366,7 +364,7 @@ All free cities have walls
 
 # Rulers
 
-## [hero] Champion
+## [hero] {{Champion}}
 
 - Added global bonuses
   - +10% [gold] in all cities
@@ -380,7 +378,7 @@ All free cities have walls
   - Cooldown 2 -> 1 [turn]
   - Now goes into a defensive stance after use
 
-## [wizardking] Wizard King
+## [wizardking] {{Wizard King}}
 
 - Global bonuses
   - Bonus in cities from [portal]
@@ -391,7 +389,7 @@ All free cities have walls
 - Passive ability - {{Empowered Attuned Godir}}
   - Added passive ability - {{Arcane Conduit}}
 
-## [dragonlord] Dragon Lord
+## [dragonlord] {{Dragon Lord}}
 
 - Changed ruler upkeep
   - Now costs 6 [gold] per level
@@ -413,7 +411,7 @@ All free cities have walls
 - Active ability - {{Dragon's Roar}}
   - Requires one action point to use and leaves one point after use
 
-## [eldritch] Eldritch Sovereign
+## [eldritch] {{Eldritch Sovereign}}
 
 - Changed ruler upkeep
   - Now 6 [mana] and 2 [gold] per level
@@ -422,7 +420,7 @@ All free cities have walls
   - Armor-ignoring replaced with applying 2 stacks of Sundered Defense at 90% chance
 - Forge
   - Fix - the relic item no longer grants defense-ignoring
-- Eldritch Governor
+- {{Eldritch Governor}}
   - Fame level 1
     - Reduced discount on building special province improvements
       - 20% -> 10% [gold]
@@ -452,16 +450,16 @@ All free cities have walls
 - Strategic spell — {{Mesmerizing Draft Ritual}}
   - Reduced bonus
     - +50 → +30 [draft]
-- Active ability - {{Eldritch Phase}} I
+- Active ability - {{Eldritch Phase I}}
   - On cooldown at the start of battle: 1 [turn]
   - Range 3 -> 2 [range]
-- Active ability - {{Eldritch Phase}} II
+- Active ability - {{Eldritch Phase II}}
   - On cooldown at the start of battle: 1 [turn]
   - Range 6 -> 4 [range]
-- Active ability - Rot Away
+- Active ability - {{Rot Away}}
   - Damage reduced 45 -> 25 [poison]
 
-## [giantking] Giant King
+## [giantking] {{Giant King}}
 
 - Added an affinity requirement for the special affinity abilities
   - Level 4 = 1 affinity
@@ -486,14 +484,14 @@ All free cities have walls
     - Added a 2 [turn] cooldown
     - Damage reduced 20 -> 10 [physical]
 
-### Frost Giant King
+### [frostgiantking] {{Frost Giant King}}
 
 - Forge
   - Passive effect - {{Rune of Command: Frost}}
     - Negative Effect Cleanse (1) replaced with {{Status Resistance}} (2)
 
 
-### Rock Giant King
+### [rockgiantking] {{Rock Giant King}}
 
 - Bonus from mountain provinces +3 -> +2 [production]
 - Forge
@@ -503,14 +501,14 @@ All free cities have walls
 - Active ability - {{Hurl Boulder}}
   - Slowed effect replaced with Bleeding (1)
 
-### Storm Giant King
+### [stormgiantking] {{Storm Giant King}}
 - Item Forge
   - Passive effect — {{Rune of Creation: Storm}}
     - Active ability — {{Conjure Crystal Pillar}}
       - Unit — {{Crystal Pillar}} T3
         - Has zero Action Points when summoned.
 
-## [eldervampire] Elder Vampire
+## [eldervampire] {{Elder Vampire}}
 - Increased upkeep for unlocking special affinity abilities
   - Level 4
     - 10 [gold] → 25 [gold]
@@ -518,11 +516,11 @@ All free cities have walls
     - 20 [gold] → 45 [gold]
 - This upkeep can no longer be reduced.
 - City structure — {{Vampire Castle: Chambers}}
-  - [combatsummons] Combat Summons no longer receive the [rankchampion] bonus.
+  - {{Combat Summons}} no longer receive the [rankchampion] bonus.
 - City structure — {{Vampire Castle: Grand Halls}}
-  - [combatsummons] Combat Summons no longer receive the [rankchampion] bonus.
+  - {{Combat Summons}} no longer receive the [rankchampion] bonus.
 - City structure — {{Vampire Castle: Throne of Blood}}
-  - [combatsummons] Combat Summons no longer receive the [rankchampion] bonus.
+  - {{Combat Summons}} no longer receive the [rankchampion] bonus.
 - Changed the order in which special affinity abilities are unlocked
   - Level 4
     - {{Vampiric Rage}} - Moved from level 8
@@ -599,7 +597,7 @@ All free cities have walls
       - {{Eternal One}}
 - Special affinity ability - {{Gravemarch}}
   - Fixed: does not work on corpses of units with the passive ability {{Status Effect Immunity: Soulbound}}.
-  - Corpses created by this ability no longer carry the [combatsummons] Combat Summons tag
+  - Corpses created by this ability no longer carry the {{Combat Summons}} tag
 - Special affinity ability - {{Hemomancer}}
   - Active ability - {{Blood Empowerment}}
     - The ability's cooldown can no longer be reduced
@@ -618,7 +616,7 @@ All free cities have walls
   - Now a Single Action
 - Active ability — {{Blood Communion}}
   - Reduced effect
-    - Negative Status Effects removed
+    - {{Negative Status Effects}} removed
       - 3 → 2
     - Healing
       - 30 → 20 [temphp]
@@ -627,7 +625,7 @@ All free cities have walls
 
 ## Created leaders
 
-### Observer
+### [observerheraldry] Observer
 - This lord cannot be edited
 - Can be selected in any game (not recommended for scenario/story worlds)
 - Remains neutral in team games.
@@ -646,7 +644,7 @@ All free cities have walls
 - Has vision of the entire map.
 - Can see concealed player units.
 - Cannot see concealed neutral units.
-### The Grey Wizard
+### [greywizardheraldry] The Grey Wizard
 - This leader cannot be customized.
 - Selectable in any game (use in Story Realms is discouraged).
 - Remains neutral in team games.
@@ -736,7 +734,7 @@ All free cities have walls
   - Negative effects removed
     - 1 -> 2
 - Active ability - {{Reincarnate}}
-  - Now a Free Action
+  - Now a {{Free Action}}
   - Now usable only once per battle
 - Active ability - {{Hostile Wildgrowth}}
   - Now a Single Action
@@ -745,7 +743,7 @@ All free cities have walls
 ## [battlesaint] Battlesaint
 
 - Active ability - {{Revive}}
-  - Now a Free Action
+  - Now a {{Free Action}}
   - Now usable only once per battle
 
 ## [warrior] Warrior
@@ -769,11 +767,11 @@ All free cities have walls
   - Added a 2 [turn] cooldown
   - {{Slippery}} replaced with {{Fleeting}}
 
-## [defenderclass] Defender
+## [defenderclass] {{Defender}}
 
-- Passive ability - Vigor I
+- Passive ability - {{Vigor I}}
   - Bonus increased +15 -> +20 [hp]
-- Passive ability - Vigor II
+- Passive ability - {{Vigor II}}
   - Bonus increased +15 -> +20 [hp]
 - Passive ability - {{Greater Vigor}}
   - Bonus increased +30 -> +35 [hp]
@@ -816,7 +814,7 @@ All free cities have walls
   - Magic attacks grant Prepared Strike and Prepared Shot
   - Melee and Ranged attacks grant Prepared Spell
 - Active ability - {{Weaver}}
-  - Now a Free Action
+  - Now a {{Free Action}}
   - Can be used in an enemy zone of control
   - Added the Support tag
 
@@ -838,7 +836,7 @@ All free cities have walls
 
 # Governors
 
-## [fortressgov] Fortifying Governor
+## [fortressgov] {{Fortifying Governor}}
 
 - Fame level 1
   - Discount on defensive structures ([gold], [production]) -20% -> -40%
@@ -846,7 +844,7 @@ All free cities have walls
 - Fame level 4
   - Added a city siege bonus: in a siege of this city, 4 {{Iron Golem Assistant}} T1 fight on your side.
 
-## [navalgov] Nautical Governor
+## [navalgov] {{Nautical Governor}}
 
 - Fame level 1
   - Added draftable unit {{Lesser Tide Spirit}} T1
@@ -855,7 +853,7 @@ All free cities have walls
 - Fame level 4
   - Bonus for coastal and water provinces +2 → +5 [gold]
 
-## [prospectgov] Prospecting Governor
+## [prospectgov] {{Prospecting Governor}}
 
 - Fame level 1
   - Bonus from [mine] +5 → +10 [gold]
@@ -864,7 +862,7 @@ All free cities have walls
 - Fame level 4
   - Income bonus +10% → +20% [gold]
 
-## [trollgov] Trollkin Governor
+## [trollgov] {{Trollkin Governor}}
 
 - Fame level 1
   - Bonus from [forester] +2 → +5 [happiness]
@@ -873,86 +871,86 @@ All free cities have walls
 - Fame level 3
   - Bonus +2 [food] per river province → +2 [gold] per [forester]
 
-## [agrigov] Agricultural Governor
+## [agrigov] {{Agricultural Governor}}
 
 - Fame level 3 and fame level 4 swapped
 
-## [scholargov] Scholarly Governor
+## [scholargov] {{Scholarly Governor}}
 
 - Fame level 1 and fame level 2 swapped
 - Renown level 2
   - Reduced bonus from [sciencestation]
     - +5 → +3 [knowledge]
 
-## [recruitgov] Recruiting Governor
+## [recruitgov] {{Recruiting Governor}}
 
 - Fame level 2 and fame level 3 swapped
 
-## [arcanegov] Arcane Governor
+## [arcanegov] {{Arcane Governor}}
 
 - Fame level 4
   - Income bonus +10% → +20% [mana]
 
 # Hero Ambitions
 
-## [digger] Delver
+## [digger] {{Delver}}
 
 - Major Ambition
-  - Fame points 150 -> 100
+  - 150 -> 100 [renownpoints]
 - Minor Ambition
-  - Fame points 25 -> 50
+  - 25 -> 50 [renownpoints]
 
-## [warhero] Challenger
+## [warhero] {{Challenger}}
 
 - Major Ambition
   - Reduced requirement
     - Combat power difference 500 -> 250 points
-  - Fame points 200 -> 100
+  - 200 -> 100 [renownpoints]
 - Minor Ambition
-  - Fame points 35 -> 50
+  - 35 -> 50 [renownpoints]
 
-## [despot] Dominator
+## [despot] {{Dominator}}
 
 - Major Ambition
-  - Fame points 100 -> 50
+  - 100 -> 50 [renownpoints]
 - Minor Ambition
-  - Fame points 25 -> 50
+  - 25 -> 50 [renownpoints]
 
-## [conqueror] Conqueror
+## [conqueror] {{Conqueror}}
 
 - Minor Ambition
   - Reward is now repeatable
 - Active ability - Summon Devastator Sphere
   - Added Cooldown 2 [turn]
 
-## [imperialist] Imperialist
+## [imperialist] {{Imperialist}}
 
 - Minor Ambition
-  - Fame points 35 -> 50
+  - 35 -> 50 [renownpoints]
 
-## [explorer] Explorer
+## [explorer] {{Explorer}}
 
 - Major Ambition
-  - Fame points 100 -> 200
+  - 100 -> 200 [renownpoints]
 
-## [raiderdest] Raider
-
-- Minor Ambition
-  - Fame points 25 -> 75
-
-## [shepherd] Shepherd
+## [raiderdest] {{Raider Ambition|Raider}}
 
 - Minor Ambition
-  - Fame points 50 -> 75
+  - 25 -> 75 [renownpoints]
 
-## [tyrant] Fearmonger
+## [shepherd] {{Shepherd}}
+
+- Minor Ambition
+  - 50 -> 75 [renownpoints]
+
+## [tyrant] {{Fearmonger}}
 
 - Major Ambition
   - Reduced requirement
     - Rout 5 -> 2 units
-  - Fame points 200 -> 50
+  - 200 -> 50 [renownpoints]
 - Minor Ambition
-  - Fame points 25 -> 50
+  - 25 -> 50 [renownpoints]
 
 # Item forge
 
@@ -964,24 +962,24 @@ All free cities have walls
 
 ### {{Greater Dispel Magic}}
 
-- Increased ability cost for the Staff 3 -> 4 infusion points
-- Increased ability cost for the Wand 4 -> 5 infusion points
+- Increased ability cost for the Staff 3 -> 4 [infusionpoints]
+- Increased ability cost for the Wand 4 -> 5 [infusionpoints]
 
 ### {{Cosmic Rescue}}
 
-- Increased ability cost for the Staff 1 -> 3 infusion points
-- Increased ability cost for the Wand 2 -> 4 infusion points
-- Now a Full Action (keeps one point)
+- Increased ability cost for the Staff 1 -> 3 [infusionpoints]
+- Increased ability cost for the Wand 2 -> 4 [infusionpoints]
+- Now a {{Full Action Continue|Full Action (leaves one point)}}
 
 ### {{Pull Shot}}
 
-- Increased ability cost 1 -> 3 infusion points
+- Increased ability cost 1 -> 3 [infusionpoints]
 - Can no longer be used on two-handed ranged weapons: crossbow, bow, magelock, greatbow
 - Now a Single Action
 
 ### {{Pierce Shot}}
 
-- Increased ability cost 1 -> 3 infusion points
+- Increased ability cost 1 -> 3 [infusionpoints]
 
 ## Passive abilities
 ### {{Hit Points}}
@@ -991,7 +989,7 @@ All free cities have walls
 ### {{Infecting}}
 - Fixed: the effect does not apply to units with the passive ability
   - {{Status Effect Immunity: Soulbound}}
-- Now requires 3 Archon Blood to unlock
+- Now requires 3 {{Archon Blood}} to unlock
 ### {{Innate Spell Jammer}}
 - No longer available for item crafting
 ### {{Tempest's Chorus}}
@@ -1005,13 +1003,13 @@ All free cities have walls
 
 ### {{Eldritch Relic}}
 
-- (Fix) The physical damage modifier no longer grants the Defense Bypass property
+- (Fix) The physical damage modifier no longer grants the {{Defense Bypass}} property
 
 ## Starting items
 
 ### {{Relic of Mind}}
 
-- No longer grants the Defense Bypass property
+- No longer grants the {{Defense Bypass}} property
 - Inflicts 2 stacks of {{Sundered Defense}} with a 90% chance when dealing damage
 
 ### {{Druid's Staff}}
@@ -1039,10 +1037,10 @@ All free cities have walls
 
 # Cultures
 
-## [culturefeudal] Feudal
+## [culturefeudal] {{Feudal}}
 
 - Unit - {{Aspirant Knight}} T2
-  - Removed passive ability - Isolation Slayer
+  - Removed passive ability - {{Isolation Slayer}}
   - Active ability - {{Charge Strike}}
   - Damage reduced to standard
     - 27 -> 21 [physical]
@@ -1051,7 +1049,7 @@ All free cities have walls
     - Increased healing
       - 25 -> 40 [temphp]
 
-### [monarchy] Feudal - Monarchy
+### [monarchy] {{Feudal - Monarchy}}
 
 - Unit - {{Longbow}} T3
   - Active ability - {{Shoot Bow}}
@@ -1061,13 +1059,13 @@ All free cities have walls
     - Increased Sundered Defense chance
       - 30% -> 60%
 
-### [aristocracysub] Feudal - Aristocracy
+### [aristocracysub] {{Feudal - Aristocracy}}
 
-- Faction ability - Feudal House
-  - Increased [xp] granted to house units per point of the Liege Lord's fame
+- Faction ability - {{Feudal House}}
+  - Increased [xp] granted to house units per point of the {{Liege Lord}}'s fame
   - 1 -> 5 [xp] (per 10 fame points)
-- Faction passive ability - Liege Lord
-  - Fixed a duplicate bonus for the Liege Lord hero.
+- Faction passive ability - {{Liege Lord}}
+  - Fixed a duplicate bonus for the {{Liege Lord}} hero.
   - Reduced world map [hp] recovery bonus
     - 5 → 3 [hp]
   - Reduced unit upkeep discount
@@ -1078,7 +1076,7 @@ All free cities have walls
   - Active ability - {{Sworn Bond}}
     - Added property: at the start of every [turn], both warriors gain Strengthened (1).
 
-## [culturehigh] High
+## [culturehigh] {{High}}
 
 - Faction trait - {{Awaken}}
   - Reduced damage bonus
@@ -1097,7 +1095,7 @@ All free cities have walls
     - Now applies effects at 90% chance
     - At champion rank the chance increases to 120%
 
-## [culturebarbarian] Barbarian
+## [culturebarbarian] {{Barbarian}}
 
 - Changed starting spell
   - {{Song of the Reckless}} -> {{Vision of Victory}}
@@ -1106,7 +1104,7 @@ All free cities have walls
     - Increased healing
       - 10 -> 20 [temphp]
 
-## [cultureindustrious] Industrious
+## [cultureindustrious] {{Industrious}}
 
 - Faction passive ability {{Bolstering}} replaced with the new passive ability {{Indestructibility}}
   - Once per turn a warrior gains
@@ -1116,14 +1114,14 @@ All free cities have walls
       - {{Indestructible Resistance}}: +1 [resistance]. Can stack up to 3 times. Cannot be dispelled.
 - Unit - {{Steelshaper}} T2
   - Active ability - {{Strength From Steel}}
-    - Now a Free Action
+    - Now a {{Free Action}}
     - At champion rank removes 2 negative effects
     - Increased healing
       - 8 -> 10 [temphp]
 - Combat spell - {{Steelfury Chant}}
   - Now affects a 2-tile radius
 
-## [culturemystic] Mystic
+## [culturemystic] {{Mystic}}
 
 - Unit - {{Soother}} T2
   - Active ability - {{Soothing Breeze}}
@@ -1134,40 +1132,40 @@ All free cities have walls
   - Reduced build cost
     - 250 -> 200 [production]
 
-### [schoolsummoning] Mystic - School of Summoning
+### [schoolsummoning] {{Mystic - School of Summoning}}
 
-- Faction ability - Echo Infusion
+- Faction ability - {{Echo Infusion}}
   - Increased [astralecho] required per 1 [xp]
     - 0.2 [astralecho] → 0.4 [astralecho]
 - Unit - {{Summoner}} T3
-  - Active ability - Spirit Summon
-    - Now a Full Action (leaves one point)
+  - Active ability - {{Spirit Summon}}
+    - Now a {{Full Action Continue|Full Action (leaves one point)}}
     - Reduced range
       - 3 → 2 [range]
     - Now blocked in an enemy zone of control
 
-### [schoolpotential] Mystic - School of Potential
+### [schoolpotential] {{Mystic - School of Potential}}
 
 - City spell - {{Arcane Studies}}
   - Changed spell upkeep duration
     - 10 [turn] → infinite
-- Faction ability - Arcane Inspiration
+- Faction ability - {{Arcane Inspiration}}
   - Additionally no longer applies to spells of the type: Sustained World Spell
   - Global effects of released spell potential
-    - Potential of Efficiency
+    - {{Potential of Efficiency}}
       - Now +5 [mana] in every city
-    - Potential of Gilding
+    - {{Potential of Gilding}}
       - Now +5 [gold] in every city
 - Unit - {{Spellweaver}} T3
   - Active ability - {{Dissonant Weave}}
     - Now hits one unit plus two additional units within range 3 in a chain
     - At champion rank hits 2 additional units
 
-## [culturedark] Dark
+## [culturedark] {{Dark}}
 
-### [culttyranny] Dark - Cult of Tyranny
+### [culttyranny] {{Dark - Cult of Tyranny}}
 
-- Faction passive ability - Exploit Vulnerability
+- Faction passive ability - {{Exploit Vulnerability}}
   - Reduced Status Vulnerability chance
     - 90% -> 60%
 - Unit - {{Warlock}} T2
@@ -1187,10 +1185,10 @@ All free cities have walls
   - Changed effect
     - -10 -> -20 [happiness]
 
-### [cultdeath] Dark - Cult of Death
+### [cultdeath] {{Dark - Cult of Death}}
 
 - Faction passive ability - {{Power from Death}}
-  - No longer triggers on the death of: [combatsummons] Combat Summons, {{Siegecraft}} units, {{Tower}}s
+  - No longer triggers on the death of: {{Combat Summons}}, {{Siegecraft}} units, {{Tower}}s
   - {{Mortal Blessing}} effect
     - Bonus reduced
       - +5 -> +3 [hp]
@@ -1210,7 +1208,7 @@ All free cities have walls
     - Draft cost increased
       - T3 medium -> T3 high
 
-## [reaverimperial] Reaver
+## [culturereaver] {{Reaver}}
 
 - Unit - Observer T1
   - Removed passive ability - {{Non-Vital}}
@@ -1221,42 +1219,42 @@ All free cities have walls
     - Damage reduced
       - 40 -> 30 [physical]
 
-### [reaverimperial] Reaver - Imperial
+### [reaverimperial] {{Reaver - Imperial}}
 
 - Faction siege project - Construct Siege Guns
   - Changed cost
     - 200 [gold] -> 100 [gold] 20 [warspoils]
 
-## [cultureprimal] Primal
+## [cultureprimal] {{Primal}}
 
-- Faction hero ability - Avatar of the Primal Beast
-  - When fighting on home terrain, the bonus now only applies to friendly heroes with the Avatar of the Primal Beast ability
+- Faction hero ability - {{Avatar of the Primal Beast}}
+  - When fighting on home terrain, the bonus now only applies to friendly heroes with the {{Avatar of the Primal Beast}} ability
 - Unit - {{Primal Charger}} T2
   - Active ability - {{Cleaving Charge}}
     - Added the Single Shot tag
 - Unit - {{Animist}} T2
-  - Active ability - Summon Primal Animal
-    - Requires active Primal Fury
-    - Now clears all stacks of Primal Fury after use
+  - Active ability - {{Summon Primal Animal}}
+    - Requires active {{Primal Fury}}
+    - Now clears all stacks of {{Primal Fury}} after use
   - Active ability - {{Spiritual Healing}}
-    - Additionally grants 2 stacks of Rising Fury
-    - Now no longer clears all stacks of Primal Fury after use
-    - Healing no longer scales with the number of Primal Fury stacks
+    - Additionally grants 2 stacks of {{Rising Fury}}
+    - Now no longer clears all stacks of {{Primal Fury}} after use
+    - Healing no longer scales with the number of {{Primal Fury}} stacks
     - Increased healing
       - 20 -> 30 [temphp]
   - Champion Medal Spiritual Healing
-    - No longer clears all stacks of Primal Fury after use
-    - Removes more negative status effects
+    - No longer clears all stacks of {{Primal Fury}} after use
+    - Removes more {{Negative Status Effects}}
       - 1 -> 2
 - Unit - {{Ancestral Warden}} T3
   - Active ability - {{Primal Lunge}}
     - Reduced range
       - 3 -> 2 [range]
-- City structure - Sylvan Stonestele
+- City structure - {{Sylvan Stonestele}}
   - Reduced build cost
     - 250 -> 200 [production]
 
-### [duneserpent] Primal - Dune Serpent
+### [duneserpent] {{Primal - Dune Serpent}}
 
 - Unit - {{Primal Serpent}} T2
   - Added passive ability - {{Slippery}}
@@ -1264,13 +1262,13 @@ All free cities have walls
   - Created and added passive ability - {{Quick Reflexes}}
   - Created and added passive ability - {{Barbed Shield}}
 
-### [stormcrow] Primal - Storm Crow
+### [stormcrow] {{Primal - Storm Crow}}
 
 - Unit - {{Primal Crow}} T2
   - Active ability - {{Lightning Bolts}}
     - Now applies Sundered Resistance at 90% chance
 
-### [mammoth] Primal - Glacial Mammoth
+### [mammoth] {{Primal - Glacial Mammoth}}
 
 - Reduced faction bonus from provinces with the native terrain type
   - +3 -> +2 [production]
@@ -1278,7 +1276,7 @@ All free cities have walls
   - Reduced bonus from adjacent territory
     - +6 -> +4 [production]
 
-## [cultureoathsworn] Oathsworn
+## [cultureoathsworn] {{Oathsworn}}
 
 - Faction ability - Devotion
   - Reduced city bonus
@@ -1299,7 +1297,7 @@ All free cities have walls
       - 2 -> 3 [turn]
   - Active ability - {{Vow of Purification}}
     - Now removes 2 negative effects
-    - Now a Free Action
+    - Now a {{Free Action}}
     - Removed the Status Protection (3) effect
     - Increased cooldown
       - 1 -> 2 [turn]
@@ -1310,11 +1308,11 @@ All free cities have walls
   - Increased cost
     - 5 [mana] 10 [combatspell] -> 30 [mana] 25 [combatspell]
 
-### [oathstrife] Oathsworn - Oath of Strife
+### [oathstrife] {{Oathsworn - Oath of Strife}}
 
 - Faction passive ability - {{Warrior's Soul}}
   - Reduced damage bonus
-    - Neutral
+    - {{Sacred Oath Neutral|Neutral}}
       - +2 -> +1 [fire]
     - Adherent
       - +3 -> +2 [fire]
@@ -1328,11 +1326,11 @@ All free cities have walls
   - Active ability — {{Infernal Blaze}}
     - Fixed an issue where the ability applied harmful effects from unit enchantments to the caster.
 
-### [oathrighteousness] Oathsworn - Oath of Righteousness
+### [oathrighteousness] {{Oathsworn - Oath of Righteousness}}
 
 - Faction passive ability - {{Nobility}}
   - Reduced damage bonus
-    - Neutral
+    - {{Sacred Oath Neutral|Neutral}}
       - +2 -> +1 [spirit]
     - Adherent
       - +3 -> +2 [spirit]
@@ -1342,24 +1340,24 @@ All free cities have walls
       - +5 -> +4 [spirit]
 - Unit - {{Avenger}} T3
   - Active ability - {{Helmsplitter}}
-    - Removed the Piercing property
-  - Active ability - Radiant Slash
+    - Removed the {{Piercing}} property
+  - Active ability - {{Radiant Slash}}
     - Reduced area of effect length
       - 2 -> 1
     - Removed the Sundered Resistance effect
 
-### [oathharmony] Oathsworn - Oath of Harmony
+### [oathharmony] {{Oathsworn - Oath of Harmony}}
 
 - Unit - {{Peacebringer}} T3
   - Active ability - {{Line Shot}}
     - Added the Base tag
     - Reduced range
       - 3 -> 2 [range]
-  - Active ability - Arrow of Harmony
+  - Active ability - {{Arrow of Harmony}}
     - Reduced damage
       - 20 [poison] 20 [spirit] -> 10 [poison] 10 [spirit]
 
-## [culturearchitect] Architect
+## [culturearchitect] {{Architect}}
 
 - Faction combat spell - {{Resilient Incarnation}}
   - Locked in as the starting spell at the beginning of the game
@@ -1378,7 +1376,7 @@ All free cities have walls
       - 1 -> 3
     - Ignores resistance
 
-## [culturenomad] Nomad
+## [culturenomad] {{Nomad}}
 
 - Unit - {{Dustweaver}} T2
   - Active ability - {{Recovering Windpull}}
@@ -1391,10 +1389,10 @@ All free cities have walls
 
   - Fixed an issue where Sentry Nests blocked construction of {{Caltrop Stash}}, {{Arcane Battlements}}, and {{Archer Battlements}}.
 
-### [nomadscavengers] Nomad - Scavengers
+### [nomadscavengers] {{Nomad - Scavengers}}
 
 - Cities no longer require 50% more [food] to grow
-- Faction strategic trait - Overharvesting Essence
+- Faction strategic trait - {{Overharvesting Essence}}
   - Reduced harvesting time
     - 10 -> 7
   - Restoring depleted nodes is twice as cheap
@@ -1404,17 +1402,17 @@ All free cities have walls
 - Faction combat spell - {{Improvised Remedy}}
   - Now removes only 2 negative effects
 
-### [nomadconquerors] Nomad - Conquerors
+### [nomadconquerors] {{Nomad - Conquerors}}
 
 - Faction passive ability - {{Momentum}}
   - Reduced damage bonus
     - 30% → 20%
-- Faction strategic trait - Aggressive Annexation
+- Faction strategic trait - {{Aggressive Annexation}}
   - Reduced bonus
     - +[knowledge] = 50 + 10 x [population] -> 5 + 5 x [population]
     - +[gold] = 50 + 10 x [population] -> 5 + 5 x [population]
 
-## [mercantile] Mercantile
+## [mercantile] {{Mercantile}}
 
 - City structure - {{Fortified Harbor}}
   - Removed the [xp] bonus each [turn]
@@ -1427,7 +1425,7 @@ All free cities have walls
     - Reduced the chance to inflict {{Taunted}}
       - 120% -> 90%
 
-### [mercantile_cartel] Mercantile - Cartel
+### [mercantile_cartel] {{Mercantile - Cartel}}
 
 - Added a faction trait
   - Trade routes in their cities cost 20% less.
@@ -1436,7 +1434,7 @@ All free cities have walls
     - 1 [gold]
 - Unit - {{Goon}} T1
   - Active ability - {{Observe}}
-    - Now a Free Action
+    - Now a {{Free Action}}
     - No longer enters Defense Mode
     - Applies fewer stacks of Leverage
       - 2 -> 1
@@ -1461,9 +1459,9 @@ All free cities have walls
     - Reduced the chance to inflict {{Mana Drained}}
       - 120% -> 60%
   - Active ability - {{Arcane Interrogation}}
-    - Can no longer target heroes
+    - Can no longer target {{Heroes|heroes}}
 
-### [mercantile_barony] Mercantile - Barony
+### [mercantile_barony] {{Mercantile - Barony}}
 
 - Unit - {{Marine}} T2
   - Active ability - {{Melee Strike}}
@@ -1501,7 +1499,7 @@ All free cities have walls
 
 ### {{Herbivore}}
 
-- Active ability - Consume Flora
+- Active ability - {{Consume Flora}}
   - Increased healing
     - 20 -> 15 [temphp]
   - Added a 2 [turn] cooldown
@@ -1615,14 +1613,14 @@ All free cities have walls
 ## Destiny Traits
 
 - Disabled the quests for unlocking destiny traits
-  - Mark of the Owl
-  - Mark of the Hoard
-  - Mark of the Dove
-  - Mark of the Butcher
-  - Mark of the Wildspeaker
-  - Mark of the Sword
-  - Mark of the Tower
-  - Mark of the Conflux
+  - {{Mark of the Owl}}
+  - {{Mark of the Hoard}}
+  - {{Mark of the Dove}}
+  - {{Mark of the Butcher}}
+  - {{Mark of the Wildspeaker}}
+  - {{Mark of the Sword}}
+  - {{Mark of the Tower}}
+  - {{Mark of the Conflux}}
 
 # Society Traits
 
@@ -1643,7 +1641,7 @@ All free cities have walls
     - 100 -> 50 [influence]
 - Added starting bonus
   - Starting warriors gain +1 [rankchampion] rank and +3 [statuseffectresistance]
-  - An additional Support or Polearm warrior at the start of the game
+  - An additional {{Support}} or {{Polearm}} warrior at the start of the game
 
 ### {{Relentless Crusaders}}
 
@@ -1798,7 +1796,7 @@ Completely reworked properties
 
 ### {{Gifted Casters}}
 
-- The combat spell casting discount now also affects [combatspell] combat spell points
+- The combat spell casting discount now also affects [combatspell] {{Combat Casting Points|combat spell points}}
 
 ## Prophecy
 
@@ -1806,8 +1804,8 @@ Completely reworked properties
 
 - [nature] Nature
   - Losing territory removes 10 quest points
-  - Passive ability - Mark of Nature
-    - No longer triggers on the death of: [combatsummons] Combat Summons, {{Siegecraft}} units, {{Tower}}s
+  - Passive ability - {{Mark of Nature}}
+    - No longer triggers on the death of: {{Combat Summons}}, {{Siegecraft}} units, {{Tower}}s
 
 ### {{Vision of Promise}}
 
@@ -1942,11 +1940,11 @@ Completely reworked properties
 
 - Instead of additional healing, spells now remove 1 enemy negative effect.
 ### {{Wizard Tower: Chambers}}
-- [combatsummons] Combat Summons no longer receive the [rankchampion] bonus.
+- {{Combat Summons}} no longer receive the [rankchampion] bonus.
 ### {{Wizard Tower: High Halls}}
-- [combatsummons] Combat Summons no longer receive the [rankchampion] bonus.
+- {{Combat Summons}} no longer receive the [rankchampion] bonus.
 ### {{Wizard Tower: Apex}}
-- [combatsummons] Combat Summons no longer receive the [rankchampion] bonus.
+- {{Combat Summons}} no longer receive the [rankchampion] bonus.
 ## Province Improvement
 
 ### {{Spell Jammer}}
@@ -1983,49 +1981,49 @@ Completely reworked properties
 
 ## Unit classes
 
-### [classhero] Hero
+### [classhero] {{Hero}}
 
 - Added the passive ability - {{Insanity Immunity}}
 - Created and added the passive ability - Charge: Weakened Retaliation Strike
-  - Charge abilities deal -50% damage on Retaliation Attacks and Opportunity Attacks
+  - {{Charge}} abilities deal -50% damage on {{Retaliation Attacks}} and {{Opportunity Attacks}}
 
-### [classshock] Shock Units
+### [classshock] {{Shock Units}}
 
 - Created and added the passive ability - Charge: Weakened Retaliation Strike
-  - Charge abilities deal -50% damage on Retaliation Attacks and Opportunity Attacks
+  - {{Charge}} abilities deal -50% damage on {{Retaliation Attacks}} and {{Opportunity Attacks}}
 - Active ability - Sprint
   - Property {{Slippery}} replaced with {{Fleeting}}
 
-### [classmythic] Mythic Units
+### [classmythic] {{Mythic Units}}
 
 - Created and added the passive ability - Charge: Weakened Retaliation Strike
-  - Charge abilities deal -50% damage on Retaliation Attacks and Opportunity Attacks
+  - {{Charge}} abilities deal -50% damage on {{Retaliation Attacks}} and {{Opportunity Attacks}}
 
 ## Unit Types
 
-### [typeconstruct] Construct
+### [typeconstruct] {{Construct}}
 
 - Added the passive ability - {{Status Effect Immunity: Soulbound}}
 - Changed damage type resistance
   - +2 [spiritresist] -4 [lightningresist] -> +2 [spiritresist] -2 [lightningresist]
 
-### [typefiend] Infernal Fiend
+### [typefiend] {{Infernal Fiend}}
 
 - +2 [fireresist] -4 [coldresist] -4 [spiritresist] -> +4 [fireresist] -2 [coldresist] -2 [spiritresist]
 
-### [typeundead] Undead
+### [typeundead] {{Undead}}
 
 - +2 [poisonresist] +2 [coldresist] -4 [spiritresist] -4 [fireresist] -> +4 [poisonresist] +4 [coldresist] -4 [spiritresist] -4 [fireresist]
 
-### [typecelestial] Celestial
+### [typecelestial] {{Celestial}}
 
 - +2 [spiritresist] -4 [poisonresist] -4 [coldresist] -> +4 [spiritresist] -2 [poisonresist] -2 [coldresist]
 
-### [typeumbral] Umbral Demon
+### [typeumbral] {{Umbral Demon}}
 
 - -2 [fireresist] -2 [spiritresist] -> +2 [lightningresist] +2 [coldresist] -2 [fireresist] -2 [spiritresist]
 
-### [typeethereal] Ethereal
+### [typeethereal] {{Ethereal}}
 
 - +2 [physicalresist] -4 [spiritresist] -> +2 [physicalresist] -2 [spiritresist]
 
@@ -2045,7 +2043,7 @@ Completely reworked properties
 - Increased health of towers under city wall siege weapons
   - 50 -> 72 [hp]
 
-## [happiness] Morale
+## Morale
 
 - Changed Morale effects
   - Ally Routed
@@ -2100,7 +2098,7 @@ Completely reworked properties
   - No longer applies to heroes
 
 - Strategic spell — {{Ritual of the Gloomveil}}
-  - No longer interacts with Arcane Inspiration.
+  - No longer interacts with {{Arcane Inspiration}}.
 
 ### {{Crystal Pact}}
 
@@ -2150,11 +2148,11 @@ Completely reworked properties
 ### {{Tome of the Archmage}} T5 [astral] [astral]
 
 - Combat spell - {{Disruption Wave}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 300 [mana] 80 [combatspell] -> 300 [mana] 80 [combatspell] 1 [secretscrolls]
 - Combat spell - {{Time Stop}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 200 [mana] 65 [combatspell] -> 200 [mana] 65 [combatspell] 1 [secretscrolls]
 
@@ -2224,7 +2222,7 @@ Completely reworked properties
 ### {{Tome of the Goddess of Nature}} T5 [nature] [nature]
 
 - Combat spell - {{Mass Rejuvenation}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 150 [mana] 50 [combatspell] -> 150 [mana] 50 [combatspell] 2 [secretscrolls]
 
@@ -2286,11 +2284,11 @@ Completely reworked properties
 ### {{Tome of the Eternal Lord}} T5 [shadow] [shadow]
 
 - Combat spell - {{Battlefield Reanimation}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 50 [souls] 65 [combatspell] -> 50 [souls] 65 [combatspell] 2 [secretscrolls]
 - Combat spell - {{Withering Mist}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 100 [mana] 40 [combatspell] -> 100 [mana] 40 [combatspell] 1 [secretscrolls]
 - Warrior enchantment - {{True Death Magic}}
@@ -2393,11 +2391,11 @@ Completely reworked properties
 ### {{Tome of the God Emperor}} T5 [order] [order]
 
 - Combat spell - {{Mass Revive}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 200 [mana] 65 [combatspell] -> 200 [mana] 65 [combatspell] 2 [secretscrolls]
 - Combat spell - {{Exalted Champion}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 150 [mana] 50 [combatspell] -> 150 [mana] 50 [combatspell] 1 [secretscrolls]
 
@@ -2472,7 +2470,7 @@ Completely reworked properties
 
 - Warrior enchantment - {{Relentless Might}}
   - Removed effect
-    - +1 to Retaliation Attacks
+    - +1 to {{Retaliation Attacks}}
 - Unit - {{War Golem}} T3
   - Reduced base resistance bonus
     - +2 -> 0 [coldresist]
@@ -2481,7 +2479,7 @@ Completely reworked properties
 ### {{Tome of the Chaos Lord}} T5 [chaos] [chaos]
 
 - Combat spell - {{Demonic Onslaught}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 150 [mana] 50 [combatspell] -> 150 [mana] 50 [combatspell] 1 [secretscrolls]
 
@@ -2549,7 +2547,7 @@ Completely reworked properties
 ### {{Tome of the Creator}} T5 [materium] [materium]
 
 - Combat spell - {{Tectonic Shatter}}
-  - Now unlocks the Secret Scrolls resource when learned
+  - Now unlocks the {{Secret Scrolls}} resource when learned
   - Changed cost
     - 200 [mana] 65 [combatspell] -> 200 [mana] 65 [combatspell] 1 [secretscrolls]
 
@@ -2633,7 +2631,7 @@ Completely reworked properties
     - Increased Cooldown 2 -> 4 [turn]
 - Unit - {{Monk}} T2
   - Active ability - {{Meditate}}
-    - Now a Free Action
+    - Now a {{Free Action}}
     - No longer switches to Defense Mode
 - Special province improvement - {{Monastery}}
   - Changed type
@@ -2800,7 +2798,7 @@ Completely reworked properties
   - Added effect
     - Dispels 1 positive effect from the target with 60% chance
 - Active ability - {{Drink!}}
-  - Now a Free Action
+  - Now a {{Free Action}}
   - Increased Cooldown
     - 3 -> 4 [turn]
 

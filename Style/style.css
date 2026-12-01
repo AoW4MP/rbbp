@@ -1473,6 +1473,12 @@ hyperlink {
     color: beige;
 }
 
+.gameReference[data-tooltip-bound="true"],
+hyperlink.statusEffectHandler[data-tooltip-bound="true"] {
+    color: white;
+    text-decoration: underline;
+}
+
 .MiniIconCheck{
     bottom: 39px;
     position: relative;
@@ -2330,7 +2336,7 @@ span.number-highlight {
         min-width: 0;
         width: 100%;
         max-width: 100%;
-        max-height: 55dvh;
+        max-height: 45dvh;
         box-sizing: border-box;
         overflow-wrap: anywhere;
         z-index: 1001;
@@ -2591,3 +2597,5 @@ span.number-highlight {
 .back-to-top:focus-visible {
     background: #35283d;
 }
+
+.tooltiptextnew.tooltip-covered { visibility: hidden; }

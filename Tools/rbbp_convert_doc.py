@@ -47,6 +47,7 @@ import sys
 # ---------- маленькие инлайн-CSS-теги сайта (Style/icons.css): [code] -> <code></code> ----------
 INLINE_TAG_CODES = {
     "secretscrolls": "secretscrolls", "combatsummons": "combatsummons",
+    "renownpoints": "rbbprenown", "infusionpoints": "infusionpoint", "combat_speed": "combatspeed",
     # ресурсы
     "gold": "gold", "mana": "mana", "food": "food", "draft": "draft",
     "production": "production", "happiness": "happiness", "influence": "influence",
@@ -88,6 +89,8 @@ INLINE_TAG_CODES = {
 # ---------- полноразмерные "портретные" иконки (правители/классы/губернаторы/ ----------
 # ---------- стремления героев/культуры/субкультуры) - <img class="rbbp-inline-icon"> ----------
 PORTRAIT_CODES = {
+    "observerheraldry": "/rbbp/Icons/Interface/Header/observer_heraldry.png",
+    "greywizardheraldry": "/rbbp/Icons/Interface/Header/grey_wizard_heraldry.png",
     "untouched": "/rbbp/Icons/RealmTraits/untouched.png",
     "victoryseals": "/rbbp/Icons/Text/victory_seals.png",
     "victorymagic": "/rbbp/Icons/Text/victory_magic.png",
@@ -97,7 +100,6 @@ PORTRAIT_CODES = {
     "mercantile": "/rbbp/Icons/FactionCreation/mercantile.png",
     "mercantile_cartel": "/rbbp/Icons/Text/mercantile_cartel.png",
     "mercantile_barony": "/rbbp/Icons/Text/mercantile_barony.png",
-    "combat_speed": "/rbbp/Icons/Text/combat_speed.png",
     "consequencesofdefeat": "/rbbp/Icons/Interface/Header/RbbP_RealmTraits_ConsequencesofDefeat.png",
     "martialdiscipline": "/rbbp/Icons/Interface/Header/RbbP_RealmTraits_MartialDiscipline.png",
     # правители (Ruler Origin) - Data/GEN/FactionCreation.json, Icons/FactionCreation/{icon}.png
@@ -107,6 +109,9 @@ PORTRAIT_CODES = {
     "eldervampire": "/rbbp/Icons/FactionCreation/elder_vampire.png",
     "eldritch": "/rbbp/Icons/FactionCreation/eldritch_sovereign.png",
     "giantking": "/rbbp/Icons/FactionCreation/giant_king.png",
+    "frostgiantking": "/rbbp/Icons/FactionCreation/frost_giant_king.png",
+    "rockgiantking": "/rbbp/Icons/FactionCreation/rock_giant_king.png",
+    "stormgiantking": "/rbbp/Icons/FactionCreation/storm_giant_king.png",
     # классы героев (Class) - тот же файл/папка
     "ranger": "/rbbp/Icons/FactionCreation/ranger.png",
     "warrior": "/rbbp/Icons/FactionCreation/warrior.png",
@@ -233,7 +238,7 @@ PORTRAIT_CODES = {
     # классы и типы юнитов - те же иконки, что в меню "Воины" (Classes/Types) в
     # HTML/header.html, файлы лежат в Icons/Interface/Header/. У "Героя" в меню
     # такого класса нет - взят общий значок героев (HeroIcon.png).
-    "classhero": "/rbbp/Icons/Interface/Header/HeroIcon.png",
+    "classhero": "/rbbp/Icons/Text/hero.png",
     "classscout": "/rbbp/Icons/Interface/Header/scout_unit.png",
     "classskirmisher": "/rbbp/Icons/Interface/Header/skirmisher_unit.png",
     "classfighter": "/rbbp/Icons/Interface/Header/fighter_unit.png",
