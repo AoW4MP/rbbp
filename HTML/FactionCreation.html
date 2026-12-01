@@ -465,6 +465,7 @@
                             }
                         }
                         layoutFactionCard(card);
+                        addCardDetails(card, id);
                         entries.push({ card, group, id });
                     }
                     parent.append(group);
@@ -478,12 +479,14 @@
                     ["Mounts", "Ездовые животные"],
                     ["Flaws", "Недостатки"],
                 ];
-                const formPanel = panels.get("Form Trait").panel;
-                for (const [group, localized] of formGroups) {
-                    renderGroup(formPanel, forms.filter(id => traits.get(id).group_name === group), text(group, localized), true);
+                function renderForms() {
+                    const formPanel = panels.get("Form Trait").panel;
+                    for (const [group, localized] of formGroups) {
+                        renderGroup(formPanel, forms.filter(id => traits.get(id).group_name === group), text(group, localized), true);
+                    }
+                    const knownGroups = new Set(formGroups.map(([group]) => group));
+                    renderGroup(formPanel, forms.filter(id => !knownGroups.has(traits.get(id).group_name)), text("Other", "Прочее"), true);
                 }
-                const knownGroups = new Set(formGroups.map(([group]) => group));
-                renderGroup(formPanel, forms.filter(id => !knownGroups.has(traits.get(id).group_name)), text("Other", "Прочее"), true);
 
                 const societyPanel = panels.get("Society Traits").panel;
                 const viewButtons = document.createElement("div");
@@ -503,9 +506,7 @@
                     panel.id = "society-" + view + "-list";
                     const empty = document.createElement("p");
                     empty.textContent = text("No matches.", "Ничего не найдено.");
-                    societyViews.set(view, { panel, empty });
-                    renderGroup(panel, ids);
-                    panel.append(empty);
+                    societyViews.set(view, { panel, empty, ids });
                     societyPanel.append(panel);
                 }
                 viewButtons.setAttribute("role", "group");
@@ -554,8 +555,18 @@
                 viewButtons.append(prophecyButton);
                 const traitPanel = societyViews.get("traits").panel;
 
-                renderGroup(panels.get("Cultures").panel, findTraitsWithArgument("Culture", ""));
-                renderGroup(panels.get("Ruler Origins").panel, findTraitsWithArgument("Ruler Origin", ""));
+                const sectionRenderers = new Map([
+                    ["Form Trait", renderForms],
+                    ["Cultures", () => renderGroup(panels.get("Cultures").panel, findTraitsWithArgument("Culture", ""))],
+                    ["Ruler Origins", () => renderGroup(panels.get("Ruler Origins").panel, findTraitsWithArgument("Ruler Origin", ""))],
+                ]);
+                function renderSocietyView() {
+                    const { panel, empty, ids } = societyViews.get(activeView);
+                    if (empty.parentElement) return;
+                    renderGroup(panel, ids);
+                    panel.append(empty);
+                    sortSection();
+                }
 
                 const eldritchClasses = new Set(["mage", "ritualist", "warlock", "battlesaint"]);
                 const heroClasses = jsonFactionCreation.filter(trait => trait.type === "Class").map(trait => {
@@ -627,7 +638,7 @@
                     });
                 }
 
-                for (const { card, id } of entries) {
+                function addCardDetails(card, id) {
                     const trait = traits.get(id);
                     if (trait.type === "Ruler Origin") {
                         const classes = document.createElement("div");
@@ -664,6 +675,7 @@
                 SetLevelUpStuff();
                 const filter = document.getElementById("filterInput");
                 function applyFilters() {
+                    if (activeSection === "Society Traits") renderSocietyView();
                     const query = filter.value.trim().toLocaleLowerCase();
                     const visibleGroups = new Set();
                     for (const { card, group, id } of entries) {
@@ -721,10 +733,13 @@
 
                 function selectSection(key) {
                     activeSection = key;
+                    sectionRenderers.get(key)?.();
+                    sectionRenderers.delete(key);
                     for (const [name, { button, panel }] of panels) {
                         panel.hidden = name !== key;
                         button.setAttribute("aria-pressed", name === key);
                     }
+                    applyFilters();
                     sortSection();
                     updateUrl();
                 }
@@ -738,7 +753,6 @@
                 selectSection(panels.has(oldType) ? oldType :
                     legacyAffinity || oldType === "Prophecy Traits" ? "Society Traits" :
                     oldType === "Subcultures" ? "Cultures" : "Form Trait");
-                applyFilters();
             }
         </script>
 

@@ -810,16 +810,16 @@ function AttachRbbpEntityTooltips(article) {
         const key = el.dataset.rbbpKey;
         const entry = (window.__rbbpEntityData || {})[key];
         if (!entry) return;
-        const tooltip = document.createElement("span");
-        // тултипы строятся для всех сущностей сразу, и без lazy/превью браузер
-        // качает их полноразмерные иконки немедленно
-        const html = BuildRbbpEntityTooltip(entry);
-        if (!html) {
-            if (!el.closest("a")) el.lastElementChild?.style.removeProperty("text-decoration");
-            return;
-        }
-        tooltip.innerHTML = RbbpOptimizeImgHtml(html);
-        addTooltipListeners(el, tooltip, "something");
+        addTooltipListeners(el, () => {
+            const html = BuildRbbpEntityTooltip(entry);
+            if (!html) {
+                if (!el.closest("a")) el.lastElementChild?.style.removeProperty("text-decoration");
+                return null;
+            }
+            const tooltip = document.createElement("template");
+            tooltip.innerHTML = RbbpOptimizeImgHtml(html);
+            return tooltip;
+        }, "something");
     });
 }
 

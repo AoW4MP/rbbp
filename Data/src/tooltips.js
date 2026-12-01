@@ -143,20 +143,28 @@ function placeTooltipBesideOrigin(dialog, origin) {
     clampToViewport(dialog, right ? anchor.right + 3 : anchor.left - box.width - 3, anchor.top);
 }
 
-function addTooltipListeners(tooltip, span, secondary) {
-    if (!span) return;
+function addTooltipListeners(tooltip, content, secondary) {
+    if (!content) return;
+    let span = typeof content === "function" ? undefined : content;
+    const getContent = () => {
+        if (span === undefined) span = content() ?? null;
+        return span;
+    };
 
     function open(event) {
         clearTimeout(tooltipSwitchTimer);
         const parent = tooltip.closest("dialog.tooltiptextnew");
         if (parent?.open && selectableTooltips()) {
-            openNestedTooltip(parent, tooltip, span);
+            const nestedContent = getContent();
+            if (nestedContent) openNestedTooltip(parent, tooltip, nestedContent);
             return;
         }
         const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
         if (dialog.open && tooltipOrigins.get(dialog) === tooltip) return;
         const show = () => {
-            TurnOnTooltip(span, secondary, tooltip);
+            const shownContent = getContent();
+            if (!shownContent) return;
+            TurnOnTooltip(shownContent, secondary, tooltip);
             showTooltipDialog(dialog);
             updateHoverDivPosition(event, secondary, tooltip);
         };
