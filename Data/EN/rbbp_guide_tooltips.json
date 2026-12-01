@@ -42,7 +42,7 @@
   },
   "Isolation Slayer": {
     "name": "Isolation Slayer",
-    "icon": "Interface/Header/isolation_slayer.png",
+    "icon": "UnitIcons/0000048D00001201.png",
     "descriptionId": "UNITPROPERTIES@ISOLATION_SLAYER"
   },
   "Piercing": {
