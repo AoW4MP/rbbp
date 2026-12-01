@@ -1827,7 +1827,7 @@
   },
   "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR": {
     "name": "Губернатор-король великанов",
-    "description": "Если герой назначен губернатором, его город получает преимущества в зависимости от уровня славы героя:<bulletlist><bullet>[white]Уровень славы 1[/white]<br>Каждая <<c:<quarry></quarry> <hyperlink>Каменоломня</hyperlink>>> даёт +5% к очкам <<gen,c:<structureprod></structureprod> <hyperlink>Производство</hyperlink>>>.</bullet><bullet>[white]Уровень славы 2[/white]<br><hyperlink>Городское сооружение</hyperlink> стоят на 20% меньше <<gen,c:<gold></gold> <hyperlink>Золото</hyperlink>>>.</bullet><bullet>[white]Уровень славы 3[/white]<br>Каждая <<c:<quarry></quarry> <hyperlink>Каменоломня</hyperlink>>> даёт +1%<bindingfragment></bindingfragment> к <hyperlink>связующим фрагментам</hyperlink>.</bullet><bullet>[white]Уровень славы 4[/white]<br><hyperlink>Городское сооружение</hyperlink>, помимо своего обычного эффекта, дают +2 к <<dat,c:<gold></gold> <hyperlink>Золото</hyperlink>>>.<br>Можно нанимать [hyperlink,GLOBAL.UNITS.STORM_GIANT]штормовой великанШтормовые великаны[/hyperlink].</bullet></bulletlist>"
+    "description": "Если герой назначен губернатором, его город получает преимущества в зависимости от уровня славы героя:<bulletlist><bullet>[white]Уровень славы 1[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +2 к <bindingessence></bindingessence> [hyperlink,GLOBAL.BindingEssenceConcept]связующей эссенции[/hyperlink].</bullet><bullet>[white]Уровень славы 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] стоят на 5% меньше <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].</bullet><bullet>[white]Уровень славы 3[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]связующий фрагмент[/hyperlink].</bullet><bullet>[white]Уровень славы 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] дополнительно дают +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].<br>Можно нанимать [hyperlink,GLOBAL.UNITS.STORM_GIANT]штормовых великанов[/hyperlink].</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_VAMPIRE_GOVERNOR": {
     "name": "Губернатор-старший вампир",
@@ -4378,7 +4378,7 @@
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=feylor\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.FIRE_GIANT": {
-    "name": "Огненный великанОгненные великаны",
+    "name": "Огненный великан",
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=fire_giant\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.FIRE_RUNESTONE": {
@@ -4410,7 +4410,7 @@
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=frenzied_fish_swarm\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.FROST_GIANT": {
-    "name": "Ледяной великанЛедяные великаны",
+    "name": "Ледяной великан",
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=frost_giant\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.GLUTTONOUS_IMP": {
@@ -4646,7 +4646,7 @@
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=river_troll\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.ROCK_GIANT": {
-    "name": "Каменный великанКаменные великаны",
+    "name": "Каменный великан",
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=rock_giant\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.ROSE_KNIGHT": {
@@ -4694,7 +4694,7 @@
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=stormscale_serpent\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.STORM_GIANT": {
-    "name": "Штормовой великанШтормовые великаны",
+    "name": "Штормовой великан",
     "description": "<br><a href=\"/rbbp/HTML/Units.html?unit=storm_giant\">Открыть карточку воина</a>"
   },
   "GLOBAL.UNITS.STORM_RUNE_CRAB": {
@@ -4882,5 +4882,33 @@
   "RBBP.PROPERTIES.POTENTIAL_OF_GILDING": {
     "name": "Потенциал позолоты",
     "description": "+5 <gold></gold> золота в каждом городе."
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_WIZARD_GOVERNOR": {
+    "name": "Губернатор-волшебник",
+    "descriptionId": "HERO_TRAIT@GOVERNANCE@WIZARD_GOVERNOR"
+  },
+  "GLOBAL.PROPERTIES.WIZARD_KING_OVERCHANNEL": {
+    "name": "Концентрация потоков",
+    "descriptionId": "HERO_DEFINITIONS@HERO_GAMEPLAY_VARIANCE@WIZARD_KING_OVERCHANNEL"
+  },
+  "GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_FOUNDATION": {
+    "name": "Башня мага: основание",
+    "descriptionId": "COLONYUPGRADES_STRATEGIC@WIZARDS_TOWER_FOUNDATION"
+  },
+  "GLOBAL.ThrallConcept": {
+    "name": "Рабы",
+    "description": "<thralls></thralls> Рабы — это подчинённые разумные создания или другие существа, которых можно использовать в качестве ресурса для особых ритуальных <<gen,cm:<hyperlink>Заклинание</hyperlink>>>.<br><br><hyperlink>Тёмный повелительla{1}n{2}</hyperlink> получают рабов, побеждая врагов в бою или применяя такие заклинания, как «<hyperlink>Entrhall population</hyperlink>».<br><br><hyperlink>Старший вампирla{1}n{2}</hyperlink> приобретают рабов, возведя такую постройку, как «<hyperlink>Lord castle foundation</hyperlink>»."
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_FIRE": {
+    "name": "Губернатор-король великанов",
+    "description": "Если герой назначен губернатором, его город получает преимущества в зависимости от уровня славы героя:<bulletlist><bullet>[white]Уровень славы 1[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +5 к <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]производству[/hyperlink].</bullet><bullet>[white]Уровень славы 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] стоят на 20% меньше <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].</bullet><bullet>[white]Уровень славы 3[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]связующий фрагмент[/hyperlink].</bullet><bullet>[white]Уровень славы 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] дополнительно дают +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].<br>Можно нанимать [hyperlink,GLOBAL.UNITS.FIRE_GIANT]огненных великанов[/hyperlink].</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_FROST": {
+    "name": "Губернатор-король великанов",
+    "description": "Если герой назначен губернатором, его город получает преимущества в зависимости от уровня славы героя:<bulletlist><bullet>[white]Уровень славы 1[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +5 к <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]производству[/hyperlink].</bullet><bullet>[white]Уровень славы 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] стоят на 20% меньше <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].</bullet><bullet>[white]Уровень славы 3[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]связующий фрагмент[/hyperlink].</bullet><bullet>[white]Уровень славы 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] дополнительно дают +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].<br>Можно нанимать [hyperlink,GLOBAL.UNITS.FROST_GIANT]ледяных великанов[/hyperlink].</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_ROCK": {
+    "name": "Губернатор-король великанов",
+    "description": "Если герой назначен губернатором, его город получает преимущества в зависимости от уровня славы героя:<bulletlist><bullet>[white]Уровень славы 1[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +5 к <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]производству[/hyperlink].</bullet><bullet>[white]Уровень славы 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] стоят на 20% меньше <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].</bullet><bullet>[white]Уровень славы 3[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]связующий фрагмент[/hyperlink].</bullet><bullet>[white]Уровень славы 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] дополнительно дают +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].<br>Можно нанимать [hyperlink,GLOBAL.UNITS.ROCK_GIANT]каменных великанов[/hyperlink].</bullet></bulletlist>"
   }
 }

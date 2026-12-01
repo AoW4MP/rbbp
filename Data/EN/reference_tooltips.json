@@ -1987,7 +1987,7 @@
   },
   "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR": {
     "name": "Giant King Governor",
-    "description": "While Governor, the governed city gains benefits based on the Renown level of this Hero:<bulletlist><bullet>[white]Renown level 1[/white]<br>Each <quarry></quarry> <hyperlink>Quarry</hyperlink> grants +5%<structureprod></structureprod> <hyperlink>Production</hyperlink>.</bullet><bullet>[white]Renown level 2[/white]<br><hyperlink>City Structure</hyperlink> cost -20% less <gold></gold> <hyperlink>Gold</hyperlink>.</bullet><bullet>[white]Renown level 3[/white]<br>Each <quarry></quarry> <hyperlink>Quarry</hyperlink> grants +1%<bindingfragment></bindingfragment><hyperlink>Binding Fragments</hyperlink>.</bullet><bullet>[white]Renown level 4[/white]<br><hyperlink>City Structure</hyperlink> grant +2<gold></gold> <hyperlink>Gold</hyperlink> in addition to their normal effects.<br>Enable drafting of <hyperlink>Storm giant</hyperlink> units.</bullet></bulletlist>"
+    "description": "While Governor, the governed city gains benefits based on the Renown level of this Hero:<bulletlist><bullet>[white]Renown level 1[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +2 <bindingessence></bindingessence> [hyperlink,GLOBAL.BindingEssenceConcept]Binding Essence[/hyperlink].</bullet><bullet>[white]Renown level 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] cost 5% less <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].</bullet><bullet>[white]Renown level 3[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]Binding Fragment[/hyperlink].</bullet><bullet>[white]Renown level 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] grant +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] in addition to their normal effects.<br>Enables drafting of [hyperlink,GLOBAL.UNITS.STORM_GIANT]Storm Giant[/hyperlink] units.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_VAMPIRE_GOVERNOR": {
     "name": "Elder Vampire Governor",
@@ -5174,5 +5174,33 @@
   "RBBP.PROPERTIES.POTENTIAL_OF_GILDING": {
     "name": "Potential of Gilding",
     "description": "+5 <gold></gold> Gold in each city."
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_WIZARD_GOVERNOR": {
+    "name": "Wizard Governor",
+    "descriptionId": "HERO_TRAIT@GOVERNANCE@WIZARD_GOVERNOR"
+  },
+  "GLOBAL.PROPERTIES.WIZARD_KING_OVERCHANNEL": {
+    "name": "Overchannel",
+    "descriptionId": "HERO_DEFINITIONS@HERO_GAMEPLAY_VARIANCE@WIZARD_KING_OVERCHANNEL"
+  },
+  "GLOBAL.STRUCTURE_UPGRADES.WIZARD_TOWER_FOUNDATION": {
+    "name": "Wizard Tower: Foundation",
+    "descriptionId": "COLONYUPGRADES_STRATEGIC@WIZARDS_TOWER_FOUNDATION"
+  },
+  "GLOBAL.ThrallConcept": {
+    "name": "Thralls",
+    "description": "<thralls></thralls> Thralls are enslaved people or creatures that can be used as currency for special ritual <hyperlink>Spell</hyperlink>.<br><br><hyperlink>Eldritch Sovereign</hyperlink> gain thralls by defeating enough enemies in battle or with spells like <hyperlink>Entrhall population</hyperlink>.<br><br><hyperlink>Elder Vampire</hyperlink> gain thralls by building the <hyperlink>Lord castle foundation</hyperlink>."
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_FIRE": {
+    "name": "Giant King Governor",
+    "description": "While Governor, the governed city gains benefits based on the Renown level of this Hero:<bulletlist><bullet>[white]Renown level 1[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +5 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink].</bullet><bullet>[white]Renown level 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] cost 20% less <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].</bullet><bullet>[white]Renown level 3[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]Binding Fragment[/hyperlink].</bullet><bullet>[white]Renown level 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] grant +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] in addition to their normal effects.<br>Enables drafting of [hyperlink,GLOBAL.UNITS.FIRE_GIANT]Fire Giant[/hyperlink] units.</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_FROST": {
+    "name": "Giant King Governor",
+    "description": "While Governor, the governed city gains benefits based on the Renown level of this Hero:<bulletlist><bullet>[white]Renown level 1[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +5 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink].</bullet><bullet>[white]Renown level 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] cost 20% less <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].</bullet><bullet>[white]Renown level 3[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]Binding Fragment[/hyperlink].</bullet><bullet>[white]Renown level 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] grant +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] in addition to their normal effects.<br>Enables drafting of [hyperlink,GLOBAL.UNITS.FROST_GIANT]Frost Giant[/hyperlink] units.</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_ROCK": {
+    "name": "Giant King Governor",
+    "description": "While Governor, the governed city gains benefits based on the Renown level of this Hero:<bulletlist><bullet>[white]Renown level 1[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +5 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink].</bullet><bullet>[white]Renown level 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] cost 20% less <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].</bullet><bullet>[white]Renown level 3[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]Binding Fragment[/hyperlink].</bullet><bullet>[white]Renown level 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] grant +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] in addition to their normal effects.<br>Enables drafting of [hyperlink,GLOBAL.UNITS.ROCK_GIANT]Rock Giant[/hyperlink] units.</bullet></bulletlist>"
   }
 }
