@@ -519,7 +519,7 @@ function SanitizeAllFromPO() {
 const abilityMap = {};
 const abilityNameMap = {};
 
-function localizeCatalogHeader() {
+function localizeRussianHeader() {
     document.getElementById("menuToggle")?.setAttribute("aria-label", "Меню");
     const lastUpdate = document.querySelector(".current-version");
     const date = Date.parse(lastUpdate?.textContent.trim().replace(/^Updated:\s*/, "") ?? "");
@@ -556,7 +556,7 @@ async function CheckData() {
 
         //  languageSelect = document.getElementById("languageSelect");
         languageSelect.value = storedSettings.language;
-        if (storedSettings.language === "RU" && document.body.classList.contains("catalog-page")) localizeCatalogHeader();
+        if (storedSettings.language === "RU") localizeRussianHeader();
         //languageSelect.value = "EN";
         CheckBoxTooltips();
 
@@ -567,6 +567,7 @@ async function CheckData() {
         if (heroBuilder) {
             document.documentElement.lang = storedSettings.language.toLowerCase();
             LocalizeHeroBuilder();
+            heroBuilder.classList.add("wiki-language-ready");
             try {
                 await LoadHeroBuilderData(storedSettings.language);
             } catch (error) {
@@ -588,12 +589,14 @@ async function CheckData() {
         jsonUnitAbilitiesLocalized.forEach((a) => (abilityNameMap[a.name] = a));
         
         // maps
-        HandlePage();
+        const pageSetup = HandlePage();
         if (heroBuilder) {
             heroReferences = LoadHeroBuilderReferences(storedSettings.language);
+            if (storedSettings.language === "RU") await heroReferences;
             return;
         }
-        if (languageSelect.value != "EN") {
+        if (storedSettings.language === "RU") {
+            await pageSetup;
             LocalizeUI();
             localizeSectionHeadings();
         }

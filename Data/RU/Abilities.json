@@ -30267,7 +30267,7 @@
     "note": "Перезарядка: 4 <turn></turn>"
    }
   ],
-  "description": "Наносит урон выбранному воину, затем наносит 2% урона всем воинам в радиусе 50 кл.",
+  "description": "Наносит урон выбранному воину, затем наносит 50% урона всем воинам в радиусе 2 кл.",
   "name": "Детонация морозного пламени",
   "slug": "training_camp_hs_frostfire_detonation_ability_training_camp_hs_frostfire_detonation",
   "damage": "16<damagefire></damagefire> 16<damagefrost></damagefrost> ",
@@ -30720,7 +30720,7 @@
     "note": "Перезарядка: 2 <turn></turn>"
    }
   ],
-  "description": "Заклинатель и дружественные воины по соседству получают эффекты:<bulletlist><bullet>«Воодушевление» на 3 <turn></turn> х.;</bullet><bullet>«Усиленная защита» (2) на 3<turn></turn> Ход <turn></turn> х.;</bullet><bullet>«Усиленное сопротивление» (2) на 3<turn></turn> Ход <turn></turn> х.;</bullet><bullet>«Настороже».</bullet><bullet></bulletlist>Затем воин переходит в <hyperlink>защитную позицию</hyperlink>.</bullet>",
+  "description": "Заклинатель и дружественные воины по соседству получают эффекты:<bulletlist><bullet>«Воодушевление» на 3 <turn></turn> х.;</bullet><bullet>«Усиленная защита» (2) на 3 <turn></turn> х.;</bullet><bullet>«Усиленное сопротивление» (2) на 3 <turn></turn> х.;</bullet><bullet>«Настороже».</bullet></bulletlist>Затем воин переходит в <hyperlink>защитную позицию</hyperlink>.",
   "name": "Воодушевляющий клич",
   "slug": "hs_defender_rallying_cry_ability_hs_defender_rallying_cry",
   "damage": "",
@@ -31710,7 +31710,7 @@
   "icon": "000003E30000556F"
  },
  {
-  "description": "Этот воин даёт +20 к <crit></crit> <hyperlink>шансу критического удара</hyperlink> дружественным воинам по соседству.",
+  "description": "Этот воин даёт +20% к <crit></crit> <hyperlink>шансу критического удара</hyperlink> дружественным воинам по соседству.",
   "name": "Герой войны",
   "slug": "0000048d00000f32",
   "icon": "000004BB0000001C"
@@ -33403,7 +33403,7 @@
   "icon": "000004C000000BEF"
  },
  {
-  "description": "Если в начале своего хода этот герой не <hyperlink>вовлечён в ближний бой</hyperlink>, он получает +1% к <range></range> <hyperlink>дальности</hyperlink> <hyperlink>магических</hyperlink> атак и <hyperlink>ослабляющих способностей</hyperlink>, пока не начнёт передвижение.",
+  "description": "Если в начале своего хода этот герой не <hyperlink>вовлечён в ближний бой</hyperlink>, он получает +1 к <range></range> <hyperlink>дальности</hyperlink> <hyperlink>магических</hyperlink> атак и <hyperlink>ослабляющих способностей</hyperlink>, пока не начнёт передвижение.",
   "name": "Ритуальная концентрация",
   "slug": "000004c000000b86",
   "icon": "000004C000000B84"

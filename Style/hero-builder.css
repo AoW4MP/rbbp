@@ -23,8 +23,6 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
     gap: 10px 14px;
     padding: 1rem;
-    border-bottom: 0;
-    border-radius: .5rem .5rem 0 0;
 }
 .hero-field { display: grid; gap: 4px; min-width: 0; }
 .hero-field > label { color: var(--hero-muted); font-size: .875rem; }
@@ -52,10 +50,12 @@
     align-items: center;
     gap: 8px;
     padding: 10px clamp(12px, 1.5vw, 20px);
+}
+.hero-share {
     border: 1px solid var(--catalog-border);
     background: var(--hero-panel);
 }
-.hero-actions { border-radius: 0 0 .5rem .5rem; }
+.hero-actions { border-top: 1px solid var(--catalog-border); }
 .hero-actions > button, .hero-share > button { font-size: .9rem; }
 .hero-points { display: flex; flex-wrap: wrap; align-items: start; gap: .55rem 1.25rem; margin-inline-end: auto; }
 .hero-metric { display: grid; gap: .25rem; }
@@ -247,8 +247,7 @@ body:has([data-hero-builder]) .tooltiptextnew .itemAbility { max-width: 100%; }
     font-size: 1.2rem;
     -webkit-tap-highlight-color: transparent;
 }
-.hero-picker-options { width: min(18rem, calc(100vw - 3.5rem)); }
-.hero-field:has(#actionDropdownClass) .hero-picker-options { inset-inline: auto 0; }
+.hero-field .catalog-picker-options { width: min(18rem, calc(100vw - 3.5rem)); }
 @media (hover: none) {
     .hero-choice-grid { grid-template-columns: minmax(0, 1fr); }
     .hero-choice-row .hero-choice-info { display: block; }

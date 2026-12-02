@@ -28,7 +28,6 @@ const filterMap = {
 };
 
 const input = document.getElementById("searchInput");
-const output = document.getElementById("searchOutput");
 const result = document.getElementById("searchResult");
 
 // unit checks
@@ -55,81 +54,151 @@ const infusionsChecked = document.getElementById("infusionsCheck");
 const deprecatedCheckList = ["000003e300005fe2", "000003e300005fe5", "000003e300005fe7", "000003e300005fe6"];
 const invalidUnitCheckList = ["fracture", "townsman"];
 
-function normalizeText(str) {
-    return Sanitize(str || "").toUpperCase();
+const searchLabels = {
+    title: ["Search", "Поиск"], query: ["Search the wiki", "Поиск по вики"], submit: ["Search", "Найти"],
+    dlc: ["Show all entries from a DLC", "Показать все записи дополнения"],
+    filters: ["Search filters", "Фильтры поиска"], toggle: ["Select all", "Выбрать всё"],
+    unitFilters: ["Unit filters", "Фильтры юнитов"], units: ["Units", "Юниты"],
+    names: ["Unit name", "Название юнита"], abilityNames: ["Ability names", "Названия способностей"],
+    abilityDescription: ["Ability descriptions and modifiers", "Описания и модификаторы способностей"],
+    passives: ["Passives and types", "Пассивные способности и типы"], resistances: ["Resistances", "Сопротивления"],
+    spells: ["Spells", "Заклинания"], siege: ["Siege Projects", "Осадные проекты"],
+    skills: ["Hero Skills", "Навыки героев"], items: ["Hero Equipment", "Снаряжение героев"],
+    forge: ["Item Forge", "Кузня"], infusions: ["Forge Infusions", "Усиления кузни"],
+    templates: ["Forge Templates", "Шаблоны кузни"], ambitions: ["Hero Ambitions", "Амбиции героев"],
+    world: ["World Structures", "Мировые сооружения"], artifacts: ["Artifacts", "Артефакты"],
+    relics: ["Artifacts and Secret Spells", "Артефакты и тайные заклинания"],
+    structures: ["City Structures and SPIs", "Городские постройки и ОУП"],
+    traits: ["Faction Traits", "Особенности фракции"], empire: ["Empire Tree", "Древо империи"],
+    categories: ["Result categories", "Категории результатов"],
+    searching: ["Searching…", "Идёт поиск…"], found: ["Results", "Найдено"],
+    empty: ["No results found.", "Ничего не найдено."],
+    partial: ["Some categories could not be loaded.", "Не удалось загрузить некоторые категории."],
+    open: ["Open in Faction Traits", "Открыть в особенностях фракции"],
+    Culture: ["Culture", "Культура"], SubCulture: ["Subculture", "Подкультура"],
+    "Ruler Origin": ["Ruler", "Правитель"], SubType: ["Ruler subtype", "Подтип правителя"],
+    SubSociety: ["Prophecy variant", "Вариант пророчества"]
+};
+
+const searchDlcLabels = {
+    PRIMALFURY: "tomesU-pf", GIANTKINGS: "tomesU-gk", ARCHONPROPHECY: "tomesU-ap",
+    THRONESOFBLOOD: "tomesU-tob", SECRETSOFTHEARCHMAGES: "tomesU-sota", SILVERSEAS: "tomesU-ss"
+};
+
+const searchLanguage = wikiLanguage === "RU" ? "ru" : "en";
+const searchText = (en, ru) => searchLanguage === "ru" ? ru : en;
+const searchLabel = (key) => searchText(...searchLabels[key]);
+let searchRequest = 0;
+let selectedSearchCategory;
+let searchInfusionCatalog;
+let searchTemplateCatalog;
+let searchSkillCatalog;
+let searchFactionCatalog;
+
+function initializeWikiSearch() {
+    const form = document.getElementById("wikiSearchForm");
+    const main = form.closest("main");
+    document.title = "AoW4 RbbP - " + searchLabel("title");
+    main.querySelectorAll("[data-search-text]").forEach(element => {
+        element.textContent = searchLabel(element.dataset.searchText);
+    });
+    for (const label of main.querySelectorAll("[data-search-icon]")) {
+        const source = document.getElementById(label.dataset.searchIcon)?.querySelector("img[src]");
+        if (!source) continue;
+        const icon = document.createElement("img");
+        icon.className = "search-category-icon";
+        icon.src = source.src;
+        icon.alt = "";
+        icon.width = icon.height = 20;
+        label.before(icon);
+    }
+    document.getElementById("buttonHolder").setAttribute("aria-label", searchLabel("categories"));
+    main.classList.add("wiki-language-ready");
+    main.setAttribute("aria-busy", "false");
+
+    document.getElementById("searchFilters").open = matchMedia("(min-width: 641px)").matches;
+    const all = document.getElementById("toggleAllCheck");
+    const unitFilters = document.getElementById("unitSubFilters");
+    const filters = [...form.querySelectorAll('input[name="checkToggle"]')];
+    const updateFilters = () => {
+        unitFilters.disabled = !unitsChecked.checked;
+        all.checked = filters.filter((filter) => filter !== resistancesChecked).every((filter) => filter.checked);
+    };
+    all.addEventListener("change", () => {
+        for (const filter of filters) filter.checked = all.checked;
+        updateFilters();
+    });
+    form.addEventListener("change", updateFilters);
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        void searchData();
+    });
+    const dlcRow = document.getElementById("dlcButtonRow");
+    for (const [key, dlc] of Object.entries(dlcMap)) {
+        const name = dlc.text.replace(/^Part of the | DLC$/g, "");
+        const localizedName = jsonUILocalized[searchDlcLabels[key]]?.label || name;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.id = key;
+        button.className = "catalog-control search-dlc-button";
+        button.title = button.ariaLabel = searchText(name + " DLC", "Дополнение «" + localizedName + "»");
+        const icon = document.createElement("img");
+        icon.src = dlc.src;
+        icon.alt = "";
+        button.append(icon);
+        button.addEventListener("click", () => {
+            input.value = key;
+            void searchData();
+        });
+        dlcRow.append(button);
+    }
+
+    const params = new URLSearchParams(location.search.replace(/&amp;/g, "&"));
+    if (params.has("f")) {
+        const active = params.get("f").split(",");
+        for (const [id, code] of Object.entries(filterMap)) {
+            document.getElementById(id).checked = active.includes(code);
+        }
+    }
+    updateFilters();
+    input.value = params.get("q") ?? params.get("u") ?? "";
+    if (input.value) void searchData();
 }
 
-function matches(text, keyword) {
-    return normalizeText(text).includes(keyword);
-}
-
-function pushUnique(set, value) {
-    if (value) set.add(value);
+async function searchData() {
+    const request = ++searchRequest;
+    const query = input.value.trim();
+    const keyword = query.split("+", 1)[0].trim().toUpperCase();
+    const params = new URLSearchParams({ q: query, f: Object.entries(filterMap)
+        .filter(([id]) => document.getElementById(id).checked).map(([, code]) => code).join(",") });
+    history.replaceState(null, "", location.pathname + "?" + params);
+    for (const button of document.getElementById("dlcButtonRow").children) {
+        button.setAttribute("aria-pressed", String(button.id === keyword));
+    }
+    const layout = document.getElementById("searchLayout");
+    const nav = document.getElementById("buttonHolder");
+    const content = document.getElementById("dataHolder");
+    layout.hidden = true;
+    nav.replaceChildren();
+    content.replaceChildren();
+    closeTooltips();
+    if (!keyword) {
+        result.textContent = "";
+        return;
+    }
+    result.textContent = searchLabel("searching");
+    const categories = await searchAll(keyword);
+    if (request !== searchRequest) return;
+    const count = categories.matches.reduce((total, [, , list]) => total + list.length, 0);
+    result.textContent = (count ? searchLabel("found") + " · " + count : searchLabel("empty")) +
+        (categories.failed ? " " + searchLabel("partial") : "");
+    if (!count) return;
+    layout.hidden = false;
+    await renderSearchResults(categories.matches);
 }
 
 function isInArray(array, search) {
     return array.indexOf(search) >= 0;
-}
-
-async function rememberSearch() {
-    // filter settings
-    const rawSearch = window.location.search.replace(/&amp;/g, "&");
-    let params = new URLSearchParams(rawSearch);
-    const filters = (params.get("f") || "").split(",");
-    if (filters != "") {
-        for (const [id, code] of Object.entries(filterMap)) {
-            const el = document.getElementById(id);
-            if (el) el.checked = filters.includes(code);
-        }
-    }
-    // restore keyword too, if you have it
-    const keyword = params.get("q") || "";
-    if (keyword != "") {
-        input.value = keyword;
-        searchData(searchKeyword);
-    }
-}
-
-function getActiveFilters() {
-    const active = [];
-    for (const [id, code] of Object.entries(filterMap)) {
-        const el = document.getElementById(id);
-        if (el && el.checked) active.push(code);
-    }
-    return active.join(",");
-}
-
-function restoreFiltersFromURL() {}
-
-function searchData(keywords) {
-    let filter = "";
-
-    output.innerHTML = "";
-    if (keywords != undefined) {
-        filter = keywords.toUpperCase();
-    } else {
-        filter = input.value.toUpperCase();
-        keywords = input.value;
-    }
-
-    let test = filter;
-    searchAll(test);
-    let currenturl = window.location.href.split("?")[0];
-
-    const filterState = getActiveFilters(); // f = filters
-
-    const params = new URLSearchParams();
-    params.set("q", keywords);
-    params.set("f", getActiveFilters()); // f = filters
-    const newUrl = `${window.location.pathname}?${params.toString()}`;
-    window.history.replaceState({}, "", newUrl);
-
-    // window.history.replaceState({}, "foo", currenturl + "?search=" + keywords + ":" + filterState);
-
-    // extra tooltip after search is done
-    setTimeout(function () {
-        HandleExtraTooltips();
-    }, 2000);
 }
 
 function depCheckResID(resid) {
@@ -151,7 +220,7 @@ function depCheckResID(resid) {
 
 
 function DLCCheck(fieldToSearch) {
-    return fieldToSearch.toUpperCase() in dlcMap;
+    return Object.hasOwn(dlcMap, fieldToSearch.toUpperCase());
 }
 
 function DLCAdd(jsonLookup, DLC, type, toArray, depCheck = false) {
@@ -192,7 +261,7 @@ function returnUnitList(fieldToSearch) {
     const results = new Set();
 
     if (DLCCheck(fieldToSearch)) {
-        return DLCAdd(jsonUnits, fieldToSearch, "id", false, (depCheck = true));
+        return DLCAdd(jsonUnits, fieldToSearch, "id", false, true);
     }
 
     // --- Name-based search ---
@@ -280,41 +349,6 @@ function returnSpellList(fieldToSearch) {
     return Array.from(results);
 }
 
-function returnInfusionsList(fieldsToSearch, allMatchingUnitAbilities) {
-    if (!fieldsToSearch) return [];
-
-    const search = fieldsToSearch.replaceAll("_", " ").toUpperCase();
-    const results = new Set();
-
-    // const arrayToTest = [];
-
-    if (DLCCheck(fieldsToSearch)) {
-        return DLCAdd(jsonItemForgeUpgrades, fieldsToSearch, null, true);
-    }
-
-    for (const trait of jsonItemForgeUpgradesLocalized) {
-        const name = trait.name?.toUpperCase() || "";
-        const description = Sanitize(trait.description || "").toUpperCase();
-        if ("abilities" in trait) {
-           for (const slug of trait.abilities) {
-         //      console.log(slug);
-                if (allMatchingUnitAbilities.has(slug.slug)) {
-                    const traitEN = findBy(jsonItemForgeUpgrades, "resid", trait.resid);
-                    results.add(traitEN);
-                }
-            }
-        }
-
-        if (name.includes(search) || description.includes(search)) {
-            const traitEN = findBy(jsonItemForgeUpgrades, "resid", trait.resid);
-            results.add(traitEN);
-            // arrayToTest.push(traitEN);
-        }
-    }
-    //return arrayToTest;
-    return Array.from(results);
-}
-
 function returnArtifactsList(fieldsToSearch){
       if (!fieldsToSearch) return [];
 
@@ -368,7 +402,7 @@ function returnLocList(fieldsToSearch) {
     const results = new Set();
 
     if (DLCCheck(fieldsToSearch)) {
-        return DLCAdd(jsonHeroAmbitions, fieldsToSearch, null, true);
+        return [];
     }
 
     for (const entry of jsonAllFromPOLocalized) {
@@ -381,116 +415,6 @@ function returnLocList(fieldsToSearch) {
         }
     }
 
-    return Array.from(results);
-}
-
-function returnTraitsList(fieldToSearch, locToCheck) {
-    if (!fieldToSearch) return [];
-
-    const search = fieldToSearch.replaceAll("_", " ").toUpperCase();
-    const results = new Set();
-
-    if (DLCCheck(fieldToSearch)) {
-        let setExtra = DLCAdd(jsonFactionCreation2, fieldToSearch, "id", true);
-        const setExtra2 = DLCAdd(jsonFactionCreation, fieldToSearch, "id", true);
-        setExtra = new Set([...setExtra, ...setExtra2]);
-
-        return Array.from(setExtra);
-    }
-
-    for (const trait of jsonFactionCreation2) {
-        const name = trait.name?.toUpperCase() || "";
-        const description = Sanitize(trait.description || "").toUpperCase();
-
-        if (name.includes(search) || description.includes(search)) {
-            results.add(trait.id);
-        }
-        if (Array.isArray(trait.effect_descriptions)) {
-            for (const effect of trait.effect_descriptions) {
-                if (effect.name.toUpperCase().includes(search)) {
-                    const traitEN = findBy(jsonFactionCreation2, "icon", trait.icon);
-                    results.add(traitEN.id);
-                }
-            }
-        }
-    }
-    // manual check
-    for (const trait of jsonFactionCreation) {
-        const name = trait.name?.toUpperCase() || "";
-        const description = Sanitize(trait.description || "").toUpperCase();
-
-        // check lookup
-        if ("extraLookup" in trait) {
-            const exists = locToCheck.some((e) => e.id === trait.extraLookup);
-
-            if (exists) {
-                results.add(trait.id);
-            }
-        }
-
-        if (name.includes(search) || description.includes(search)) {
-            // const traitEN = findBy(jsonFactionCreation, "id", trait.id);
-        }
-    }
-
-    return Array.from(results);
-}
-
-function returnSkillList(fieldToSearch, listMatchingUnitAbilities) {
-    if (!fieldToSearch) return [];
-
-    const search = fieldToSearch.replaceAll("_", " ").toUpperCase();
-  //  const heroSlugs = new Set();
-    const results = new Set();
-
-    if (DLCCheck(fieldToSearch)) {
-        return DLCAdd(jsonHeroSkills, fieldToSearch, null, true);
-    }
-
-    const matches = (text) => text && text.toUpperCase().includes(search);
-
-    // Collect matching unit abilities
-   /* for (const ability of jsonUnitAbilitiesLocalized) {
-        if (matches(ability.description) || matches(ability.name)) {
-            const abilityEN = findBy(jsonUnitAbilities, "id", ability.id);
-            heroSlugs.add(ability.slug);
-        }
-
-        if (Array.isArray(ability.modifiers)) {
-            for (const mod of ability.modifiers) {
-                if (matches(mod.description) || matches(mod.name)) {
-                    const abilityEN = findBy(jsonUnitAbilities, "id", ability.id);
-
-                    heroSlugs.add(ability.slug);
-                    //break; // stop early if found
-                }
-            }
-        }
-    }*/
-
-    // console.log(heroSlugs);
-
-    // Match hero skills
-    for (const skill of jsonHeroSkillsLocalized) {
-        // Ability match
-        if (listMatchingUnitAbilities.size && Array.isArray(skill.abilities)) {
-            if (skill.abilities.some((a) => listMatchingUnitAbilities.has(a.slug))) {
-                const skillEN = findBy(jsonHeroSkills, "id", skill.id);
-
-                results.add(skillEN);
-                continue; // already matched, skip to next skill
-            }
-        }
-
-        // Description / name match
-        if (matches(Sanitize(skill.description || "")) || matches(skill.name)) {
-            const skillEN = findBy(jsonHeroSkills, "id", skill.id);
-
-            results.add(skillEN);
-        }
-    }
-
-    // Return unique results as array
     return Array.from(results);
 }
 
@@ -619,96 +543,276 @@ function returnStructure(fieldToSearch) {
     return Array.from(results);
 }
 
-function searchAll(keyword) {
-    var i, textvalue, j, l;
-
-    var fields = keyword.split("+", 3);
-    let listSet = new Set();
-
-    // return all DLC stuff
-
-    const listMatchingUnitAbilities = GetAllMatchingAbilities(fields[0]);
-  //  console.log(listMatchingUnitAbilities);
-
-    if (unitsChecked.checked) {
-        listSet = returnUnitList(fields[0]);
-        listSet = returnAbilitiesUnits(fields[0], listSet, listMatchingUnitAbilities);
+function makeSearchFactionCatalog() {
+    const { traits, sections, prophecies, variants } = getFactionTraitCatalog();
+    const encyclopedia = new Map(jsonAllFromPOLocalized.map(entry => [entry.id, entry]));
+    const english = new Map(jsonAllFromPO.map(entry => [entry.id, entry]));
+    const directLinks = new Map();
+    const linkToCatalog = (id, type, view) => {
+        const params = new URLSearchParams({ type, trait: id });
+        if (view) params.set("view", view);
+        directLinks.set(id, "FactionCreation.html?" + params);
+    };
+    for (const [type, ids] of [...sections, ["Society Traits", prophecies]]) {
+        for (const id of ids) {
+            const view = prophecies.includes(id) ? "prophecies" : "";
+            linkToCatalog(id, type, view);
+            for (const variant of variants.get(id) ?? []) linkToCatalog(variant.id, type, view);
+        }
     }
-    let list = Array.from(listSet);
-
-    let listspells = spellsChecked.checked ? returnSpellList(fields[0]) : "";
-    let listSiegeProj = siegeChecked.checked ? returnSiegeProj(fields[0]) : "";
-    let listskills = heroSkillChecked.checked ? returnSkillList(fields[0], listMatchingUnitAbilities) : "";
-
-    let listStructures = cityStructuresChecked.checked ? returnStructure(fields[0]) : "";
-    let listEmpireTree = empireTreeChecked.checked ? returnEmpireTreeList(fields[0]) : "";
-    let listArtifacts = artifactChecked.checked ? returnArtifactsList(fields[0]) : "";
-    let listEquip = heroItemsChecked.checked ? returnEquipList(fields[0],listMatchingUnitAbilities) : "";
-    let listAmbtions = ambitionsChecked.checked ? returnAmbitionsList(fields[0]) : "";
-    let listInfusions = infusionsChecked.checked ? returnInfusionsList(fields[0], listMatchingUnitAbilities) : "";
-    // javascript exports
-    // get all localization and then back
-    let listOfLocEntries = returnLocList(fields[0]);
-    // check if IDs are used in any of the javascript exported files
-
-    // console.log(listOfLocEntries);
-    let listTraits = factionTraitsChecked.checked ? returnTraitsList(fields[0], listOfLocEntries) : "";
-    let listWorldStructures = worldStructuresChecked.checked ? returnWorldStructure(fields[0], listOfLocEntries) : "";
-
-    var buttonHolder = document.getElementById("buttonHolder");
-
-    buttonHolder.innerHTML = "";
-    var dataHolder = document.getElementById("dataHolder");
-    dataHolder.innerHTML = "";
-    list.sort((a, b) => {
-        if (a.toLowerCase() < b.toLowerCase()) return -1;
-        if (a.toLowerCase() > b.toLowerCase()) return 1;
-        return 0;
+    const fields = (trait) => [trait.name, trait.description, trait.lore_description,
+        ...(trait.effect_descriptions ?? []).map(effect => effect.name),
+        ...(trait.starting_bonuses ?? []).map(bonus => bonus.description)];
+    return [...traits.values()].map(trait => {
+        const translated = trait.icon && findBy(jsonFactionCreation2Localized, "icon", trait.icon);
+        const lookups = [trait.extraLookup, trait.extraLookup2, trait.objective];
+        const namesAndDescriptions = lookups.flatMap(key => [encyclopedia.get(key), english.get(key)]
+            .flatMap(entry => Object.values(entry ?? {}).filter(value => typeof value === "string")));
+        return {
+            trait, href: directLinks.get(trait.id),
+            search: [trait.id.replaceAll("_", " "), ...fields(trait), ...(translated ? fields(translated) : []),
+                ...namesAndDescriptions].map(skillListSearchText)
+        };
     });
+}
 
-    if (list.length > 0) {
-        SetCollapsibleButtonsAndDivs("Units", list, "unit");
-        SetButtonsAndDivs(list, "Units" + "-button", "searchUnit", undefined, undefined, undefined);
-        //   SetButtonsAndDivs(list, "buttonHolder", "searchUnit", undefined, undefined, undefined);
+async function searchAll(keyword) {
+    const dlc = DLCCheck(keyword);
+    const term = keyword.replaceAll("_", " ").toLocaleLowerCase(searchLanguage);
+    const normalized = skillListSearchText(term);
+    const abilities = dlc || !(unitsChecked.checked || heroItemsChecked.checked || infusionsChecked.checked)
+        ? new Set() : GetAllMatchingAbilities(keyword);
+    const units = unitsChecked.checked ? [...returnAbilitiesUnits(keyword, returnUnitList(keyword), abilities)].sort() : [];
+    const faction = factionTraitsChecked.checked ? (searchFactionCatalog ??= makeSearchFactionCatalog()).filter(record =>
+        dlc ? record.trait.DLC?.includes(keyword) : normalized && record.search.some(text => text.includes(normalized))) : [];
+    const localSkillText = labels => searchText(...labels);
+    const skillLabel = key => localSkillText(skillListText[key]);
+    const words = normalized.split(" ").filter(Boolean);
+    const skillMatches = heroSkillChecked.checked ?
+        (searchSkillCatalog ??= makeSkillCatalogRecords(localSkillText, skillLabel)).filter(record =>
+            dlc ? (record.dragonVariants ?? [record]).some(({ skill }) => skill.DLC?.includes(keyword)) :
+                words.length && skillCatalogMatchesSearch(record, words)) : [];
+    if (!dlc && skillMatches.length > 1) {
+        // Rank name and dragon subtype matches ahead of skills that mention them in their prerequisites.
+        const rank = ({ name, dragon }) => {
+            const heading = skillListSearchText(name);
+            if (heading.includes(normalized)) return 0;
+            const variant = heading + " " + skillListSearchText(dragon?.baseName);
+            return words.every(word => variant.includes(word)) ? 1 : 2;
+        };
+        skillMatches.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, searchLanguage));
     }
-    if (listspells.length > 0) {
-        SetCollapsibleButtonsAndDivs("Spells", listspells, "searchSpell");
+    const spells = spellsChecked.checked ? returnSpellList(keyword) : [];
+    const sieges = siegeChecked.checked ? returnSiegeProj(keyword) : [];
+    const structures = cityStructuresChecked.checked ? returnStructure(keyword) : [];
+    const world = worldStructuresChecked.checked ? returnWorldStructure(keyword, returnLocList(keyword)) : [];
+    const items = heroItemsChecked.checked ? returnEquipList(keyword, abilities) : [];
+    const empire = empireTreeChecked.checked ? returnEmpireTreeList(keyword) : [];
+    const relics = artifactChecked.checked ? returnArtifactsList(keyword) : [];
+    const ambitions = ambitionsChecked.checked ? returnAmbitionsList(keyword) : [];
+    const forge = infusionsChecked.checked ? await Promise.allSettled([
+        searchInfusionCatalog ??= makeInfusionCatalog(searchLanguage, searchText).catch(error => {
+            searchInfusionCatalog = undefined;
+            throw error;
+        }),
+        searchTemplateCatalog ??= makeForgeTemplateRecords(searchLanguage, searchText).catch(error => {
+            searchTemplateCatalog = undefined;
+            throw error;
+        })
+    ]) : [];
+    for (const data of forge) {
+        if (data.status === "rejected") console.error("Search forge data:", data.reason);
     }
-    if (listSiegeProj.length > 0) {
-        SetCollapsibleButtonsAndDivs("Siege Projects", listSiegeProj, "searchSiege");
-    }
-    if (listStructures.length > 0) {
-        SetCollapsibleButtonsAndDivs("Structures", listStructures, "searchStruct");
-    }
-    if (listWorldStructures.length > 0) {
-        SetCollapsibleButtonsAndDivs("World Structures", listWorldStructures, "searchWorldStruct");
-    }
-    if (listskills.length > 0) {
-        SetCollapsibleButtonsAndDivs("Hero Skills", listskills, "searchSkill");
-    }
-    if (listEquip.length > 0) {
-        SetCollapsibleButtonsAndDivs("Hero Equipment", listEquip, "searchItem");
-    }
-    if (listInfusions.length > 0) {
-        SetCollapsibleButtonsAndDivs("Item Forge Infusions", listInfusions, "searchInfusion");
-    }
-    if (listEmpireTree.length > 0) {
-        SetCollapsibleButtonsAndDivs("Empire Tree", listEmpireTree, "searchEmpire");
-    }
-    
-    if(listArtifacts.length > 0){
-         SetCollapsibleButtonsAndDivs("Artifacts/Secret Spells", listArtifacts, "searchRelics");
-    }
+    const infusions = forge[0]?.value?.rows.filter(({ infusion, search }) => dlc ? infusion.DLC?.includes(keyword) :
+        search.includes(term) || infusion.abilities?.some(({ slug }) => abilities.has(slug))) ?? [];
+    const templates = forge[1]?.value?.filter(({ template, search }) =>
+        dlc ? template.DLC?.includes(keyword) : search.includes(term)) ?? [];
+    return {
+        failed: forge.some(data => data.status === "rejected"),
+        matches: [
+            ["units", renderSearchUnits, units],
+            ["spells", showSpellFromList, spells],
+            ["siege", showSiegeProjects, sieges],
+            ["structures", showStructures, structures],
+            ["world", showWorldStructures, world],
+            ["skills", renderSearchCards(record => renderSearchSkill(record, skillLabel)), skillMatches],
+            ["items", showItemFromList, items],
+            ["infusions", renderSearchCards(record => renderSearchInfusion(record, forge[0].value.categoryLabels)), infusions],
+            ["templates", renderSearchCards(renderSearchTemplate), templates],
+            ["empire", showEmpireTrees, empire],
+            ["relics", showRelicsFromList, relics],
+            ["traits", renderSearchCards(renderSearchTrait), faction],
+            ["ambitions", showHeroTraitFromList, ambitions]
+        ].filter(([, , records]) => records.length)
+    };
+}
 
-    if (listTraits.length > 0) {
-        SetCollapsibleButtonsAndDivs("Faction Traits", listTraits, "searchTraits");
+async function renderSearchResults(categories) {
+    const nav = document.getElementById("buttonHolder");
+    const content = document.getElementById("dataHolder");
+    const tabs = [];
+    for (const [key, render, records] of categories) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "catalog-control search-category";
+        button.dataset.searchCategory = key;
+        button.id = "search-category-" + key;
+        const count = document.createElement("span");
+        count.className = "search-category-count";
+        count.textContent = records.length;
+        button.append(searchLabel(key), count);
+        const panel = document.createElement("section");
+        panel.id = "search-" + key;
+        panel.setAttribute("aria-labelledby", button.id);
+        button.setAttribute("aria-controls", panel.id);
+        nav.append(button);
+        content.append(panel);
+        let rendered = false;
+        const select = async () => {
+            selectedSearchCategory = key;
+            for (const tab of tabs) {
+                const selected = tab.button === button;
+                tab.button.setAttribute("aria-pressed", String(selected));
+                tab.panel.hidden = !selected;
+            }
+            const unitList = document.getElementById("search-unit-list");
+            if (unitList) unitList.hidden = key !== "units";
+            if (rendered) return;
+            rendered = true;
+            await render(records, panel.id);
+            if (panel.isConnected) {
+                await SetLevelUpStuff(panel);
+                HandleExtraTooltips(panel);
+            }
+        };
+        button.addEventListener("click", () => void select());
+        tabs.push({ key, button, panel, select });
     }
-    if (listAmbtions.length > 0) {
-        SetCollapsibleButtonsAndDivs("Hero Ambitions", listAmbtions, "searchAmbition");
-    }
+    await (tabs.find(({ key }) => key === selectedSearchCategory) ?? tabs[0]).select();
+}
 
-    SetLevelUpStuff();
-    SetCollapsibleStuff();
+function renderSearchUnits(list, panelId) {
+    const panel = document.getElementById(panelId);
+    panel.classList.add("search-unit-panel");
+    const unitList = document.createElement("div");
+    unitList.id = "search-unit-list";
+    unitList.className = "search-unit-results";
+    document.getElementById("search-category-units").after(unitList);
+    SetButtonsAndDivs(list, unitList.id, "searchUnit", panelId);
+    panel.removeAttribute("style");
+    for (const unit of panel.children) unit.removeAttribute("style");
+    for (const button of unitList.children) button.classList.add("catalog-control");
+    const showAll = unitList.firstElementChild;
+    showAll.removeAttribute("onclick");
+    showAll.textContent = showAll.getAttribute("aria-label");
+    showAll.addEventListener("click", () => {
+        for (const button of unitList.children) {
+            button.classList.remove("w3-red");
+            button.setAttribute("aria-pressed", String(button === showAll));
+        }
+        for (const unit of panel.children) unit.style.display = "block";
+    });
+    unitList.children[1]?.click();
+}
+
+function renderSearchCards(render) {
+    return (records, panelId) => document.getElementById(panelId).append(...records.map(render));
+}
+
+function makeSearchCard(name, href, icon, meta) {
+    const card = document.createElement("article");
+    card.className = "search-result-card catalog-panel";
+    const heading = document.createElement("h2");
+    heading.className = "search-result-heading";
+    if (icon) {
+        const image = makeSkillIcon("UnitIcons/" + icon + ".png", 36);
+        image.loading = "lazy";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        heading.append(image);
+    }
+    const title = document.createElement("a");
+    title.href = href;
+    title.textContent = name;
+    heading.append(title);
+    const subtitle = document.createElement("p");
+    subtitle.className = "search-result-meta";
+    subtitle.textContent = meta;
+    card.append(heading, subtitle);
+    return card;
+}
+
+function renderSearchInfusion(record, categories) {
+    const { infusion, name, category } = record;
+    const card = makeSearchCard(name, "Infusions.html?infusion=" + encodeURIComponent(infusion.resid), infusion.icon,
+        categories[category] + " · " + infusion.point_cost + searchText(" pts", " очк."));
+    card.append(makeInfusionDescription(record, searchText));
+    return card;
+}
+
+function renderSearchTemplate({ template, name, typeName, item, effects }) {
+    const href = "Infusions.html?" + new URLSearchParams({ view: "templates", template: template.id });
+    const source = template.source === "pantheon" ? searchText("Pantheon", "Пантеон") : searchText("Quest reward", "Награда за задание");
+    const card = makeSearchCard(name, href, item?.icon, typeName + " · " + source);
+    const upgrades = document.createElement("div");
+    upgrades.textContent = effects.map(({ local }) => local.name).join(" · ");
+    card.append(upgrades);
+    return card;
+}
+
+function renderSearchTrait({ trait, href }) {
+    const card = document.createElement("article");
+    card.className = "search-result-card catalog-panel";
+    card.dataset.trait = trait.id;
+    const details = spell_card_template.content.firstElementChild.cloneNode(true);
+    showTrait(trait.id, details);
+    const kind = searchLabels[trait.type];
+    if (kind) {
+        const meta = document.createElement("p");
+        meta.className = "search-result-meta";
+        meta.textContent = searchText(...kind);
+        card.append(meta);
+    }
+    card.append(details);
+    if (href) {
+        const link = document.createElement("a");
+        link.className = "search-trait-link";
+        link.href = href;
+        link.textContent = searchLabel("open");
+        card.append(link);
+    }
+    return card;
+}
+
+function renderSearchSkill(record, label) {
+    const { skill, name, variant, sourceName, types, rulers, grantedBy, abilities } = record;
+    const params = new URLSearchParams({ resid: skill.resid });
+    if (grantedBy) params.set("ability", abilities[0].slug);
+    const kinds = [...types].map(type => label(type === "affinity" ? "affinitySkill" : type));
+    const source = variant || (record.sourceKey === "affinity" ? "" : sourceName);
+    const meta = [source, ...kinds].filter(Boolean).join(" · ");
+    const icon = grantedBy ? abilities[0].icon : skill.icon || abilities[0]?.icon;
+    const card = makeSearchCard(name, "HeroSkillsList.html?" + params, icon, meta);
+    if (types.has("affinity")) {
+        const availability = document.createElement("p");
+        availability.className = "search-result-meta";
+        availability.textContent = rulers.length
+            ? label("availableTo") + " · " + rulers.map(({ name }) => name).join(", ")
+            : label("noRulers");
+        card.append(availability);
+    }
+    const description = document.createElement("div");
+    description.className = "hero-skill-content";
+    appendSkillCatalogDescription(description, record, label);
+    if (grantedBy) {
+        const source = document.createElement("p");
+        source.className = "hero-skill-notes";
+        source.append(label("grantedBy") + " · ", makeSkillRecordTrigger(grantedBy, grantedBy.name, label));
+        description.prepend(source);
+    } else {
+        appendSkillCatalogUnlocks(description, record, label);
+    }
+    card.append(description);
+    return card;
 }
 
 function GetAllMatchingAbilities(fieldToSearch) {

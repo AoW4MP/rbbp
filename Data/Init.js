@@ -1,3 +1,17 @@
+function readWikiLanguage() {
+    try {
+        return JSON.parse(localStorage.getItem("userSettings"))?.language === "RU" ? "RU" : "EN";
+    } catch {
+        return "EN";
+    }
+}
+
+const wikiLanguage = readWikiLanguage();
+if (wikiLanguage === "RU") {
+    document.documentElement.lang = "ru";
+    document.documentElement.dataset.wikiLanguagePending = "ru";
+}
+
 let searchParams = new URLSearchParams(window.location.search);
 let searchKeyword = searchParams.get("u");
 
@@ -9,43 +23,35 @@ if (!document.querySelector('meta[name="viewport"]')) {
     document.head.appendChild(viewport);
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    // Load header
-    fetch("/rbbp/HTML/header.html", { cache: "no-cache" })
-        .then((res) => res.text())
-        .then((html) => {
-            document.body.insertAdjacentHTML("afterbegin", html);
-            GetHamburgerMenu();
-            requireAjax("/rbbp/Data/src/settings.js", function () {
-                setupBackToTop();
-                requireAjax("/rbbp/Data/src/dataloader.js", function () {
-                    requireAjax("/rbbp/Data/src/tooltips.js", function () {
-                        requireAjax("/rbbp/Data/src/lookuputils.js", function () {
-                            requireAjax("/rbbp/Data/Search.js", function () {
-                                requireAjax("/rbbp/Data/Faction.js", function () {
-                                    requireAjax("/rbbp/Data/Builder.js", function () {
-                                        CheckData().then(() => {
-                                            HandleExtraTooltips();
-                                            new MutationObserver((records) => {
-                                                for (const record of records) {
-                                                    for (const node of record.addedNodes) {
-                                                        if (node.nodeType === Node.ELEMENT_NODE) HandleExtraTooltips(node);
-                                                        else if (node.nodeType === Node.TEXT_NODE && /\[(?:hyperlink|spellref),/.test(node.data)
-                                                            && node.parentElement) HandleExtraTooltips(node.parentElement);
-                                                    }
-                                                }
-                                            }).observe(document.body, { childList: true, subtree: true });
-                                        });
-                                    });
-                                });
-                            });
-                        });
-                    });
-                });
-            });
-        });
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const response = await fetch("/rbbp/HTML/header.html", { cache: "no-cache" });
+        if (!response.ok) throw new Error("Wiki header: " + response.status);
+        document.body.insertAdjacentHTML("afterbegin", await response.text());
+        document.getElementById("languageSelect").value = wikiLanguage;
+        GetHamburgerMenu();
+        await jQuery.getScript("/rbbp/Data/src/settings.js");
+        setupBackToTop();
+        for (const file of ["src/dataloader.js", "src/tooltips.js", "src/lookuputils.js", "Search.js", "Faction.js", "Builder.js"]) {
+            await jQuery.getScript("/rbbp/Data/" + file);
+        }
+        await CheckData();
+        HandleExtraTooltips();
+        new MutationObserver((records) => {
+            for (const record of records) {
+                for (const node of record.addedNodes) {
+                    if (node.nodeType === Node.ELEMENT_NODE) HandleExtraTooltips(node);
+                    else if (node.nodeType === Node.TEXT_NODE && /\[(?:hyperlink|spellref),/.test(node.data)
+                        && node.parentElement) HandleExtraTooltips(node.parentElement);
+                }
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+    } catch (error) {
+        console.error("Wiki initialization failed:", error);
+    } finally {
+        delete document.documentElement.dataset.wikiLanguagePending;
+    }
 });
-
 
 function GetHamburgerMenu(){
 
@@ -129,10 +135,6 @@ function GetHamburgerMenu(){
 
 }
 
-
-function requireAjax(file, callback) {
-    jQuery.getScript(file, callback);
-}
 
 function setupSubsectionLists() {
     if (location.pathname.endsWith("/Search.html")) return;

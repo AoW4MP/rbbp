@@ -27542,7 +27542,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@ELDRITCHLEADER@ABILTIY03",
-    "description": "К выбранному вражескому воину с базовой вероятностью 1% на 1 <turn></turn> х. применяется эффект «<hyperlink>Mind controlled</hyperlink>».<br><br>В случае неудачи на 1 <turn></turn> х. сокращает количество его очков действия до <eventColor>1</eventColor>.",
+    "description": "К выбранному вражескому воину с базовой вероятностью 1% на 1 <turn></turn> х. применяется эффект «[hyperlink,GLOBAL.PROPERTIES.MIND_CONTROLLED]Ментальный контроль[/hyperlink]».<br><br>В случае неудачи на 1 <turn></turn> х. сокращает количество его очков действия до <eventColor>1</eventColor>.",
     "DLC": "ELDRITCHREALMS",
     "mod_description": "К выбранному вражескому воину с базовой вероятностью 1% на 1 <turn></turn> х. применяется эффект «<hyperlink>Dominated</hyperlink>».<br><br>В случае неудачи на 1 <turn></turn> х. сокращает количество его очков действия до <eventColor>1</eventColor>.",
     "name": "Тёмный захват разума"

@@ -17,13 +17,14 @@
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 
        <script src="/rbbp/Data/Init.js"></script>
+        <script src="/rbbp/Data/src/faction-traits.js"></script>
         <style>
             .faction-filters {
                 display: flex;
                 align-items: end;
                 gap: .75rem;
                 margin-bottom: 1rem;
-                padding: 1rem;
+                padding: .7rem .85rem;
             }
 
             .faction-filters label {
@@ -43,62 +44,79 @@
             .faction-nav {
                 display: grid;
                 align-content: start;
-                gap: 5px;
+                align-self: start;
+                padding: .2rem;
+                background: var(--catalog-panel);
+                border: 1px solid var(--catalog-border);
+                border-radius: .35rem;
             }
 
-            .faction-nav .faction-control {
+            .wiki-catalog .faction-nav .faction-control {
                 display: grid;
-                grid-template-columns: 1em minmax(0, 1fr);
-                align-items: start;
-                gap: 0.4em;
+                grid-template-columns: 1.15rem minmax(0, 1fr) auto;
+                align-items: center;
+                gap: .45rem;
+                min-height: 2.75rem;
+                padding: .5rem .55rem;
+                border: 0;
+                border-radius: .2rem;
+                background: transparent;
+                font-size: .92rem;
+                line-height: 1.25;
             }
 
             .faction-nav .faction-control > img {
-                width: 1em;
-                height: 1em;
-                margin-top: 0.1em;
+                width: 1.15rem;
+                height: 1.15rem;
                 object-fit: contain;
             }
 
-            .faction-control,
-            #dataHolder .faction-card-body {
-                background-origin: border-box;
-                background-repeat: no-repeat;
+            .faction-nav-count {
+                color: var(--catalog-muted);
+                font-size: .78rem;
+                font-variant-numeric: tabular-nums;
             }
 
             .faction-control {
-                padding: 2px 4px;
-                background-color: transparent;
-                font-family: inherit;
-                font-weight: lighter;
-                cursor: pointer;
+                border-image: none;
+                text-shadow: none;
             }
 
-            .faction-nav button[aria-pressed="true"],
-            .trait-affinities button[aria-pressed="true"],
-            .trait-group[open] > summary {
-                filter: brightness(1.25);
-                outline: 1px solid var(--catalog-gold);
-                outline-offset: -2px;
+            .wiki-catalog .faction-nav .faction-control:is(:hover, [aria-pressed="true"]) {
+                background: var(--wiki-menu-highlight);
+            }
+
+            .wiki-catalog .faction-nav .faction-control[aria-pressed="true"],
+            .wiki-catalog .trait-affinities button[aria-pressed="true"] {
+                box-shadow: inset 2px 0 var(--wiki-menu-accent);
+                color: var(--catalog-gold);
             }
 
             .trait-group {
-                margin-bottom: 5px;
+                margin-bottom: .45rem;
+                background: var(--catalog-panel);
+                border: 1px solid var(--catalog-border);
+                border-radius: .35rem;
             }
 
-            .trait-group > summary {
+            .wiki-catalog .trait-group > summary.faction-control {
                 display: flex;
                 align-items: center;
-                gap: 12px;
+                gap: .75rem;
+                padding: .5rem .75rem;
+                border: 0;
+                border-radius: inherit;
+                background-color: transparent;
+                font-size: .98rem;
             }
 
             .trait-group > summary::before {
                 content: "";
-                width: 9px;
-                height: 9px;
+                width: 7px;
+                height: 7px;
                 flex: none;
-                border-top: 2px solid #e5c482;
-                border-right: 2px solid #e5c482;
+                border-top: 1px solid var(--catalog-gold);
+                border-right: 1px solid var(--catalog-gold);
                 transform: rotate(45deg);
             }
 
@@ -106,12 +124,13 @@
                 transform: rotate(135deg);
             }
 
-            .wiki-catalog .trait-group[open] > summary {
-                margin-bottom: 6px;
-                background: var(--catalog-selected);
-                border-color: var(--catalog-gold);
-                outline: none;
-                filter: none;
+            .wiki-catalog .trait-group[open] > summary.faction-control {
+                color: var(--catalog-gold);
+                border-radius: .35rem .35rem 0 0;
+            }
+
+            .wiki-catalog .trait-group > summary.faction-control:is(:hover, :focus-visible) {
+                background-color: var(--wiki-menu-highlight);
             }
 
             .trait-affinities {
@@ -129,12 +148,6 @@
                 padding: 0 2px;
             }
 
-            @media (hover: hover) {
-                .faction-control:hover {
-                    filter: brightness(1.35);
-                }
-            }
-
             .trait-affinities img {
                 width: 23px;
                 height: 23px;
@@ -142,8 +155,8 @@
             }
 
             .faction-layout :is(button, summary):focus-visible {
-                outline: 2px solid #e5c482;
-                outline-offset: 2px;
+                outline: 2px solid var(--catalog-focus);
+                outline-offset: -3px;
             }
 
             @media (max-width: 720px) {
@@ -160,23 +173,31 @@
             #dataHolder .trait-group > .mod_card {
                 box-sizing: border-box;
                 width: 100%;
-                padding: 2px 0;
+                padding: 0;
             }
 
-            #dataHolder .trait-group > .mod_card > .faction-card-body {
-                width: 100%;
-                min-width: 0;
+            #dataHolder details.trait-group > .mod_card > .faction-card-body,
+            #dataHolder .mod_card + .mod_card > .faction-card-body {
+                border-top: 1px solid var(--catalog-border);
             }
 
             #dataHolder .faction-card-body {
                 box-sizing: border-box;
+                width: 100%;
                 min-width: 0;
-                margin: 2px 0;
-                padding: 6px 8px;
+                float: none;
+                margin: 0;
+                padding: .8rem clamp(.75rem, 1.8vw, 1.1rem);
+                background: transparent;
+                border: 0;
+                border-image: none;
+                box-shadow: none;
+                color: var(--catalog-text);
+                text-shadow: none;
                 display: grid;
                 grid-template-columns: minmax(0, 1fr);
                 column-gap: 10px;
-                row-gap: 4px;
+                row-gap: .4rem;
                 align-items: start;
             }
 
@@ -193,10 +214,10 @@
             }
 
             .faction-card-header .mod_image {
-                flex: 0 0 52px;
+                flex: 0 0 42px;
                 box-sizing: border-box;
-                width: 52px;
-                height: 52px;
+                width: 42px;
+                height: 42px;
                 padding: 0;
                 background: none;
                 object-fit: contain;
@@ -212,10 +233,8 @@
 
             .faction-card-heading .spell_cost {
                 margin: 0;
-            }
-
-            #form-trait .faction-card-heading .spell_cost {
-                font-size: 18px !important;
+                color: var(--catalog-muted);
+                font-size: .85rem;
             }
 
             .faction-card-heading .spell_cost:empty {
@@ -264,10 +283,27 @@
                 max-width: none;
                 margin: 0;
                 padding: 0;
+                line-height: 1.45;
             }
 
-            #dataHolder .faction-card-body .mod_description > br:first-child {
+            .faction-card-content .mod_description > :is(br, hr):first-child,
+            .faction-card-content .mod_description > br:has(+ .mod_name + bulletlist),
+            .faction-card-content .mod_description > br:has(+ br + .mod_name + bulletlist) {
                 display: none;
+            }
+
+            .faction-card-content .mod_description > .mod_name:has(+ bulletlist) {
+                display: block;
+                margin-top: .55rem;
+                padding: 0;
+                color: var(--catalog-muted);
+                font-size: .9rem;
+                font-weight: 600;
+            }
+
+            .faction-card-content .mod_description > hr {
+                border: 0;
+                border-top: 1px solid var(--catalog-border);
             }
 
             .ruler-classes {
@@ -399,22 +435,20 @@
                     ["matter", "materium", "Materium", "Материя"],
                     ["arcana", "astral", "Astral", "Астрал"],
                 ];
-                const forms = findTraitsWithArgument("Form", "");
-                const prophecyIds = [...new Set(findTraitsWithArgument("Visions", ""))];
-                const prophecyVariants = jsonFactionCreation.filter(trait => trait.type === "SubSociety");
-                const variantIds = new Set(prophecyVariants.map(trait => trait.id));
-                const prophecies = prophecyIds.filter(id => !variantIds.has(id));
-                const society = [...new Set(findTraitsWithArgument("society", ""))]
-                    .filter(id => !prophecyIds.includes(id));
+                const { traits, sections: catalogSections, prophecies, variants } = getFactionTraitCatalog();
+                const forms = catalogSections.get("Form Trait");
+                const society = catalogSections.get("Society Traits");
+                const cultures = catalogSections.get("Cultures");
+                const rulers = catalogSections.get("Ruler Origins");
+                const prophecyCount = prophecies.reduce((count, id) => count + 1 + (variants.get(id)?.length ?? 0), 0);
                 const sections = [
                     ["Form Trait", "Form Traits", "Особенности облика", forms.length, "Interface/Header/faction_traits.png"],
-                    ["Society Traits", "Society Traits", "Социальные особенности", society.length + prophecyIds.length, "Interface/Header/society_traits.png"],
-                    ["Cultures", "Cultures", "Культуры", findTraitsWithArgument("Culture", "").length, "Text/feudal.png"],
-                    ["Ruler Origins", "Rulers", "Правители", findTraitsWithArgument("Ruler Origin", "").length, "Text/throne.png"],
+                    ["Society Traits", "Society Traits", "Социальные особенности", society.length + prophecyCount, "Interface/Header/society_traits.png"],
+                    ["Cultures", "Cultures", "Культуры", cultures.length, "Text/feudal.png"],
+                    ["Ruler Origins", "Rulers", "Правители", rulers.length, "Text/throne.png"],
                 ];
                 const panels = new Map();
                 const entries = [];
-                const traits = new Map([...jsonFactionCreation2, ...jsonFactionCreation].map(trait => [trait.id, trait]));
                 const nav = document.getElementById("faction-nav");
                 const main = document.getElementById("dataHolder");
                 for (const [key, en, localized, count, iconPath] of sections) {
@@ -426,8 +460,11 @@
                     icon.src = `/rbbp/Icons/${iconPath}`;
                     icon.alt = "";
                     const label = document.createElement("span");
-                    label.textContent = `${text(en, localized)} (${count})`;
-                    button.append(icon, label);
+                    label.textContent = text(en, localized);
+                    const countLabel = document.createElement("span");
+                    countLabel.className = "faction-nav-count";
+                    countLabel.textContent = count;
+                    button.append(icon, label, countLabel);
                     panel.id = key === "Cultures" ? key : key.toLowerCase().replaceAll(" ", "-");
                     button.setAttribute("aria-controls", panel.id);
                     button.addEventListener("click", () => selectSection(key));
@@ -449,6 +486,7 @@
                     for (const id of ids) {
                         const card = spell_card_template.content.firstElementChild.cloneNode(true);
                         group.append(card);
+                        card.dataset.trait = id;
                         showTrait(id, card);
                         const trait = traits.get(id);
                         if (trait.type === "form") {
@@ -569,8 +607,8 @@
 
                 const sectionRenderers = new Map([
                     ["Form Trait", renderForms],
-                    ["Cultures", () => renderGroup(panels.get("Cultures").panel, findTraitsWithArgument("Culture", ""))],
-                    ["Ruler Origins", () => renderGroup(panels.get("Ruler Origins").panel, findTraitsWithArgument("Ruler Origin", ""))],
+                    ["Cultures", () => renderGroup(panels.get("Cultures").panel, cultures)],
+                    ["Ruler Origins", () => renderGroup(panels.get("Ruler Origins").panel, rulers)],
                 ]);
                 function renderSocietyView() {
                     const { panel, empty, ids } = societyViews.get(activeView);
@@ -588,8 +626,8 @@
                     return { id: trait.id, icon: trait.icon, label, tooltipKey: `GLOBAL.HeroClass${classKey}` };
                 });
 
-                const subcultures = jsonFactionCreation.filter(trait => trait.type === "SubCulture");
                 const variantFilters = new Map();
+                const variantButtons = new Map();
                 function matchesAffinity(trait, affinity) {
                     return !affinity ||
                         (trait.affinities ?? []).some(({ name }) => name.includes(`<${affinity}>`)) ||
@@ -627,6 +665,7 @@
                         icon.alt = "";
                         button.append(icon);
                         picker.append(button);
+                        variantButtons.set(trait.id, button);
                         content.append(fragment);
                         return { preview, button };
                     });
@@ -669,12 +708,11 @@
                         card.querySelector(".faction-card-content").prepend(classes);
                     }
                     if (trait.type === "Culture") {
-                        addVariants(card, subcultures.filter(child => child.requirement === trait.name), text("Subcultures", "Подкультуры"));
+                        addVariants(card, variants.get(id), text("Subcultures", "Подкультуры"));
                     } else if (id === "giant_king") {
-                        const subtypes = jsonFactionCreation.filter(child => child.type === "SubType" && child.requirement === trait.name);
-                        addVariants(card, subtypes, text("Giant King variants", "Подтипы короля великанов"));
+                        addVariants(card, variants.get(id), text("Giant King variants", "Подтипы короля великанов"));
                     } else if (prophecies.includes(id)) {
-                        addVariants(card, prophecyVariants.filter(child => child.requirement === trait.name), text("Prophecy variants", "Варианты пророчества"));
+                        addVariants(card, variants.get(id), text("Prophecy variants", "Варианты пророчества"));
                     }
                 }
 
@@ -732,6 +770,7 @@
 
                 let activeSection;
                 function updateUrl() {
+                    if (url.searchParams.get("type") !== activeSection) url.searchParams.delete("trait");
                     url.searchParams.set("type", activeSection);
                     const inSociety = activeSection === "Society Traits";
                     if (inSociety && activeView === "prophecies") url.searchParams.set("view", activeView);
@@ -765,6 +804,18 @@
                 selectSection(panels.has(oldType) ? oldType :
                     legacyAffinity || oldType === "Prophecy Traits" ? "Society Traits" :
                     oldType === "Subcultures" ? "Cultures" : "Form Trait");
+                const targetId = url.searchParams.get("trait");
+                if (targetId) {
+                    const panel = panels.get(activeSection).panel;
+                    const variant = variantButtons.get(targetId);
+                    const target = variant?.closest("[data-trait]") ??
+                        panel.querySelector(`[data-trait="${CSS.escape(targetId)}"]`);
+                    if (target && panel.contains(target)) {
+                        if (target.parentElement.tagName === "DETAILS") target.parentElement.open = true;
+                        variant?.click();
+                        requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+                    }
+                }
             }
         </script>
 
@@ -776,7 +827,7 @@
 
         <main class="wiki-catalog">
             <h1 class="catalog-title" id="faction-title">Faction Traits</h1>
-            <div class="faction-filters catalog-panel">
+            <div class="faction-filters catalog-panel catalog-panel-textured">
                 <label for="filterInput">
                     <span id="faction-filter-label">Filter</span>
                     <input type="search" class="catalog-control" id="filterInput" />

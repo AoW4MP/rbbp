@@ -1,0 +1,300 @@
+.hero-skills,
+.catalog-page .tooltip-content .hero-skill-content {
+    --skill-faint-border: #39343b;
+}
+
+.catalog-page .tooltip-content :is(.hero-skill-content, .hero-skill-ability) {
+    --catalog-muted: #c6baaa;
+    --catalog-gold: #e5c482;
+}
+
+.hero-skills [hidden] { display: none; }
+
+.hero-skill-controls {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.4fr) repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: .75rem;
+    padding: .85rem;
+}
+
+.hero-skill-search,
+.hero-skill-choice-field,
+.hero-skill-source-field {
+    display: grid;
+    gap: .3rem;
+    min-width: 0;
+    color: var(--catalog-muted);
+}
+
+.hero-skill-controls :is(input, select) { width: 100%; min-width: 0; }
+.hero-skill-source-options .catalog-option-text { overflow-wrap: anywhere; }
+.hero-skill-sort { display: grid; grid-template-columns: minmax(0, 1fr) 2.5rem; gap: .3rem; align-items: end; }
+
+.hero-skill-results-bar {
+    display: flex;
+    gap: .5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 3.25rem;
+    color: var(--catalog-muted);
+}
+
+.hero-skill-results-bar p { margin: .55rem 0; }
+.hero-skill-results-bar button { min-height: 2rem; }
+
+.hero-skill-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.hero-skill-name-col { width: 17%; }
+.hero-skill-type-col { width: 11%; }
+.hero-skill-source-col { width: 12%; }
+.hero-skill-range-col { width: 8%; }
+.hero-skill-accuracy-col { width: 9%; }
+.hero-skill-damage-col { width: 6%; }
+.hero-skill-action-col { width: 9%; }
+.hero-skill-rulers-col { width: 12%; }
+.hero-skill-table:not(.hero-skill-table-with-rulers) .hero-skill-rulers { display: none; }
+.hero-skill-table-with-rulers .hero-skill-name-col { width: 16%; }
+.hero-skill-table-with-rulers .hero-skill-type-col { width: 10%; }
+.hero-skill-table-with-rulers .hero-skill-source-col { width: 12%; }
+.hero-skill-table-with-rulers .hero-skill-range-col { width: 7%; }
+.hero-skill-table-with-rulers .hero-skill-accuracy-col { width: 7%; }
+.hero-skill-table-with-rulers .hero-skill-damage-col { width: 5%; }
+.hero-skill-table-with-rulers .hero-skill-action-col { width: 8%; }
+
+.hero-skill-table :is(th, td) {
+    padding: .55rem .5rem;
+    vertical-align: top;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.hero-skill-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #212026;
+    color: var(--catalog-gold);
+    font-size: .85rem;
+    font-weight: normal;
+    overflow-wrap: normal;
+    border-bottom: 1px solid var(--catalog-border);
+}
+
+.hero-skill-table thead th:first-child { border-start-start-radius: .45rem; }
+.hero-skill-table thead th:last-child { border-start-end-radius: .45rem; }
+.hero-skill-table thead button {
+    border: 0;
+    padding: 0;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    text-align: start;
+}
+.hero-skill-table thead button:hover { text-decoration: underline; }
+.hero-skill-table thead button:focus-visible { outline: 2px solid var(--catalog-focus); outline-offset: 3px; }
+.hero-skill-table thead [aria-sort="ascending"] button::after { content: " ↑"; }
+.hero-skill-table thead [aria-sort="descending"] button::after { content: " ↓"; }
+.hero-skill-row:nth-child(even) { background: #1a191e; }
+.hero-skill-row + .hero-skill-row > * { border-top: 1px solid var(--skill-faint-border); }
+
+.hero-skill-heading {
+    --skill-icon-size: 3.05rem;
+    display: grid;
+    grid-template-columns: var(--skill-icon-size) minmax(0, 1fr);
+    gap: .45rem;
+    align-items: start;
+}
+
+.hero-skill-heading h2 {
+    scroll-margin-top: 3rem;
+    margin: 0 0 .25rem;
+    padding: 0;
+    color: var(--catalog-text);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.hero-skill-icon {
+    display: grid;
+    width: var(--skill-icon-size);
+    height: var(--skill-icon-size);
+    place-items: center;
+    background: center / contain no-repeat url("/rbbp/Icons/Interface/passive.png");
+}
+
+.hero-skill-icon-active { background-image: url("/rbbp/Icons/Interface/ability_icon.png"); }
+.hero-skill-icon-affinity { background-image: none; }
+.hero-skill-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hero-skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; }
+.hero-skill-meta span { color: var(--catalog-muted); font-size: .82rem; font-weight: normal; }
+.hero-skill-type { color: var(--catalog-muted); font-size: .85rem; }
+.hero-skill-type span { display: block; }
+.hero-skill-type span + span { margin-top: .2rem; }
+.hero-skill-row .hero-skill-source { color: var(--catalog-gold); font-size: .88rem; }
+.hero-skill-row .hero-skill-source .catalog-option-label {
+    align-items: start;
+    gap: .3rem;
+}
+.hero-skill-row .hero-skill-source img { width: 1.15rem; height: 1.15rem; }
+.hero-skill-ruler-list { display: grid; gap: .3rem; font-size: .85rem; }
+.hero-skill-ruler-list .catalog-option-label { justify-self: start; align-items: start; gap: .3rem; }
+.hero-skill-ruler-list img { width: 1.15rem; height: 1.15rem; }
+
+.hero-skill-content { display: grid; gap: .4rem; line-height: 1.4; }
+.hero-skill-content p { margin: 0; }
+.hero-skill-content a { color: var(--catalog-gold); text-underline-offset: .15em; }
+.hero-skill-content a:focus-visible { outline: 2px solid var(--catalog-focus); outline-offset: 2px; }
+.hero-skill-content hyperlink:not([data-tooltip-bound]) { color: inherit; text-decoration: none; }
+
+.hero-skill-ability { display: grid; gap: .3rem; min-width: 0; }
+.hero-skill-content > .hero-skill-ability:not(:first-child, .hero-skill-affinity-requirement + .hero-skill-ability) {
+    padding-top: .35rem;
+    border-top: 1px solid var(--skill-faint-border);
+}
+
+.hero-skill-ability h3 { margin: 0; padding: 0; color: var(--catalog-gold); font-size: .94rem; }
+.hero-skill-row [data-skill-stat] { font-size: .88rem; }
+.hero-skill-stat-value img {
+    margin-inline-end: .1rem;
+    object-fit: contain;
+    vertical-align: middle;
+}
+.hero-skill-action-value {
+    display: inline-grid;
+    gap: .12rem;
+    justify-items: start;
+    max-width: 100%;
+}
+.hero-skill-action-symbol > * {
+    display: block;
+    position: static;
+    padding: 0;
+    max-width: 2rem;
+    max-height: 1rem;
+}
+.hero-skill-linked-name {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--catalog-gold);
+    font: inherit;
+    text-align: start;
+    text-decoration: underline dotted;
+    text-underline-offset: .15em;
+    cursor: help;
+}
+.hero-skill-linked-name:focus-visible { outline: 2px solid var(--catalog-focus); outline-offset: 2px; }
+.hero-skill-linked-name img { flex: none; object-fit: contain; }
+.hero-skill-row :is(.hero-skill-heading h2, .hero-skill-icon, [data-tooltip-bound]) { cursor: help; }
+.hero-skill-ruler-list .gameReference[data-tooltip-bound],
+.hero-skill-source .gameReference[data-tooltip-bound],
+.hero-skill-row [data-skill-stat] .gameReference[data-tooltip-bound] {
+    color: inherit;
+    text-decoration: none;
+}
+.hero-skill-spell-block, .hero-skill-spell-meta { display: grid; gap: .25rem; }
+.hero-skill-spell-meta { color: var(--catalog-muted, inherit); font-size: .85rem; }
+.hero-skill-spell-cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; }
+.hero-skill-spell-cost > span { white-space: nowrap; }
+.hero-skill-unlocks,
+.hero-skill-spell-unlock, .hero-skill-affinity-requirement {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .3rem .55rem;
+}
+.hero-skill-spell-unlock button {
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: help;
+}
+.hero-skill-spell-unlock button:focus-visible { outline: 2px solid var(--catalog-focus); outline-offset: 2px; }
+.hero-skill-spell-unlock img { object-fit: contain; }
+.hero-skill-compact { display: none; }
+
+.hero-skill-stats {
+    display: none;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: .15rem .65rem;
+    margin: 0;
+    font-size: .85rem;
+}
+
+.hero-skill-stats div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15em .35em; }
+.hero-skill-stats dt { color: var(--catalog-muted); }
+.hero-skill-stats dd { margin: 0; min-width: 0; }
+.hero-skill-stats-inline { display: flex; }
+
+.hero-skill-notes, .hero-skill-tags { color: var(--catalog-muted); font-size: .85rem; }
+.hero-skill-dragon-details {
+    padding: .3rem .55rem;
+    border: 1px solid var(--skill-faint-border);
+    border-radius: .3rem;
+}
+.hero-skill-dragon-details > summary { color: var(--catalog-gold); cursor: pointer; }
+.hero-skill-dragon-details > :not(summary) { margin-top: .35rem; }
+.hero-skill-modifier { color: #c4dfae; }
+.hero-skill-tags span { display: inline-block; margin: .1rem .25rem 0 0; padding: .05rem .3rem; border: 1px solid var(--skill-faint-border); border-radius: .25rem; }
+.hero-skill-more { display: block; margin: 1rem auto 0; }
+
+@media (max-width: 900px) {
+    .hero-skill-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 980px) {
+    .hero-skill-wide { display: none; }
+    .hero-skill-compact { display: inline; }
+    .hero-skill-stats { display: flex; }
+    .hero-skill-name-col { width: 32%; }
+    .hero-skill-type-col { width: 21%; }
+    .hero-skill-table-with-rulers .hero-skill-name-col { width: 27%; }
+    .hero-skill-table-with-rulers .hero-skill-type-col { width: 19%; }
+    .hero-skill-rulers-col { width: 25%; }
+    .hero-skill-ruler-list { font-size: .8rem; }
+}
+
+@media (max-width: 470px) {
+    .hero-skills { width: calc(100% - 1rem); }
+    .hero-skill-controls { gap: .5rem; padding: .6rem; }
+    .hero-skill-controls { grid-template-columns: minmax(0, 1fr); }
+    .hero-skill-table :is(th, td) { padding: .5rem .35rem; }
+    .hero-skill-table-with-rulers .hero-skill-name-col { width: 27%; }
+    .hero-skill-table-with-rulers .hero-skill-type-col { width: 26%; }
+    .hero-skill-rulers-col { width: 9%; }
+    .hero-skill-type { font-size: .76rem; }
+    .hero-skill-table thead .hero-skill-rulers::before {
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        background: center / contain no-repeat url("/rbbp/Icons/Text/throne.png");
+        content: "";
+    }
+    .hero-skill-table thead .hero-skill-rulers span,
+    .hero-skill-ruler-list .catalog-option-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .hero-skill-ruler-list .catalog-option-label { gap: .2rem; }
+    .hero-skill-ruler-list img { width: 1rem; height: 1rem; }
+    .hero-skill-heading { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+    .hero-skill-heading h2 { font-size: .94rem; }
+}

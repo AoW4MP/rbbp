@@ -8,6 +8,8 @@
         <link rel="stylesheet" type="text/css" href="/rbbp/Style/infusions.css" />
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/rbbp/Data/Init.js"></script>
+        <script src="/rbbp/Data/src/catalog-picker.js"></script>
+        <script src="/rbbp/Data/src/forge-catalog.js"></script>
         <script src="/rbbp/Data/src/forge_templates.js"></script>
         <script src="/rbbp/Data/src/infusions.js"></script>
         <title>AoW4 RbbP - Item Forge</title>
@@ -21,7 +23,7 @@
             </nav>
             <section id="forgeTemplates" aria-labelledby="forgeTemplatesLink" hidden></section>
             <div id="forgeInfusions" aria-labelledby="forgeInfusionsLink">
-                <div class="infusion-controls catalog-panel">
+                <div class="infusion-controls catalog-panel catalog-panel-textured">
                     <label>
                         <span data-infusion-label="query">Search</span>
                         <input type="search" data-infusion-field="query" />
@@ -35,15 +37,15 @@
                             <div class="infusion-item-options catalog-picker-options"></div>
                         </details>
                     </div>
-                    <label>
-                        <span data-infusion-label="category">Infusion type</span>
-                        <select data-infusion-field="category"></select>
-                    </label>
+                    <div class="infusion-select-field">
+                        <label for="infusionCategory" id="infusionCategoryLabel" data-infusion-label="category">Infusion type</label>
+                        <select id="infusionCategory" data-infusion-field="category"></select>
+                    </div>
                     <div class="infusion-sort">
-                        <label>
-                            <span data-infusion-label="sort">Sort by</span>
-                            <select data-infusion-field="sort"></select>
-                        </label>
+                        <div class="infusion-select-field">
+                            <label for="infusionSort" id="infusionSortLabel" data-infusion-label="sort">Sort by</label>
+                            <select id="infusionSort" data-infusion-field="sort"></select>
+                        </div>
                         <button id="infusionDirection" type="button" aria-pressed="true">↑</button>
                     </div>
                     <fieldset>

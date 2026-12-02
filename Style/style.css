@@ -2,6 +2,24 @@ html {
     background-color: #040605;
 }
 
+html[data-wiki-language-pending="ru"] body {
+    visibility: hidden;
+}
+
+html[data-wiki-language-pending="ru"] .header-brand,
+html[data-wiki-language-pending="ru"] .header-img ~ .wiki-language-ready {
+    visibility: visible;
+}
+
+html[data-wiki-language-pending="ru"] body:not(:has(.header-img ~ .wiki-language-ready))::before {
+    content: "Загрузка…";
+    position: fixed;
+    inset: 45% 1rem auto;
+    color: #e8dfce;
+    text-align: center;
+    visibility: visible;
+}
+
 .highlight {
     color: blue;
     text-decoration: underline;
@@ -322,12 +340,23 @@ a:hover {
     left: 35px;
 }
 
+:root {
+    --wiki-menu-surface: #1b1121 url(/rbbp/Icons/tooltipBG.png) top center / cover no-repeat;
+    --wiki-menu-trigger: #221929;
+    --wiki-menu-border: #62566a;
+    --wiki-menu-text: #eee;
+    --wiki-menu-highlight: rgb(215 194 151 / 16%);
+    --wiki-menu-accent: #d7c297;
+    --wiki-menu-shadow: 0 4px 10px rgb(0 0 0 / 55%);
+}
+
 #menu ul.menus,
-#menu ul.menus .submenu {
-    background: #1b1121 url(/rbbp/Icons/tooltipBG.png) top center / cover no-repeat;
-    border: 1px solid #62566a;
+#menu ul.menus .submenu,
+.catalog-picker-options {
+    background: var(--wiki-menu-surface);
+    border: 1px solid var(--wiki-menu-border);
     border-image: none;
-    box-shadow: 0 4px 10px rgb(0 0 0 / 55%);
+    box-shadow: var(--wiki-menu-shadow);
 }
 
 #menu ul.menus {
@@ -356,8 +385,8 @@ a:hover {
 
 #menu ul.menus li:hover > a,
 #menu ul.menus a:focus-visible {
-    background-color: rgb(215 194 151 / 16%);
-    box-shadow: inset 3px 0 #d7c297;
+    background-color: var(--wiki-menu-highlight);
+    box-shadow: inset 3px 0 var(--wiki-menu-accent);
     color: #fff;
 }
 

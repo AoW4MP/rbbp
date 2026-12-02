@@ -9,7 +9,8 @@
     padding: 1rem;
 }
 
-.infusion-controls label,
+.infusion-controls > label,
+.infusion-select-field,
 .infusion-item-field {
     display: grid;
     gap: .35rem;
@@ -49,19 +50,13 @@
     white-space: nowrap;
 }
 
-.infusion-item-options strong {
-    display: block;
-    margin: .5rem .35rem .25rem;
-    color: #dbb980;
-}
-
 .infusion-sort {
     display: flex;
     align-items: end;
     gap: .3rem;
 }
 
-.infusion-sort label {
+.infusion-sort .infusion-select-field {
     flex: 1;
 }
 
@@ -188,7 +183,6 @@
 
 @media (max-width: 720px) {
     .infusion-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .infusion-item-options { inset-inline: auto 0; }
     .infusion-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .infusion-results,
     .infusion-results tbody { display: block; }

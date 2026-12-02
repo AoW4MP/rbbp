@@ -422,7 +422,9 @@
             }
             if (RBBP_OLD) {
                 document.addEventListener("DOMContentLoaded", () => {
-                    HandlePage(RbbpStoredLanguage()).catch((e) => console.error(e));
+                    HandlePage(RbbpStoredLanguage()).then(() => {
+                        document.querySelector(".rbbp-page").classList.add("wiki-language-ready");
+                    }).catch((e) => console.error(e));
                 });
             }
 

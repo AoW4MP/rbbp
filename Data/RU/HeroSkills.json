@@ -2397,7 +2397,7 @@
     "resid": 5003636902934
    }
   ],
-  "description": "Герой получает:<bulletlist><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Стойкость перед натиском[/hyperlink]».</bullet></bulletlist><br>Когда воин встаёт в [hyperlink,GLOBAL.DefenseModeConcept]Защитная позиция[/hyperlink], эти бонусы также применяются к союзникам по соседству."
+  "description": "Герой получает:<bulletlist><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.CHARGE_RESISTANCE]Стойкость перед натиском[/hyperlink]».</bullet></bulletlist><br>Когда воин встаёт в [hyperlink,GLOBAL.DefenseModeConcept]защитную позицию[/hyperlink], эти бонусы также применяются к союзникам по соседству."
  },
  {
   "group_name": "Defender - Hero Skill Group",
@@ -3374,7 +3374,7 @@
   "resid": 5003636903857,
   "tree_name": "<classWarrior></classWarrior> Воин",
   "tree_pos_y": 50.0,
-  "description": "<bulletlist><bullet>Атаки <hyperlink>в ближнем бою</hyperlink> получают +10% к урону;</bullet><bullet>+10% к максимальному запасу <hp></hp> <hyperlink>здоровья</hyperlink>.</bullet></bulletlist>"
+  "description": "<bulletlist><bullet>Атаки <hyperlink>в ближнем бою</hyperlink> получают +10% к урону;</bullet><bullet>+10 к максимальному запасу <hp></hp> <hyperlink>здоровья</hyperlink>.</bullet></bulletlist>"
  },
  {
   "group_name": "Warrior - Hero Skill Group",
@@ -6160,7 +6160,7 @@
   "tree_pos_x": 200.0,
   "tree_pos_y": 450.0,
   "id": "hs_ranger_snipers_focus",
-  "description": "Если в начале своего хода этот герой не <hyperlink>вовлечён в ближний бой</hyperlink>, он получает +1% к <range></range> <hyperlink>дальности</hyperlink> при <hyperlink>стрельбе</hyperlink>, пока не начнёт передвижение.",
+  "description": "Если в начале своего хода этот герой не <hyperlink>вовлечён в ближний бой</hyperlink>, он получает +1 к <range></range> <hyperlink>дальности</hyperlink> при <hyperlink>стрельбе</hyperlink>, пока не начнёт передвижение.",
   "required_skills": [
    {
     "resid": 4995046966470

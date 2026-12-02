@@ -69,7 +69,7 @@
   },
   "GLOBAL.CriticalHitChanceConcept": {
     "name": "Critical Hit",
-    "description": "<bulletlist><bullet>If a unit's attack is a Critical Hit, its damage is increased by {damage}.</bullet><bullet>Critical Hits are usually caused by high <span style=\"\">Unit Morale</span>.</bullet><bullet>Critical Hit chance can never be higher than an attack's chance to hit.</bullet></bulletlist>"
+    "description": "A critical hit deals increased damage. High [hyperlink,GLOBAL.UnitMoraleConcept]unit morale[/hyperlink] increases critical hit chance. Critical hit chance cannot exceed hit chance."
   },
   "GLOBAL.CrocodileTempleConcept": {
     "name": "Mire Crocodile Temple",
@@ -133,7 +133,7 @@
   },
   "GLOBAL.DomeOfProtectionConcept": {
     "name": "Dome of Protection",
-    "description": "Units with <hyperlink>Zeal</hyperlink> or <hyperlink>Faithful</hyperlink> gain:<bulletlist><bullet>+<eventColor>{DOME_OF_PROTECTION_STAT_BONUS>BONUS>DEFENSE>Armor}</eventColor> <defense></defense> <hyperlink>Defense</hyperlink>.</bullet><bullet>+<eventColor>{DOME_OF_PROTECTION_STAT_BONUS>BONUS>DEFENSE>Resistance}</eventColor> <resistance></resistance> <hyperlink>Resistance</hyperlink>.</bullet><bullet>+<eventColor>{DOME_OF_PROTECTION_STATUS_RESISTANCE>Resistance}</eventColor> <statuseffectresistance></statuseffectresistance> <hyperlink>Status Resistance</hyperlink>.</bullet></bulletlist>"
+    "description": "Units with [hyperlink,GLOBAL.PROPERTIES.ZEAL]Zeal[/hyperlink] or [hyperlink,GLOBAL.PROPERTIES.FAITHFUL]Faithful[/hyperlink] gain <defense></defense> Defense, <resistance></resistance> Resistance, and <statuseffectresistance></statuseffectresistance> Status Resistance."
   },
   "GLOBAL.DragonHoardConcept": {
     "name": "Dragon Hoard",
@@ -1162,27 +1162,27 @@
   },
   "GLOBAL.PROPERTIES.COSMOS_MANIFEST_ASTRAL": {
     "name": "Cosmos Manifest: Astral",
-    "description": "At the start of the turn within <eventColor>{COSMOS_MANIFEST_ENEMY_TARGETER_ASTRAL>AREA>Radius}</eventColor> hexes:<bulletlist><bullet>Friendly units heal <eventColor>{COSMOS_MANIFEST_HEAL_ASTRAL>NumHitpointsToRestore}</eventColor> <hyperlink>{<temphp></temphp>}</hyperlink> and gain <hyperlink>Bolstered resistance</hyperlink> for <eventColor>{BOLSTERED_RESISTANCE_EFFECT_DESCRIPTION>NumTurns}</eventColor> <turn></turn> <hyperlink>Turn</hyperlink>.</bullet><bullet>Enemy units sustain <eventColor>{COSMOS_MANIFEST_DAMAGE_ASTRAL>DAMAGE>Shock}</eventColor> <damageLightning></damageLightning> <hyperlink>Lightning Damage</hyperlink>.</bullet></bulletlist>"
+    "description": "At the start of the turn, nearby units are affected:<bulletlist><bullet>Allies recover [hyperlink,GLOBAL.TemporaryHitPointConcept]temporary hit points[/hyperlink] and gain [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE]Bolstered Resistance[/hyperlink].</bullet><bullet>Enemies take <damageLightning></damageLightning> Lightning Damage.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.COSMOS_MANIFEST_CHAOS": {
     "name": "Cosmos Manifest: Chaos",
-    "description": "At the start of the turn within <eventColor>{COSMOS_MANIFEST_ENEMY_TARGETER_CHAOS>AREA>Radius}</eventColor> hexes:<bulletlist><bullet>Friendly units gain <hyperlink>Strengthened</hyperlink> and <hyperlink>Fortune</hyperlink> for <eventColor>{STRENGTHENED_EFFECT_DESCRIPTION>NumTurns}</eventColor> <turn></turn> <hyperlink>Turn</hyperlink>.</bullet><bullet>Enemy units sustain <eventColor>{COSMOS_MANIFEST_DAMAGE_CHAOS>DAMAGE>Fire}</eventColor> <damageFire></damageFire> <hyperlink>Fire Damage</hyperlink>.</bullet></bulletlist>"
+    "description": "At the start of the turn, nearby units are affected:<bulletlist><bullet>Allies gain [hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FORTUNE]Fortune[/hyperlink].</bullet><bullet>Enemies take <damageFire></damageFire> Fire Damage.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.COSMOS_MANIFEST_MATERIUM": {
     "name": "Cosmos Manifest: Materium",
-    "description": "At the start of the turn within <eventColor>{COSMOS_MANIFEST_ENEMY_TARGETER_MATERIUM>AREA>Radius}</eventColor> hexes:<bulletlist><bullet>Friendly units heal <eventColor>{COSMOS_MANIFEST_HEAL_MATERIUM>NumHitpointsToRestore}</eventColor> <hyperlink>{<temphp></temphp>}</hyperlink> and gain <hyperlink>Bolstered defense</hyperlink> for <eventColor>{BOLSTERED_DEFENSE_EFFECT_DESCRIPTION>NumTurns}</eventColor><turn></turn> <hyperlink>Turn</hyperlink>.</bullet><bullet>Enemy units sustain <eventColor>{COSMOS_MANIFEST_DAMAGE_MATERIUM>DAMAGE>Physical}</eventColor> <damagePhysical></damagePhysical> <hyperlink>Physical Damage</hyperlink>.</bullet></bulletlist>"
+    "description": "At the start of the turn, nearby units are affected:<bulletlist><bullet>Allies recover [hyperlink,GLOBAL.TemporaryHitPointConcept]temporary hit points[/hyperlink] and gain [hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Bolstered Defense[/hyperlink].</bullet><bullet>Enemies take <damagePhysical></damagePhysical> Physical Damage.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.COSMOS_MANIFEST_NATURE": {
     "name": "Cosmos Manifest: Nature",
-    "description": "At the start of the turn within <eventColor>{COSMOS_MANIFEST_ENEMY_TARGETER_NATURE>AREA>Radius}</eventColor> hexes:<bulletlist><bullet>Friendly units heal <eventColor>{COSMOS_MANIFEST_NATURE_HEAL>NumHitpointsToRestore}</eventColor> <hyperlink>{<temphp></temphp>}</hyperlink>.</bullet><bullet>Enemy units sustain <eventColor>{COSMOS_MANIFEST_DAMAGE_NATURE>DAMAGE>Blight}</eventColor> <damageBlight></damageBlight> <hyperlink>Blight Damage</hyperlink>.</bullet></bulletlist>"
+    "description": "At the start of the turn, nearby units are affected:<bulletlist><bullet>Allies recover [hyperlink,GLOBAL.TemporaryHitPointConcept]temporary hit points[/hyperlink].</bullet><bullet>Enemies take <damageBlight></damageBlight> Blight Damage.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.COSMOS_MANIFEST_ORDER": {
     "name": "Cosmos Manifest: Order",
-    "description": "At the start of the turn within <eventColor>{COSMOS_MANIFEST_ENEMY_TARGETER_ORDER>AREA>Radius}</eventColor> hexes:<bulletlist><bullet>Friendly units gain <eventColor>{COSMOS_MANIFEST_MORALE>Morale Change Absolute}</eventColor> <happiness></happiness> <hyperlink>Morale</hyperlink>.</bullet><bullet>Enemy units sustain <eventColor>{COSMOS_MANIFEST_DAMAGE_ORDER>DAMAGE>Spirit}</eventColor> <damageSpirit></damageSpirit> <hyperlink>Spirit Damage</hyperlink>.</bullet></bulletlist>"
+    "description": "At the start of the turn, nearby units are affected:<bulletlist><bullet>Allies gain <happiness></happiness> Morale.</bullet><bullet>Enemies take <damageSpirit></damageSpirit> Spirit Damage.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.COSMOS_MANIFEST_SHADOW": {
     "name": "Cosmos Manifest: Shadow",
-    "description": "At the start of the turn within <eventColor>{COSMOS_MANIFEST_ENEMY_TARGETER_SHADOW>AREA>Radius}</eventColor> hexes:<bulletlist><bullet>Friendly units have <eventColor>{GENERAL_DISPEL_NEGATIVE>NumThingsToDispel}</eventColor> Negative Status Effects removed.</bullet><bullet>Enemy units sustain <eventColor>{COSMOS_MANIFEST_DAMAGE_SHADOW>DAMAGE>Frost}</eventColor> <damageFrost></damageFrost> <hyperlink>Frost Damage</hyperlink>.</bullet></bulletlist>"
+    "description": "At the start of the turn, nearby units are affected:<bulletlist><bullet>Negative status effects are removed from allies.</bullet><bullet>Enemies take <damageFrost></damageFrost> Frost Damage.</bullet></bulletlist>"
   },
   "GLOBAL.PROPERTIES.CULL_THE_WEAK": {
     "name": "Cull the Weak",
@@ -1481,7 +1481,7 @@
   },
   "GLOBAL.PROPERTIES.EMBARKED_PENALTY": {
     "name": "Embarked",
-    "description": "Unit is embarked and has:<bulletlist><bullet><eventColor>{EMBARKED_RESISTANCE>DEF_MOD>Armor}</eventColor> <defense></defense> <hyperlink>Defense</hyperlink></bullet><bullet><eventColor>{EMBARKED_RESISTANCE>DEF_MOD>Resistance}</eventColor> <resistance></resistance> <hyperlink>Resistance</hyperlink></bullet></bulletlist>"
+    "description": "Embarking applies a penalty to the unit’s <defense></defense> Defense and <resistance></resistance> Resistance."
   },
   "GLOBAL.PROPERTIES.EMBER_DUST": {
     "name": "Ember Dust",
@@ -1902,7 +1902,7 @@
   },
   "GLOBAL.PROPERTIES.GRACE": {
     "name": "Grace",
-    "description": "When this unit is damaged:<bulletlist><bullet>Heal for <eventColor>{GRACE_HEAL>NumHitpointsToRestore}</eventColor> <hyperlink>{<temphp></temphp>}</hyperlink>.</bullet><bullet>Remove one stack of Grace.<br>Stacks up to 3 times.<br><br>Grace <hyperlink>counters</hyperlink> <hyperlink>Torment</hyperlink>.</bullet></bulletlist>"
+    "description": "When damaged, the unit recovers [hyperlink,GLOBAL.TemporaryHitPointConcept]temporary hit points[/hyperlink] and loses one stack of Grace. Grace stacks up to 3 times and counters [hyperlink,GLOBAL.PROPERTIES.TORMENT]Torment[/hyperlink]."
   },
   "GLOBAL.PROPERTIES.GRAND_BLESS": {
     "name": "Grand Blessing",
@@ -3486,7 +3486,7 @@
   },
   "GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT": {
     "name": "Athletics",
-    "description": "Grants <eventColor>{FAST_MOVEMENT>TacticalMovePoints}</eventColor> <combatspeed></combatspeed> <hyperlink>{LOC.CONCEPT@COMBAT_SPEED@NAME}</hyperlink>."
+    "description": "Increases <combatspeed></combatspeed> [hyperlink,GLOBAL.CombatSpeedConcept]combat speed[/hyperlink]."
   },
   "GLOBAL.PROPERTIES.VICIOUS_KILLER": {
     "name": "Vicious Killer",
@@ -3707,7 +3707,7 @@
   },
   "GLOBAL.SKILLS.DRAINING_CHARM": {
     "name": "Draining Charm",
-    "description": "<hyperlink>Blood Drain</hyperlink> abilities now have a chance of inflicting <hyperlink>Mind controlled</hyperlink> for <eventColor>{MIND_CONTROL_TEMP>NumTurns}</eventColor> <turn></turn> <hyperlink>Turn</hyperlink> instead of <hyperlink>Stunned</hyperlink>."
+    "description": "<bulletlist><bullet><hyperlink>Blood Drain</hyperlink> abilities now have a chance of inflicting Mind-Controlled for 3 <turn></turn> Turns instead of Stunned.</bullet><bullet>Still attempts to inflict Stunned against Control Loss Immunity units.</bullet></bulletlist>"
   },
   "GLOBAL.SKILLS.FEUDAL_LORD_CROPS": {
     "name": "Lord of Crops",

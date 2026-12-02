@@ -246,7 +246,8 @@ const boundTooltipLinks = new WeakSet();
 let tooltipKeysByLabel;
 
 function tooltipReference(key) {
-    const reference = window.jsonReferenceTooltipsLocalized?.[key] ?? window.jsonConceptTooltipsLocalized?.[key];
+    const reference = window.jsonReferenceTooltipsLocalized?.[key] ?? window.jsonConceptTooltipsLocalized?.[key]
+        ?? (typeof getSkillCatalogTooltipReference === "function" ? getSkillCatalogTooltipReference(key) : undefined);
     if (!reference?.descriptionId) return reference;
     const source = window.jsonAllFromPOLocalized?.find(({ id }) => id === reference.descriptionId);
     return source?.description ? { ...reference, description: source.description } : undefined;
@@ -371,13 +372,14 @@ function HandleExtraTooltips(specificDiv = document) {
             if (!entry?.description) continue;
 
             const title = document.createElement("strong");
-            title.textContent = sanitizeLocalizationMacros(entry.name || name);
+            title.textContent = sanitizeLocalizationMacros(el.dataset.tooltipTitle || entry.name || name);
             const description = document.createElement("div");
             description.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(entry.description)
                 .replace(/\[white\]([\s\S]*?)\[\/white\]/gi, '<span style="color: white">$1</span>'));
-            if (reference?.icon) {
+            const iconName = reference?.icon ?? entry.unitIcon;
+            if (iconName) {
                 const icon = document.createElement("img");
-                icon.src = "/rbbp/Icons/UnitIcons/" + reference.icon + ".png";
+                icon.src = "/rbbp/Icons/UnitIcons/" + iconName + ".png";
                 icon.width = icon.height = 30;
                 content.append(icon, " ");
             }
@@ -2104,36 +2106,36 @@ async function showEquipmentFromList(list, divID) {
     await spawnEquipCards(list, divID);
 }
 
-async function showSiegeProjects(list) {
+async function showSiegeProjects(list, divID = "Siege Projects") {
     if (list === undefined) {
         let newDiv = await spawnSpellCards(jsonSiegeProjects, "dataHolder");
         for (let i = 0; i < jsonSiegeProjects.length; i++) {
             showSiegeProject(jsonSiegeProjects[i].name, true, newDiv[i]);
         }
     } else {
-        let newDivList = await spawnSpellCards(list, "Siege Projects");
+        let newDivList = await spawnSpellCards(list, divID);
         for (let i = 0; i < list.length; i++) {
             showSiegeProject(list[i], true, newDivList[i]);
         }
     }
 }
 
-async function showStructures(list) {
-    let newDivs = await spawnSpellCards(list, "Structures");
+async function showStructures(list, divID = "Structures") {
+    let newDivs = await spawnSpellCards(list, divID);
     for (let i = 0; i < list.length; i++) {
         showStructure(list[i], true, newDivs[i]);
     }
 }
 
-async function showEmpireTrees(list) {
-    let cards = await spawnSpellCards(list, "Empire Tree");
+async function showEmpireTrees(list, divID = "Empire Tree") {
+    let cards = await spawnSpellCards(list, divID);
     for (let i = 0; i < list.length; i++) {
         showEmpireTree(list[i], cards[i]);
     }
 }
 
-async function showWorldStructures(list) {
-    let card = await spawnStructureCards(list, "World Structures");
+async function showWorldStructures(list, divID = "World Structures") {
+    let card = await spawnStructureCards(list, divID);
     for (let i = 0; i < list.length; i++) {
         showWorldStructure(list[i], card[i]);
     }
@@ -6075,6 +6077,13 @@ function showUnitUnlock(a, divOrigin, aLoc) {
 
 const SpellDuplicateExclusionList = []; // [4514010629343, 4514010628856];
 
+function getSpellIconFile(english, localized) {
+    if (localized.icon !== undefined && !incorrectIconOverrideList.includes(english.id)) {
+        return "SpellIcons/" + localized.icon + ".png";
+    }
+    return "SummonIcons/" + english.id + ".png";
+}
+
 function showSpell(a, showOrigin, divOrigin) {
     let spellFoundEN = findBy(jsonSpells, "id", a);
     // if it cant find th EN one, try loc one
@@ -6208,25 +6217,7 @@ function showSpell(a, showOrigin, divOrigin) {
 
         let imagelink = modCard.querySelector("#modicon");
 
-        let imageLinkName = "";
-        let imageSRC;
-        if (spellFound.icon != undefined && !incorrectIconOverrideList.includes(spellFoundEN.id)) {
-            imageLinkName = spellFound.icon;
-            imageSRC = "/rbbp/Icons/SpellIcons/" + imageLinkName + ".png";
-        } else {
-            // Use the stable EN id here, not the localized spellFound.id: for
-            // non-English languages spellFound.id is often the Cyrillic (or
-            // other non-Latin) display name rather than a slug (e.g.
-            // "Призыв_поборника"), and the actual files under
-            // /Icons/SummonIcons/ are only ever named after the EN slug
-            // (e.g. "summon_zealot.png"). Using the localized id produced a
-            // 404 - the summoned unit's own icon silently failed to load in
-            // every non-EN language for any spell in incorrectIconOverrideList.
-            imageLinkName = spellFoundEN.id;
-            imageSRC = "/rbbp/Icons/SummonIcons/" + imageLinkName + ".png";
-        }
-
-        imagelink.setAttribute("src", imageSRC);
+        imagelink.setAttribute("src", "/rbbp/Icons/" + getSpellIconFile(spellFoundEN, spellFound));
         let tierSpell = backtraceTomeOriginAndTier(spellFoundEN, showOrigin, modCard);
 
         if (tierSpell != undefined) {
@@ -6491,10 +6482,7 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
     const ru = getUserSettings().language === "RU";
     if (loc == "loc") {
         const traitLoc = findBy(jsonFactionCreation2Localized, "icon", currentTrait.icon);
-        if (traitLoc == undefined) {
-            console.log(currentTrait);
-        }
-        currentTrait = traitLoc;
+        currentTrait = traitLoc ?? currentTrait;
     }
 
     let modName = divOrigin.querySelector("#modname");
@@ -6552,7 +6540,7 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
             }
         }
         if ("extraLookup" in currentTrait) {
-            const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup);
+            const valueLookup = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup) ?? {};
             // console.log(currentTrait.extraLookup);
             if ("hyperlink" in valueLookup) {
                 modName.innerHTML = valueLookup.hyperlink;
@@ -6583,7 +6571,7 @@ function showTraitSetup(currentTrait, divOrigin, loc) {
             }
 
             if ("extraLookup2" in currentTrait) {
-                const valueLookup2 = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup2);
+                const valueLookup2 = findBy(jsonAllFromPOLocalized, "id", currentTrait.extraLookup2) ?? {};
                 // console.log(valueLookup2);
                 if ("hyperlink" in valueLookup2) {
                     modName.innerHTML = valueLookup2.hyperlink;
