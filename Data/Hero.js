@@ -131,13 +131,17 @@ function parseHeroBonusPoints(value) {
 }
 
 function getHeroSkillProgress() {
-    const selected = new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray]);
-    selected.delete(getHeroStartingSkill());
+    const startingSkill = getHeroStartingSkill();
+    const affinitySelections = new Set(currentsignatureSelectionsArray);
+    affinitySelections.delete(startingSkill);
+    const selected = new Set([...currentSelectedSkillsArray, ...affinitySelections]);
+    selected.delete(startingSkill);
     const signatures = getHeroSignatures();
     const levelFloor = heroSignatureLevels[signatures.findLastIndex(Boolean)] ?? 1;
     const affinityPoints = signatures.filter(Boolean).length;
     const total = heroMaxLevel - 1;
-    const spent = Math.min(total, selected.size);
+    const affinityBonusSpent = Math.min(affinityPoints, affinitySelections.size);
+    const spent = Math.min(total, selected.size - affinityBonusSpent);
     const bonusSpent = selected.size - spent;
     return {
         spent,
