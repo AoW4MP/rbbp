@@ -20,8 +20,9 @@
         <link rel="stylesheet" href="/rbbp/Style/hero-builder.css" />
         <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script defer src="/rbbp/Data/Hero.js"></script>
+        <script defer src="/rbbp/Data/src/catalog-picker.js"></script>
         <script defer src="/rbbp/Data/HeroBuilderUi.js"></script>
-        <script defer src="/rbbp/Data/Init.js"></script>
+        <script src="/rbbp/Data/Init.js"></script>
         <title>AoW4 RbbP - Hero Builder</title>
     </head>
     <body class="catalog-page">
@@ -37,42 +38,44 @@
             </header>
             <p id="hero-loading" role="status" data-hero-text="loading">Loading skill trees…</p>
             <div id="hero-workspace" hidden>
-                <div class="hero-toolbar catalog-panel">
-                    <div class="hero-field">
-                        <label for="actionDropdownOrigin" data-hero-text="origin">Ruler type</label>
-                        <select id="actionDropdownOrigin" data-hero-picker="origin"></select>
-                    </div>
-                    <div class="hero-field">
-                        <label for="actionDropdownClass" data-hero-text="class">Class</label>
-                        <select id="actionDropdownClass" data-hero-picker="class"></select>
-                    </div>
-                    <div class="hero-field hero-ruler-variant" id="actionDropdownOriginDragonHolder" hidden>
-                        <label for="actionDropdownOriginDragon" data-hero-text="dragon">Dragon type</label>
-                        <select id="actionDropdownOriginDragon"></select>
-                    </div>
-                    <div class="hero-field hero-ruler-variant" id="actionDropdownOriginGiantHolder" hidden>
-                        <label for="actionDropdownOriginGiant" data-hero-text="giant">Giant type</label>
-                        <select id="actionDropdownOriginGiant"></select>
-                    </div>
-                </div>
-                <div class="hero-actions catalog-panel">
-                    <div class="hero-points" role="status">
-                        <div class="hero-metric">
-                            <span data-hero-text="spentPoints">Points spent</span>
-                            <strong><span id="hero-spent-points"></span><span class="hero-point-budget"> / <span id="hero-total-points"></span></span></strong>
+                <div class="hero-build-controls catalog-panel catalog-panel-textured">
+                    <div class="hero-toolbar">
+                        <div class="hero-field">
+                            <label for="actionDropdownOrigin" data-hero-text="origin">Ruler type</label>
+                            <select id="actionDropdownOrigin"></select>
                         </div>
-                        <div class="hero-metric">
-                            <span data-hero-text="minimumLevel">Minimum level</span>
-                            <strong id="hero-level"></strong>
+                        <div class="hero-field">
+                            <label for="actionDropdownClass" data-hero-text="class">Class</label>
+                            <select id="actionDropdownClass"></select>
                         </div>
-                        <div class="hero-metric">
-                            <span data-hero-text="bonusPoints">Bonus points</span>
-                            <strong><span id="hero-bonus-spent"></span><span class="hero-point-budget"> / <span id="hero-bonus-earned"></span></span></strong>
-                            <small class="hero-metric-caption" data-hero-text="bonusPointsOrder">Spent / earned</small>
+                        <div class="hero-field hero-ruler-variant" id="actionDropdownOriginDragonHolder" hidden>
+                            <label for="actionDropdownOriginDragon" data-hero-text="dragon">Dragon type</label>
+                            <select id="actionDropdownOriginDragon"></select>
+                        </div>
+                        <div class="hero-field hero-ruler-variant" id="actionDropdownOriginGiantHolder" hidden>
+                            <label for="actionDropdownOriginGiant" data-hero-text="giant">Giant type</label>
+                            <select id="actionDropdownOriginGiant"></select>
                         </div>
                     </div>
-                    <button type="button" id="reset" data-hero-text="reset">Reset skills</button>
-                    <button type="button" id="hero-share-button" data-hero-text="share">Share build</button>
+                    <div class="hero-actions">
+                        <div class="hero-points" role="status">
+                            <div class="hero-metric">
+                                <span data-hero-text="spentPoints">Points spent</span>
+                                <strong><span id="hero-spent-points"></span><span class="hero-point-budget"> / <span id="hero-total-points"></span></span></strong>
+                            </div>
+                            <div class="hero-metric">
+                                <span data-hero-text="minimumLevel">Minimum level</span>
+                                <strong id="hero-level"></strong>
+                            </div>
+                            <div class="hero-metric">
+                                <span data-hero-text="bonusPoints">Bonus points</span>
+                                <strong><span id="hero-bonus-spent"></span><span class="hero-point-budget"> / <span id="hero-bonus-earned"></span></span></strong>
+                                <small class="hero-metric-caption" data-hero-text="bonusPointsOrder">Spent / earned</small>
+                            </div>
+                        </div>
+                        <button type="button" id="reset" data-hero-text="reset">Reset skills</button>
+                        <button type="button" id="hero-share-button" data-hero-text="share">Share build</button>
+                    </div>
                 </div>
                 <div id="hero-share" class="hero-share" hidden>
                     <div class="hero-field hero-build-name">

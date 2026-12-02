@@ -89,7 +89,7 @@
     "icon": null,
     "globalName": "GLOBAL.CriticalHitConcept",
     "displayHtml": "Критический удар",
-    "description": "<bulletlist><bullet>Если атака воина приводит к критическому удару, урон от неё увеличивается на {damage}.</bullet><bullet>Высокий [hyperlink,GLOBAL.UnitMoraleConcept]боевой дух[/hyperlink] повышает вероятность критического удара.</bullet><bullet>Вероятность критического удара не может превышать вероятность попадания.</bullet></bulletlist>"
+    "description": "Критический удар наносит повышенный урон. Высокий [hyperlink,GLOBAL.UnitMoraleConcept]боевой дух[/hyperlink] увеличивает вероятность критического удара. Вероятность критического удара не может превышать вероятность попадания."
   },
   "GLOBAL.DebuffConcept": {
     "name": "Ослабление",
@@ -110,7 +110,7 @@
     "icon": null,
     "globalName": "GLOBAL.DefenseModeConcept",
     "displayHtml": "Защитная позиция",
-    "description": "Защитная позиция — особая способность некоторых [hyperlink,GLOBAL.UnitConcept]воина[/hyperlink]. Когда воин встаёт в защитную позицию:<bulletlist><bullet>его [hyperlink,GLOBAL.ZoneOfControlConcept]зона контроля[/hyperlink] распространяется на все соседние клетки;</bullet><bullet>он получает {defense} к [hyperlink,GLOBAL.DefenseConcept]защита[/hyperlink];</bullet><bullet>он получает {resistance} к [hyperlink,GLOBAL.ResistanceConcept]сопротивление[/hyperlink];</bullet><bullet>он становится невосприимчив к [hyperlink,GLOBAL.FlankingConcept]атака с фланга[/hyperlink].</bullet></bulletlist>"
+    "description": "Этот воин закончит ход и встанет в защитную позицию:<bulletlist><bullet>его <hyperlink>зона контроля</hyperlink> распространится на все соседние клетки;</bullet><bullet>+2 к <defense></defense> <hyperlink>защите</hyperlink>;</bullet><bullet>+2 к <resistance></resistance> <hyperlink>сопротивлению</hyperlink>;</bullet><bullet>воин станет невосприимчив к <flank></flank> <hyperlink>атакам с фланга</hyperlink>.</bullet></bulletlist>"
   },
   "GLOBAL.EngagedInMeleeConcept": {
     "name": "Участие в ближнем бою",
@@ -159,7 +159,7 @@
     "icon": "flank",
     "globalName": "GLOBAL.FlankingConcept",
     "displayHtml": "Атака с фланга",
-    "description": "Атакой с фланга считается нападение на воина сбоку или с тыла.<bulletlist><bullet>Такие атаки наносят на {damage} больше урона.</bullet><bullet>Воины в [hyperlink,GLOBAL.DefenseModeConcept]защитная позиция[/hyperlink] не могут быть атакованы с фланга.</bullet><bullet>Если воин начинает ход в [hyperlink,GLOBAL.ZoneOfControlConcept]зона контроля[/hyperlink] противника, он не может атаковать противника с фланга на этом ходу.</bullet></bulletlist>"
+    "description": "Атака сбоку или с тыла наносит повышенный урон. Воины в [hyperlink,GLOBAL.DefenseModeConcept]защитной позиции[/hyperlink] защищены от атак с фланга. Воин, начавший ход в [hyperlink,GLOBAL.ZoneOfControlConcept]зоне контроля[/hyperlink] противника, не может атаковать его с фланга в этот ход."
   },
   "GLOBAL.FortifiedConcept": {
     "name": "Укреплённый",
@@ -204,11 +204,11 @@
     "description": "У каждого [hyperlink,GLOBAL.HeroConcept]героя[/hyperlink] есть класс, который выбирается при его создании. Классы позволяют героям принимать на себя определённые роли в бою, при этом у большинства ролей есть два варианта.<br><br>Классы героев:<bulletlist><bullet>[hyperlink,GLOBAL.HeroClassDefender]Класс героя: защитник[/hyperlink];</bullet><bullet>[hyperlink,GLOBAL.HeroClassWarrior]Класс героя: воин[/hyperlink];</bullet><bullet>[hyperlink,GLOBAL.HeroClassMage]Класс героя: элементалист[/hyperlink];</bullet><bullet>[hyperlink,GLOBAL.HeroClassRitualist]Класс героя: жрец[/hyperlink];</bullet><bullet>[hyperlink,GLOBAL.HeroClassRanger]Класс героя: охотник[/hyperlink];</bullet><bullet>[hyperlink,GLOBAL.HeroClassDeathKnight]Класс героя: рыцарь смерти[/hyperlink];</bullet><bullet>[hyperlink,GLOBAL.HeroClassSpellblade]Класс героя: боевой маг[/hyperlink].</bullet></bulletlist>"
   },
   "GLOBAL.HeroDedication": {
-    "name": "Персональные навыки герояm",
+    "name": "Навыки приверженности",
     "icon": null,
     "globalName": "GLOBAL.HeroDedication",
-    "displayHtml": "Персональные навыки герояm",
-    "description": "На определённых уровнях герой может выбрать персональные навыки. Для [hyperlink,GLOBAL.MortalChampionConcept]герой[/hyperlink], [hyperlink,GLOBAL.WizardKingConcept]король-волшебник[/hyperlink] и повелителей драконов эти навыки выражаются в уровнях той или иной приверженности.<br><br>Уровни приверженности открываются в зависимости от [hyperlink,GLOBAL.AffinityConcept]приверженность[/hyperlink] вашей империи, а также уровня героя:<br><bulletlist><bullet>Посвящённый: требуется 1 очко приверженности и герой 4-го уровня.</bullet><bullet>Адепт: требуется 4 очка приверженности и герой 8-го уровня.</bullet><bullet>Мастер: требуется 6 очков приверженности и герой 12-го уровня.</bullet><bullet>Идеал: требуется 8 очков приверженности и герой 16-го уровня</bullet></bulletlist><br><br><br>Вдобавок к собственным бонусам, уровни приверженности открывают доступ к новым навыкам героя.<br><br>Персональные навыки некоторых видов героев, например Тёмных повелителей, не связаны с приверженностью."
+    "displayHtml": "Навыки приверженности",
+    "description": "Герои могут выбрать навыки приверженности на 4-м, 8-м, 12-м и 16-м уровнях.<br><br>Для Героев / Чемпионов и Королей-волшебников посвящения требуют определённого уровня героя и очков приверженности империи:<br><bulletlist><bullet>Посвящённый — 4-й уровень и 1 очко приверженности.</bullet><bullet>Адепт — 8-й уровень и 4 очка приверженности.</bullet><bullet>Мастер — 12-й уровень и 6 очков приверженности.</bullet><bullet>Идеал — 16-й уровень и 8 очков приверженности.</bullet></bulletlist><br><br>Посвящения дают собственные бонусы и могут открывать новые навыки героя.<br><br>У Повелителей драконов, Королей великанов, Тёмных повелителей и Старших вампиров свои наборы навыков приверженности. Часть навыков Повелителя драконов зависит от исходного типа дракона."
   },
   "GLOBAL.DestinyConcept": {
     "name": "Судьба",
@@ -1426,7 +1426,7 @@
     "icon": null,
     "globalName": "GLOBAL.SandstormConcept",
     "displayHtml": "Песчаная буря",
-    "description": "Воины, которые передвигаются по этой клетке или заканчивают на ней ход:<bulletlist><bullet>с базовой вероятностью {chance}% на {amount} <turn></turn> х. получают эффект «[hyperlink,GLOBAL.PROPERTIES.BLINDED]Слепота[/hyperlink]»;</bullet><bullet>на {amount} <turn></turn> х. получают эффект «[hyperlink,GLOBAL.PROPERTIES.SLOWED]Скорость снижена[/hyperlink]».</bullet></bulletlist><br>Не действует на воинов, обладающих способностью «[hyperlink,GLOBAL.PROPERTIES.SAND_WALK]Ходьба по песку[/hyperlink]»."
+    "description": "Воины, проходящие через клетку или заканчивающие на ней ход:<bulletlist><bullet>могут получить эффект «[hyperlink,GLOBAL.PROPERTIES.BLINDED]Слепота[/hyperlink]»;</bullet><bullet>получают эффект «[hyperlink,GLOBAL.PROPERTIES.SLOWED]Скорость снижена[/hyperlink]».</bullet></bulletlist> Воины со способностью «[hyperlink,GLOBAL.PROPERTIES.SAND_WALK]Ходьба по песку[/hyperlink]» невосприимчивы к этим эффектам."
   },
   "GLOBAL.BackfireConcept": {
     "name": "Осечка",
@@ -1685,7 +1685,7 @@
     "icon": null,
     "globalName": "GLOBAL.EnchantingNonRepeatingConcept",
     "displayHtml": "Чары и однократные атаки",
-    "description": "Урон и эффекты с вероятностью срабатывания, вызванные [hyperlink,GLOBAL.UnitEnchantmentConcept]чары для воинов[/hyperlink] или навыками героя, усиливаются для однократных атак, таких как [hyperlink,GLOBAL.PROPERTIES.BASE_MELEE_CHARGE]атака натиском[/hyperlink] или [hyperlink,GLOBAL.PROPERTIES.BASE_MAGIC_BLAST]взрыв магии[/hyperlink].<br><br>Как правило, базовое значение урона удваивается, а вероятность [hyperlink,GLOBAL.NegativeStatusEffectConcept]отрицательный эффект[/hyperlink] повышается на {standardDebuffIncrease}%."
+    "description": "Урон и эффекты [hyperlink,GLOBAL.UnitEnchantmentConcept]чар для воинов[/hyperlink] и навыков героя усиливаются при однократных атаках, таких как [hyperlink,GLOBAL.PROPERTIES.BASE_MELEE_CHARGE]атака натиском[/hyperlink] и [hyperlink,GLOBAL.PROPERTIES.BASE_MAGIC_BLAST]взрыв магии[/hyperlink].<br><br>Как правило, фиксированный урон удваивается, а вероятность наложения [hyperlink,GLOBAL.NegativeStatusEffectConcept]отрицательных эффектов[/hyperlink] повышается."
   },
   "GLOBAL.AstralBoonConcept": {
     "name": "Дар астрала",
@@ -3071,7 +3071,7 @@
     "icon": "infusionpoint",
     "globalName": "GLOBAL.InfusionPointConcept",
     "displayHtml": "Очки усиления",
-    "description": "Каждое [hyperlink,GLOBAL.InfusionConcept]усиление[/hyperlink] стоит от {amount1} до {amount2} очков усиления. Как правило, у предмета может быть не более {amount3} очков.<br><br>Сумма очков усиления определяет [hyperlink,GLOBAL.ItemTierConcept]ранг предмета[/hyperlink]:<bulletlist><bullet>Ранг предмета I: 1 или 2 очка усиления</bullet><bullet>Ранг предмета II: 3 очка усиления</bullet><bullet>Ранг предмета III: 4 очка усиления</bullet><bullet>Ранг предмета IV: 5 и более очков усиления</bullet></bulletlist>"
+    "description": "Затраты [hyperlink,GLOBAL.InfusionConcept]усилений[/hyperlink] складываются. От суммы очков зависит [hyperlink,GLOBAL.ItemTierConcept]ранг предмета[/hyperlink]:<bulletlist><bullet>I — 1–2 очка;</bullet><bullet>II — 3 очка;</bullet><bullet>III — 4 очка;</bullet><bullet>IV — 5 очков и более.</bullet></bulletlist>"
   },
   "GLOBAL.ItemForgeConcept": {
     "name": "Кузница предметов",

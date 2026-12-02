@@ -67,7 +67,8 @@ async function run() {
             await context.close();
         }
         for (const language of ["EN", "RU"]) {
-            const page = await browser.newPage();
+            const context = await browser.createBrowserContext();
+            const page = await context.newPage();
             await page.goto(base + "/HTML/RBBP.html");
             await page.evaluate((lang) => localStorage.setItem("userSettings", JSON.stringify({ language: lang })), language);
             await page.reload();
@@ -92,7 +93,7 @@ async function run() {
             assert.match(descriptions.phaseI, /2<range><\/range>/);
             assert.match(descriptions.phaseII, /4<range><\/range>/);
             assert.ok(descriptions.sharedDefense);
-            await page.close();
+            await context.close();
         }
         const magewright = await browser.newPage();
         await magewright.setViewport({ width: 1282, height: 783 });
@@ -126,12 +127,13 @@ async function run() {
         console.log("Magewright pointer crossing, intentional switching and nested Bounty tooltip passed");
         const catalogContext = await browser.createBrowserContext();
         const catalog = await catalogContext.newPage();
+        await catalog.setViewport({ width: 1500, height: 1000 });
         await catalog.evaluateOnNewDocument(() => {
             if (!localStorage.getItem("userSettings")) localStorage.setItem("userSettings", '{"language":"RU"}');
         });
         const catalogCases = [
-            ["/HTML/FactionCreation.html?type=RulerOrigins", "Герой", "GLOBAL.ExperienceConcept"],
-            ["/HTML/FactionCreation.html", "Аскеты трансформации", "GLOBAL.UnitConcept"],
+            ["/HTML/FactionCreation.html?type=Ruler+Origins", "Герой", "GLOBAL.ExperienceConcept"],
+            ["/HTML/FactionCreation.html?type=Society+Traits", "Аскеты трансформации", "GLOBAL.UnitConcept"],
             ["/HTML/AstralTomes.html?type=tome_of_the_astral_mirror", "Зеркальный трон", "GLOBAL.ExperienceConcept"]
         ];
         for (const [url, title, key] of catalogCases) {
@@ -142,7 +144,7 @@ async function run() {
         }
         await catalog.goto(base + "/HTML/Units.html?unit=constrictor", { waitUntil: "networkidle0" });
         await catalog.waitForSelector('.unit-lore:not([hidden]) [data-key="GLOBAL.PROPERTIES.POLEARM_UNIT"][data-tooltip-bound="true"]', { visible: true });
-        await catalog.hover('.unit-lore [data-key="GLOBAL.PROPERTIES.POLEARM_UNIT"]');
+        await catalog.hover('.unit-lore:not([hidden]) [data-key="GLOBAL.PROPERTIES.POLEARM_UNIT"][data-tooltip-bound="true"]');
         await catalog.waitForSelector("dialog[open]");
         await catalog.keyboard.press("Escape");
         await catalog.evaluate(() => {
@@ -154,6 +156,38 @@ async function run() {
         await catalog.waitForSelector("#test-dynamic-game-reference hyperlink[data-tooltip-bound='true'] xp");
         await catalogContext.close();
         console.log("Ruler origins, society traits, structures, unit lore and dynamic game links passed");
+
+        const skillsContext = await browser.createBrowserContext();
+        const skills = await skillsContext.newPage();
+        await skills.setViewport({ width: 1500, height: 1000 });
+        await skills.evaluateOnNewDocument(() => localStorage.setItem("userSettings", '{"language":"RU"}'));
+        const skillsUrl = base + "/HTML/HeroSkillsList.html";
+        await skills.goto(skillsUrl + "?source=Dragon+Lord&type=affinity");
+        await skills.waitForSelector(".hero-skills[aria-busy=false]");
+        assert.equal(await skills.$eval("thead .hero-skill-rulers", (heading) => heading.innerText), "Типы правителей");
+        assert.equal(await skills.$(".hero-skill-affinity-requirement"), null);
+        for (const name of ["Оберегающая аура", "Электрические атаки"]) {
+            const trigger = (await skills.evaluateHandle((name) => [...document.querySelectorAll("button.hero-skill-linked-name")]
+                .find((button) => button.textContent === name), name)).asElement();
+            assert.ok(trigger, name);
+            await trigger.hover();
+            await skills.waitForFunction((name) => document.querySelector("#hoverDiv2[open] .hero-skill-content")
+                ?.innerText.trim().startsWith(name), {}, name);
+            assert.ok(await skills.$eval("#hoverDiv2[open]", (tooltip) => tooltip.innerText.trim().length) > name.length + 20);
+            await trigger.click();
+            assert.equal(skills.url(), skillsUrl + "?source=Dragon+Lord&type=affinity");
+            await skills.keyboard.press("Escape");
+        }
+        await skills.goto(skillsUrl + "?type=spell");
+        const spell = '.hero-skill-spell-unlock a[href$="articas_ice_age"]';
+        await skills.waitForSelector(spell);
+        assert.equal(await skills.$$eval(".hero-skill-spell-meta", (entries) => entries.length), 14);
+        await skills.hover(spell);
+        await skills.waitForSelector("#hoverDiv2[open] .hero-skill-spell-cost > span > caststrategic");
+        assert.match((await skills.$eval("#hoverDiv2[open]", (tooltip) => tooltip.innerText)).replace(/\s+/g, " "),
+            /Глобальное заклинание Стоимость применения · 100 100/);
+        await skillsContext.close();
+        console.log("Hero skills, linked previews and spell type and cost passed");
 
         const phone = await browser.newPage();
         await phone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
@@ -169,6 +203,7 @@ async function run() {
         assert.equal(await phone.$$eval("dialog[open]", (els) => els.length), 2);
         console.log("Touch tooltip chain and closing the top layer passed");
         const units = await browser.newPage();
+        await units.setViewport({ width: 1500, height: 1000 });
         await units.goto(base + "/HTML/Units.html?unit=hoarfrost_manta", { waitUntil: "networkidle0" });
         const extra = "div#hp_tt";
         await units.waitForSelector(extra, { visible: true, timeout: 12000 });

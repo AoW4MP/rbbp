@@ -3,7 +3,8 @@ async function HandlePage() {
     const lang = ru ? "ru" : "en";
     document.documentElement.lang = lang;
     const tr = (english, russian) => ru ? russian : english;
-    const templates = new URLSearchParams(location.search).get("view") === "templates";
+    const url = new URL(location.href);
+    const templates = url.searchParams.get("view") === "templates";
     const section = document.querySelector(".infusion-catalog");
     document.getElementById("forgeInfusionsLink").textContent = tr("Infusions", "Усиления");
     document.getElementById("forgeTemplatesLink").textContent = tr("Templates", "Шаблоны");
@@ -19,11 +20,6 @@ async function HandlePage() {
         return;
     }
     const collator = new Intl.Collator(lang, { numeric: true, sensitivity: "base" });
-    const categoryLabels = {
-        Active: tr("Active", "Активное"),
-        Passive: tr("Passive", "Пассивное"),
-        Damage: tr("Damage", "Тип урона")
-    };
     const slotLabels = {
         Primary: tr("Weapons", "Оружие"),
         Secondary: tr("Off hand", "Вторая рука"),
@@ -33,11 +29,6 @@ async function HandlePage() {
         Ring: tr("Rings", "Кольца"),
         Miscellaneous: tr("Accessories", "Аксессуары")
     };
-    const requirements = new Map([
-        ["always", { label: tr("Always available", "Доступно всегда") }],
-        ["pantheon", { label: tr("Pantheon", "Пантеон"), icon: "Text/pantheon.png" }],
-        ["giant", { label: tr("Giant King", "Король великанов"), icon: "FactionCreation/giant_king.png" }]
-    ]);
     const fields = Object.fromEntries([...document.querySelectorAll("[data-infusion-field]")]
         .map(input => [input.dataset.infusionField, input]));
     const label = (key, english, russian) => {
@@ -54,41 +45,18 @@ async function HandlePage() {
     label("condition", "Unlock", "Открытие");
     label("compatibility", "Compatible items", "Подходящие предметы");
     fields.query.placeholder = tr("Infusion, effect or item", "Усиление, эффект или предмет");
-    const byResid = list => new Map(list.map(item => [item.resid, item]));
-    const localItems = byResid(jsonItemForgeTypesLocalized);
-    const localInfusions = byResid(jsonItemForgeUpgradesLocalized);
-    const baseItems = byResid(jsonHeroItems);
-    const localizedBaseItems = byResid(jsonHeroItemsLocalized);
-    const types = new Map();
-    const names = new Map();
-    for (const item of jsonItemForgeTypes) {
-        const key = item.slot + ":" + item.name;
-        if (!types.has(key)) {
-            // This pair of forge templates shares a generic game label with magical weapons.
-            const swordStaff = item.tags.some(({ tag }) => tag === "ItemTypeWeapon.MagicMeleeRanged.SwordStaff");
-            const localized = swordStaff ? tr("Sword and Staff", "Меч и посох") :
-                sanitizeLocalizationMacros(localItems.get(item.resid)?.name || item.name);
-            const type = { key, slot: item.slot, english: swordStaff ? "Sword and Staff" : item.name, name: localized, variants: [] };
-            types.set(key, type);
-            names.set(localized, (names.get(localized) || 0) + 1);
-        }
-        const type = types.get(key);
-        const base = baseItems.get(item.base_hero_item_resid);
-        const localizedBase = localizedBaseItems.get(item.base_hero_item_resid);
-        const icon = base?.icon;
-        if (icon && !type.icon) type.icon = "UnitIcons/" + icon + ".png";
-        type.variants.push({
-            tags: (item.tags || []).map(({ tag }) => tag.toLowerCase()),
-            names: [base?.name, sanitizeLocalizationMacros(localizedBase?.name)].filter(Boolean)
-        });
-    }
-    const sortedTypes = [...types.values()].sort((a, b) => collator.compare(a.name, b.name));
-    for (const type of sortedTypes) {
-        if (names.get(type.name) > 1 && type.name !== type.english) type.name += " (" + type.english + ")";
+    const { rows, sortedTypes, requirements, categoryLabels } = await makeInfusionCatalog(lang, tr);
+    const types = new Map(sortedTypes.map(type => [type.key, type]));
+    let target = rows.find(row => String(row.infusion.resid) === url.searchParams.get("infusion"));
+    function clearTarget() {
+        if (!target) return;
+        target = undefined;
+        url.searchParams.delete("infusion");
+        history.replaceState(null, "", url);
     }
 
     const picker = document.querySelector(".infusion-item-picker");
-    const pickerSummary = picker.querySelector("summary");
+    const closeItemPicker = initializeCatalogPicker(picker);
     const selection = document.getElementById("infusionItemSelection");
     const options = picker.querySelector(".infusion-item-options");
     let selectedItem = "";
@@ -117,9 +85,9 @@ async function HandlePage() {
                 selectedButton = button;
                 button.setAttribute("aria-pressed", "true");
                 selectedItem = type.key;
+                clearTarget();
                 selection.replaceChildren(itemTypeLabel(type));
-                picker.open = false;
-                pickerSummary.focus();
+                closeItemPicker();
                 render();
             });
             group.append(button);
@@ -153,16 +121,6 @@ async function HandlePage() {
     for (const [slot, title] of Object.entries(slotLabels)) {
         addChoices(sortedTypes.filter(type => type.slot === slot), title);
     }
-    document.addEventListener("pointerdown", event => {
-        if (picker.open && !picker.contains(event.target)) picker.open = false;
-    });
-    picker.addEventListener("keydown", event => {
-        if (event.key === "Escape" && picker.open) {
-            event.preventDefault();
-            picker.open = false;
-            pickerSummary.focus();
-        }
-    });
     fields.category.add(new Option(tr("All infusions", "Все усиления"), ""));
     for (const [key, title] of Object.entries(categoryLabels)) fields.category.add(new Option(title, key));
     for (const [key, title] of [
@@ -172,53 +130,8 @@ async function HandlePage() {
         ["points", tr("Points", "Очки")],
         ["unlock", tr("Unlock", "Открытие")]
     ]) fields.sort.add(new Option(title, key));
-
-    // The dump omits the forge kind. Live game categories correct the name-based fallback.
-    const overlays = await fetchJsonShared("/rbbp/Data/GEN/InfusionCategories.json");
-    const abilityBySlug = new Map(jsonUnitAbilitiesLocalized.map(ability => [ability.slug, ability]));
-    const pantheon = new Set(pantheonList);
-    const htmlText = document.createElement("template");
-    const toText = html => {
-        htmlText.innerHTML = html;
-        return htmlText.content.textContent;
-    };
-
-    const rows = jsonItemForgeUpgrades.flatMap(infusion => {
-        const local = localInfusions.get(infusion.resid) || infusion;
-        const category = overlays[infusion.resid] ||
-            (infusion.abilities?.length ? "Active" : infusion.name.includes(" Damage") ? "Damage" : "Passive");
-        if (category === "Damage" && !infusion.unlock_requirements?.length) return [];
-        const unlocks = (infusion.unlock_requirements || []).map(({ token_name, num_required }, index) => {
-            if (!requirements.has(token_name)) {
-                requirements.set(token_name, {
-                    label: local.unlock_requirements?.[index]?.token_name || token_name,
-                    icon: "WorldStructures/" + token_name.toLowerCase().replaceAll(" ", "_") + ".png"
-                });
-            }
-            return { key: token_name, count: num_required };
-        });
-        if (pantheon.has(infusion.id)) unlocks.unshift({ key: "pantheon" });
-        if (!unlocks.length) unlocks.push({ key: infusion.name.startsWith("Rune of ") ? "giant" : "always" });
-
-        const compatible = [];
-        for (const type of sortedTypes) {
-            const variants = type.variants.flatMap(({ tags, names }) => {
-                const result = matchInfusionRule(infusion.tag_filter, tags);
-                return result === false ? [] : [{ tags, names, conditional: result === null }];
-            });
-            if (variants.length) compatible.push({ key: type.key, name: type.name, english: type.english, icon: type.icon, variants });
-        }
-        const description = sanitizeLocalizationMacros(local.description || "");
-        const name = sanitizeLocalizationMacros(local.name);
-        const search = [name, infusion.name, toText(description),
-            ...(infusion.abilities || []).map(({ slug }) => {
-                const ability = abilityBySlug.get(slug);
-                return ability ? ability.name + " " + toText(ability.description || "") : "";
-            }),
-            ...unlocks.map(({ key }) => requirements.get(key).label),
-            ...compatible.flatMap(type => [type.name, type.english, ...type.variants.flatMap(variant => variant.names)])].join(" ").toLocaleLowerCase(lang);
-        return [{ infusion, name, description, category, unlocks, compatible, search }];
-    });
+    buildCatalogSelect(fields.category);
+    buildCatalogSelect(fields.sort);
 
     const toolbar = document.querySelector(".infusion-materials");
     const body = document.getElementById("infusionRows");
@@ -263,6 +176,7 @@ async function HandlePage() {
         button.addEventListener("click", () => {
             materialButtons.get(unlock).setAttribute("aria-pressed", "false");
             unlock = key;
+            clearTarget();
             button.setAttribute("aria-pressed", "true");
             render();
         });
@@ -282,8 +196,10 @@ async function HandlePage() {
         render();
     });
 
-    function renderRow({ infusion, name, description: effect, category, unlocks, selectedTypes }) {
+    function renderRow(record) {
+        const { infusion, name, category, unlocks, selectedTypes } = record;
         const row = document.createElement("tr");
+        row.dataset.infusion = infusion.resid;
         const identity = row.insertCell();
         const summary = document.createElement("div");
         summary.className = "infusion-title";
@@ -301,17 +217,8 @@ async function HandlePage() {
         kind.textContent = categoryLabels[category];
         heading.append(title, kind);
         summary.append(icon, heading);
-        const description = document.createElement("div");
-        description.className = "infusion-description";
-        description.innerHTML = AddTagIconsForStatusEffects(effect);
-        for (const { slug } of infusion.abilities || []) {
-            const ability = abilityBySlug.get(slug);
-            if (!ability) continue;
-            description.append(GetAbilityInfo(ability));
-        }
-        if (!description.textContent.trim()) description.textContent = tr("No description available.", "Описание отсутствует.");
         identity.className = "infusion-identity";
-        identity.append(summary, description);
+        identity.append(summary, makeInfusionDescription(record, tr));
         const points = row.insertCell();
         points.className = "infusion-points";
         points.textContent = infusion.point_cost;
@@ -365,7 +272,7 @@ async function HandlePage() {
         const exactType = types.has(item);
         const result = [];
         for (const row of rows) {
-            if (query && !row.search.includes(query) ||
+            if (target && row !== target || query && !row.search.includes(query) ||
                 fields.category.value && row.category !== fields.category.value ||
                 unlock && !row.unlocks.some(requirement => requirement.key === unlock)) continue;
             const selectedTypes = row.compatible.flatMap(type => {
@@ -391,8 +298,13 @@ async function HandlePage() {
             tr("No infusions match these filters.", "По заданным фильтрам усилений нет.");
     }
 
-    fields.query.addEventListener("input", render);
-    for (const select of [fields.category, fields.sort]) select.addEventListener("change", render);
+    const filter = () => {
+        clearTarget();
+        render();
+    };
+    fields.query.addEventListener("input", filter);
+    fields.category.addEventListener("change", filter);
+    fields.sort.addEventListener("change", render);
     updateSortDirection();
     render();
     document.querySelector(".infusion-catalog").setAttribute("aria-busy", "false");
@@ -414,36 +326,4 @@ function itemTypeLabel(type) {
     name.textContent = type.name + (type.conditional ? " *" : "");
     label.append(name);
     return label;
-}
-
-function matchInfusionRule(node, tags) {
-    if (!node) return true;
-    const { type, text } = parseCondition(node.condition);
-    if (type === "all" || type === "any") {
-        const values = (node.children || []).map(child => matchInfusionRule(child, tags));
-        const determining = type === "any";
-        if (values.includes(determining)) return determining;
-        return values.includes(null) ? null : !determining;
-    }
-    if (type === "unknown") return null;
-    const condition = text.toLowerCase();
-    const inherited = condition.startsWith("inherited ");
-    const tag = inherited ? condition.slice("inherited ".length) : condition;
-    // A hero can supply archetype tags that are absent from the item template.
-    if (tag.startsWith("heroskillarchetype.")) return null;
-    const matches = hasInfusionTag(tags, tag, inherited);
-    return type === "not" ? !matches : matches;
-}
-
-function hasInfusionTag(tags, tag, inherited) {
-    return tags.some(candidate => candidate === tag || inherited && candidate.startsWith(tag + "."));
-}
-
-
-function matchesItemFamily(tags, key) {
-    if (key === "accessories") {
-        return !hasInfusionTag(tags, "itemtypemisc.wand", true) &&
-            (hasInfusionTag(tags, "itemtypejewelry.amulet", true) || hasInfusionTag(tags, "itemtypemisc", true));
-    }
-    return hasInfusionTag(tags, key, true);
 }

@@ -40,6 +40,17 @@
     border-radius: .5rem;
 }
 
+.catalog-panel-textured {
+    background: var(--wiki-menu-surface);
+    border-color: var(--wiki-menu-border);
+}
+
+.wiki-catalog .catalog-panel-textured input[type="search"] {
+    background: var(--wiki-menu-trigger);
+    border-color: var(--wiki-menu-border);
+    color: var(--wiki-menu-text);
+}
+
 .catalog-views {
     display: flex;
     justify-content: center;
@@ -59,7 +70,10 @@
     font: inherit;
 }
 
-.wiki-catalog .catalog-control:is(a, button, summary) { cursor: pointer; }
+.wiki-catalog .catalog-control:is(a, button, summary) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: var(--wiki-menu-highlight);
+}
 .wiki-catalog .catalog-control:is(a, button, summary):hover,
 .wiki-catalog .catalog-control[aria-current="page"],
 .wiki-catalog .catalog-control[aria-pressed="true"] {
@@ -74,15 +88,24 @@
 }
 
 .catalog-picker { position: relative; min-width: 0; }
-.catalog-picker > summary {
+.wiki-catalog .catalog-picker > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: .35rem;
     list-style: none;
+    background: var(--wiki-menu-trigger);
+    border-color: var(--wiki-menu-border);
+    color: var(--wiki-menu-text);
+}
+.wiki-catalog .catalog-picker > summary:hover,
+.wiki-catalog .catalog-picker[open] > summary {
+    background: linear-gradient(var(--wiki-menu-highlight), var(--wiki-menu-highlight)) var(--wiki-menu-trigger);
+    border-color: var(--wiki-menu-accent);
 }
 .catalog-picker > summary::-webkit-details-marker { display: none; }
 .catalog-picker > summary::after { content: "▾"; flex: none; }
+.catalog-picker[open] > summary::after { transform: rotate(180deg); }
 .catalog-picker > summary > span { min-width: 0; }
 .catalog-picker > summary .catalog-option-text {
     overflow: hidden;
@@ -99,23 +122,39 @@
     max-height: min(24rem, 52dvh);
     overflow: auto;
     overscroll-behavior: contain;
-    padding: .4rem;
-    background: #19191e;
-    border: 1px solid var(--catalog-control-border);
-    border-radius: .35rem;
-    box-shadow: 0 .55rem 1.1rem #0009;
+    color: var(--wiki-menu-text);
+}
+.catalog-picker-options strong {
+    display: block;
+    padding: .5rem .65rem .25rem;
+    color: var(--wiki-menu-accent);
+    font-size: .85em;
+}
+.catalog-picker-options hr {
+    margin: .35rem .65rem;
+    border: 0;
+    border-block-start: 1px solid var(--wiki-menu-border);
 }
 .wiki-catalog .catalog-picker-options button {
+    display: block;
     width: 100%;
-    border-color: transparent;
+    min-height: 35px;
+    border: 0;
+    border-radius: 0;
     background: transparent;
-    padding: .25rem .35rem;
+    padding: .3rem .6rem;
     text-align: start;
+    color: var(--wiki-menu-text);
+    line-height: 1.2;
 }
-.wiki-catalog .catalog-picker-options button:not(:disabled):is(:hover, [aria-pressed="true"]) {
-    background: var(--catalog-selected);
-    border-color: var(--catalog-control-border);
+.wiki-catalog .catalog-picker-options button:disabled { opacity: .56; }
+.wiki-catalog .catalog-picker-options button:enabled:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    background: var(--wiki-menu-highlight);
+    box-shadow: inset 3px 0 var(--wiki-menu-accent);
+    color: #fff;
 }
+.wiki-catalog .catalog-picker-options button:focus-visible { outline-offset: -2px; }
+.catalog-picker-options :is(.catalog-option-label, .infusion-type-label) img { width: 30px; height: 30px; object-fit: contain; }
 .catalog-option-label { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; }
 .catalog-option-label img { flex: none; object-fit: contain; }
 .catalog-option-text { min-width: 0; }

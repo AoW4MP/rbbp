@@ -53,13 +53,13 @@ const heroOptions = {
         Giant: ["Giant King", "Король великанов", "giant_king"], Vampire: ["Elder Vampire", "Старший вампир", "elder_vampire"]
     },
     actionDropdownOriginDragon: {
-        OrderDragon: ["Order Dragon", "Дракон порядка"], AstralDragon: ["Astral Dragon", "Дракон астрала"],
-        NatureDragon: ["Nature Dragon", "Дракон природы"], ChaosDragon: ["Chaos Dragon", "Дракон хаоса"],
-        MateriumDragon: ["Materium Dragon", "Дракон материи"], ShadowDragon: ["Shadow Dragon", "Дракон тени"]
+        OrderDragon: ["Order Dragon", "Дракон порядка", "order"], AstralDragon: ["Astral Dragon", "Дракон астрала", "astral"],
+        NatureDragon: ["Nature Dragon", "Дракон природы", "nature"], ChaosDragon: ["Chaos Dragon", "Дракон хаоса", "chaos"],
+        MateriumDragon: ["Materium Dragon", "Дракон материи", "materium"], ShadowDragon: ["Shadow Dragon", "Дракон тени", "shadow"]
     },
     actionDropdownOriginGiant: {
-        GiantFire: ["Fire Giant King", "Король огненных великанов"], GiantFrost: ["Frost Giant King", "Король ледяных великанов"],
-        GiantStorm: ["Storm Giant King", "Король штормовых великанов"], GiantRock: ["Rock Giant King", "Король каменных великанов"]
+        GiantFire: ["Fire Giant King", "Король огненных великанов", "fire_giant_king"], GiantFrost: ["Frost Giant King", "Король ледяных великанов", "frost_giant_king"],
+        GiantStorm: ["Storm Giant King", "Король штормовых великанов", "storm_giant_king"], GiantRock: ["Rock Giant King", "Король каменных великанов", "rock_giant_king"]
     },
     actionDropdownClass: {
         Warrior: ["Warrior", "Воин", "warrior"], Defender: ["Defender", "Защитник", "defender"], Ranger: ["Ranger", "Охотник", "ranger"],
@@ -87,88 +87,12 @@ function LocalizeHeroBuilder() {
         for (const [value, [english, translated]] of Object.entries(options)) {
             select.add(new Option(russian ? translated : english, value));
         }
-        if (select.dataset.heroPicker) buildHeroPicker(select, options);
+        select.labels[0].id = `${id}-label`;
+        const iconFolder = id === "actionDropdownOriginDragon" ? "Text/" : "FactionCreation/";
+        buildCatalogSelect(select, { optionKey: "heroOption", iconFor: (value) => iconFolder + options[value][2] + ".png" });
     }
     document.getElementById("buildNameInput").placeholder = heroText("defaultBuild");
 
-}
-
-function buildHeroPicker(select, options) {
-    const picker = document.createElement("details");
-    const summary = document.createElement("summary");
-    const selection = document.createElement("span");
-    const list = document.createElement("div");
-    const label = select.labels[0];
-    label.id = `${select.id}-label`;
-    selection.id = `${select.id}-selection`;
-    picker.className = "catalog-picker";
-    summary.className = "catalog-control";
-    summary.setAttribute("aria-labelledby", `${label.id} ${selection.id}`);
-    list.className = "catalog-picker-options hero-picker-options";
-    for (const option of select.options) {
-        const button = document.createElement("button");
-        const content = document.createElement("span");
-        const image = document.createElement("img");
-        const text = document.createElement("span");
-        button.type = "button";
-        button.className = "catalog-control";
-        button.dataset.heroOption = option.value;
-        content.className = "catalog-option-label";
-        image.src = `/rbbp/Icons/FactionCreation/${options[option.value][2]}.png`;
-        image.alt = "";
-        image.width = image.height = 24;
-        text.className = "catalog-option-text";
-        text.textContent = option.textContent;
-        content.append(image, text);
-        button.append(content);
-        button.addEventListener("click", () => {
-            select.value = option.value;
-            picker.open = false;
-            select.dispatchEvent(new Event("change", { bubbles: true }));
-            syncHeroPicker(select);
-            summary.focus();
-        });
-        list.append(button);
-    }
-    summary.append(selection);
-    picker.append(summary, list);
-    select.after(picker);
-    select.hidden = true;
-    label.addEventListener("click", (event) => {
-        event.preventDefault();
-        summary.focus();
-        picker.open = true;
-    });
-    document.addEventListener("pointerdown", (event) => {
-        if (picker.open && !picker.contains(event.target)) picker.open = false;
-    });
-    picker.addEventListener("keydown", (event) => {
-        if (!picker.open) return;
-        if (event.key === "Escape") {
-            picker.open = false;
-            summary.focus();
-            return;
-        }
-        const buttons = [...list.querySelectorAll("button:enabled")];
-        const index = buttons.indexOf(document.activeElement);
-        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            event.preventDefault();
-            const next = index < 0 && event.key === "ArrowUp" ? buttons.length - 1 :
-                (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
-            buttons[next]?.focus();
-        }
-    });
-    syncHeroPicker(select);
-}
-
-function syncHeroPicker(select) {
-    const picker = select.nextElementSibling;
-    for (const [index, button] of [...picker.querySelectorAll("[data-hero-option]")].entries()) {
-        const option = select.options[index];
-        button.disabled = option.disabled;
-        button.setAttribute("aria-pressed", String(option.selected));
-        if (option.selected) picker.querySelector("summary > span").replaceChildren(button.firstElementChild.cloneNode(true));
-    }
 }
 
 function updateHeroControls() {
@@ -184,8 +108,7 @@ function updateHeroControls() {
     const disabled = heroOriginClasses[rulerOrigin] ?? [];
     for (const option of classes.options) option.disabled = disabled.includes(option.value);
     classes.value = rulerClass;
-    syncHeroPicker(origin);
-    syncHeroPicker(classes);
+    for (const select of [origin, dragon, giant, classes]) syncCatalogSelect(select);
 }
 
 function HandlePage() {

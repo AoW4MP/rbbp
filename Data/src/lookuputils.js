@@ -243,9 +243,8 @@ function ShowAllDivsWithFilters(cardClassName, displaystyle = "table") {
     }
 }
 
-async function SetLevelUpStuff() {
-    let coll = document.getElementsByClassName("collapsibleLevelup");
-    let content = document.getElementsByClassName("contentLevelup");
+async function SetLevelUpStuff(root = document) {
+    const coll = root.getElementsByClassName("collapsibleLevelup");
 
     for (let i = 0; i < coll.length; i++) {
         coll[i].addEventListener("click", function () {
@@ -259,6 +258,8 @@ async function SetLevelUpStuff() {
             }
         });
     }
+
+    if (root !== document) return;
 
    searchParams = new URLSearchParams(window.location.search);
     const product = searchParams.get("type");

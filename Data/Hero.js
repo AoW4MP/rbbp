@@ -668,11 +668,57 @@ function ChooseSignatures(slot, nodeElement) {
     BuildChoicesPanel(GetAllAvailableSignatureSkills(slot), nodeElement, slot);
 }
 
+function getDragonSignatureSlot(skill) {
+    if (skill.type !== "signature" || skill.DLC?.trim() !== "DRAGONLORDS") return null;
+    if (skill.name.includes("Aspect")) return 1;
+    if (skill.name.includes("Transformation") || skill.name.includes("Primal")) return 2;
+    if (skill.name.includes("breath")) return 3;
+    if (skill.name.includes("Elder")) return 4;
+    return null;
+}
+
+const eldritchSignatureFirstChoices = ["Mindbreaker", "Fleshweaver", "Madcaster"];
+const eldritchSignatureBranches = [
+    ["Enthraller", "Mind Devourer"], ["Puppeteer", "Fleshsculptor"], ["Cosmic Caster", "Havoc Caster"]
+];
+const vampireSignatureChoices = [
+    ["Vampiric Rage", "Profane Body Mastery", "Marrow Drinker", "Blood Communion"],
+    ["Nightlord", "Desecrator", "Nightsworn", "Dreadful", "Hemomancer", "Defiler"],
+    ["Rosebound Noble", "Exsanguinate", "Bloodblight", "Tormenting Mist", "Festering Spine", "Gravemarch"],
+    ["Supernatural Speed", "Reaper", "Curse to Undeath"]
+];
+
+function getDedicationSignature(skill) {
+    return skill.id.match(/^hs_dedication_(\w+)_([1-4])(?:_paragon)?$/);
+}
+
+function getFirstSignatureLevel(skill) {
+    if (skill.type !== "signature") return null;
+    let slot;
+    switch (skill.DLC?.trim()) {
+        case "DRAGONLORDS":
+            slot = getDragonSignatureSlot(skill);
+            break;
+        case "GIANTKINGS":
+            slot = Number(skill.id.match(/^giant_signature_\w+_rune_([1-4])(?:_|$)/)?.[1]);
+            break;
+        case "ELDRITCHREALMS":
+            if (eldritchSignatureFirstChoices.includes(skill.name)) slot = 1;
+            else if (skill.id.startsWith("es_signature_forbidden_tome_")) slot = 2;
+            else if (eldritchSignatureBranches.some((choices) => choices.includes(skill.name))) slot = 3;
+            break;
+        case "THRONESOFBLOOD":
+            slot = vampireSignatureChoices.findIndex((choices) => choices.includes(skill.name)) + 1;
+            if (!slot && skill.required_skills?.length) slot = 4;
+            break;
+        default:
+            slot = Number(getDedicationSignature(skill)?.[2]);
+    }
+    return heroSignatureLevels[slot - 1] ?? null;
+}
+
 function GetAllAvailableSignatureSkills(slot) {
-    const listOfFirstChoice = ["Mindbreaker", "Fleshweaver", "Madcaster"];
-    const listOfSecondChoiceMindbreaker = ["Enthraller", "Mind Devourer"];
-    const listOfSecondChoiceFleshweaver = ["Puppeteer", "Fleshsculptor"];
-    const listOfSecondChoiceMadcaster = ["Cosmic Caster", "Havoc Caster"];
+    const [listOfSecondChoiceMindbreaker, listOfSecondChoiceFleshweaver, listOfSecondChoiceMadcaster] = eldritchSignatureBranches;
     const dragonBreathIDList = [
         "4273492487959",
         "4273492488409",
@@ -699,30 +745,12 @@ function GetAllAvailableSignatureSkills(slot) {
         "Disruption Rune"
     ];
 
-    const listOfFirstChoiceVampire = ["Vampiric Rage", "Profane Body Mastery", "Marrow Drinker", "Blood Communion"];
-
-    const listOfSecondChoiceVampire = [
-        "Nightlord",
-        "Desecrator",
-        "Nightsworn",
-        "Dreadful",
-        "Hemomancer",
-        "Defiler"
-    ];
-    const listOfThirdChoiceVampire = [
-        "Rosebound Noble",
-        "Exsanguinate",
-        "Bloodblight",
-        "Tormenting Mist",
-        "Festering Spine",
-        "Gravemarch"
-    ];
+    const [listOfFirstChoiceVampire, listOfSecondChoiceVampire, listOfThirdChoiceVampire, listOfFourthChoiceVampire] = vampireSignatureChoices;
     // Parasitic Communion, Violent Exsanguination, Spreading Blight, Aura of
     // Torment, Miasmic Spine and Elite March also belong here, but each only
     // unlocks once its own earlier-tier version (from any of slots 1-3,
     // per its required_skills entry) has been picked - see the
     // required_skills check below, not this static list.
-    const listOfFourthChoiceVampire = ["Supernatural Speed", "Reaper", "Curse to Undeath"];
 
     var listOfSkills = [];
     for (var s = 0; s < jsonHeroSkills.length; s++) {
@@ -766,43 +794,16 @@ function GetAllAvailableSignatureSkills(slot) {
                     }
                 }
             } else if (rulerOrigin == "Dragon") {
-                if (jsonHeroSkills[s].DLC == "DRAGONLORDS ") {
-                    // first slot : aspect
-                    if (slot === 1 && jsonHeroSkills[s].name.indexOf("Aspect") != -1) {
-                        // check required
-
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
-                    // second slot : transfomration
-                    if (
-                        slot === 2 &&
-                        (jsonHeroSkills[s].name.indexOf("Transformation") != -1 ||
-                            jsonHeroSkills[s].name.indexOf("Primal") != -1)
-                    ) {
-                        if (jsonHeroSkills[s].name.indexOf("Primal") != -1) {
-                            if (jsonHeroSkills[s].required_skills[0].resid === lookupDragonAffinity(rulerSubType)) {
-                                listOfSkills.push(jsonHeroSkills[s]);
-                            }
-                        } else {
-                            listOfSkills.push(jsonHeroSkills[s]);
-                        }
-                    }
-                    // third slot : breath
-                    if (slot === 3 && jsonHeroSkills[s].name.indexOf("breath") != -1) {
-                        if (jsonHeroSkills[s].required_skills[0].resid === lookupDragonAffinity(rulerSubType)) {
-                            listOfSkills.push(jsonHeroSkills[s]);
-                        }
-                    }
-                    // fourth slot: elder
-                    if (slot === 4 && jsonHeroSkills[s].name.indexOf("Elder") != -1) {
-                        listOfSkills.push(jsonHeroSkills[s]);
-                    }
+                const skill = jsonHeroSkills[s];
+                if (getDragonSignatureSlot(skill) === slot) {
+                    const needsBaseType = slot === 3 || (slot === 2 && skill.name.includes("Primal"));
+                    if (!needsBaseType || skill.required_skills?.[0]?.resid === lookupDragonAffinity(rulerSubType)) listOfSkills.push(skill);
                 }
             } else if (rulerOrigin == "Eldritch") {
                 if ("DLC" in jsonHeroSkills[s]) {
                     if (jsonHeroSkills[s].DLC.indexOf("ELDRITCHREALMS") != -1) {
                         if (slot == 1) {
-                            if (listOfFirstChoice.includes(jsonHeroSkills[s].name)) {
+                            if (eldritchSignatureFirstChoices.includes(jsonHeroSkills[s].name)) {
                                 listOfSkills.push(jsonHeroSkills[s]);
                             }
                         } else if (slot == 2) {

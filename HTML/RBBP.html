@@ -210,6 +210,7 @@
                     ApplyRbbpUiStrings(contentLang);
                     article.innerHTML = RbbpOptimizeImgHtml(RbbpTagResourceIcons(data.html));
                     BuildRbbpToc(article);
+                    article.closest(".rbbp-page").classList.add("wiki-language-ready");
 
                     // якорь вида #rbbp-sec-N (id проставляет BuildRbbpToc): без этого браузер
                     // не прокрутит к нему, т.к. при загрузке страницы контента ещё не было

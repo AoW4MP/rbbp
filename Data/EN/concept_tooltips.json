@@ -85,7 +85,7 @@
     "icon": null,
     "globalName": "GLOBAL.CriticalHitConcept",
     "displayHtml": "Critical Hit",
-    "description": "<bulletlist><bullet>If a unit's attack is a Critical Hit, its damage is increased by {damage}.</bullet><bullet>Critical Hits are usually caused by high <span style=\"\">Unit Morale</span>.</bullet><bullet>Critical Hit chance can never be higher than an attack's chance to hit.</bullet></bulletlist>"
+    "description": "A critical hit deals increased damage. High [hyperlink,GLOBAL.UnitMoraleConcept]unit morale[/hyperlink] increases critical hit chance. Critical hit chance cannot exceed hit chance."
   },
   "GLOBAL.DebuffConcept": {
     "name": "Debuff",
@@ -106,7 +106,7 @@
     "icon": null,
     "globalName": "GLOBAL.DefenseModeConcept",
     "displayHtml": "Defense Mode",
-    "description": "Defense Mode is a <span style=\"\">Unit</span> ability. When in Defense Mode, a unit:<bulletlist><bullet>Extends its <span style=\"\">Zone Of Control</span> to all adjacent hexes.</bullet><bullet>Gains {defense} <span style=\"\">Defense</span>.</bullet><bullet>Gains {resistance} <span style=\"\">Resistance</span>.</bullet><bullet>Is immune to <span style=\"\">Flanking</span>.</bullet></bulletlist>"
+    "description": "This unit ends its turn and goes into a defensive mode. The unit:<bulletlist><bullet>Extends its <hyperlink>Zone of Control</hyperlink> to all adjacent hexes.</bullet><bullet>Gains +2 <defense></defense> <hyperlink>Defense</hyperlink>.</bullet><bullet>Gains +2 <resistance></resistance> <hyperlink>Resistance</hyperlink>.</bullet><bullet>Becomes immune to <hyperlink><flank></flank> Flanking</hyperlink>.</bullet></bulletlist>"
   },
   "GLOBAL.EngagedInMeleeConcept": {
     "name": "Engaged in Melee",
@@ -155,7 +155,7 @@
     "icon": null,
     "globalName": "GLOBAL.FlankingConcept",
     "displayHtml": "<flank></flank> Flanking",
-    "description": "Flanking attacks are triggered by attacking a target from behind or from the side.<bulletlist><bullet>Flanking attacks deal {damage} damage.</bullet><bullet>Units in <span style=\"\">Defense Mode</span> cannot be flanked.</bullet><bullet>If a unit starts its turn in an enemy's <span style=\"\">Zone Of Control</span>, then it cannot flank it in that turn.</bullet></bulletlist>"
+    "description": "Attacks from the side or rear deal increased damage. Units in [hyperlink,GLOBAL.DefenseModeConcept]Defense Mode[/hyperlink] are immune to flanking. A unit that starts its turn in an enemy’s [hyperlink,GLOBAL.ZoneOfControlConcept]zone of control[/hyperlink] cannot flank that enemy on that turn."
   },
   "GLOBAL.FortifiedConcept": {
     "name": "Fortified",
@@ -204,7 +204,7 @@
     "icon": null,
     "globalName": "GLOBAL.HeroDedication",
     "displayHtml": "Hero Signature Skills",
-    "description": "At certain levels, heroes gain the ability to choose Signature skills. For <span style=\"\">Mortal Champion</span>, <span style=\"\">Wizard King</span>, and Dragon Lords, these take the form of Affinity Dedications.<br><br>Each tier of Affinity dedication becomes available based on the <span style=\"\">Affinity</span> of your empire and your hero's level:<br><bulletlist><bullet>Initiate - Requires 1 affinity point and a level 4 Hero.</bullet><bullet>Adept - Requires 4 affinity points and a level 8 Hero.</bullet><bullet>Master - Requires 6 affinity points and a level 12 Hero. </bullet><bullet>Paragon - Requires 8 affinity points and a level 16 Hero.</bullet></bulletlist><br><br><br>These Dedications grant a benefit of their own and unlock new Hero Skills.<br><br>Some Hero types such as Eldritch Sovereigns have special Signature Skills that are not related to affinity."
+    "description": "Heroes can choose Signature Skills at levels 4, 8, 12, and 16.<br><br>For Champions and Wizard Kings, each tier of Affinity Dedication requires the following hero level and amount of empire affinity:<br><bulletlist><bullet>Initiate: level 4 and 1 affinity point.</bullet><bullet>Adept: level 8 and 4 affinity points.</bullet><bullet>Master: level 12 and 6 affinity points.</bullet><bullet>Paragon: level 16 and 8 affinity points.</bullet></bulletlist><br><br>These Dedications grant a benefit of their own and can unlock new Hero Skills.<br><br>Dragon Lords, Giant Kings, Eldritch Sovereigns, and Elder Vampires have their own Signature Skills. Some Dragon Lord options depend on the base dragon type."
   },
   "GLOBAL.DestinyConcept": {
     "name": "Destiny",
@@ -1422,7 +1422,7 @@
     "icon": null,
     "globalName": "GLOBAL.SandstormConcept",
     "displayHtml": "Sandstorm",
-    "description": "Units passing through or ending their turn on this hex:<bulletlist><bullet>Have a base {chance}% chance of becoming <span style=\"\">P R O P E R T I E S. B L I N D E D</span> for {amount} <span style=\"\">Turn</span>.</bullet><bullet>Become <span style=\"\">P R O P E R T I E S. S L O W E D</span> for {amount} <span style=\"\">Turn</span>.</bullet></bulletlist><br>Units with <span style=\"\">P R O P E R T I E S. S A N D_ W A L K</span> are immune to this effect."
+    "description": "Units passing through or ending their turn on this hex:<bulletlist><bullet>Have a chance to become [hyperlink,GLOBAL.PROPERTIES.BLINDED]Blinded[/hyperlink].</bullet><bullet>Become [hyperlink,GLOBAL.PROPERTIES.SLOWED]Slowed[/hyperlink].</bullet></bulletlist> Units with [hyperlink,GLOBAL.PROPERTIES.SAND_WALK]Sand Walk[/hyperlink] are immune to these effects."
   },
   "GLOBAL.BackfireConcept": {
     "name": "Backfiring",
@@ -1681,7 +1681,7 @@
     "icon": null,
     "globalName": "GLOBAL.EnchantingNonRepeatingConcept",
     "displayHtml": "Enchantments and Single Shot Attacks",
-    "description": "Damage and chance-based effects from <span style=\"\">Unit Enchantment</span> and Hero Skills have increased potency on Single Shot attacks, like <span style=\"\">P R O P E R T I E S. B A S E_ M E L E E_ C H A R G E</span> and <span style=\"\">P R O P E R T I E S. B A S E_ M A G I C_ B L A S T</span>.<br><br>Usually flat damage values are doubled, and the chances of <span style=\"\">Negative Status Effect</span> are increased by {standardDebuffIncrease}%"
+    "description": "Damage and chance-based effects from [hyperlink,GLOBAL.UnitEnchantmentConcept]unit enchantments[/hyperlink] and hero skills are stronger on single-shot attacks such as [hyperlink,GLOBAL.PROPERTIES.BASE_MELEE_CHARGE]Charge Strike[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.BASE_MAGIC_BLAST]Magic Blast[/hyperlink].<br><br>Flat damage usually doubles, and [hyperlink,GLOBAL.NegativeStatusEffectConcept]negative status effects[/hyperlink] are more likely to apply."
   },
   "GLOBAL.AstralBoonConcept": {
     "name": "Astral Boon",
@@ -3067,7 +3067,7 @@
     "icon": "infusionpoint",
     "globalName": "GLOBAL.InfusionPointConcept",
     "displayHtml": "Infusion Point",
-    "description": "Every <span style=\"\">Infusion</span> has a specific Infusion Point cost ranging from {amount1} to {amount2}. Normally an item can have no more than {amount3} Infusion Points.<br><br>The Infusion Point total determines the <span style=\"\">Item Tier</span> as follows:<bulletlist><bullet>Item Tier I: 1 or 2 Infusion Points</bullet><bullet>Item Tier II: 3 Infusion Points</bullet><bullet>Item Tier III: 4 Infusion Points</bullet><bullet>Item Tier IV: 5+ Infusion Points</bullet></bulletlist>"
+    "description": "Total [hyperlink,GLOBAL.InfusionConcept]infusion[/hyperlink] points determine the [hyperlink,GLOBAL.ItemTierConcept]item tier[/hyperlink]:<bulletlist><bullet>Tier I: 1–2 points.</bullet><bullet>Tier II: 3 points.</bullet><bullet>Tier III: 4 points.</bullet><bullet>Tier IV: 5 or more points.</bullet></bulletlist>"
   },
   "GLOBAL.ItemForgeConcept": {
     "name": "Item Forge",

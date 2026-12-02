@@ -11,446 +11,110 @@
             gtag("js", new Date());
             gtag("config", "G-CC3NE8PT7K");
         </script>
-        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
-        <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
         <meta charset="UTF-8" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
+        <link rel="stylesheet" href="/rbbp/Style/style.css" />
+        <link rel="stylesheet" href="/rbbp/Style/catalog-tools.css" />
+        <link rel="stylesheet" href="/rbbp/Style/hero-skills.css" />
+        <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/rbbp/Data/Init.js"></script>
+        <script defer src="/rbbp/Data/Hero.js"></script>
+        <script defer src="/rbbp/Data/src/catalog-picker.js"></script>
+        <script defer src="/rbbp/Data/src/hero-skills.js"></script>
         <script>
-            let selectedTreeFilter = "all";
-            let selectedSubTreeFilter = "all";
-
-            function HandlePage() {
-                const skillQuery = new URLSearchParams(location.search).get("skill");
-                if (skillQuery !== null) document.getElementById("filterInput").value = skillQuery;
-                CreateAllHeroSkills();
-                SetLevelUpStuff();
-
-                document.querySelectorAll(".treeFilterButton").forEach((button) => {
-                    button.addEventListener("click", () => {
-                        // Remove active state from all buttons
-                        document.querySelectorAll(".treeFilterButton").forEach((btn) => btn.classList.remove("active"));
-                        button.classList.add("active");
-
-                        // Update selected filter and refresh view
-                        selectedTreeFilter = button.dataset.tree;
-                        CreateAllHeroSkills();
-                    });
-                });
-
-                document.querySelectorAll(".treeFilterButtonSub").forEach((button) => {
-                    button.addEventListener("click", () => {
-                        document
-                            .querySelectorAll(".treeFilterButtonSub")
-                            .forEach((btn) => btn.classList.remove("active"));
-                        button.classList.add("active");
-
-                        selectedSubTreeFilter = button.dataset.tree;
-                        CreateAllHeroSkills(); // refresh on subfilter change
-                    });
-                });
-
-                $("#filterInput").on("change input", function () {
-                
-                    CreateAllHeroSkills();
-                    SetLevelUpStuff();
-                });
-            }
-
-            // Utility function to create elements
-            function createElement(tag, className, attrs = {}) {
-                const el = document.createElement(tag);
-                if (className) el.className = className;
-                Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
-                return el;
-            }
-
-            function CreateAllHeroSkills() {
-                document.getElementById("dataHolder").innerHTML = ""; // Clear existing
-
-                const query = document.getElementById("filterInput").value.trim().toLowerCase();
-                const englishSkills = new Map(jsonHeroSkills.map(skill => [skill.id, skill]));
-                const englishAbilities = new Map(jsonUnitAbilities.map(ability => [ability.slug, ability]));
-                const localizedAbilities = new Map(jsonUnitAbilitiesLocalized.map(ability => [ability.slug, ability]));
-
-                for (const skill of jsonHeroSkillsLocalized) {
-                    const englishSkill = englishSkills.get(skill.id) ?? skill;
-                    let treeName = englishSkill.tree_name?.toLowerCase() || "";
-                    if (selectedTreeFilter === "Signature") {
-                        treeName = englishSkill.type === "signature" ? "signature" : "";
-                    }
-                    if (selectedTreeFilter === "Affinity") {
-                        treeName = englishSkill.group_name?.includes("Affinity") ? "affinity" : "";
-                    }
-                    if (selectedTreeFilter !== "all" && !treeName.includes(selectedTreeFilter.toLowerCase())) continue;
-
-                    const abilities = (englishSkill.abilities ?? [])
-                        .map(({ slug }) => englishAbilities.get(slug))
-                        .filter(Boolean);
-                    const skillMatches = !query || [skill, englishSkill].some(entry => matchesFilter(entry, query));
-                    for (const englishAbility of abilities.length ? abilities : [null]) {
-                        const type = englishAbility && "actionPoints" in englishAbility ? "Active" : "Passive";
-                        if (selectedSubTreeFilter !== "all" && selectedSubTreeFilter !== type) continue;
-
-                        const ability = localizedAbilities.get(englishAbility?.slug) ?? englishAbility;
-                        if (!skillMatches && !(ability && [ability, englishAbility].some(entry => matchesFilter(entry, query)))) continue;
-                        if (ability) {
-                            addHeroSkillAbility(ability, skill);
-                        } else {
-                            addStandaloneHeroSkill(skill);
-                        }
-                    }
-                }
-            }
-            function GetSimpleHeroSkillTooltip(name, description) {
-                const wrapper = document.createElement("div");
-                wrapper.innerHTML = `<h3>${name}</h3><p>${description}</p>`;
-                return wrapper;
-            }
-
-           
-
-            function matchesFilter(ability, filterText) {
-                const fieldsToCheck = ["name", "accuracy", "range", "description", "actionPoints", "damage"];
-                for (const field of fieldsToCheck) {
-                    if (field in ability && String(ability[field] ?? "").toLowerCase().includes(filterText)) return true;
-                }
-                if ("modifiers" in ability) {
-                    for (const mod of ability.modifiers) {
-                        if (
-                            (mod.description ?? "").toLowerCase().includes(filterText) ||
-                            (mod.name ?? "").toLowerCase().includes(filterText)
-                        ) {
-                            return true;
-                        }
-                    }
-                }
-                if ("requisites" in ability) {
-                    for (const req of ability.requisites) {
-                        if ((req.requisite ?? "").toLowerCase().includes(filterText)) return true;
-                    }
-                }
-                return false;
-            }
-
-            function findSource(slug) {
-                for (const unit of jsonUnitsLocalized) {
-                    if (unit.abilities?.[0]?.slug === slug) return unit.name;
-                }
-                return slug;
-            }
-
-            function sortDivsList(sortType) {
-                const currentbutton = document.getElementById(`${sortType}-button`);
-                const ascendingOrder = !currentbutton.classList.contains("activeDown");
-
-                document.querySelectorAll(".sortingButton").forEach((btn) => (btn.className = "sortingButton"));
-                currentbutton.classList.add(ascendingOrder ? "activeDown" : "activeUp");
-
-                const container = document.getElementById(currentView || "dataHolder");
-                const elements = Array.from(container.querySelectorAll(".list_abilityslot"));
-
-                const selectorMap = {
-                    range: (el) => el.querySelector(".list_range")?.innerHTML,
-                    accuracy: (el) => el.querySelector(".list_accuracy")?.innerHTML,
-                    damage: (el) => el.querySelector(".ability_damage")?.innerHTML,
-                    action: (el) => el.querySelector(".list_action")?.innerHTML,
-                    type: (el) => el.querySelector(".list_types")?.innerHTML,
-                    depth: (el) => el.querySelector(".list_depth")?.innerHTML,
-                    default: (el) => el.querySelector(".tooltip")?.innerHTML
-                };
-
-                const selector = selectorMap[sortType] || selectorMap.default;
-                const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
-
-                elements
-                    .sort((a, b) => {
-                        let valA = selector(a);
-                        let valB = selector(b);
-
-                        if (sortType === "tier") {
-                            valA = deromanize(valA.split("Tier ")[1]);
-                            valB = deromanize(valB.split("Tier ")[1]);
-                        }
-
-                        return collator.compare(ascendingOrder ? valA : valB, ascendingOrder ? valB : valA);
-                    })
-                    .forEach((el) => container.appendChild(el));
-
-                sorting = `${sortType}:${ascendingOrder}`;
-            }
-
-            function addHeroSkillAbility(abilityData, skillMeta) {
-                const holder = document.getElementById("dataHolder");
-
-                const {
-                    name = "",
-                    icon = "",
-                    description = "",
-                    damage = "",
-                    accuracy = "",
-                    range = "",
-                    actionPoints = "",
-                    modifiers = [],
-                    requisites = [],
-                    notes = []
-                } = abilityData;
-
-                let abilityMod = "";
-                let abilityName = name;
-
-                if (modifiers.length > 0) {
-                    modifiers.forEach((mod) => {
-                        abilityName += "&#11049";
-                        abilityMod += `<bullet>${AddTagIconsForStatusEffects(mod.name)}<br>${mod.description}</bullet><br>`;
-                    });
-                }
-
-                let abilityNote = "",
-                    Cooldown = "",
-                    Once = "";
-                notes.forEach(({ note }) => {
-                    if (!note) return;
-                    if (note.includes("Cooldown")) Cooldown = note;
-                    else if (note.includes("once per")) Once = note;
-                    else abilityNote += "<br>" + note;
-                });
-
-                let requisitesDisplay = "";
-                if (requisites.length > 0) {
-                    requisitesDisplay = "(" + requisites.map((r) => r.requisite).join(", ") + ")";
-                }
-
-                const btn = createElement("div", "list_abilityslot");
-
-                const img = createElement("img", "unit_ability_icon");
-                const iconType = GetAbilityBackground(damage);
-                img.src = `/rbbp/Icons/UnitIcons/${skillMeta.icon}.png`;
-                img.onerror = function () {
-                    this.src = "/rbbp/Icons/Text/mp.png";
-                };
-                img.width = 64;
-                img.height = 64;
-                img.style.backgroundImage = `url("/rbbp/Icons/Interface/${iconType}.png")`;
-                img.style.backgroundRepeat = "no-repeat";
-                img.style.backgroundSize = "64px 64px";
-
-                const tooltipText = createElement("div", "tooltip");
-                tooltipText.innerHTML = abilityName;
-                tooltipText.style.color = "white";
-                tooltipText.style.width = "500px";
-
-                if ("actionPoints" in abilityData) {
-                    let spa = GetAbilityToolTip(abilityData);
-
-                    addTooltipListeners(tooltipText, spa);
-                } else {
-                    const descr = document.createElement("Div");
-                    descr.innerHTML = AddTagIconsForStatusEffects(description);
-                    descr.style.color = "#bbcdf6";
-                    descr.style.fontSize = "12px";
-                    descr.style.width = "500px";
-
-                    // add small description
-                    tooltipText.append(descr);
-                }
-
-                const colStyle = "color:white;";
-                const appendCol = (text, className, width) => {
-                    const col = createElement("div", className);
-                    col.innerHTML = text;
-                    col.style = `${colStyle} width:${width}`;
-                    btn.append(col);
-                };
-
-                // Add Hero Skill Info
-                const DepthDiv = createElement("div", "list_depth");
-                if ("tree_pos_y" in skillMeta) {
-                    DepthDiv.innerHTML = `<span style="font-size:12px; color:lightgray;">[${skillMeta.tree_pos_y / 50}]</span>`;
-                }
-                DepthDiv.style.width = "50px";
-                btn.append(DepthDiv);
-
-                btn.append(img);
-                btn.append(tooltipText);
-                appendCol(range, "list_range", "70px");
-                appendCol(accuracy, "list_accuracy", "150px");
-                appendCol(damage, "ability_damage", "150px");
-                appendCol(actionPoints, "list_action", "100px");
-
-                if (requisites.length > 0) {
-                    const reqDiv = createElement("div", "list_types");
-                    reqDiv.innerHTML = requisitesDisplay;
-                    reqDiv.style = `${colStyle} width:200px; font-size:12px`;
-                    btn.append(reqDiv);
-                }
-
-                // Add Hero Skill Info
-                const skillMetaDiv = createElement("div", "skill_metadata");
-                skillMetaDiv.innerHTML = `<span style="font-size:12px; color:lightgray;">[${skillMeta.tree_name}] ${skillMeta.name}</span>`;
-                btn.append(skillMetaDiv);
-
-                holder.append(btn);
-            }
-
-            function addStandaloneHeroSkill(skill) {
-                const { name = "Unknown Skill", icon = "mp", description = "No description available." } = skill;
-
-                const holder = document.getElementById("dataHolder");
-                const btn = createElement("div", "list_abilityslot");
-
-                const img = createElement("img", "unit_ability_icon");
-                img.src = `/rbbp/Icons/UnitIcons/${icon}.png`;
-                img.onerror = function () {
-                    this.src = "/rbbp/Icons/Text/mp.png";
-                };
-                img.width = 64;
-                img.height = 64;
-                img.style.backgroundImage = `url("/rbbp/Icons/Interface/hero_skill.png")`;
-                img.style.backgroundRepeat = "no-repeat";
-                img.style.backgroundSize = "64px 64px";
-
-                const tooltipText = createElement("div", "tooltip");
-                tooltipText.innerHTML = name;
-                tooltipText.style.color = "white";
-                tooltipText.style.width = "500px";
-
-                const descr = document.createElement("Div");
-
-                descr.innerHTML = AddTagIconsForStatusEffects(description);
-                descr.style.color = "#bbcdf6";
-                descr.style.fontSize = "12px";
-                descr.style.width = "500px";
-
-                tooltipText.append(descr);
-                //  const tooltipContent = GetSimpleHeroSkillTooltip(name, description); // You can define this function or inline it.
-                //   addTooltipListeners(tooltipText, tooltipContent);
-
-                // Add Hero Skill Info
-
-                const DepthDiv = createElement("div", "list_depth");
-                if ("tree_pos_y" in skill) {
-                    DepthDiv.innerHTML = `<span style="font-size:12px; color:lightgray;">[${skill.tree_pos_y / 50}]</span>`;
-                }
-                DepthDiv.style.width = "50px";
-                btn.append(DepthDiv);
-
-                btn.append(img);
-                btn.append(tooltipText);
-                // add filler
-                //
-                const filler = document.createElement("Div");
-                // descr.innerHTML = AddTagIconsForStatusEffects(description);
-                filler.style.width = "669px";
-                btn.append(filler);
-                // Add Hero Skill Info
-                const skillMetaDiv = createElement("div", "skill_metadata");
-                skillMetaDiv.innerHTML = `<span style="font-size:12px; color:lightgray;"> ${skill.name}</span>`;
-                btn.append(skillMetaDiv);
-
-                holder.append(btn);
-            }
+            function HandlePage() { initializeSkillCatalog(); }
         </script>
-
-        <title>AoW4 RbbP - Hero Skills List</title>
+        <title>AoW4 RbbP - Skill List</title>
     </head>
-
-    <body>
-        <div class="textblocktitle">Hero Skills List</div>
-        <div style="height: auto; color: white; text-align: center">
-            <a href="/rbbp/HTML/HeroBuilder.html">Skill Trees View</a>
-            <br />
-            <br />
-            Filter<br />
-            <div style="margin-right: auto; margin-left: auto; width: min(500px, 100%)">
-                <input type="text" class="searchbar" id="filterInput" />
+    <body class="catalog-page">
+        <main class="hero-skills wiki-catalog" aria-busy="true">
+            <h1 class="catalog-title" data-skill-text="title">Skill List</h1>
+            <nav class="catalog-views" aria-label="Hero Builder" data-skill-label="nav">
+                <a class="catalog-control" href="HeroBuilder.html" data-skill-text="tree">Skill tree</a>
+                <a class="catalog-control" href="HeroSkillsList.html" aria-current="page" data-skill-text="title">Skill List</a>
+            </nav>
+            <form id="hero-skill-filters" class="hero-skill-controls catalog-panel catalog-panel-textured" hidden autocomplete="off">
+                <label class="hero-skill-search">
+                    <span data-skill-text="search">Search</span>
+                    <input class="catalog-control" type="search" id="filterInput" name="skill" />
+                </label>
+                <div class="hero-skill-source-field">
+                    <span id="hero-skill-source-label" data-skill-text="source">Source</span>
+                    <select name="source" aria-labelledby="hero-skill-source-label" hidden></select>
+                    <details class="catalog-picker hero-skill-source-picker">
+                        <summary class="catalog-control" aria-labelledby="hero-skill-source-label hero-skill-source-value">
+                            <span id="hero-skill-source-value"></span>
+                        </summary>
+                        <div class="catalog-picker-options hero-skill-source-options"></div>
+                    </details>
+                </div>
+                <div class="hero-skill-choice-field">
+                    <label for="hero-skill-type" id="hero-skill-type-label" data-skill-text="type">Skill type</label>
+                    <select class="catalog-control" id="hero-skill-type" name="type"></select>
+                </div>
+                <div class="hero-skill-sort">
+                    <div class="hero-skill-choice-field">
+                        <label for="hero-skill-sort" id="hero-skill-sort-label" data-skill-text="sort">Sort by</label>
+                        <select class="catalog-control" id="hero-skill-sort" name="sort"></select>
+                    </div>
+                    <button class="catalog-control" type="button" name="direction" aria-label="Descending">↑</button>
+                </div>
+            </form>
+            <div class="hero-skill-results-bar">
+                <p id="hero-skill-count" data-skill-text="loading" role="status">Loading skills…</p>
+                <button class="catalog-control" type="reset" form="hero-skill-filters" data-skill-text="reset" hidden>Clear filters</button>
             </div>
-        </div>
+            <table class="hero-skill-table catalog-panel" data-skill-label="title" aria-label="Skill List" hidden>
+                <colgroup>
+                    <col class="hero-skill-name-col" />
+                    <col class="hero-skill-type-col" />
+                    <col class="hero-skill-source-col hero-skill-wide" />
+                    <col class="hero-skill-rulers-col hero-skill-rulers" />
+                    <col class="hero-skill-range-col hero-skill-wide" />
+                    <col class="hero-skill-accuracy-col hero-skill-wide" />
+                    <col class="hero-skill-damage-col hero-skill-wide" />
+                    <col class="hero-skill-action-col hero-skill-wide" />
+                    <col class="hero-skill-description-col" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col" data-skill-sort="name"><button type="button" data-skill-text="name">Name</button></th>
+                        <th scope="col" data-skill-text="type">Skill type</th>
+                        <th scope="col" class="hero-skill-wide" data-skill-sort="source"><button type="button" data-skill-text="source">Source</button></th>
+                        <th scope="col" class="hero-skill-rulers"><span data-skill-text="availableTo">Ruler types</span></th>
+                        <th scope="col" class="hero-skill-wide" data-skill-sort="range"><button type="button" data-skill-text="range">Range</button></th>
+                        <th scope="col" class="hero-skill-wide" data-skill-sort="accuracy"><button type="button" data-skill-text="accuracy">Accuracy</button></th>
+                        <th scope="col" class="hero-skill-wide" data-skill-sort="damage"><button type="button" data-skill-text="damage">Damage</button></th>
+                        <th scope="col" class="hero-skill-wide" data-skill-sort="action"><button type="button" data-skill-text="action">Action</button></th>
+                        <th scope="col" data-skill-text="description">Description</th>
+                    </tr>
+                </thead>
+                <tbody id="dataHolder"></tbody>
+            </table>
+            <button type="button" class="catalog-control hero-skill-more" hidden></button>
 
-        <div id="treeFilterGroup" style="margin: 20px; display: flex; justify-content: center; align-items: start">
-            <button class="treeFilterButton active" data-tree="all">All</button>
-            <button class="treeFilterButton" data-tree="Champion">Champion</button>
-            <button class="treeFilterButton" data-tree="Wizard King">Wizard King</button>
-            <button class="treeFilterButton" data-tree="Dragon Lord">Dragon Lord</button>
-            <button class="treeFilterButton" data-tree="Eldritch Sovereign">Eldritch Sovereign</button>
-            <button class="treeFilterButton" data-tree="Giant King">Giant King</button>
-            <button class="treeFilterButton" data-tree="Vampire">Elder Vampire</button>
-            <div>Spacer</div>
-            <button class="treeFilterButton" data-tree="Warrior"><classWarrior></classWarrior>Warrior</button>
-            <button class="treeFilterButton" data-tree="Defender"><classDefender></classDefender>Defender</button>
-            <button class="treeFilterButton" data-tree="Mage"><classMage></classMage>Elementalist</button>
-            <button class="treeFilterButton" data-tree="Warlock"><classWarlock></classWarlock>Warlock</button>
-            <button class="treeFilterButton" data-tree="Ranger"><classRanger></classRanger>Ranger</button>
-            <button class="treeFilterButton" data-tree="Ritualist"><classRitualist></classRitualist>Ritualist</button>
-
-            <button class="treeFilterButton" data-tree="Spellblade">
-                <classSpellblade></classSpellblade>Spellblade
-            </button>
-            <button class="treeFilterButton" data-tree="Death Knight">
-                <classDeathKnight></classDeathKnight>Death Knight
-            </button>
-            <button class="treeFilterButton" data-tree="BattleSaint">
-                <classBattlesaint></classBattlesaint>Battlesaint
-            </button>
-            <div>Spacer</div>
-            <button class="treeFilterButton" data-tree="Signature">Signature</button>
-            <button class="treeFilterButton" data-tree="Affinity">Affinity</button>
-
-            <!-- Add more as needed -->
-        </div>
-
-        <div id="treeFilterGroupSub" style="margin: 20px; display: flex; justify-content: center; align-items: start">
-            <button class="treeFilterButtonSub active" data-tree="all">All</button>
-            <button class="treeFilterButtonSub" data-tree="Active">Active</button>
-            <button class="treeFilterButtonSub" data-tree="Passive">Passive</button>
-            <!-- Add more as needed -->
-        </div>
-
-        <!--<div id="treeFilterGroupSub2" style="margin: 20px; display: flex; justify-content: center; align-items: start">
-            <button class="treeFilterButtonSub active" data-tree="all">Champion/Wizard King</button>
-               <button class="treeFilterButtonSub" data-tree="Passive">Dragon Lord</button>
-               
-            <button class="treeFilterButtonSub" data-tree="Passive">Eldritch</button>
-            <button class="treeFilterButtonSub" data-tree="Active">Giant King</button>
-            <!-- Add more as needed 
-        </div> -->
-
-        <div class="w3-container ability-list-scroll" style="justify-content: center">
-            <div class="w3-bar w3-black" id="buttonHolder"></div>
-            <div class="list_abilityslotfilter">
-                <button style="width: 50px" class="sortingButton" id="depth-button" onclick="sortDivsList('depth')">
-                    Depth
-                </button>
-                <button style="width: 565px" class="sortingButton" id="name-button" onclick="sortDivsList('name')">
-                    Name
-                </button>
-                <button style="width: 80px" class="sortingButton" id="range-button" onclick="sortDivsList('range')">
-                    Range <range></range>
-                </button>
-                <button
-                    style="width: 150px"
-                    class="sortingButton"
-                    id="accuracy-button"
-                    onclick="sortDivsList('accuracy')">
-                    Acc.<br />
-                    <accuracy></accuracy>
-                </button>
-                <button style="width: 150px" class="sortingButton" id="damage-button" onclick="sortDivsList('damage')">
-                    Damage<br />
-                    <damageblight></damageblight>
-                </button>
-                <button style="width: 100px" class="sortingButton" id="action-button" onclick="sortDivsList('action')">
-                    Action <repeatingAction></repeatingAction>
-                </button>
-                <button style="width: 500px" class="sortingButton" id="type-button" onclick="sortDivsList('type')">
-                    Type
-                </button>
-            </div>
-            <div id="dataHolder" class="divContainer"></div>
-        </div>
+            <template id="hero-skill-row">
+                <tr class="hero-skill-row">
+                    <th scope="row">
+                        <div class="hero-skill-heading">
+                            <span class="hero-skill-icon"></span>
+                            <div>
+                                <h2 tabindex="-1"></h2>
+                                <div class="hero-skill-meta"></div>
+                            </div>
+                        </div>
+                    </th>
+                    <td class="hero-skill-type"></td>
+                    <td class="hero-skill-wide hero-skill-source"></td>
+                    <td class="hero-skill-rulers"><div class="hero-skill-ruler-list"></div></td>
+                    <td class="hero-skill-wide" data-skill-stat="range"></td>
+                    <td class="hero-skill-wide" data-skill-stat="accuracy"></td>
+                    <td class="hero-skill-wide" data-skill-stat="damage"></td>
+                    <td class="hero-skill-wide" data-skill-stat="action"></td>
+                    <td><div class="hero-skill-content"></div></td>
+                </tr>
+            </template>
+        </main>
     </body>
 </html>
-<footer>
-    <br />
-    <br />
-</footer>

@@ -12,244 +12,126 @@
 
             gtag("config", "G-CC3NE8PT7K");
         </script>
-        <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
-        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
-        <script src="//code.jquery.com/jquery-3.3.1.min.js"></script>
         <meta charset="UTF-8" />
-        <style>
-            .dlc-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 5px;
-                margin:10px;
-  transition: transform 0.1s ease;
-                 transform: scale(1.5);
-}
-
-.dlc-button:hover {
- filter:brightness(2);
-}
-        .disabled-section {
-  opacity: 0.5;
-  pointer-events: none;
-}</style>
-
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="/rbbp/Style/style.css" />
+        <link rel="stylesheet" href="/rbbp/Style/catalog-tools.css" />
+        <link rel="stylesheet" href="/rbbp/Style/hero-skills.css" />
+        <link rel="stylesheet" href="/rbbp/Style/search.css" />
+        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
+        <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/rbbp/Data/Init.js"></script>
+        <script defer src="/rbbp/Data/Hero.js"></script>
+        <script defer src="/rbbp/Data/src/hero-skills.js"></script>
+        <script defer src="/rbbp/Data/src/forge-catalog.js"></script>
+        <script defer src="/rbbp/Data/src/forge_templates.js"></script>
+        <script defer src="/rbbp/Data/src/faction-traits.js"></script>
         <script>
-          
-            function HandlePage() {
-                
-                  const unitsToggle = document.getElementById("unitsCheck");
-            const unitSubFilters = document.querySelectorAll("#unitSubFilters input[type='checkbox']");
-                // Run once on load and whenever it's toggled
-            unitsToggle.addEventListener("change", updateUnitSubFilters);
-           
-                console.log("handling");
-                rememberSearch();
-                 updateUnitSubFilters();
-                
-                const container = document.getElementById("dlcButtonRow");
-
-for (const key in dlcMap) {
-  const btn = document.createElement("button");
-  btn.className = "dlc-button"; // optional class for styling
-  btn.title = dlcMap[key].text; // tooltip
-btn.id = key;
-  // Custom tag that your stylesheet will convert to an icon
-  const iconTag = document.createElement(key);
-  // can also be data-attribute or empty
- btn.addEventListener("click", () => {
-    handleDlcClick(key, dlcMap[key]);
-  });
-  btn.appendChild(iconTag);
-  container.appendChild(btn);
-}
-            }
-            
-            function handleDlcClick(DLC){
-                document.getElementById("searchInput").value = DLC ;
-                 searchData();
-            }
-
-            function toggle(source) {
-                checkboxes = document.getElementsByName("checkToggle");
-                // Create a new 'change' event
-
-                // Dispatch it.
-
-                for (var checkbox in checkboxes) {
-                    checkboxes[checkbox].checked = source.checked;
-                }
-                updateUnitSubFilters();
-            }
-
-            
-
-            function updateUnitSubFilters() {
-                   const unitsToggle = document.getElementById("unitsCheck");
-            const unitSubFilters = document.querySelectorAll("#unitSubFilters input[type='checkbox']");
-                const enabled = unitsToggle.checked;
-                unitSubFilters.forEach((cb) => {
-                    cb.disabled = !enabled;
-                    cb.parentElement.style.opacity = enabled ? "1" : "0.5"; // grey out labels
-                    
-                });
-            }
-            
-            
-
-
-            
+            function HandlePage() { return initializeWikiSearch(); }
         </script>
         <title>AoW4 RbbP - Search</title>
     </head>
-
-    <body>
-        <div id="header"></div>
-
-        <div id="unitS" style="width: 100%; margin: auto; background-color: #0e2229">
-            <h1 style="color: white; text-align: center">DLC List & Search</h1>
-            <div style="height: auto; color: white; text-align: center">Show all entries from DLC:<div id="dlcButtonRow" style="display: flex; flex-wrap: wrap; gap: 6px;    justify-content: center;"></div></div>
-            <div style="height: auto; color: white; text-align: center">
-              <hr>Search Filters:
-                <div style="display: grid; margin: auto; width: fit-content; text-align: left">
-                    
-                    <label class="switch">
-                          
-                        <input
-                            type="checkbox"
-                            name="checkToggle"
-                            id="toggleAllCheck"
-                            checked="checked"
-                            onchange="toggle(this)" />
-                        Toggle All
-                    </label>
-                    
-                    <div id="unitSearchFilters" style="display:flex">
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="unitsCheck" checked="checked" />
-                            Units
+    <body class="catalog-page search-page">
+        <main class="wiki-catalog" aria-busy="true">
+            <h1 class="catalog-title" data-search-text="title">Search</h1>
+            <form id="wikiSearchForm" class="catalog-panel catalog-panel-textured search-panel">
+                <div class="search-query">
+                    <label for="searchInput" data-search-text="query">Search the wiki</label>
+                    <input type="search" class="catalog-control" id="searchInput" />
+                    <button class="catalog-control" type="submit" id="button" data-search-text="submit">Search</button>
+                </div>
+                <fieldset class="search-dlc">
+                    <legend data-search-text="dlc">Show all entries from a DLC</legend>
+                    <div id="dlcButtonRow"></div>
+                </fieldset>
+                <details id="searchFilters">
+                    <summary class="catalog-control" id="search-filter-summary" data-search-text="filters">Search filters</summary>
+                    <fieldset aria-labelledby="search-filter-summary">
+                        <label class="search-check">
+                            <input type="checkbox" id="toggleAllCheck" checked />
+                            <span data-search-text="toggle">Select all</span>
                         </label>
-                          <div id="unitSubFilters" style="background-color: black">
-                            <label class="switch">
-                                <input type="checkbox" name="checkToggle" id="namesCheck" checked="checked" />
-                                Unit Name
+                        <div class="search-category-checks">
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="unitsCheck" checked />
+                                <span data-search-text="units" data-search-icon="menu-units">Units</span>
                             </label>
-                            <label class="switch">
-                                <input type="checkbox" name="checkToggle" id="abilityNamesCheck" checked="checked" />
-                                Ability Names
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="spellsCheck" checked />
+                                <span data-search-text="spells" data-search-icon="menu-spells">Spells</span>
                             </label>
-                            <label class="switch">
-                                <input
-                                    type="checkbox"
-                                    name="checkToggle"
-                                    id="abilityDescriptionCheck"
-                                    checked="checked" />
-                                Ability Descriptions & Modifiers
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="siegeCheck" checked />
+                                <span data-search-text="siege" data-search-icon="spells-siege">Siege Projects</span>
                             </label>
-                            <label class="switch">
-                                <input type="checkbox" name="checkToggle" id="passivesCheck" checked="checked" />
-                                Passives & Types
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="heroSkillsCheck" checked />
+                                <span data-search-text="skills" data-search-icon="hero-skill">Hero Skills</span>
                             </label>
-
-                            <label class="switch">
-                                <input type="checkbox" name="checkToggle" id="resistancesCheck" />
-                                Resistances
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="heroItemsCheck" checked />
+                                <span data-search-text="items" data-search-icon="hero-equipment">Hero Equipment</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="infusionsCheck" checked />
+                                <span data-search-text="forge" data-search-icon="hero-infusions">Item Forge</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="ambitionsCheck" checked />
+                                <span data-search-text="ambitions" data-search-icon="hero-ambition">Hero Ambitions</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="worldStructuresCheck" checked />
+                                <span data-search-text="world" data-search-icon="menu-world">World Structures</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="artifactCheck" checked />
+                                <span data-search-text="artifacts" data-search-icon="empire-relics">Artifacts</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="cityStructuresCheck" checked />
+                                <span data-search-text="structures" data-search-icon="world-city">City Structures and SPIs</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="factionTraitCheck" checked />
+                                <span data-search-text="traits" data-search-icon="empire-faction">Faction Traits</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="empireTreeCheck" checked />
+                                <span data-search-text="empire" data-search-icon="empire-tree">Empire Tree</span>
                             </label>
                         </div>
-                    </div>
-                    <div style="display: grid; margin: auto; width: fit-content; grid-template-columns: auto auto auto">
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="spellsCheck" checked="checked" />
-                            Spells
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="siegeCheck" checked="checked" />
-                            Siege Projects
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="heroSkillsCheck" checked="checked" />
-                            Hero Skills
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="heroItemsCheck" checked="checked" />
-                            Hero Equipment
-                        </label>
-                           <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="infusionsCheck" checked="checked" />
-                            Item Forge Infusions
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="ambitionsCheck" checked="checked" />
-                            Hero Ambitions
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="worldStructuresCheck" checked="checked" />
-                            World Structures
-                        </label>
-                          <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="artifactCheck" checked="checked" />
-                            Artifacts
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="cityStructuresCheck" checked="checked" />
-                            City Structures & SPI
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="factionTraitCheck" checked="checked" />
-                            Faction Traits
-                        </label>
-                        <label class="switch">
-                            <input type="checkbox" name="checkToggle" id="empireTreeCheck" checked="checked" />
-                            Empire Tree
-                        </label>
-                    </div>
-                </div>
-                <br />
+                        <fieldset id="unitSubFilters" class="search-unit-checks">
+                            <legend data-search-text="unitFilters">Unit filters</legend>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="namesCheck" checked />
+                                <span data-search-text="names">Unit name</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="abilityNamesCheck" checked />
+                                <span data-search-text="abilityNames">Ability names</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="abilityDescriptionCheck" checked />
+                                <span data-search-text="abilityDescription">Ability descriptions and modifiers</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="passivesCheck" checked />
+                                <span data-search-text="passives">Passives and types</span>
+                            </label>
+                            <label class="search-check">
+                                <input type="checkbox" name="checkToggle" id="resistancesCheck" />
+                                <span data-search-text="resistances">Resistances</span>
+                            </label>
+                        </fieldset>
+                    </fieldset>
+                </details>
+            </form>
+            <p id="searchResult" role="status"></p>
+            <div id="searchLayout" class="search-layout subsection-layout" hidden>
+                <nav id="buttonHolder" aria-label="Result categories"></nav>
+                <div id="dataHolder"></div>
             </div>
-            <div style="margin-right: auto; margin-left: auto; width: 500px">
-                <input style="width: 400px" type="text" class="searchbar" id="searchInput" />
-                <input class="button-random" type="submit" value="Submit" id="button" />
-
-                <p id="searchResult" style="color: aqua"></p>
-            </div>
-        </div>
-
-        <div id="searchOutputMod"></div>
-
-        <div id="searchOutput"></div>
-
-        <div class="w3-containerBlock">
-            <div id="buttonHolder" class="w3-bar w3-black"></div>
-            <div id="dataHolder" style="position: sticky"></div>
-            <div id="dataHolder2" style="position: sticky"></div>
-        </div>
-
-        <script>
-            $(document).ready(function () {
-                $("#button").click(function () {
-                    searchData();
-                });
-                /* $('#buttonMod').click(function() {
-             searchDataMod();
-         });*/
-            });
-
-            $(function () {
-                $("#searchInput").keyup(function (event) {
-                    if (event.which === 13) {
-                        searchData();
-                    }
-                });
-                $("#searchInputMod").keyup(function (event) {
-                    if (event.which === 13) {
-                        searchDataMod();
-                    }
-                });
-            });
-        </script>
-        
+        </main>
     </body>
-    
 </html>

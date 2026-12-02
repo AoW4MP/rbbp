@@ -1,16 +1,5 @@
-async function renderForgeTemplates(panel, lang, tr) {
-    const status = document.createElement("p");
-    status.setAttribute("role", "status");
-    status.textContent = tr("Loading templates…", "Загружаются шаблоны…");
-    panel.append(status);
-    let templates;
-    try {
-        templates = await fetchJsonShared("/rbbp/Data/GEN/ForgeTemplates.json");
-    } catch {
-        status.textContent = tr("Templates could not be loaded.", "Не удалось загрузить шаблоны.");
-        return;
-    }
-
+async function makeForgeTemplateRecords(lang, tr) {
+    const templates = await fetchJsonShared("/rbbp/Data/GEN/ForgeTemplates.json");
     const byId = entries => new Map(entries.map(entry => [entry.resid, entry]));
     const types = byId(jsonItemForgeTypes);
     const localizedTypes = byId(jsonItemForgeTypesLocalized);
@@ -18,6 +7,38 @@ async function renderForgeTemplates(panel, lang, tr) {
     const localizedItems = byId(jsonHeroItemsLocalized);
     const upgrades = byId(jsonItemForgeUpgrades);
     const localizedUpgrades = byId(jsonItemForgeUpgradesLocalized);
+    return templates.flatMap(template => {
+        const type = types.get(template.itemType);
+        if (!type) return [];
+        const name = template.name[lang.toUpperCase()] || template.name.EN;
+        const englishType = forgeTemplateItemType(type, type.name, (en) => en);
+        const typeName = forgeTemplateItemType(type, localizedTypes.get(template.itemType)?.name || type.name, tr);
+        const effects = template.infusions.map(id => ({
+            data: upgrades.get(id),
+            local: localizedUpgrades.get(id) || upgrades.get(id)
+        }));
+        const upgradeNames = effects.map(({ local }) => local.name);
+        const item = items.get(type.base_hero_item_resid);
+        const search = [template.name.RU, template.name.EN, typeName, englishType, type.name, item?.name,
+            sanitizeLocalizationMacros(localizedItems.get(type.base_hero_item_resid)?.name),
+            ...upgradeNames].filter(Boolean).join(" ").toLocaleLowerCase(lang);
+        return [{ template, name, typeName, item, effects, search }];
+    });
+}
+
+async function renderForgeTemplates(panel, lang, tr) {
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.textContent = tr("Loading templates…", "Загружаются шаблоны…");
+    panel.append(status);
+    let records;
+    try {
+        records = await makeForgeTemplateRecords(lang, tr);
+    } catch {
+        status.textContent = tr("Templates could not be loaded.", "Не удалось загрузить шаблоны.");
+        return;
+    }
+
     const abilities = new Map(jsonUnitAbilitiesLocalized.map(ability => [ability.slug, ability]));
     const label = document.createElement("label");
     label.className = "forge-template-search";
@@ -27,6 +48,8 @@ async function renderForgeTemplates(panel, lang, tr) {
     label.append(tr("Search templates", "Поиск шаблонов"), query);
     status.before(label);
 
+    const url = new URL(location.href);
+    let target = records.find(({ template }) => template.id === url.searchParams.get("template"));
     const groups = new Map();
     for (const [source, title] of [
         ["quests", tr("Quests", "Задания")], ["pantheon", tr("Pantheon", "Пантеон")]
@@ -41,20 +64,11 @@ async function renderForgeTemplates(panel, lang, tr) {
         groups.set(source, { section, heading, title, entries: [] });
     }
 
-    for (const template of templates) {
-        const type = types.get(template.itemType);
-        if (!type) continue;
-        const name = template.name[lang.toUpperCase()] || template.name.EN;
-        const englishType = forgeTemplateItemType(type, type.name, (en) => en);
-        const typeName = forgeTemplateItemType(type, localizedTypes.get(template.itemType)?.name || type.name, tr);
-        const effects = template.infusions.map(id => ({
-            data: upgrades.get(id),
-            local: localizedUpgrades.get(id) || upgrades.get(id)
-        }));
-        const upgradeNames = effects.map(({ local }) => local.name);
+    for (const record of records) {
+        const { template, name, typeName, item, effects } = record;
         const row = document.createElement("li");
         row.className = "forge-template-row";
-        const item = items.get(type.base_hero_item_resid);
+        row.dataset.template = template.id;
         const art = item?.icon;
         if (art) {
             const icon = document.createElement("img");
@@ -128,10 +142,7 @@ async function renderForgeTemplates(panel, lang, tr) {
         row.append(content);
         const group = groups.get(template.source);
         group.section.querySelector("ul").append(row);
-        const search = [template.name.RU, template.name.EN, typeName, englishType, type.name, item?.name,
-            sanitizeLocalizationMacros(localizedItems.get(type.base_hero_item_resid)?.name),
-            ...upgradeNames].filter(Boolean).join(" ").toLocaleLowerCase(lang);
-        group.entries.push({ row, search });
+        group.entries.push({ row, record });
     }
 
     function filter() {
@@ -139,18 +150,25 @@ async function renderForgeTemplates(panel, lang, tr) {
         let total = 0;
         for (const { section, heading, title, entries } of groups.values()) {
             let count = 0;
-            for (const { row, search } of entries) {
-                row.hidden = !search.includes(term);
+            for (const { row, record } of entries) {
+                row.hidden = target ? record !== target : !record.search.includes(term);
                 if (!row.hidden) count++;
             }
             heading.textContent = title + " (" + count + ")";
-            section.hidden = Boolean(term) && !count;
-            if (term && count) section.open = true;
+            section.hidden = Boolean(term || target) && !count;
+            if ((term || target) && count) section.open = true;
             total += count;
         }
         status.textContent = total ? "" : tr("No templates match the search.", "Шаблоны не найдены.");
     }
-    query.addEventListener("input", filter);
+    query.addEventListener("input", () => {
+        if (target) {
+            target = undefined;
+            url.searchParams.delete("template");
+            history.replaceState(null, "", url);
+        }
+        filter();
+    });
     filter();
 }
 
