@@ -46,6 +46,7 @@
                     const topItem = child;
 
                     const titleLink = topItem.querySelector("a");
+                    if (!titleLink) continue;
                     const titleText = titleLink ? titleLink.textContent.trim() : "Untitled";
 
                     if (titleLink.id == "menu-units") {
@@ -143,6 +144,10 @@
                 margin-bottom: 0px;
             }
             
+            .card > h2 > img {
+                margin: -20px 0 -10px;
+            }
+
             .list {
                 padding-bottom: 5px;
                 font-size: large;
