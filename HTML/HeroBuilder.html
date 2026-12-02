@@ -16,606 +16,126 @@
         <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-        <script src="/rbbp/Data/Hero.js"></script>
-      
-         <script src="/rbbp/Data/Init.js"></script>
-      
-
-        <script>
-            
-            
-            var dragonDisableList = ["Ranger"];
-            var giantDisableList = ["Ranger"];
-            var eldritchDisableList = ["Warrior", "Defender", "Spellblade", "DeathKnight", "Ranger"];
-          
-                    // GetLocalData();
-
-                    
-                
-
-            function populateSelect(id, items) {
-                const select = document.getElementById(id);
-                items.forEach((item) => {
-                    const option = document.createElement("option");
-                    option.value = item;
-                    option.textContent = item;
-                    option.classList = "ClassSelector";
-                    option.setAttribute("id", item.replaceAll(" ", ""));
-                    select.appendChild(option);
-                });
-            }
-            
-          
-
-            function HandlePage() {
-                
-                // Get the dropdown element
-                    const dropdownOrigin = document.getElementById("actionDropdownOrigin");
-                    const dropdownOriginDragon = document.getElementById("actionDropdownOriginDragon");
-                    const dropdownOriginGiant = document.getElementById("actionDropdownOriginGiant");
-
-                    // hide dragon type
-                    document.getElementById("actionDropdownOriginDragonHolder").style.display = "none";
-                    // hide giant type
-                    document.getElementById("actionDropdownOriginGiantHolder").style.display = "none";
-
-                    const dropdown = document.getElementById("actionDropdownClass");
-                    // Add an event listener for when the value changes
-                    dropdownOrigin.addEventListener("change", function () {
-                        rulerSubType = "";
-                        document.getElementById("actionDropdownOriginDragonHolder").style.display = "none";
-                        document.getElementById("actionDropdownOriginGiantHolder").style.display = "none";
-                        // Get the selected value
-                        const selectedValue = dropdownOrigin.value;
-                        rulerOrigin = selectedValue;
-
-                        // disable all class bits and t hen turn on the right ones
-                        document.querySelectorAll(".ClassSelector").forEach((el) => {
-                            el.disabled = false;
-                        });
-
-                        if (selectedValue == "Dragon") {
-                            rulerSubType = "OrderDragon";
-                            // show the dragon selection
-                            document.getElementById("actionDropdownOriginDragonHolder").style.display = "block";
-                            // dont leave ranger
-                            document.querySelectorAll(".ClassSelector").forEach((el) => {
-                                if (dragonDisableList.includes(el.id)) {
-                                    el.disabled = true;
-                                }
-                            });
-                            //   document.getElementById("Ranger").disabled = true;
-                            if (rulerClass == "Ranger") {
-                                rulerClass = "Warrior";
-                            }
-                        }
-                        if (selectedValue.indexOf("Giant") != -1) {
-                            // show the dragon selection
-                            document.getElementById("actionDropdownOriginGiantHolder").style.display = "block";
-
-                            rulerSubType = "GiantFire";
-                            // dont leave ranger
-
-                            document.querySelectorAll(".ClassSelector").forEach((el) => {
-                                if (giantDisableList.includes(el.id)) {
-                                    el.disabled = true;
-                                }
-                            });
-
-                            if (rulerClass == "Ranger") {
-                                rulerClass = "Warrior";
-                            }
-                        }
-                        if (selectedValue == "Eldritch") {
-                            document.querySelectorAll(".ClassSelector").forEach((el) => {
-                                if (eldritchDisableList.includes(el.id)) {
-                                    el.disabled = true;
-                                }
-                            });
-                            // no defender, ranger, or warrior?
-                            if (
-                                rulerClass == "Ranger" ||
-                                rulerClass == "Warrior" ||
-                                rulerClass == "Defender" ||
-                                rulerClass == "Spellblade" ||
-                                rulerClass == "Death Knight"
-                            ) {
-                                rulerClass = "Ritualist";
-                                document.getElementById("actionDropdownClass").value = "Ritualist";
-                            }
-                        }
-
-                        ResetAll();
-
-                        //UpdatePage();
-
-                        // Trigger functions based on the selected value
-                    });
-
-                    // Add an event listener for when the value changes
-                    dropdownOriginDragon.addEventListener("change", function () {
-                        // Get the selected value
-                        const selectedValue = dropdownOriginDragon.value;
-                        rulerSubType = selectedValue;
-                        ResetAll();
-
-                        // Trigger functions based on the selected value
-                    });
-
-                    dropdownOriginGiant.addEventListener("change", function () {
-                        // Get the selected value
-                        const selectedValue = dropdownOriginGiant.value;
-                        rulerSubType = selectedValue;
-                        ResetAll();
-
-                        // Trigger functions based on the selected value
-                    });
-
-                    // Add an event listener for when the value changes
-                    dropdown.addEventListener("change", function () {
-                        // Get the selected value
-                        const selectedValue = dropdown.value;
-                        rulerClass = selectedValue;
-                        ResetAll();
-
-                        // Trigger functions based on the selected value
-                    });
-                // dynamic load classes
-                var classesList = [];
-               // if (showBetaTooltip.checked) {
-                   // document.getElementById("Notes").innerHTML = "Elementalist unlock lines have errors, read the skills";
-                  //  document.getElementById("shareSection").style.display= "none";
-                  //  shareSection
-                    classesList = [
-                        "Warrior",
-                        "Defender",
-                        "Ranger",
-                        "Elementalist",
-                        "Ritualist",
-                        "Warlock",
-                        "Spellblade",
-                        "Death Knight",
-                        "Battlesaint"
-                    ];
-               // } else {
-                //    classesList = ["Warrior", "Defender", "Ranger", "Mage", "Ritualist", "Spellblade", "Death Knight"];
-                //}
-                populateSelect("actionDropdownClass", classesList);
-                if (searchKeyword) {
-                    TestLoad(searchKeyword);
-                } else {
-                    ResetAll();
-                    // UpdatePage();
-                }
-                
-                
-                
-                // if (showBetaTooltip.checked) {
-    // Combine the original jsonData with the beta entries
-   // jsonHeroSkills = [...jsonHeroSkills, ...extraSkills];
-      //  jsonHeroSkillsLocalized = [...jsonHeroSkillsLocalized, ...extraSkills];
-//}   
-        //        jsonUnitAbilities = [...jsonUnitAbilities,...extraAbilities];
-        //        jsonUnitAbilitiesLocalized = [...jsonUnitAbilitiesLocalized,...extraAbilities];
-            }
-
-            function myFunction() {
-                // Get the text field
-                var copyText = document.getElementById("shareLink");
-
-                // Select the text field
-                copyText.select();
-                copyText.setSelectionRange(0, 99999); // For mobile devices
-
-                // Copy the text inside the text field
-                navigator.clipboard.writeText(copyText.value);
-
-                // Alert the copied text
-                // alert("Copied the text: " + copyText.value);
-            }
-        </script>
-
-        <title>AoW4 RbbP - Hero Skill Tree Builder</title>
+        <link rel="stylesheet" href="/rbbp/Style/catalog-tools.css" />
+        <link rel="stylesheet" href="/rbbp/Style/hero-builder.css" />
+        <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script defer src="/rbbp/Data/Hero.js"></script>
+        <script defer src="/rbbp/Data/HeroBuilderUi.js"></script>
+        <script defer src="/rbbp/Data/Init.js"></script>
+        <title>AoW4 RbbP - Hero Builder</title>
     </head>
-
-    <body>
-         <div id="scripts"></div>
+    <body class="catalog-page">
+        <div id="scripts"></div>
         <div id="header"></div>
-        
- 
-        <div class="tome_name">Hero creator</div>
-        <div style="height: auto; color: white; text-align: center">
-            <a href="/rbbp/HTML/HeroSkillsList.html">Skill List View</a><br /><br />
-            <div id="Notes"></div>
-            <div id="shareSection">
-                <div style="display: flex; flex-direction: row; justify-content: center">
-                    <button class="button-random" onclick="GetQuickLinkHero()">Make Share Link</button>
-                    <input type="text" value="" class="inputfield" id="shareLink" style="width: 600px" />
-
-                    <button class="button-random" id="copyButton" onclick="myFunction()">Copy</button><br />
-                </div>
-            </div>
-            <div style="display: flex; flex-direction: row; justify-content: center">
-                <button class="button-random" id="reset" onclick="ResetAll()">Reset All</button><br />
-            </div>
-        </div>
-
-        <div class="textblocktitle">
-            <div style="display: flex; flex-direction: row; justify-content: space-evenly">
-                <span class="small_title">
-                    Skill Points:
-                    <span id="currentSkillPoints"></span>
-                </span>
-                <div>
-                    <span class="small_title"> Build Name</span>
-                    <input
-                        type="text"
-                        value="My Build"
-                        class="inputfield"
-                        id="buildNameInput"
-                        maxlength="60"
-                        name="fname" />
-                </div>
-            </div>
-        </div>
-
-        <div class="hero-tree-panel">
-            <div class="choices" style="left: 100px; top: 20px">
-                <label style="color: white">Ruler Type:</label>
-                <select class="button-random" id="actionDropdownOrigin">
-                    <option id="Champion" value="Champion">Champion</option>
-                    <option id="Wizard" value="Wizard">Wizard King</option>
-                    <option id="Dragon" value="Dragon">Dragon Lord</option>
-                    <option id="Eldritch" value="Eldritch">Eldritch Sovereign</option>
-                    <option id="Giant" value="Giant">Giant King</option>
-                      <option id="Vampire" value="Vampire">Elder Vampire</option>
-                </select>
-            </div>
-            <div class="choices" id="actionDropdownOriginDragonHolder" style="left: 450px; top: 20px">
-                <label style="color: white">Dragon Type:</label>
-                <select class="button-random" id="actionDropdownOriginDragon">
-                    <option id="orderDragon" value="OrderDragon">Order Dragon</option>
-                    <option id="astralDragon" value="AstralDragon">Astral Dragon</option>
-                    <option id="natureDragon" value="NatureDragon">Nature Dragon</option>
-                    <option id="chaosDragon" value="ChaosDragon">Chaos Dragon</option>
-                    <option id="materiumDragon" value="MateriumDragon">Materium Dragon</option>
-                    <option id="shadowDragon" value="ShadowDragon">Shadow Dragon</option>
-                </select>
-            </div>
-            <div class="choices" id="actionDropdownOriginGiantHolder" style="left: 450px; top: 20px">
-                <label style="color: white">Giant Type:</label>
-                <select class="button-random" id="actionDropdownOriginGiant">
-                    <option id="GiantFire" value="GiantFire">Fire Giant King</option>
-                    <option id="GiantFrost" value="GiantFrost">Frost Giant King</option>
-                    <option id="GiantStorm" value="GiantStorm">Storm Giant King</option>
-                    <option id="GiantRock" value="GiantRock">Rock Giant King</option>
-                </select>
-            </div>
-            <div class="choices" style="left: 900px; top: 20px">
-                <label style="color: white">Class:</label>
-                <select class="button-random" id="actionDropdownClass"></select>
-            </div>
-            <div class="hero-tree-scroll" tabindex="0" role="region" aria-label="Hero skill trees">
-                <div class="tree-space" id="treespace">
-                    <div style="position: relative; display: flex; justify-content: flex-start">
-                        <div style="position: relative; top: 20px">
-                            <div class="tree-grid" id="treeHolder"></div>
-                            <div class="" id="treeLineHolder"></div>
-                        </div>
-
-                        <div style="position: relative; top: 20px">
-                            <div class="tree-grid" id="treeHolderClass"></div>
-                            <div class="" id="treeLineHolderClass"></div>
-                        </div>
-                        <div style="position: relative; top: 20px">
-                            <div class="tree-grid" style="width: 350px" id="treeHolderSignature1"></div>
-                            <div class="" style="position: relative" id="treeLineHolderSignature1"></div>
-                            <div class="tree-grid" id="treeHolderSignature2"></div>
-                            <div class="" style="position: relative" id="treeLineHolderSignature2"></div>
-                            <div class="tree-grid" id="treeHolderSignature3"></div>
-                            <div class="" style="position: relative" id="treeLineHolderSignature3"></div>
-                            <div class="tree-grid" id="treeHolderSignature4"></div>
-                            <div class="" style="position: relative" id="treeLineHolderSignature4"></div>
-                        </div>
+        <main class="hero-builder wiki-catalog" data-hero-builder>
+            <header class="hero-builder-heading">
+                <h1 class="catalog-title" data-hero-text="title">Hero Builder</h1>
+                <nav class="catalog-views" aria-label="Hero Builder" data-hero-label="title">
+                    <a class="catalog-control" href="HeroBuilder.html" aria-current="page" data-hero-text="treeView">Skill tree</a>
+                    <a class="catalog-control" href="HeroSkillsList.html" data-hero-text="skillList">Skill list</a>
+                </nav>
+            </header>
+            <p id="hero-loading" role="status" data-hero-text="loading">Loading skill trees…</p>
+            <div id="hero-workspace" hidden>
+                <div class="hero-toolbar catalog-panel">
+                    <div class="hero-field">
+                        <label for="actionDropdownOrigin" data-hero-text="origin">Ruler type</label>
+                        <select id="actionDropdownOrigin" data-hero-picker="origin"></select>
                     </div>
-
-                    <div class="choices" style="left: 1400px; top: 20px">
-                        <label style="color: white">Affinity Skills:</label>
+                    <div class="hero-field">
+                        <label for="actionDropdownClass" data-hero-text="class">Class</label>
+                        <select id="actionDropdownClass" data-hero-picker="class"></select>
+                    </div>
+                    <div class="hero-field hero-ruler-variant" id="actionDropdownOriginDragonHolder" hidden>
+                        <label for="actionDropdownOriginDragon" data-hero-text="dragon">Dragon type</label>
+                        <select id="actionDropdownOriginDragon"></select>
+                    </div>
+                    <div class="hero-field hero-ruler-variant" id="actionDropdownOriginGiantHolder" hidden>
+                        <label for="actionDropdownOriginGiant" data-hero-text="giant">Giant type</label>
+                        <select id="actionDropdownOriginGiant"></select>
                     </div>
                 </div>
+                <div class="hero-actions catalog-panel">
+                    <div class="hero-points" role="status">
+                        <div class="hero-metric">
+                            <span data-hero-text="spentPoints">Points spent</span>
+                            <strong><span id="hero-spent-points"></span><span class="hero-point-budget"> / <span id="hero-total-points"></span></span></strong>
+                        </div>
+                        <div class="hero-metric">
+                            <span data-hero-text="minimumLevel">Minimum level</span>
+                            <strong id="hero-level"></strong>
+                        </div>
+                        <div class="hero-metric">
+                            <span data-hero-text="bonusPoints">Bonus points</span>
+                            <strong><span id="hero-bonus-spent"></span><span class="hero-point-budget"> / <span id="hero-bonus-earned"></span></span></strong>
+                            <small class="hero-metric-caption" data-hero-text="bonusPointsOrder">Spent / earned</small>
+                        </div>
+                    </div>
+                    <button type="button" id="reset" data-hero-text="reset">Reset skills</button>
+                    <button type="button" id="hero-share-button" data-hero-text="share">Share build</button>
+                </div>
+                <div id="hero-share" class="hero-share" hidden>
+                    <div class="hero-field hero-build-name">
+                        <label for="buildNameInput" data-hero-text="buildName">Build name</label>
+                        <input type="text" id="buildNameInput" name="buildName" maxlength="60" autocomplete="off" />
+                    </div>
+                    <label class="hero-visually-hidden" for="shareLink" data-hero-text="link">Build link</label>
+                    <input type="url" id="shareLink" readonly />
+                    <button type="button" id="copyButton" data-hero-text="copy">Copy</button>
+                    <span id="hero-copy-status" role="status"></span>
+                </div>
+                <div class="hero-section-picker" role="group" aria-label="Skill trees" data-hero-label="trees">
+                    <button type="button" data-hero-section-button="origin" data-hero-text="originTab" aria-controls="hero-origin" aria-pressed="false">Ruler</button>
+                    <button type="button" data-hero-section-button="class" data-hero-text="class" aria-controls="hero-class" aria-pressed="true">Class</button>
+                    <button type="button" data-hero-section-button="affinity" data-hero-text="affinityTab" aria-controls="hero-affinity" aria-pressed="false">Affinity</button>
+                </div>
+                <div class="hero-trees" data-hero-active="class">
+                    <section class="hero-tree-card catalog-panel" id="hero-origin" data-hero-section="origin" aria-labelledby="hero-origin-title">
+                        <h2 id="hero-origin-title" data-hero-text="originTree">Ruler skills</h2>
+                        <p class="hero-scroll-hint" hidden data-hero-text="scroll">Scroll sideways to see the full tree.</p>
+                        <div class="hero-tree-scroll" data-hero-stage tabindex="0" aria-labelledby="hero-origin-title" role="region">
+                            <div class="hero-canvas"><div class="tree-grid" id="treeHolder"></div><div class="hero-lines" id="treeLineHolder"></div></div>
+                        </div>
+                    </section>
+                    <section class="hero-tree-card catalog-panel" id="hero-class" data-hero-section="class" aria-labelledby="hero-class-title">
+                        <h2 id="hero-class-title" data-hero-text="classTree">Class skills</h2>
+                        <p class="hero-scroll-hint" hidden data-hero-text="scroll">Scroll sideways to see the full tree.</p>
+                        <div class="hero-tree-scroll" tabindex="0" aria-labelledby="hero-class-title" role="region">
+                            <div class="hero-canvas"><div class="tree-grid" id="treeHolderClass"></div><div class="hero-lines" id="treeLineHolderClass"></div></div>
+                        </div>
+                    </section>
+                    <section class="hero-tree-card catalog-panel" id="hero-affinity" data-hero-section="affinity" aria-labelledby="hero-affinity-title">
+                        <h2 id="hero-affinity-title" data-hero-text="affinityTree">Affinity skills</h2>
+                        <p class="hero-scroll-hint" hidden data-hero-text="scroll">Scroll sideways to see the full tree.</p>
+                        <div class="hero-tree-scroll" tabindex="0" aria-labelledby="hero-affinity-title" role="region">
+                            <div class="hero-canvas hero-affinity-canvas">
+                                <div class="tree-grid" id="treeHolderSignature1"></div><div class="hero-lines" id="treeLineHolderSignature1"></div>
+                                <div class="tree-grid" id="treeHolderSignature2"></div><div class="hero-lines" id="treeLineHolderSignature2"></div>
+                                <div class="tree-grid" id="treeHolderSignature3"></div><div class="hero-lines" id="treeLineHolderSignature3"></div>
+                                <div class="tree-grid" id="treeHolderSignature4"></div><div class="hero-lines" id="treeLineHolderSignature4"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </div>
-        </div>
-        <div id="summaryHolder" style="position: absolute; top: 718px; width: 400px; left: 70px; color: white"></div>
-        <div class="selections" id="selectionsHolder">
-            <p id="selections" style="text-align: center"></p>
-            <button
-                style="float: right; position: relative; top: -20px; color: red"
-                class="button"
-                onclick="closePanel()">
-                X
-            </button>
-
-            <div id="choicesPanel" class="wrappers"></div>
-        </div>
+            <dialog class="hero-dialog" id="selectionsHolder" data-tooltip-container aria-labelledby="selections">
+                <div class="hero-dialog-heading">
+                    <h2 id="selections" data-hero-text="affinityChoose">Choose an affinity skill</h2>
+                    <button type="button" class="hero-close" data-hero-label="close" aria-label="Close" onclick="closePanel()">×</button>
+                </div>
+                <div id="choicesPanel" class="hero-choice-grid"></div>
+            </dialog>
+            <dialog class="hero-dialog hero-detail" id="hero-skill-detail" data-tooltip-container aria-labelledby="hero-skill-title">
+                <div class="hero-dialog-heading">
+                    <h2 id="hero-skill-title"></h2>
+                    <button type="button" class="hero-close" data-hero-label="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+                </div>
+                <div id="hero-skill-content" class="hero-detail-content" aria-live="polite"></div>
+                <div class="hero-detail-actions">
+                    <span id="hero-skill-state" role="status"></span>
+                    <button type="button" id="hero-skill-action"></button>
+                </div>
+            </dialog>
+        </main>
     </body>
 </html>
-<style>
-    .option:disabled {
-        color: gray;
-        background-color: #f9f9f9;
-        cursor: not-allowed;
-    }
-    .wrappers {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(3, 2fr);
-        /* overflow-y: auto; */
-        width: fit-content;
-        height: fit-content;
-        flex-direction: column;
-        justify-content: flex-start;
-    }
-
-    .choices {
-        position: absolute;
-        font-size: 30px;
-        z-index: 2;
-    }
-
-    .list-name {
-        width: max-content;
-        padding: 10px;
-    }
-    .list-button {
-        border-width: 3px;
-        border-style: solid;
-        border-image: url(/rbbp/Icons/9slicetooltip.png);
-        border-image-slice: 10 10 10 10;
-        border-image-repeat: stretch;
-        width: 100%;
-        background-color: #111;
-        color: #fff;
-        /* border: none; */
-        cursor: pointer;
-        position: relative;
-        z-index: 2;
-        display: flex;
-        justify-content: normal;
-    }
-
-    .selections {
-        width: fit-content;
-
-        height: fit-content;
-
-        color: white;
-        display: inline-block;
-        position: absolute;
-        border-width: 10px;
-        border-style: solid;
-        border-image: url(/rbbp/Icons/9slicetooltip.png);
-        border-image-slice: 10 10 10 10;
-        background-color: black;
-        z-index: 10;
-    }
-    .branch-line {
-        height: 6px;
-        margin-top: -6px;
-        position: absolute;
-
-        transform-origin: left center;
-        background-color: black;
-        background-size: 10px;
-        width: 60px;
-    }
-
-    .dotted-line {
-        height: 4px;
-        margin-top: -6px;
-        position: absolute;
-
-        transform-origin: left center;
-        background-image: url(/rbbp/Icons/Interface/talents-arrow-line-gray.png);
-        background-size: 10px;
-        width: 25px;
-    }
-
-    .tree-grid {
-        position: relative; /* Required for children to be positioned relative to the parent */
-        display: inline-block;
-
-        position: relative;
-    }
-
-    .hero-tree-panel {
-        position: relative;
-    }
-
-    .tree-space {
-        width: fit-content;
-        height: fit-content;
-        min-width: min-content;
-        padding-bottom: 200px;
-        position: relative;
-        background-size: cover;
-        background-image: url(/rbbp/Icons/Interface/background_Hero.png);
-    }
-
-    .entry {
-        background-color: transparent;
-        color: aliceblue;
-        text-align: center;
-    }
-
-    /* Default style for the node container */
-    .unittype_ic {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 60px;
-        height: 60px;
-        z-index: 2;
-        margin: 10px;
-    }
-
-    /* Square shape */
-    .shape-square {
-        width: 55px;
-        height: 55px;
-        background-color: black;
-        border: 2px solid #d7c297;
-    }
-
-    /* Square shape */
-    .shape-signature {
-        width: 70px;
-        height: 70px;
-
-        filter: brightness(100%);
-    }
-
-    /* Square shape */
-    .shape-square.activated {
-        background-color: green;
-        border: 2px solid #a7d797;
-        filter: brightness(120%);
-    }
-
-    /* shield shape */
-    .shape-shield {
-        background-image: url(/rbbp/Icons/Interface/passive.png);
-        background-size: 65px;
-        background-position: center;
-        background-repeat: no-repeat;
-
-        width: 70px;
-        height: 70px;
-    }
-
-    .shape-shield.activated {
-        background-image: url(/rbbp/Icons/Interface/passiveSelected.png);
-
-        filter: brightness(120%);
-    }
-
-    /* Diamond shape */
-    .shape-diamond {
-        background-image: url(/rbbp/Icons/Interface/ability_icon.png);
-        background-size: contain;
-
-        width: 90px;
-        height: 90px;
-    }
-
-    /* Diamond shape */
-    .shape-diamond.activated {
-        background-image: url(/rbbp/Icons/Interface/ability_iconActive.png);
-        filter: brightness(120%);
-    }
-
-    /* Diamond shape */
-    .shape-circle {
-        background-image: url(/rbbp/Icons/Interface/EquipmentIcon.png);
-        background-size: 70px;
-        background-repeat: no-repeat;
-        width: 70px;
-        height: 70px;
-    }
-
-    /* Diamond shape */
-    .shape-circle.activated {
-        background-image: url(/rbbp/Icons/Interface/ItemBGActive.png);
-
-        filter: brightness(120%);
-    }
-
-    .empireNodeIcon {
-    }
-    .color-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        /* Change this color as needed */
-
-        pointer-events: none;
-    }
-
-    /* To prevent the image inside from rotating along with the diamond shape
-    .shape-diamond img {
-        transform: rotate(-45deg);
-    } */
-
-    .shape-diamond,
-    .shape-shield,
-    .shape-circle,
-    .shape-square {
-        filter: brightness(50%);
-    }
-
-    .empireNodeIcon:hover {
-        filter: brightness(150%);
-    }
-
-    .selectable {
-        filter: brightness(120%);
-    }
-
-    .blocked {
-        filter: grayscale(100);
-    }
-    @media (hover: none), (max-width: 1000px) {
-        .hero-tree-panel > .choices {
-            position: static;
-            display: inline-block;
-            margin: 4px 8px 4px 0;
-            font-size: 1rem;
-        }
-
-        .hero-tree-scroll {
-            max-width: 100%;
-            overflow-x: auto;
-        }
-
-        .tree-space {
-            min-width: 1550px;
-            padding-bottom: 40px;
-        }
-
-        #shareSection > div {
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-
-        #shareLink {
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        #summaryHolder {
-            position: static !important;
-            width: auto !important;
-            overflow-wrap: anywhere;
-        }
-
-        #selectionsHolder {
-            position: fixed;
-            inset: 5dvh 0 auto !important;
-            max-width: 100%;
-            max-height: 85dvh;
-            box-sizing: border-box;
-            overflow: auto;
-        }
-
-        #choicesPanel {
-            width: 100%;
-            grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
-        }
-    }
-</style>
-<footer>
-    <br />
-    <br />
-</footer>

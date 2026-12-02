@@ -1,4 +1,12 @@
 {
+  "GLOBAL.HitPointConcept": {
+    "name": "Здоровье",
+    "descriptionId": "CONCEPT@HITPOINTS"
+  },
+  "GLOBAL.ZoneOfControlConcept": {
+    "name": "Зона контроля",
+    "description": "Зона контроля воина занимает три клетки перед ним.<br><br>Она ограничивает движение противника и определяет, где воин может нанести [hyperlink,GLOBAL.RetaliationConcept]ответный удар[/hyperlink]. В [hyperlink,GLOBAL.DefenseModeConcept]режиме защиты[/hyperlink] зона охватывает все соседние клетки."
+  },
   "GLOBAL.OutpostConcept": {
     "name": "Форпост",
     "icon": null,

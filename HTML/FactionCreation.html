@@ -12,24 +12,32 @@
 </script>
         <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
         <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
+        <link rel="stylesheet" href="/rbbp/Style/catalog-tools.css" />
         <meta charset="UTF-8" />
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 
        <script src="/rbbp/Data/Init.js"></script>
         <style>
-            @media (hover: hover) and (width > 800px) {
-                .faction-page .header-img {
-                    height: auto;
-                    min-height: 150px;
-                }
+            .faction-filters {
+                display: flex;
+                align-items: end;
+                gap: .75rem;
+                margin-bottom: 1rem;
+                padding: 1rem;
+            }
+
+            .faction-filters label {
+                display: grid;
+                gap: .35rem;
+                flex: 1;
+                min-width: 0;
+                max-width: 30rem;
             }
 
             .faction-layout {
                 display: grid;
-                grid-template-columns: minmax(200px, 250px) minmax(0, 500px);
-                justify-content: center;
+                grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
                 gap: 16px;
-                padding: 0 12px;
             }
 
             .faction-nav {
@@ -70,7 +78,7 @@
             .trait-affinities button[aria-pressed="true"],
             .trait-group[open] > summary {
                 filter: brightness(1.25);
-                outline: 1px solid #b49362;
+                outline: 1px solid var(--catalog-gold);
                 outline-offset: -2px;
             }
 
@@ -98,8 +106,12 @@
                 transform: rotate(135deg);
             }
 
-            .trait-group[open] > summary {
+            .wiki-catalog .trait-group[open] > summary {
                 margin-bottom: 6px;
+                background: var(--catalog-selected);
+                border-color: var(--catalog-gold);
+                outline: none;
+                filter: none;
             }
 
             .trait-affinities {
@@ -136,7 +148,7 @@
 
             @media (max-width: 720px) {
                 .faction-layout {
-                    grid-template-columns: minmax(0, 500px);
+                    grid-template-columns: minmax(0, 1fr);
                     gap: 10px;
                 }
 
@@ -409,7 +421,7 @@
                     const button = document.createElement("button");
                     const panel = document.createElement("section");
                     button.type = "button";
-                    button.className = "faction-control";
+                    button.className = "faction-control catalog-control";
                     const icon = document.createElement("img");
                     icon.src = `/rbbp/Icons/${iconPath}`;
                     icon.alt = "";
@@ -430,7 +442,7 @@
                     group.className = "trait-group";
                     if (title) {
                         const heading = document.createElement(disclosure ? "summary" : "h2");
-                        if (disclosure) heading.className = "faction-control";
+                        if (disclosure) heading.className = "faction-control catalog-control";
                         heading.textContent = title;
                         group.append(heading);
                     }
@@ -759,25 +771,23 @@
         <title>AoW4 RbbP - Faction Traits</title>
     </head>
 
-    <body class="faction-page">
+    <body class="faction-page catalog-page">
         <div id="header"></div>
 
-        <div class="textblocktitle" id="faction-title">Faction Traits</div>
-        <div style="height: auto; color: white; text-align: center">
-            <br />
-            <label for="filterInput" id="faction-filter-label">Filter</label><br />
-            <div style="margin: 0 auto; width: min(500px, calc(100% - 24px))">
-                <input type="text" class="searchbar" id="filterInput" />
+        <main class="wiki-catalog">
+            <h1 class="catalog-title" id="faction-title">Faction Traits</h1>
+            <div class="faction-filters catalog-panel">
+                <label for="filterInput">
+                    <span id="faction-filter-label">Filter</span>
+                    <input type="search" class="catalog-control" id="filterInput" />
+                </label>
+                <button class="catalog-control" id="name-button" type="button">Name</button>
             </div>
-        </div>
-        <div style="display: table; margin: 5px; margin-left: auto; margin-right: auto">
-            <button class="sortingButton" id="name-button" type="button">Name</button>
-        </div>
-
-        <div class="faction-layout">
-            <nav class="faction-nav" id="faction-nav" aria-labelledby="faction-title"></nav>
-            <div id="dataHolder"></div>
-        </div>
+            <div class="faction-layout">
+                <nav class="faction-nav" id="faction-nav" aria-labelledby="faction-title"></nav>
+                <div id="dataHolder"></div>
+            </div>
+        </main>
     </body>
 </html>
 <footer>

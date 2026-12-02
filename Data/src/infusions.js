@@ -104,6 +104,7 @@ async function HandlePage() {
         for (const type of choices) {
             const button = document.createElement("button");
             button.type = "button";
+            button.className = "catalog-control";
             button.dataset.itemValue = type.key;
             button.setAttribute("aria-pressed", String(type.key === ""));
             button.append(itemTypeLabel(type));
@@ -399,7 +400,7 @@ async function HandlePage() {
 
 function itemTypeLabel(type) {
     const label = document.createElement("span");
-    label.className = "infusion-type-label";
+    label.className = "infusion-type-label catalog-option-label";
     if (type.icon) {
         const icon = document.createElement("img");
         icon.src = "/rbbp/Icons/" + type.icon;

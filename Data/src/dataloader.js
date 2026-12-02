@@ -210,6 +210,48 @@ const dlcMap = {
     }
 };
 
+async function LoadHeroBuilderData(language) {
+    const [lookup, extras, englishSkills, englishAbilities, localizedSkills, localizedAbilities, templates] = await Promise.all([
+        fetchJsonShared("/rbbp/Data/GEN/BuilderLookupHero.json"),
+        fetchJsonShared("/rbbp/Data/GEN/ExtraToolTips.json"),
+        fetchJsonShared("/rbbp/Data/EN/HeroSkills.json"),
+        fetchJsonShared("/rbbp/Data/EN/Abilities.json"),
+        fetchJsonShared(`/rbbp/Data/${language}/HeroSkills.json`),
+        fetchJsonShared(`/rbbp/Data/${language}/Abilities.json`),
+        fetchTextShared("/rbbp/HTML/templates.html")
+    ]);
+    Object.assign(window, {
+        jsonBuilderHeroLookUp: lookup,
+        jsonExtraTooltips: extras,
+        jsonHeroSkills: englishSkills,
+        jsonHeroSkillsLocalized: localizedSkills,
+        jsonUnitAbilities: englishAbilities,
+        jsonUnitAbilitiesLocalized: localizedAbilities,
+        jsonAllFromPOLocalized: []
+    });
+    document.body.insertAdjacentHTML("beforeend", templates);
+}
+
+async function LoadHeroBuilderReferences(language) {
+    const files = {
+        jsonUIGeneric: "/rbbp/Data/GEN/UI.json",
+        jsonUILocalized: `/rbbp/Data/${language}/UI.json`,
+        jsonAllFromPOLocalized: `/rbbp/Data/${language}/all.json`,
+        jsonConceptTooltipsLocalized: `/rbbp/Data/${language}/concept_tooltips.json`,
+        jsonReferenceDescriptionsLocalized: `/rbbp/Data/${language}/reference_descriptions.json`,
+        jsonReferenceTooltipsLocalized: `/rbbp/Data/${language}/reference_tooltips.json`
+    };
+    await Promise.all(Object.entries(files).map(async ([name, url]) => {
+        try {
+            window[name] = await fetchJsonShared(url);
+            if (name === "jsonAllFromPOLocalized") SanitizeAllFromPO();
+        } catch (error) {
+            console.error("Error loading hero builder references:", url, error);
+        }
+    }));
+    if (language === "RU" && window.jsonUIGeneric && window.jsonUILocalized) LocalizeUI();
+}
+
 async function GetAllData(selectedLang) {
     let basePathEN = `/rbbp/Data/EN/`;
 
@@ -477,6 +519,15 @@ function SanitizeAllFromPO() {
 const abilityMap = {};
 const abilityNameMap = {};
 
+function localizeCatalogHeader() {
+    document.getElementById("menuToggle")?.setAttribute("aria-label", "Меню");
+    const lastUpdate = document.querySelector(".current-version");
+    const date = Date.parse(lastUpdate?.textContent.trim().replace(/^Updated:\s*/, "") ?? "");
+    if (Number.isFinite(date)) {
+        lastUpdate.textContent = "Обновлено " + new Intl.DateTimeFormat("ru-RU", { dateStyle: "long" }).format(date);
+    }
+}
+
 async function CheckData() {
     if (jsonSiegeProjects === undefined) {
         let storedSettings = getUserSettings();
@@ -505,13 +556,27 @@ async function CheckData() {
 
         //  languageSelect = document.getElementById("languageSelect");
         languageSelect.value = storedSettings.language;
+        if (storedSettings.language === "RU" && document.body.classList.contains("catalog-page")) localizeCatalogHeader();
         //languageSelect.value = "EN";
         CheckBoxTooltips();
 
    /*  if (storedSettings.showBeta) {
              await GetAllData("BETA");
        } else {*/
-        await GetAllData(storedSettings.language);
+        const heroBuilder = document.querySelector("[data-hero-builder]");
+        if (heroBuilder) {
+            document.documentElement.lang = storedSettings.language.toLowerCase();
+            LocalizeHeroBuilder();
+            try {
+                await LoadHeroBuilderData(storedSettings.language);
+            } catch (error) {
+                document.getElementById("hero-loading").textContent = heroText("loadError");
+                console.error("Error loading hero builder:", error);
+                return;
+            }
+        } else {
+            await GetAllData(storedSettings.language);
+        }
       // }
 
 //await GetAllData("EN");
@@ -524,6 +589,10 @@ async function CheckData() {
         
         // maps
         HandlePage();
+        if (heroBuilder) {
+            heroReferences = LoadHeroBuilderReferences(storedSettings.language);
+            return;
+        }
         if (languageSelect.value != "EN") {
             LocalizeUI();
             localizeSectionHeadings();
@@ -536,14 +605,15 @@ const lookupMaps = new Map(); // cache of maps per "array+key" combo
 
 
 function buildLookupMap(array, key) {
-    const mapKey = array === jsonUnits ? "jsonUnits:" + key :
+    const mapKey = array === window.jsonUnits ? "jsonUnits:" + key :
                    array === jsonUnitAbilities ? "jsonUnitAbilities:" + key :
                    array === jsonUnitAbilitiesLocalized ? "jsonUnitAbilitiesLocalized:" + key :
-                   array === jsonSpells ? "jsonSpells:" + key :
-                   array === jsonSpellsLocalized ? "jsonSpellsLocalized:" + key :
-                   array === jsonTomes ? "jsonTomes:" + key :
-                   array === jsonTomesLocalized ? "jsonTomesLocalized:" + key :
+                   array === window.jsonSpells ? "jsonSpells:" + key :
+                   array === window.jsonSpellsLocalized ? "jsonSpellsLocalized:" + key :
+                   array === window.jsonTomes ? "jsonTomes:" + key :
+                   array === window.jsonTomesLocalized ? "jsonTomesLocalized:" + key :
                    array === jsonHeroSkills ? "jsonHeroSkills:" + key :
+                   array === jsonHeroSkillsLocalized ? "jsonHeroSkillsLocalized:" + key :
                    array === jsonAllFromPOLocalized ? "jsonAllFromPOLocalized:" + key :
                    null;
 
@@ -585,7 +655,7 @@ const patchDates = [
 
 function localizeCultureUnitLabels(root) {
     const cultureId = location.pathname.split("/").pop().replace(/Units\.html$/, "").toLowerCase();
-    const culture = jsonFactionCreation.find((entry) => entry.type === "Culture" && entry.id === cultureId);
+    const culture = window.jsonFactionCreation?.find((entry) => entry.type === "Culture" && entry.id === cultureId);
     if (!culture) return;
 
     const heading = root.querySelector(".textblocktitle");

@@ -361,7 +361,11 @@ function HandleExtraTooltips(specificDiv = document) {
             }
         }
         const content = document.createElement("span");
-        if (el.classList.contains("gameReference")) {
+        if (el.dataset.kind === "hero-ability" && typeof GetHeroAbilityReferenceTooltip === "function") {
+            const description = GetHeroAbilityReferenceTooltip(el.dataset.key);
+            if (!description) continue;
+            content.innerHTML = description;
+        } else if (el.classList.contains("gameReference")) {
             const reference = window.jsonReferenceTooltipsLocalized?.[el.dataset.key];
             const entry = tooltipReference(el.dataset.key);
             if (!entry?.description) continue;
@@ -380,7 +384,7 @@ function HandleExtraTooltips(specificDiv = document) {
             content.append(title, description);
         } else {
             // The wrapper of a status tooltip is its heading, not another link.
-            if (el.parentElement?.matches("dialog.tooltiptextnew")) continue;
+            if (el.parentElement?.matches(".tooltip-content")) continue;
             content.innerHTML = lookupStatusEffect(name);
         }
         addTooltipListeners(el, content, "something");
@@ -1615,15 +1619,15 @@ function GetAbilityToolTip(ability, championBonuses = []) {
             if (requisite.requisite == "Support") {
                 newReq.setAttribute("style", "background-color:#263b38");
             }
-            if (requisite.requisite == Melee.hyperlink) {
+            if (requisite.requisite == Melee?.hyperlink) {
                 newReq.innerHTML += "<defense></defense>";
                 newReq.setAttribute("style", "background-color:#3b2826");
             }
-            if (requisite.requisite == PhysicalRanged.hyperlink) {
+            if (requisite.requisite == PhysicalRanged?.hyperlink) {
                 newReq.innerHTML += "<defense></defense>";
                 newReq.setAttribute("style", "background-color:#383125");
             }
-            if (requisite.requisite == Magic.hyperlink) {
+            if (requisite.requisite == Magic?.hyperlink) {
                 newReq.innerHTML += "<resistance></resistance>";
                 newReq.setAttribute("style", "background-color:#262f42");
             }
@@ -1649,7 +1653,8 @@ function GetAbilityToolTip(ability, championBonuses = []) {
         cooldownDiv.innerHTML = Cooldown;
     }
     if (Once != "") {
-        cooldownDiv.innerHTML = "<once></once> Once per battle";
+        cooldownDiv.innerHTML = "<once></once> " +
+            (getUserSettings().language === "RU" ? "Один раз за бой" : "Once per battle");
     }
     return element;
 }

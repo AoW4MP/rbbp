@@ -2,40 +2,80 @@
  {
   "name": "Expert Channeling",
   "description": "◆ Enemy Army Spells cost 30% less Mana<br> ◆ Damage Spells cost 30% less Mana<br> ◆ Debuff Spells cost 30% less Mana",
-  "slug" : "expert_channeling"
+  "slug" : "expert_channeling",
+  "icon": "expert_channeling",
+  "heroTooltipRU": {
+   "name": "Поток мастера",
+   "description": "Заклинания для вражеской армии, заклинания урона и ослабления стоят на 30% меньше <mana></mana> <hyperlink>маны</hyperlink>."
+  }
  },
  {
   "name": "Eldritch Breach",
-  "description": "Abilities ignore up to 3 Status Resistance.", "slug" : "eldritch_breach"
+  "description": "Abilities ignore up to 3 Status Resistance.", "slug" : "eldritch_breach",
+  "icon": "eldritch_breach",
+  "heroTooltipRU": {
+   "name": "Тёмная брешь",
+   "description": "Способности игнорируют до 3 ед. <statuseffectresistance></statuseffectresistance> <hyperlink>сопротивления эффектам</hyperlink>."
+  }
  },
  {
   "name": "Manipulator",
-  "description": "The following abilities target an additional target within 3 hexes of the initial target:<br>◆ Eldritch Mind Control<br>◆ Delirium<br>◆ Desperate Anguish.", "slug" : "manipulator"
+  "description": "The following abilities target an additional target within 3 hexes of the initial target:<br>◆ Eldritch Mind Control<br>◆ Delirium<br>◆ Desperate Anguish.", "slug" : "manipulator",
+  "icon": "manipulator",
+  "heroTooltipRU": {
+   "name": "Манипулятор",
+   "description": "«Тёмный захват разума», «Бред» и «Отчаянная мука» поражают ещё одну цель в радиусе 3 кл. от первоначальной."
+  }
  },
  {
   "name": "Mindrend",
   "description": "Deal 70% more damage against targets afflicted with Madness, Insanity, Remorse, Berserk, or other mental negative status effects.",
-   "slug" : "mindrend"
+   "slug" : "mindrend",
+  "icon": "mindrend",
+  "heroTooltipRU": {
+   "name": "Рассечение разума",
+   "description": "Наносит на 70% больше урона целям под действием «Тёмного безумия», «Безумия», «Сожаления», «Берсерка» и других отрицательных психических эффектов."
+  }
  },
  {
   "name": "Savant Channeling",
   "description": "Forgotten Tome Magic abilities deal +25% damage.",
-   "slug" : "savant_channeling"
+   "slug" : "savant_channeling",
+  "icon": "savant_channeling",
+  "heroTooltipRU": {
+   "name": "Поток мудреца",
+   "description": "Магические способности забытых книг наносят на 25% больше урона."
+  }
  },
  {
   "name": "Chaos Channeling",
   "description": "Damage Spells have a base 90% chance of applying a negative status effect.",
-   "slug" : "chaos_channeling"
+   "slug" : "chaos_channeling",
+  "icon": "chaos_channeling",
+  "heroTooltipRU": {
+   "name": "Поток хаоса",
+   "description": "Заклинания урона накладывают отрицательный эффект с базовой вероятностью 90%."
+  }
  },
  {
   "name": "Fleshweave",
   "description": "At the start of combat, conjure 2 Fleshlings.<br><br>Doesn't work in Water Combat.",
-   "slug" : "fleshweave"
+   "slug" : "fleshweave",
+  "icon": "fleshweave",
+  "heroTooltipRU": {
+   "name": "Плетение из плоти",
+   "description": "В начале боя призывает 2 [hyperlink,GLOBAL.UNITS.FLESHLING]порождения плоти[/hyperlink].<br><br>Не действует в боях на воде."
+  }
  },
  {
   "name": "Fleshsculpt",
   "description": "At the start of combat, conjure a Flesh Abomination.<br><br>Doesn't work in Water Combat.",
-   "slug" : "fleshsculpt"
+   "slug" : "fleshsculpt",
+  "icon": "fleshsculpt",
+  "heroTooltipRU": {
+   "name": "Лепка из плоти",
+   "description": "В начале боя призывает [hyperlink,GLOBAL.UNITS.FLESH_GOLEM]голема из плоти[/hyperlink].<br><br>Не действует в боях на воде."
+  }
  },
  {
   "description": "Enemies in a 1-hex radius have 1 of these effects occur to them at random:<br>◆ Turn into a random Tier I Animal for 1 Turn.<br>◆ Sustain 20 Fire Damage.<br>◆ Gain Insanity for 3 Turns.<br>◆ Become Blind until the end of combat.<br>◆ -30 Morale.<br>◆ Suffer 8 Frost Damage and become Frozen for 1 Turn.<br>◆ Gain Infernal Rebirth until the end of combat.<br>◆ Gain 5 Electrified.<br>◆ Heal 10 Temporary Hit Points.",
@@ -58,7 +98,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_chaos_pulse"
+  "icon": "hs_chaos_pulse",
+  "heroTooltipRU": {
+   "name": "Пульсация хаоса",
+   "description": "На вражеских воинов в радиусе 1 кл. случайно применяется один из следующих эффектов:<bulletlist><bullet>Превращаются в случайного зверя I ранга на 1 х.</bullet><bullet>Получают 20 ед. урона от огня.</bullet><bullet>На 3 х. впадают в «Безумие».</bullet><bullet>Получают эффект «Слепота» до конца боя.</bullet><bullet>Теряют 30 ед. боевого духа.</bullet><bullet>Получают 8 ед. урона от холода и замораживаются на 1 х.</bullet><bullet>Получают эффект «Инфернальное возрождение» до конца боя.</bullet><bullet>Получают 5 зарядов эффекта «Наэлектризованность».</bullet><bullet>Восстанавливают 10 ед. временного здоровья.</bullet></bulletlist>"
+  }
  },
  {
   "description": "Target unit has a base 70% chance of being inflicted with Madness until the end of combat. If unsuccessful, inflicts Insanity for 1 Turn.",
@@ -81,7 +125,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_eldritch_truth"
+  "icon": "hs_eldritch_truth",
+  "heroTooltipRU": {
+   "name": "Тёмная истина",
+   "description": "С базовой вероятностью 70% накладывает «Тёмное безумие» на выбранного воина до конца боя. При неудаче накладывает «Безумие» на 1 х."
+  }
  },
  {
   "description": "Target unit has a base 70% chance of being inflicted with Madness until the end of combat. If unsuccessful, inflicts Insanity for 1 Turn.<br>◆ Unblockable Damage: Damage can not be reduced by Defense or Resistance.",
@@ -110,7 +158,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_mind_shattering_truth"
+  "icon": "hs_mind_shattering_truth",
+  "heroTooltipRU": {
+   "name": "Невообразимая истина",
+   "description": "С базовой вероятностью 70% накладывает «Тёмное безумие» на выбранного воина до конца боя. При неудаче накладывает «Безумие» на 1 х.<br>Защита и сопротивление цели не снижают получаемый урон."
+  }
  },
  {
   "description": "Target unit has a base 70% chance of being inflicted with Enrapturing Domination until the end of combat.<br>If unsuccessful, inflicts Insanity for 1 Turn.",
@@ -133,7 +185,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_enrapturing_truth"
+  "icon": "hs_enrapturing_truth",
+  "heroTooltipRU": {
+   "name": "Невероятная истина",
+   "description": "С базовой вероятностью 70% накладывает «Восторженное подчинение» на выбранного воина до конца боя. При неудаче накладывает «Безумие» на 1 х."
+  }
  },
  {
   "description": "Target non-Hero friendly unit gains Greater Empower for 2 <turn></turn> Turns.",
@@ -153,7 +209,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_greater_possession"
+  "icon": "hs_greater_possession",
+  "heroTooltipRU": {
+   "name": "Улучшенная одержимость",
+   "description": "Выбранный дружественный воин, не являющийся героем, получает «Великую тёмную мощь» на 2 <turn></turn> х."
+  }
  },
  {
   "description": "Target non-Hero friendly unit and up to 2 other non-Hero friendly units within 3 hexes gain Empower for 2 <turn></turn> Turns.",
@@ -173,7 +233,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_puppeteers_possession"
+  "icon": "hs_puppeteers_possession",
+  "heroTooltipRU": {
+   "name": "Марионеточная одержимость",
+   "description": "Выбранный дружественный воин и до 2 других дружественных воинов в радиусе 3 кл. получают «Тёмную мощь» на 2 <turn></turn> х. На героев не действует."
+  }
  },
  {
   "description": "Target enemy unit has a base 120% chance of becoming Dominated for 3 Turns.<br>If unsuccessful, reduces their action points to1 for 1  <turn></turn> Turns.",
@@ -196,7 +260,11 @@
     "note": "Cannot be used when within an enemy Zone of Control."
    }
   ],
-  "icon": "hs_puppeteers_domination"
+  "icon": "hs_puppeteers_domination",
+  "heroTooltipRU": {
+   "name": "Марионеточное подчинение",
+   "description": "С базовой вероятностью 120% накладывает эффект «Подчинён» на выбранного врага на 3 х. При неудаче на 1 х. снижает его очки действия до 1."
+  }
  },
  {
   "description": "Enemies in a 1-hex radius have 2 of these effects occur to them at random:<br>◆ Turn into a random Tier I Animal for 1 Turn.<br>◆ Sustain 20 Fire Damage.<br>◆ Gain Insanity for 3 Turns.<br>◆ Become Blind until the end of combat.<br>◆ -30 Morale.<br>◆ Suffer 8 Frost Damage and become Frozen for 1 Turn.<br>◆ Gain Infernal Rebirth until the end of combat.<br>◆ Gain 5 Electrified.<br>◆ Heal 10 Temporary Hit Points.",
@@ -219,7 +287,11 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_cosmic_pulse"
+  "icon": "hs_havoc_pulse",
+  "heroTooltipRU": {
+   "name": "Пульсация опустошения",
+   "description": "На вражеских воинов в радиусе 1 кл. случайно применяются два из следующих эффектов:<bulletlist><bullet>Превращаются в случайного зверя I ранга на 1 х.</bullet><bullet>Получают 20 ед. урона от огня.</bullet><bullet>На 3 х. впадают в «Безумие».</bullet><bullet>Получают эффект «Слепота» до конца боя.</bullet><bullet>Теряют 30 ед. боевого духа.</bullet><bullet>Получают 8 ед. урона от холода и замораживаются на 1 х.</bullet><bullet>Получают эффект «Инфернальное возрождение» до конца боя.</bullet><bullet>Получают 5 зарядов эффекта «Наэлектризованность».</bullet><bullet>Восстанавливают 10 ед. временного здоровья.</bullet></bulletlist>"
+  }
  },
  {
   "description": "Enemies in a 2-hex radius have 1 of these effects occur to them at random:<br>◆ Sustain 30 Fire Damage and gain 3 Burning.<br>◆ Sustain 30 Frost Damage and have a base 90% chance of becoming Frozen.<br>◆ Sustain 30 Lightning Damage and gain 3 Electrified..",
@@ -242,10 +314,14 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_cosmic_pulse"
+  "icon": "hs_cosmic_pulse",
+  "heroTooltipRU": {
+   "name": "Пульсация космоса",
+   "description": "На вражеских воинов в радиусе 2 кл. случайно применяется один из следующих эффектов:<bulletlist><bullet>30 ед. урона от огня и 3 заряда эффекта «Горение».</bullet><bullet>30 ед. урона от холода и заморозка с базовой вероятностью 90%.</bullet><bullet>30 ед. электрического урона и 3 заряда эффекта «Наэлектризованность».</bullet></bulletlist>"
+  }
  },
  {
-  "description": "Target non-Hero friendly unit gains Empower for 2 <turn></turn> Turns.",
+  "description": "Target non-Hero friendly unit gains [hyperlink,GLOBAL.PROPERTIES.EMPOWER]Empower[/hyperlink] for 2 <turn></turn> Turns.",
   "name": "Possession",
   "slug": "hs_possession",
   "requisites": [
@@ -262,10 +338,14 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "icon": "hs_possession"
+  "icon": "hs_possession",
+  "heroTooltipRU": {
+   "name": "Одержимость",
+   "description": "Выбранный дружественный воин, не являющийся героем, получает «[hyperlink,GLOBAL.PROPERTIES.EMPOWER]Тёмную мощь[/hyperlink]» на 2 <turn></turn> х."
+  }
  },
  {
-  "description": "<bulletlist>Enemy units in a 1-hex:<bullet>Sustain Damage</bullet><bullet>Gain Necro Hex</bullet>",
+  "description": "Enemy units in a 1-hex radius take damage and gain Necro Hex.",
   "name": "Necro Hex",
   "slug": "hs_necro_hex",
   "requisites": [
@@ -285,10 +365,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_necro_hex"
+  "icon": "hs_necro_hex",
+  "heroTooltipRU": {
+   "name": "Могильный сглаз",
+   "description": "Вражеские воины в радиусе 1 кл. получают урон и эффект «[hyperlink,GLOBAL.PROPERTIES.NECRO_HEX_PROP_GROUP]Могильный сглаз[/hyperlink]»."
+  }
  },
  {
-  "description": "<bulletlist>Enemy units in a 1-hex:<bullet>Sustain Damage</bullet><bullet>Gain Fire Hex</bullet>",
+  "description": "Enemy units in a 1-hex radius take damage and gain Fire Hex.",
   "name": "Fire Hex",
   "slug": "hs_fire_hex",
   "requisites": [
@@ -308,10 +392,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_fire_hex"
+  "icon": "hs_fire_hex",
+  "heroTooltipRU": {
+   "name": "Огненный сглаз",
+   "description": "Вражеские воины в радиусе 1 кл. получают урон и эффект «[hyperlink,GLOBAL.PROPERTIES.FIRE_HEX_PROP_GROUP]Огненный сглаз[/hyperlink]»."
+  }
  },
  {
-  "description": "<bulletlist>Enemy units in a 1-hex:<bullet>Sustain Damage</bullet><bullet>Gain Frost Hex</bullet>",
+  "description": "Enemy units in a 1-hex radius take damage and gain Frost Hex.",
   "name": "Frost Hex",
   "slug": "hs_frost_hex",
   "requisites": [
@@ -331,10 +419,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_frost_hex"
+  "icon": "hs_frost_hex",
+  "heroTooltipRU": {
+   "name": "Ледяной сглаз",
+   "description": "Вражеские воины в радиусе 1 кл. получают урон и эффект «[hyperlink,GLOBAL.PROPERTIES.FROST_HEX_PROP_GROUP]Ледяной сглаз[/hyperlink]»."
+  }
  },
  {
-  "description": "<bulletlist>In a 2-hex radius:<bullet>Enemy Units<bullet>Sustain Damage</bullet><bullet>Become Condemned until the end of combat</bullet></bullet><bullet>Friendly units:<bullet>Heal 8 <temphp></temphp> Temporary Hit Points</bullet><bullet>Gain Zeal until the end of combat</bullet></bullet></bulletlist>",
+  "description": "In a 2-hex radius, enemies take damage and become Condemned until the end of combat. Allies restore 8 <temphp></temphp> Temporary Hit Points and gain Zeal until the end of combat.",
   "name": "Blessed Judgment",
   "slug": "hs_blessed_judgment",
   "requisites": [
@@ -354,10 +446,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_blessed_judgment"
+  "icon": "hs_blessed_judgment",
+  "heroTooltipRU": {
+   "name": "Благословенное правосудие",
+   "description": "В радиусе 2 кл. вражеские воины получают урон и эффект «[hyperlink,GLOBAL.PROPERTIES.CONDEMNED]Приговор[/hyperlink]» до конца боя. Дружественные воины восстанавливают 8 <temphp></temphp> <hyperlink>временного здоровья</hyperlink> и получают «[hyperlink,GLOBAL.PROPERTIES.ZEAL]Рвение[/hyperlink]» до конца боя."
+  }
  },
  {
-  "description": "<bulletlist>Target friendly unit gains:<bullet>For 3 <turn></turn> Turns<bullet>3 Strengthened</bullet><bullet>3 Bolstered Defense</bullet><bullet>3 Bolstered Resistance</bullet></bullet><bullet>Heal 15 <temphp></temphp> Temporary Hit Points</bullet></bullet></bulletlist>",
+  "description": "Target friendly unit restores 15 <temphp></temphp> Temporary Hit Points and gains 3 stacks each of Strengthened, Bolstered Defense and Bolstered Resistance for 3 <turn></turn> turns.",
   "name": "Blessed Champion",
   "slug": "hs_blessed_champion",
   "requisites": [
@@ -374,10 +470,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_blessed_champion"
+  "icon": "hs_blessed_champion",
+  "heroTooltipRU": {
+   "name": "Благословенный воитель",
+   "description": "Выбранный дружественный воин восстанавливает 15 <temphp></temphp> <hyperlink>временного здоровья</hyperlink> и на 3 <turn></turn> х. получает по 3 заряда эффектов «[hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Дополнительная сила[/hyperlink]», «[hyperlink,GLOBAL.PROPERTIES.BOLSTERED_DEFENSE]Усиленная защита[/hyperlink]» и «[hyperlink,GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE]Усиленное сопротивление[/hyperlink]»."
+  }
  },
  {
-  "description": "Friendly units in a 1-hex radius heal +25 <temphp></temphp> Temporary Hit Points",
+  "description": "Friendly units within 1 hex restore 25 <temphp></temphp> Temporary Hit Points.",
   "name": "Renew",
   "slug": "hs_renew",
   "damage": "",
@@ -389,10 +489,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_renew"
+  "icon": "hs_renew",
+  "heroTooltipRU": {
+   "name": "Обновить",
+   "description": "Дружественные воины в радиусе 1 кл. восстанавливают 25 <temphp></temphp> <hyperlink>временного здоровья</hyperlink>."
+  }
  },
  {
-  "description": "<bulletlist>Target Enemy units in a 1-hex radius again for 3 <turn></turn> Turns<bullet>3 Weakened</bullet><bullet>3 Sundered Defense</bullet><bullet>3 Sundered Resistance</bullet></bullet></bulletlist>",
+  "description": "Enemy units in a 1-hex radius gain 3 stacks each of Weakened, Sundered Defense and Sundered Resistance for 3 <turn></turn> turns.",
   "name": "Debilitation",
   "slug": "hs_debilitation",
   "requisites": [
@@ -409,10 +513,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_debilitation"
+  "icon": "hs_debilitation",
+  "heroTooltipRU": {
+   "name": "Немочь",
+   "description": "Вражеские воины в радиусе 1 кл. на 3 <turn></turn> х. получают по 3 заряда эффектов «[hyperlink,GLOBAL.PROPERTIES.WEAKENED]Слабость[/hyperlink]», «[hyperlink,GLOBAL.PROPERTIES.SUNDERED_DEFENSE]Пробитая защита[/hyperlink]» и «[hyperlink,GLOBAL.PROPERTIES.SUNDERED_RESISTANCE]Пробитое сопротивление[/hyperlink]»."
+  }
  },
  {
-  "description": "<bulletlist>Deals damage in a 2-hex radius.",
+  "description": "Deals damage in a 2-hex radius.",
   "name": "Mass Plague",
   "slug": "hs_mass_plague",
   "requisites": [
@@ -426,7 +534,7 @@
   "range": "99",
   "modifiers": [
    {
-    "description": "Base 90% chance of inflicting Diseased for 3 <turn></turn> Turns.",
+    "description": "Base 90% chance of inflicting Diseased for 3 <turn></turn> turns.",
     "name": "Diseased",
     "count": 1
    }
@@ -436,10 +544,21 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_mass_plague"
+  "icon": "hs_mass_plague",
+  "heroTooltipRU": {
+   "name": "Эпидемия чумы",
+   "description": "Наносит урон в радиусе 2 кл.",
+   "modifiers": [
+    {
+     "name": "Болезнь",
+     "description": "С базовой вероятностью 90% накладывает «[hyperlink,GLOBAL.PROPERTIES.DISEASED]Болезнь[/hyperlink]» на 3 <turn></turn> х.",
+     "count": 1
+    }
+   ]
+  }
  },
  {
-  "description": "<bulletlist>Target unit:</bullet><bullet>Sustains Damage</bullet><bullet>Gains for 3 <turn></turn> Turns:<bullet>Decaying</bullet><bullet>Poisoned</bullet><bullet>Diseased</bullet></bullet></bulletlist>",
+  "description": "The target takes damage and gains Decaying, Poisoned and Diseased for 3 <turn></turn> turns.",
   "name": "Rot Away",
   "slug": "hs_rot_away",
   "requisites": [
@@ -462,10 +581,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_rot_away"
+  "icon": "hs_rot_away",
+  "heroTooltipRU": {
+   "name": "Могильное гниение",
+   "description": "Цель получает урон и на 3 <turn></turn> х. получает эффекты «[hyperlink,GLOBAL.PROPERTIES.DECAYING]Разлагается[/hyperlink]», «[hyperlink,GLOBAL.PROPERTIES.POISONED]Отравление[/hyperlink]» и «[hyperlink,GLOBAL.PROPERTIES.DISEASED]Болезнь[/hyperlink]»."
+  }
  },
  {
-  "description": "Friendly units within a 1-hex radius gain Arcfire Weapons for 2 <turn></turn> Turns",
+  "description": "Friendly units in a 1-hex radius gain Arcfire Weapons for 2 <turn></turn> turns.",
   "name": "Arcfire Weapons",
   "slug": "hs_arcfire_weapons",
   "requisites": [
@@ -482,10 +605,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_arcfire_weapons"
+  "icon": "hs_arcfire_weapons",
+  "heroTooltipRU": {
+   "name": "Оружие огненной дуги",
+   "description": "Дружественные воины в радиусе 1 кл. на 2 <turn></turn> х. получают эффект «[hyperlink,GLOBAL.PROPERTIES.ARCFIRE_WEAPONS_PROP_GROUP]Оружие огненной дуги[/hyperlink]»."
+  }
  },
  {
-  "description": "<bulletlist>Target enemy unit and up to 3 other enemy units within 4 hexes:<bullet>Sustains Damage</bullet><bullet>Gains Burning for 3 <turn></turn> Turns:</bullet><bullet>Gains Electrified for 3 <turn></turn> Turns:</bullet></bulletlist>",
+  "description": "The target enemy and up to 3 other enemy units within 4 hexes take damage and gain Burning and Electrified for 3 <turn></turn> turns.",
   "name": "Blazing Chain Lightning",
   "slug": "hs_blazing_chain_lightning",
   "requisites": [
@@ -505,10 +632,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_blazing_chain_lightning"
+  "icon": "hs_blazing_chain_lightning",
+  "heroTooltipRU": {
+   "name": "Огненная цепочка молний",
+   "description": "Выбранный враг и ещё до 3 вражеских воинов в радиусе 4 кл. получают урон и на 3 <turn></turn> х. получают эффекты «[hyperlink,GLOBAL.PROPERTIES.BURNING]Горение[/hyperlink]» и «[hyperlink,GLOBAL.PROPERTIES.ELECTRIFIED]Наэлектризованность[/hyperlink]»."
+  }
  },
  {
-  "description": "<bulletlist>In target 2-hex radius:<bullet>Enemy units sustain damage</bullet><bullet>Fire and Lightning hzards are created that last for 3 <turn></turn> Turns</bullet></bulletlist>",
+  "description": "Enemies in the targeted 2-hex radius take damage. Fire and lightning hazards appear there for 3 <turn></turn> turns.",
   "name": "Arcfire Typhoon",
   "slug": "hs_arcfire_typhoon",
   "requisites": [
@@ -528,10 +659,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_arcfire_typhoon"
+  "icon": "hs_arcfire_typhoon",
+  "heroTooltipRU": {
+   "name": "Тайфун огненной дуги",
+   "description": "Враги в выбранной области радиусом 2 кл. получают урон. На 3 <turn></turn> х. в области появляются электрические и огненные опасные зоны."
+  }
  },
  {
-  "description": "Conjure an Astral Siphoner or Astral Serpent<br>This summon lasts for 3 <turn></turn> Turns",
+  "description": "Summons an Astral Siphoner or an Astral Serpent for 3 <turn></turn> turns.",
   "name": "Astral Rift",
   "slug": "hs_astral_rift",
   "damage": "",
@@ -543,10 +678,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_astral_rift"
+  "icon": "hs_astral_rift",
+  "heroTooltipRU": {
+   "name": "Астральный разлом",
+   "description": "На 3 <turn></turn> х. призывает [hyperlink,GLOBAL.UNITS.ASTRAL_SIPHONER_UNIT]астрального собирателя[/hyperlink] или [hyperlink,GLOBAL.UNITS.ASTRAL_SERPENT_UNIT]астрального змея[/hyperlink]."
+  }
  },
  {
-  "description": "<bulletlist>3 to 4 random enemy units, potentially the same unit, sustains:<bullet>4 <damagelightning></damagelightning> Lightning Damage</bullet><bullet>4 <damagefire></damagefire> Fire Damage</bullet><bullet>4 <damagefrost></damagefrost> Frost Damage</bullet>This repeats at the start of your turn ofr the next 3 <turn></turn> Turns</bulletlist>",
+  "description": "Hits 3 to 4 random enemies, possibly hitting the same unit more than once. Each hit deals 4 <damageLightning></damageLightning> Lightning, 4 <damageFire></damageFire> Fire and 4 <damageFrost></damageFrost> Frost damage.<br><br>This repeats at the start of your turn for the next 3 <turn></turn> turns.",
   "name": "Astral Storm",
   "slug": "hs_astral_storm",
   "damage": "",
@@ -558,10 +697,14 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_astral_storm"
+  "icon": "hs_astral_storm",
+  "heroTooltipRU": {
+   "name": "Астральная буря",
+   "description": "Наносит от 3 до 4 ударов по случайным врагам. Один воин может получить несколько ударов. Каждый удар наносит 4 <damageLightning></damageLightning> электрического урона, 4 <damageFire></damageFire> урона от огня и 4 <damageFrost></damageFrost> урона от холода.<br><br>Эффект повторяется в начале вашего хода в течение следующих 3 <turn></turn> х."
+  }
  },
  {
-  "description": "Deal damage in a 2-hex radius",
+  "description": "Deals damage to units in a 2-hex radius.",
   "name": "Cosmic Barrage",
   "slug": "hs_cosmic_barrage",
   "damage": "8 <damagelightning></damagelightning> 8 <damagefire></damagefire> 8 <damagefrost></damagefrost>",
@@ -581,6 +724,10 @@
     "note": "Can only be used once per battle"
    }
   ],
-  "icon": "hs_astral_storm"
+  "icon": "hs_cosmic_barrage",
+  "heroTooltipRU": {
+   "name": "Космический залп",
+   "description": "Наносит урон воинам в радиусе 2 кл."
+  }
  }
 ]
