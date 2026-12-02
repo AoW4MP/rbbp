@@ -163,10 +163,16 @@
                 }
                 const hallOne = structureElement("town_hall_i_town_center");
                 const hallTwo = structureElement("town_hall_ii");
+                const palisade = document.getElementById("palisade_walls");
+                const upgradedWall = structureElement("stone_walls");
+                const harbor = document.getElementById("fortified_harbor");
                 for (const node of nodes) {
                     const rules = liveCityRules?.buildings[node.dataset.resid];
                     let groups;
-                    if (rules) {
+                    if (node === harbor && palisade) {
+                        // The harbor is the water alternative to stone walls.
+                        groups = [[palisade]];
+                    } else if (rules) {
                         groups = rules.required_structure.map(({ property, providers }) => {
                             if (property === "4110283712782" || property === "4041564232987") return [hallOne].filter(Boolean);
                             if (property === "4578435137981") return [hallTwo].filter(Boolean);
@@ -176,6 +182,16 @@
                         if (node === hallTwo && hallOne && !groups.some(group => group.length)) groups.push([hallOne]);
                     } else {
                         groups = (bundled.get(node) || []).map(({ id }) => [structureElement(id)].filter(Boolean));
+                        if (harbor && (node.id === "ballista_towers" || node.id === "beacon_of_valor")) {
+                            groups = groups.map(group => group.includes(upgradedWall) ? [...group, harbor] : group);
+                        }
+                    }
+
+                    if (palisade && wallUpgradeIds.has(node.id)) {
+                        // An upgraded wall inherits the palisade's unlocks.
+                        groups = groups.map(group => group.includes(palisade)
+                            ? group.filter(provider => provider !== upgradedWall)
+                            : group);
                     }
 
                     const pending = [];
@@ -194,8 +210,8 @@
                                 const key = sources.map(source => source.id).sort().join("|");
                                 if (!alternatives.has(key)) {
                                     const x = sourceRight - origin.left;
-                                    const y = boxes.map(box => box.top + box.height / 2 + 12 - origin.top);
-                                    alternatives.set(key, { x, y, lane: x + gap * .35, targets: [] });
+                                    const y = boxes.map(box => box.top + box.height / 2 - origin.top);
+                                    alternatives.set(key, { x, y, lane: x + gap / 2, targets: [] });
                                 }
                                 alternatives.get(key).targets.push(node);
                                 sources.forEach(provider => connected.add(provider));
@@ -238,7 +254,7 @@
                 for (const [sources, { x, y, lane, targets }] of alternatives) {
                     const outgoing = targets.map(node => {
                         const box = measured.get(node);
-                        return { node, y: box.top + box.height / 2 + 15 - origin.top, end: box.left - origin.left - 2 };
+                        return { node, y: box.top + box.height / 2 - origin.top, end: box.left - origin.left - 2 };
                     });
                     const heights = [...y, ...outgoing.map(target => target.y)];
                     drawArrow(`M ${lane},${Math.min(...heights)} V ${Math.max(...heights)}`, null, null, true);
@@ -494,14 +510,36 @@
                 });
             }
 
-            const Fortifications = {
-                towers: ["beacon_of_valor"],
-                walls: ["stone_walls", "ballista_towers", "catapult_towers"],
-                palisade: ["palisade_walls"],
+            const wallUpgrades = {
                 supplies: ["empty", "caltrop_stash"],
                 battlements: ["empty", "arcane_battlements"],
                 archers: ["empty", "archer_battlements"]
             };
+            const wallUpgradeIds = new Set(Object.values(wallUpgrades).map(([, id]) => id));
+            const Fortifications = {
+                walls: ["palisade_walls", "stone_walls", "ballista_towers", "catapult_towers"],
+                ...wallUpgrades,
+                supplies: [...wallUpgrades.supplies, "beacon_of_valor"]
+            };
+            const MercantileFortifications = {
+                walls: Fortifications.walls,
+                harbor: ["empty", "fortified_harbor", "beacon_of_valor"],
+                ...wallUpgrades
+            };
+
+            function labelMercantileFortifications(holder) {
+                for (const card of holder.querySelectorAll(".entry")) {
+                    const water = card.id === "fortified_harbor";
+                    if (!water && card.id !== "stone_walls" && !wallUpgradeIds.has(card.id)) continue;
+                    const label = document.createElement("span");
+                    label.id = card.id + "-terrain";
+                    label.className = "city-terrain-label";
+                    label.dataset.terrain = water ? "water" : "land";
+                    label.textContent = water ? cityText("On water", "На воде") : cityText("On land", "На суше");
+                    card.setAttribute("aria-describedby", label.id);
+                    card.append(label);
+                }
+            }
 
             function GetTomeBuilds(buildingMap) {
                 const Buildings = {};
@@ -526,7 +564,10 @@
                 const parentFort = document.createElement("div");
                 treespace.appendChild(parentFort);
 
-                GetTree("Fortifications", Fortifications, parentFort, buildingMap);
+                const culture = document.getElementById("cultureSelect").value;
+                const isMercantile = culture === "mercantile";
+                GetTree("Fortifications", isMercantile ? MercantileFortifications : Fortifications, parentFort, buildingMap);
+                if (isMercantile) labelMercantileFortifications(parentFort);
                 // parent base
                 const parentBase = document.createElement("div");
                 treespace.appendChild(parentBase);
@@ -547,7 +588,7 @@
                 SetLevelUpStuff();
                 updateConnector();
                 const params = new URLSearchParams({
-                    culture: document.getElementById("cultureSelect").value,
+                    culture,
                     sub: document.getElementById("subcultureSelect").value,
                     tomes: document.getElementById("tomeCheck").checked ? "1" : "0",
                     vampire: document.getElementById("vampireCheck").checked ? "1" : "0"
@@ -859,7 +900,7 @@
                     "town_hall_ii:town_hall_ii_merchants_court",
                     "town_hall_iii:town_hall_iii_guild_hall",
                     "town_hall_iv:town_hall_iv_trade_palace",
-                    "palisade_walls:fortified_harbor"
+                    "fortified_harbor:fortified_harbor"
                 ],
                 mercantile_cartel: ["vendor:smuggling_network", "market:black_market", "iii_unlock:informant_network"],
                 mercantile_barony: ["store_house:warehouse", "granary:food_markets", "iii_unlock_2:chamber_of_commerce"]
@@ -1067,9 +1108,7 @@
                 spa.className = "structureNodeTitle";
                 for (const { key, color } of lineNameMap) {
                     if (key == lineName) {
-                        const colorTwo = "rgb(0,0,0,0)";
-                        spa.style.backgroundImage =
-                            "linear-gradient(to right, " + colorTwo + ", " + color + ", " + colorTwo + ")";
+                        spa.style.setProperty("--city-title-tint", color);
                     }
                 }
 
@@ -1374,6 +1413,26 @@
         line-height: 1.3;
     }
 
+    .city-terrain-label {
+        position: absolute;
+        inset-block-end: calc(100% + 5px);
+        inset-inline-start: 5px;
+        padding: 2px 6px;
+        white-space: nowrap;
+        color: #f0d9a5;
+        background: #28221c;
+        border: 1px solid #826744;
+        border-radius: 3px;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .city-terrain-label[data-terrain="water"] {
+        color: #b8e4ed;
+        background: #172a33;
+        border-color: #487887;
+    }
+
     .city-choice rect {
         fill: #192529;
         stroke: #d7c297;
@@ -1449,13 +1508,25 @@
         z-index: 2;
 
         margin-top: -5px;
+        margin-inline-start: -5px;
         padding: 3px;
         padding-top: 4px;
-        background-image: linear-gradient(to right, rgba(44, 60, 78, 0.6), rgba(97, 47, 162, 0));
+        padding-inline-start: 8px;
         position: relative;
+        text-shadow: 0 1px 2px rgb(0 0 0 / 75%);
         min-height: 30px;
         line-height: 15px;
         overflow-wrap: anywhere;
+    }
+
+    .structureNodeTitle::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, transparent, var(--city-title-tint, #344052) 18%, transparent);
+        mask-image: linear-gradient(transparent, #000 20%, #000 45%, transparent);
+        opacity: .7;
     }
 
     .structureNodeDesc {

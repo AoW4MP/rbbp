@@ -18,15 +18,12 @@
     "label": "Status Effects"
   },
   "menu-builder": {
-    "label": "Builds/Planners"
+    "label": "Builder"
   },
   "builder-faction": {
     "label": "Faction Builder"
   },
   "builder-hero": {
     "label": "Hero Builder"
-  },
-  "buils-list": {
-    "label": "Faction List"
   }
 }

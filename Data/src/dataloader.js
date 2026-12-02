@@ -636,7 +636,7 @@ function LocalizeUI(specific) {
                         value = found.hyperlink;
                     }
                 }
-                //   console.log(test);
+                if (typeof value !== "string") continue;
                 value = value.replaceAll("<hyperlink>", "");
                 value = value.replaceAll("</hyperlink>", "");
                 value = value.split("^")[0];
@@ -669,7 +669,7 @@ function LocalizeUI(specific) {
     }
     // then specific for ones that arent in the po file translations
     for (const id in jsonUILocalized) {
-        const el = document.getElementById(id);
+        const el = specific ? specific.querySelector("#" + CSS.escape(id)) : document.getElementById(id);
         if (el) {
             let value = "error";
 

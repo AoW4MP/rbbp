@@ -48,16 +48,13 @@
     "label": "Эффекты состояния"
   },
   "menu-builder": {
-    "label": "Конструкторы и сборки"
+    "label": "Конструктор"
   },
   "builder-faction": {
     "label": "Конструктор фракций"
   },
   "builder-hero": {
     "label": "Конструктор героя"
-  },
-  "build-list": {
-    "label": "Сборки сообщества"
   },
   "world-spawner": {
     "label": "Логова"

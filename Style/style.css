@@ -277,6 +277,23 @@ a:hover {
     #menu ul.menus .has-submenu:hover .submenu {
         display: block;
     }
+
+    #menu > li:has(> #menu-units):hover {
+        z-index: 1001;
+    }
+
+    #menu #menu-units + .menus li {
+        float: none;
+    }
+
+    #menu #menu-units + .menus,
+    #menu #menu-units + .menus .submenu {
+        width: max-content;
+    }
+
+    #menu #menu-units + .menus .submenu {
+        left: 100%;
+    }
 }
 
 
@@ -305,13 +322,17 @@ a:hover {
     left: 35px;
 }
 
+#menu ul.menus,
+#menu ul.menus .submenu {
+    background: #1b1121 url(/rbbp/Icons/tooltipBG.png) top center / cover no-repeat;
+    border: 1px solid #62566a;
+    border-image: none;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 55%);
+}
+
 #menu ul.menus {
     height: auto;
     width: 250px;
-    background: black;
-    border-image: url(/rbbp/Icons/9slicetooltip.png);
-    border-image-slice: 4 10 4 10 fill;
-    border-style: solid;
     position: absolute;
 
     z-index: 99;
@@ -323,6 +344,28 @@ a:hover {
     width: 100%;
     font: 11px Arial;
     text-transform: uppercase;
+}
+
+#menu ul.menus a {
+    display: flex;
+    align-items: center;
+    column-gap: 3px;
+    min-height: 35px;
+    line-height: 1.2;
+}
+
+#menu ul.menus li:hover > a,
+#menu ul.menus a:focus-visible {
+    background-color: rgb(215 194 151 / 16%);
+    box-shadow: inset 3px 0 #d7c297;
+    color: #fff;
+}
+
+#menu ul.menus a > img {
+    flex: none;
+    width: 33px;
+    height: 33px;
+    object-fit: contain;
 }
 
 #menu a.home {
@@ -348,13 +391,8 @@ a:hover {
     display: none;
     position: absolute;
     left: 250px;
-    background: #111;
     top: 0;
     width: 250px;
-}
-
-#menu ul.menus .submenu li {
-    background: #111;
 }
 
 .collapsible {
@@ -2116,6 +2154,11 @@ span.number-highlight {
     #menu ul.menus li,
     #menu ul.menus .submenu li {
         float: none; /* the missing override */
+    }
+
+    #menu ul.menus a > img {
+        width: 32px;
+        height: 32px;
     }
 
     /* clearfix as a safety net in case anything else floats inside */
