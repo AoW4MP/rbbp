@@ -6,7 +6,20 @@ var rulerClass = "Warrior";
 var rulerSubType = "OrderDragon";
 let currentSelectedSkillsArray = [];
 var currentsignatureSelectionsArray = [];
-var currentSkillPoints = 24;
+const heroMaxLevel = 20;
+const heroSignatureLevels = [4, 8, 12, 16];
+let heroBonusSkillPoints = 0;
+
+const heroStartingSkills = {
+    Champion: 4273492481388,
+    Wizard: 5111011084976,
+    Dragon: 4273492487240,
+    Eldritch: 5046586576674,
+    GiantFire: 5046586578740,
+    GiantFrost: 5046586582508,
+    GiantStorm: 5046586578726,
+    GiantRock: 5046586578733
+};
 
 const exclusionListElementalistDisplines = [5222680233915, 5222680233899, 5222680233884, 5222680233875];
 const exclusionListElementalistFinalSkills = [5222680234221, 5222680234241, 5222680234248, 5222680234256];
@@ -78,18 +91,8 @@ function GetQuickLinkHero() {
     code += ",";
 
     // 3 signatures
-    if (signature1 != "") {
-        code += decimalToHex(LookUpHeroTableData(signature1));
-    }
-    if (signature2 != "") {
-        code += ":" + decimalToHex(LookUpHeroTableData(signature2));
-    }
-    if (signature3 != "") {
-        code += ":" + decimalToHex(LookUpHeroTableData(signature3));
-    }
-    if (signature4 != "") {
-        code += ":" + decimalToHex(LookUpHeroTableData(signature4));
-    }
+    code += [signature1, signature2, signature3, signature4]
+        .map((signature) => signature ? decimalToHex(LookUpHeroTableData(signature)) : "").join(":");
     code += ",";
     //4 sigskills
     for (let index = 0; index < currentsignatureSelectionsArray.length; index++) {
@@ -105,230 +108,101 @@ function GetQuickLinkHero() {
 
     //5 build name
     var Bname = document.getElementById("buildNameInput").value;
-    Bname = Bname.replaceAll(" ", "%20");
-    code += Bname + ",";
+    code += (Bname || heroText("defaultBuild")) + ",";
 
-    // console.log("hex code: " + code);
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set("u", code);
+    if (heroBonusSkillPoints) url.searchParams.set("bonus", heroBonusSkillPoints);
+    document.getElementById("shareLink").value = url.href;
+}
 
-    var linkField = document.getElementById("shareLink");
+function getHeroSignatures() {
+    return [signature1, signature2, signature3, signature4];
+}
 
-    var currenturl = window.location.href.split("?")[0];
+function getHeroStartingSkill() {
+    return heroStartingSkills[rulerOrigin === "Giant" ? rulerSubType : rulerOrigin];
+}
 
-    // window.history.replaceState({}, 'foo', currenturl + "?u=" + code);
-    code = code.replaceAll(" ", "%20");
-    linkField.value = currenturl + "?u=" + code;
-    // var splitCodes = code.split(":");
-    // for (let index = 0; index < splitCodes.length; index++) {
-    //     console.log("number code: " + hexToDecimal(splitCodes[index]));
-    // }
+function parseHeroBonusPoints(value) {
+    const points = Math.trunc(Number(value));
+    const maxBonus = Number.MAX_SAFE_INTEGER - heroMaxLevel - heroSignatureLevels.length;
+    return Number.isSafeInteger(points) && points >= 0 && points <= maxBonus ? points : 0;
+}
 
-    LookupCode(code);
+function getHeroSkillProgress() {
+    const selected = new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray]);
+    selected.delete(getHeroStartingSkill());
+    const signatures = getHeroSignatures();
+    const levelFloor = heroSignatureLevels[signatures.findLastIndex(Boolean)] ?? 1;
+    const affinityPoints = signatures.filter(Boolean).length;
+    const total = heroMaxLevel - 1;
+    const spent = Math.min(total, selected.size);
+    const bonusSpent = selected.size - spent;
+    return {
+        spent,
+        total,
+        level: Math.max(levelFloor, 1 + spent),
+        bonusSpent,
+        bonusEarned: Math.max(bonusSpent, affinityPoints + heroBonusSkillPoints)
+    };
+}
+
+function getHeroSignatureLock(slot, level, signatures) {
+    const requiredLevel = heroSignatureLevels[slot - 1];
+    if (level < requiredLevel) return `${heroText("signatureRequiresLevel")} ${requiredLevel}`;
+    if (signatures.slice(0, slot - 1).some((signature) => !signature)) {
+        return heroText("signatureRequiresPrevious");
+    }
+    return "";
 }
 
 function ResetAll() {
-    ResetSkills();
+    signature1 = signature2 = signature3 = signature4 = "";
+    rebuildHeroBuild();
+}
 
-    ResetSignatures();
-    currentSkillPoints = 24;
+function rebuildHeroBuild(skills = [], affinitySkills = []) {
+    currentSelectedSkillsArray = [];
+    currentsignatureSelectionsArray = [];
     UpdatePage();
 
-    SetStartingSkillsSelection();
-}
+    const startingSkill = getHeroStartingSkill();
+    const startingNode = document.getElementById(startingSkill);
+    if (startingNode) toggleNodeSelection(ReturnHeroSkillItself(null, startingSkill), startingNode, false);
 
-function SetStartingSkillsSelection() {
-    // set base skills
-    console.log(currentSelectedSkillsArray[0]);
-    if (currentSelectedSkillsArray[0] == undefined) {
-        return;
+    for (const [ids, affinity] of [[affinitySkills, true], [skills, false]]) {
+        for (const id of new Set(ids)) {
+            const node = document.getElementById(id);
+            if (node && !node.classList.contains("activated")) {
+                toggleNodeSelection(ReturnHeroSkillItself(null, id), node, affinity);
+            }
+        }
     }
-    let nodeWithId = document.getElementById(currentSelectedSkillsArray[0]);
-
-    let findSkill = ReturnHeroSkillItself(null, currentSelectedSkillsArray[0]);
-
-    toggleNodeSelection(findSkill, nodeWithId, false);
-}
-
-function ResetSkills() {
-    currentSkillPoints += currentSelectedSkillsArray.length;
-
-    if (rulerOrigin == "Champion") {
-        //command
-
-        currentSelectedSkillsArray = [4273492481388];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Wizard") {
-        // channeling ritual
-        currentSelectedSkillsArray = [5111011084976];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Dragon") {
-        // lesser dragon breath
-        currentSelectedSkillsArray = [4273492487240];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Eldritch") {
-        // enthralling presence
-        currentSelectedSkillsArray = [5046586576674];
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Giant") {
-        if (rulerSubType == "GiantFire") {
-            // fire summon
-            currentSelectedSkillsArray = [5046586578740];
-        }
-        if (rulerSubType == "GiantFrost") {
-            // fire summon
-            currentSelectedSkillsArray = [5046586582508];
-        }
-        if (rulerSubType == "GiantStorm") {
-            // fire summon
-            currentSelectedSkillsArray = [5046586578726];
-        }
-        if (rulerSubType == "GiantRock") {
-            // fire summon
-            currentSelectedSkillsArray = [5046586578733];
-        }
-        currentSkillPoints--;
-    } else if (rulerOrigin == "Vampire") {
-        currentSelectedSkillsArray = [];
-        // no preset skills
-    }
-}
-
-function ResetSignatures() {
-    currentSkillPoints += currentsignatureSelectionsArray.length;
-    currentsignatureSelectionsArray = [];
-    signature1 = "";
-    signature2 = "";
-    signature3 = "";
-    signature4 = "";
+    UpdateSkillPoints();
 }
 
 function LookupCode(code) {
-    currentSkillPoints = 24;
-    code = code.replaceAll("%20", " ");
-    var splitcode = code.split(",");
-    // console.log("Splitcode" + splitcode);
-
-    // 0 = currentOrigin
-    var origin = splitcode[0];
-    console.log(origin);
-    // check for dragon type
-    var originSplitForDragon = origin.split(":");
-    if (originSplitForDragon[0] != undefined) {
-        // we have a dragon
-        rulerOrigin = originSplitForDragon[0];
-
-        if (originSplitForDragon[1] != undefined) {
-            // a saved splitorigin
-            rulerSubType = originSplitForDragon[1];
-            if (rulerOrigin == "Dragon") {
-                document.getElementById("actionDropdownOriginDragonHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginDragon").value = rulerSubType;
-            } else if (rulerOrigin == "Giant") {
-                document.getElementById("actionDropdownOriginGiantHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginGiant").value = rulerSubType;
-            }
-        } else {
-            if (rulerOrigin == "Dragon") {
-                rulerSubType = "OrderDragon";
-                document.getElementById("actionDropdownOriginDragonHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginDragon").value = rulerSubType;
-            } else if (rulerOrigin == "Giant") {
-                rulerSubType = "GiantFire";
-                document.getElementById("actionDropdownOriginGiantHolder").style.display = "block";
-                document.getElementById("actionDropdownOriginGiant").value = rulerSubType;
-            }
-        }
-    } else {
-        rulerOrigin = origin;
+    const parts = code.split(",");
+    const [origin, subtype] = parts[0].split(":");
+    if (!Object.hasOwn(heroOptions.actionDropdownOrigin, origin) || !Object.hasOwn(heroOptions.actionDropdownClass, parts[1])) {
+        ResetAll();
+        return;
     }
+    rulerOrigin = origin;
+    rulerSubType = subtype || ({ Dragon: "OrderDragon", Giant: "GiantFire" }[origin] ?? "");
+    rulerClass = parts[1];
+    updateHeroControls();
 
-    var dropdownOrigin = (document.getElementById("actionDropdownOrigin").value = rulerOrigin);
-
-    // 1 = currentClass
-    var rclass = splitcode[1];
-
-    rulerClass = rclass;
-    var dropdownClass = (document.getElementById("actionDropdownClass").value = rulerClass);
-
-    UpdatePage();
-
-    // 2 = currentskills
-    var skills = splitcode[2];
-
-    var skilllist = skills.split(":");
-
-    var newArray = [];
-
-    if (skilllist[0] != "") {
-        for (let index = 0; index < skilllist.length; index++) {
-            let number = skilllist[index];
-
-            var numbernew = jsonBuilderHeroLookUp[hexToDecimal(number)].resid;
-            // console.log(numbernew);
-            newArray.push(numbernew);
-        }
-    }
-
-    // 3 = signatures
-    var sigs = splitcode[3];
-    // 4 sigs or less
-    var signatures = sigs.split(":");
-    //  console.log(signatures);
-
-    if (signatures[0] != "") {
-        for (let index = 0; index < signatures.length; index++) {
-            let number = signatures[index];
-            let numbernew = jsonBuilderHeroLookUp[hexToDecimal(number)].resid;
-
-            if (index == 0) {
-                signature1 = ReturnHeroSkillItself(null, numbernew).resid;
-            } else if (index == 1) {
-                signature2 = ReturnHeroSkillItself(null, numbernew).resid;
-            } else if (index == 2) {
-                signature3 = ReturnHeroSkillItself(null, numbernew).resid;
-            } else if (index == 3) {
-                signature4 = ReturnHeroSkillItself(null, numbernew).resid;
-            }
-        }
-    }
-
-    // 4 = signatureChoices
-    var sigchoises = splitcode[4];
-    var skilllistSig = sigchoises.split(":");
-    var siggyarray = [];
-    //  console.log(skilllistSig);
-    if (skilllistSig[0] != "") {
-        for (let index = 0; index < skilllistSig.length; index++) {
-            let number = skilllistSig[index];
-            let numbernew = jsonBuilderHeroLookUp[hexToDecimal(number)].resid;
-            siggyarray.push(numbernew);
-        }
-    }
-
-    //5 = buildname
-    var buildName = splitcode[5];
-
-    document.getElementById("buildNameInput").value = buildName;
-
-    UpdatePage();
-
-    for (let i = 0; i < siggyarray.length; i++) {
-        let nodeWithId = document.getElementById(siggyarray[i]);
-
-        toggleNodeSelection(ReturnHeroSkillItself(null, siggyarray[i]), nodeWithId, true);
-    }
-
-    currentsignatureSelectionsArray = siggyarray;
-
-    for (let i = 0; i < newArray.length; i++) {
-        let nodeWithId = document.getElementById(newArray[i]);
-
-        let findSkill = ReturnHeroSkillItself(null, newArray[i]);
-
-        toggleNodeSelection(findSkill, nodeWithId, false);
-        // console.log(newArray[0]);
-    }
-
-    currentSelectedSkillsArray = newArray;
+    const fromToken = (token) => token ? jsonBuilderHeroLookUp[hexToDecimal(token)]?.resid : undefined;
+    const signatures = (parts[3] ?? "").split(":");
+    [signature1, signature2, signature3, signature4] = heroSignatureLevels.map((_, index) => {
+        const skill = ReturnHeroSkillItself(null, fromToken(signatures[index]));
+        return skill?.type === "signature" ? skill.resid : "";
+    });
+    document.getElementById("buildNameInput").value = parts.slice(5, -1).join(",") || parts[5] || "";
+    const readSkills = (part) => (part ?? "").split(":").map(fromToken).filter(Boolean);
+    rebuildHeroBuild(readSkills(parts[2]), readSkills(parts[4]));
 }
 
 function UpdatePage() {
@@ -341,14 +215,17 @@ function UpdatePage() {
     treespace.innerHTML = "";
     holder2.innerHTML = "";
     treespace2.innerHTML = "";
-    SetUpTreeNodes(rulerOrigin, rulerSubType, 0, "white", holder, treespace);
-    SetUpTreeNodes(rulerClass, null, 0, "white", holder2, treespace2);
-    SetUpSignatures(0);
-    UpdateSkillPoints();
+    SetUpTreeNodes(rulerOrigin, rulerSubType, 0, holder);
+    SetUpTreeNodes(rulerClass, null, 0, holder2);
+    drawHeroTreeConnections(holder, treespace);
+    drawHeroTreeConnections(holder2, treespace2);
+    SetUpSignatures();
+    closeTooltips();
     // console.log(currentSelectedSkillsArray);
 
-    resizeParentToFitChildren(holder);
-    resizeParentToFitChildren(holder2);
+    measureHeroTree(holder);
+    measureHeroTree(holder2);
+    fitHeroTrees();
     // add a summary
     // CreateSummary();
 }
@@ -467,147 +344,324 @@ function cleanUpMergeStatsText(text) {
     });
     return mergedText;
 }
-function SetUpSignatures(row) {
-    // clear existing
-
-    SetBaseSignatureChoices(200, 100, row, signature1, 1);
-    SetBaseSignatureChoices(200, 300, row, signature2, 2);
-    SetBaseSignatureChoices(200, 500, row, signature3, 3);
-    SetBaseSignatureChoices(200, 700, row, signature4, 4);
-}
-
-function resizeParentToFitChildren(parent) {
-    const children = Array.from(parent.children); // Get all child elements
-    let maxWidth = 0;
-    let maxHeight = 0;
-
-    children.forEach((child) => {
-        const childRect = child.getBoundingClientRect(); // Get the child's position and size relative to the viewport
-        const parentRect = parent.getBoundingClientRect(); // Get the parent's position and size
-
-        // Calculate the child's position relative to the parent
-        const childRight = childRect.right - parentRect.left;
-        const childBottom = childRect.bottom - parentRect.top;
-
-        maxWidth = Math.max(maxWidth, childRight);
-        maxHeight = Math.max(maxHeight, childBottom);
+function SetUpSignatures() {
+    [signature1, signature2, signature3, signature4].forEach((signature, index) => {
+        SetBaseSignatureChoices(signature, index + 1);
     });
-
-    // Apply the calculated dimensions to the parent
-    parent.style.width = maxWidth + "px";
-    parent.style.height = maxHeight + "px";
 }
 
-function SetBaseSignatureChoices(leftPos, topPost, row, sig, slot) {
-    let holder = document.getElementById("treeHolderSignature" + slot);
-    let treespace = document.getElementById("treeLineHolderSignature" + slot);
-    holder.innerHTML = "";
-    treespace.innerHTML = "";
-
-    let skill = ReturnHeroSkillItself(null, sig);
-    // console.log("skill " + skill);
-    let newNode = document.createElement("DIV");
-
-    // Convert the x and y coordinates to pixel positions
-    const leftPosition = leftPos + 5; // x-coordinate scaled to grid size
-    const topPosition = topPost; // y-coordinate scaled to grid size
-
-    // Set the style to position the node based on x and y coordinates
-    newNode.setAttribute("style", `position: absolute; left: ${leftPosition}px; top: ${topPosition}px;`);
-
-    // Apply the appropriate shape class
-    newNode.className = `unittype_ic shape-signature`;
-
-    newNode.setAttribute("id", "Test");
-
-    newNode.addEventListener("click", (event) => ChooseSignatures(slot, newNode, event));
-    // add function to choose signature
-    //newNode.addEventListener("click", function () {
-    //  ChooseSignatures(slot, newNode);
-    //});
-    // first slot doesnt get a line
-
-    // Set the button functionality
-    holder.appendChild(newNode);
-
-    if (slot != 1) {
-        BuildLine([leftPos, topPost - 250], newNode, treespace, -15, 0);
+function measureHeroTree(holder) {
+    const canvas = holder.parentElement;
+    const padding = 8;
+    let left = Infinity;
+    let right = -Infinity;
+    let bottom = 90;
+    for (const node of holder.children) {
+        const style = getComputedStyle(node);
+        const x = parseFloat(style.left) + parseFloat(style.marginLeft);
+        const y = parseFloat(style.top) + parseFloat(style.marginTop);
+        left = Math.min(left, x);
+        right = Math.max(right, x + parseFloat(style.width));
+        bottom = Math.max(bottom, y + parseFloat(style.height));
     }
-    setSignatureSelection(skill, newNode, slot, holder, treespace);
+    const start = holder.children.length ? Math.floor(left) - padding : 0;
+    const width = holder.children.length ? Math.ceil(right) + padding - start : 90;
+    canvas.dataset.width = String(width);
+    canvas.style.setProperty("--hero-tree-offset", `${-start}px`);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${Math.ceil(bottom) + padding}px`;
 }
 
-function SetSkillData(nodeElement, skill, rulerSubType, choice) {
-    nodeElement.innerHTML = "";
-    var img = document.createElement("IMG");
-    img.className = "empireNodeIcon";
-    nodeElement.append(img);
+function SetBaseSignatureChoices(signature, slot) {
+    const holder = document.getElementById("treeHolderSignature" + slot);
+    const lines = document.getElementById("treeLineHolderSignature" + slot);
+    holder.replaceChildren();
+    lines.replaceChildren();
 
-    if (skill == undefined) {
-        img.setAttribute("src", "/rbbp/Icons/Interface/skill_unassigned.png");
-        img.setAttribute("height", "80px");
+    const skill = ReturnHeroSkillItself(null, signature);
+    const top = 10 + (slot - 1) * 146;
+    const node = document.createElement("button");
+    node.type = "button";
+    node.className = "unittype_ic shape-signature";
+    node.id = `hero-signature-${slot}`;
+    node.style.left = "125px";
+    node.style.top = `${top}px`;
+    node.addEventListener("click", () => ChooseSignatures(slot, node));
+    holder.appendChild(node);
+    setSignatureSelection(skill, node, holder, lines);
+    if (slot > 1) {
+        const previousNode = document.getElementById(`hero-signature-${slot - 1}`);
+        BuildLine(heroNodeCenter(previousNode), heroNodeCenter(node), lines, "branch-line", "white");
+    }
+    const level = heroSignatureLevels[slot - 1];
+    const slotLabel = `${heroText("affinitySlot")} ${slot} · ${heroText("heroLevel")} ${level}`;
+    node.setAttribute("aria-label", skill ? `${slotLabel} · ${heroSkillName(getLocalizedHeroSkill(skill))}` : slotLabel);
+    node.setAttribute("aria-haspopup", "dialog");
+    const badge = document.createElement("span");
+    badge.className = "hero-signature-level";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = `${heroText("heroLevelShort")} ${level}`;
+    node.append(badge);
+}
+
+function getLocalizedHeroSkill(skill) {
+    return findBy(jsonHeroSkillsLocalized, "resid", skill.resid) ?? skill;
+}
+
+function heroSkillName(skill) {
+    return sanitizeLocalizationMacros(skill.name).replace(/<[^>]*>/g, "");
+}
+
+function CreateHeroSkillTooltip(skill, subtype, showTitle = true, enhance = true) {
+    const content = document.createElement("div");
+    const sameAbilityTitle = !skill.description && skill.type === "signature" && skill.abilities?.some(({ slug }) =>
+        tooltipLabel(ReturnSkillItself(slug, subtype)?.name ?? "") === tooltipLabel(skill.name));
+    if (showTitle && !sameAbilityTitle) {
+        const title = document.createElement("strong");
+        title.className = "hero-tooltip-title";
+        title.textContent = heroSkillName(skill);
+        if (skill.type === "signature" && skill.description && skill.icon) {
+            const icon = document.createElement("img");
+            icon.src = `/rbbp/Icons/UnitIcons/${skill.icon}.png`;
+            icon.alt = "";
+            icon.width = icon.height = 36;
+            title.prepend(icon);
+        }
+        content.append(title);
+    }
+    const tree = skill.tree_name && heroSkillName({ name: skill.tree_name });
+    if (tree) {
+        const subtitle = document.createElement("div");
+        subtitle.className = "hero-tooltip-subtitle";
+        subtitle.textContent = tree;
+        content.append(subtitle);
+    }
+    const detail = document.createElement("div");
+    if (enhance) {
+        detail.innerHTML = skill.description ? AddTagIconsForStatusEffects(skill.description) : GetSkillData(skill, subtype);
+        if (skill.type === "signature") LinkHeroSignatureAbilities(detail, skill);
+    } else {
+        const descriptions = skill.description ? [skill.description] :
+            skill.abilities?.map(({ slug }) => ReturnSkillItself(slug, subtype)?.description).filter(Boolean) ?? [];
+        detail.innerHTML = descriptions.map((description) => sanitizeLocalizationMacros(description)
+            .replace(/<\/?hyperlink(?:\s[^>]*)?>|\[\/?(?:hyperlink|spellref)(?:,[\w.@:-]+)?\]/gi, "")).join("<br>");
+    }
+    content.append(detail);
+    return content;
+}
+
+const eldritchMindControlTextId = "DLC@ELDRITCHREALMS@ELDRITCHLEADER@ABILTIY03";
+const dragonStormcallTextId = "DLC@DRAGONLORDS@DRAGON_TRANSFORMATION@ASTRAL_ELDER";
+const dragonCosmicBoltsSource = "magic_hero_bolts_(cosmic)_forge_ability_cosmic_orb_item_tier_3";
+const dragonLifeStealSource = "000003eb000006b8";
+const dragonSignatureAbilities = {
+    5003636903623: dragonStormcallTextId,
+    5003636903606: dragonCosmicBoltsSource,
+    5003636903438: dragonLifeStealSource
+};
+const forgottenTomeAbilities = {
+    5046586575348: ["hs_cosmic_barrage", "hs_astral_storm", "hs_astral_rift"],
+    5046586575351: ["hs_arcfire_typhoon", "hs_blazing_chain_lightning", "hs_arcfire_weapons"],
+    5046586575345: ["hs_rot_away", "hs_mass_plague", "hs_debilitation"],
+    5046586575354: ["hs_renew", "hs_blessed_champion", "hs_blessed_judgment"],
+    5046586575341: ["hs_frost_hex", "hs_fire_hex", "hs_necro_hex"]
+};
+const forgottenTomeAbilitySlugs = new Set(Object.values(forgottenTomeAbilities).flat());
+const heroSignatureReferenceKeys = {
+    "hit points": "GLOBAL.HitPointConcept",
+    resistance: "GLOBAL.ResistanceConcept",
+    "status resistance": "GLOBAL.StatusResistanceConcept",
+    "critical hit": "GLOBAL.CriticalHitConcept",
+    "critical hit chance": "GLOBAL.CriticalHitChanceConcept",
+    magic: "GLOBAL.MagicConcept",
+    "зоны контроля": "GLOBAL.ZoneOfControlConcept",
+    "ближнем бою": "GLOBAL.MeleeConcept",
+    "рыцаря роз": "GLOBAL.UNITS.ROSE_KNIGHT",
+    "гибельного нетопыря": "GLOBAL.UNITS.DOOM_BAT",
+    "усиливаются": "GLOBAL.EnchantingNonRepeatingConcept",
+    "х": "GLOBAL.TurnConcept"
+};
+const heroSignatureStatusKeys = {
+    "GLOBAL.PROPERTIES.RESURGENCE": ["Resurgence", "Воскрешение"],
+    "GLOBAL.PROPERTIES.VERY_FAST_MOVEMENT": ["Very Fast Movement", "Очень высокая скорость"],
+    "GLOBAL.PROPERTIES.BOLSTERED_DEFENSE": ["Bolstered Defense", "Усиленная защита"],
+    "GLOBAL.PROPERTIES.BOLSTERED_RESISTANCE": ["Bolstered Resistance", "Усиленное сопротивление"],
+    "GLOBAL.PROPERTIES.DISRUPTION_TOOLTIP_PROPERTY": ["Disrupted", "Под помехами"]
+};
+
+function getDragonStormcallDescription() {
+    const entry = findBy(jsonAllFromPOLocalized, "id", dragonStormcallTextId);
+    if (!entry?.ability_description) return;
+    // The exported description has a distance variable without a resolved value.
+    const description = entry.ability_description.replace(/ (?:up to|на) <eventColor>[^<]+<\/eventColor> (?:hexes|кл)\.$/, ".");
+    return { name: entry.ability_name, description };
+}
+
+function LinkHeroSignatureAbilities(detail, skill) {
+    const abilities = [];
+    const language = getUserSettings().language;
+    const tomeAbilities = forgottenTomeAbilities[skill.resid];
+    if (skill.DLC?.trim() === "ELDRITCHREALMS") {
+        for (const extra of jsonExtraTooltips) {
+            if (extra.heroTooltipRU && (tomeAbilities ? tomeAbilities.includes(extra.slug) : !forgottenTomeAbilitySlugs.has(extra.slug))) {
+                abilities.push({
+                    slug: extra.slug,
+                    name: language === "RU" ? extra.heroTooltipRU.name : extra.name
+                });
+            }
+        }
+        const mindControl = findBy(jsonAllFromPOLocalized, "id", eldritchMindControlTextId);
+        if (mindControl?.description) abilities.push({ slug: eldritchMindControlTextId, name: mindControl.name });
+    }
+    const dragonAbility = dragonSignatureAbilities[skill.resid];
+    if (dragonAbility) {
+        const entry = dragonAbility === dragonStormcallTextId ? getDragonStormcallDescription() :
+            findBy(jsonUnitAbilitiesLocalized, "slug", dragonAbility);
+        if (entry?.description) {
+            abilities.push({ slug: dragonAbility, name: entry.name });
+            if (language === "EN" && dragonAbility !== dragonLifeStealSource) {
+                abilities.push({ slug: dragonAbility, name: `${entry.name} ability` });
+            }
+        }
+    }
+    for (const requirement of skill.required_skills ?? []) {
+        for (const { slug } of ReturnHeroSkillItself(null, requirement.resid)?.abilities ?? []) {
+            const ability = findBy(jsonUnitAbilitiesLocalized, "slug", slug);
+            if (ability?.description) abilities.push(ability);
+        }
+    }
+    const byName = new Map(abilities.map(({ name, slug }) => [tooltipLabel(name), { key: slug, kind: "hero-ability" }]));
+    const names = abilities.map(({ name }) => name);
+    for (const [key, labels] of Object.entries(heroSignatureStatusKeys)) {
+        const label = labels[language === "RU" ? 1 : 0];
+        const normalized = tooltipLabel(label);
+        if (!byName.has(normalized) && tooltipReference(key)?.description) {
+            byName.set(normalized, { key });
+            names.push(label);
+        }
+    }
+    const createReference = (text, { key, kind }) => {
+        const link = document.createElement("hyperlink");
+        link.className = "gameReference";
+        if (kind) link.dataset.kind = kind;
+        link.dataset.key = key;
+        link.textContent = text;
+        return link;
+    };
+    if (tomeAbilities) {
+        for (const bullet of detail.querySelectorAll("bulletlist > bullet")) {
+            // The description renderer can split a name by formatting one of its words.
+            const [, prefix, name, suffix] = /^(\s*[«“"]?)(.*?)([»”";.]*\s*)$/s.exec(bullet.textContent);
+            const reference = byName.get(tooltipLabel(name));
+            if (reference) bullet.replaceChildren(prefix, createReference(name, reference), suffix);
+        }
+    }
+    for (const candidate of detail.querySelectorAll("hyperlink, .statusEffectHandler")) {
+        const name = tooltipLabel(candidate.textContent);
+        const reference = byName.get(name);
+        if (reference) candidate.replaceWith(createReference(candidate.textContent, reference));
+        else if (!candidate.dataset.key && tooltipReference(heroSignatureReferenceKeys[name])?.description) {
+            candidate.classList.add("gameReference");
+            candidate.dataset.key = heroSignatureReferenceKeys[name];
+        }
+    }
+
+    if (!names.length) return;
+    names.sort((a, b) => b.length - a.length);
+    const alternatives = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    const pattern = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${alternatives})(?![\\p{L}\\p{N}_])`, "giu");
+    const walker = document.createTreeWalker(detail, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.parentElement.closest("a, hyperlink, .statusEffectHandler, .abilityHighLighter, #abilityName, #abilityTags")) textNodes.push(node);
+    }
+    for (const node of textNodes) {
+        const matches = [...node.data.matchAll(pattern)];
+        if (!matches.length) continue;
+        const fragment = document.createDocumentFragment();
+        let start = 0;
+        for (const match of matches) {
+            fragment.append(node.data.slice(start, match.index));
+            const reference = byName.get(tooltipLabel(match[0]));
+            fragment.append(reference ? createReference(match[0], reference) : match[0]);
+            start = match.index + match[0].length;
+        }
+        fragment.append(node.data.slice(start));
+        node.replaceWith(fragment);
+    }
+}
+
+function GetHeroAbilityReferenceTooltip(key) {
+    const extra = jsonExtraTooltips.find(({ slug }) => slug === key);
+    if (extra?.heroTooltipRU) {
+        const russian = getUserSettings().language === "RU";
+        const ability = russian ? { ...extra, ...extra.heroTooltipRU } : extra;
+        if (russian && ability.accuracy === "Always Hits") ability.accuracy = "Всегда попадает в цель";
+        const card = GetAbilityInfo(ability);
+        if (forgottenTomeAbilitySlugs.has(key)) card.querySelector("#abilityRange").remove();
+        if (russian && ability.accuracy) {
+            const cooldowns = card.querySelector("#abilityCooldowns");
+            cooldowns.innerHTML = cooldowns.innerHTML.replace("Cooldown:", "Перезарядка:");
+            const notes = card.querySelector("#abilityMods");
+            notes.innerHTML = notes.innerHTML.replace("Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>.",
+                "Нельзя использовать в зоне контроля противника.");
+            const labels = { Support: "Поддержка", Magic: "Магия", Debuff: "Ослабление", "Single Shot": "Однократная атака", "Forgotten Tome": "Забытая книга" };
+            for (const tag of card.querySelectorAll(".requisiteSlot")) tag.textContent = labels[tag.textContent] ?? tag.textContent;
+        }
+        return card.outerHTML;
+    }
+    if (key === eldritchMindControlTextId) {
+        const entry = findBy(jsonAllFromPOLocalized, "id", key);
+        return entry?.description && GetAbilityInfo({ ...entry, icon: "hs_eldritch_mind_control" }).outerHTML;
+    }
+    if (key === dragonStormcallTextId) {
+        const entry = getDragonStormcallDescription();
+        // The separate ability icon is absent from the export; use the granting signature's icon.
+        const icon = ReturnHeroSkillItself(null, 5003636903623)?.icon;
+        return entry && (icon ? GetAbilityInfo({ ...entry, icon }).outerHTML : createStatusEffectTooltip(entry));
+    }
+    const ability = findBy(jsonUnitAbilitiesLocalized, "slug", key);
+    if (ability?.description) {
+        if (key === dragonCosmicBoltsSource) {
+            return CreatePassiveSlotToolTip(ability.icon, ability.name, ability.description).outerHTML;
+        }
+        return GetAbilityInfo(ability).outerHTML;
+    }
+}
+
+function SetSkillData(node, skill, subtype, choice = false) {
+    const image = document.createElement("img");
+    image.className = "empireNodeIcon";
+    image.alt = "";
+    image.decoding = "async";
+    node.replaceChildren(image);
+
+    if (!skill) {
+        image.src = "/rbbp/Icons/Interface/skill_unassigned.png";
+        image.height = 74;
         return;
+    }
+    image.src = `/rbbp/Icons/UnitIcons/${skill.icon}.png`;
+    image.loading = "lazy";
+    image.addEventListener("error", () => { image.src = "/rbbp/Icons/Interface/skill_unassigned.png"; }, { once: true });
+    const localized = getLocalizedHeroSkill(skill);
+    const ability = skill.abilities && ReturnSkillItself(skill.abilities[0].slug, subtype);
+    image.height = skill.type === "signature" ? (choice ? 44 : 84) : (ability?.range !== undefined ? 65 : 50);
+
+    const name = heroSkillName(localized);
+    node.setAttribute("aria-label", name);
+    if (choice) {
+        const label = document.createElement("span");
+        label.textContent = name;
+        node.append(label);
     } else {
-        img.setAttribute("src", "/rbbp/Icons/UnitIcons/" + skill.icon + ".png");
+        addTooltipListeners(node, () => heroReferences.then(() => CreateHeroSkillTooltip(localized, subtype)), undefined, true);
     }
-    // lookup localized
-    var skillLoc = jsonHeroSkillsLocalized.find((entry) => entry.resid === skill.resid);
-
-    if (skill.type == "signature") {
-        if (choice != undefined) {
-            var name = document.createElement("Div");
-            name.innerHTML = skillLoc.name;
-            name.className = "list-name";
-            nodeElement.append(name);
-            nodeElement.className = "list-button";
-            img.setAttribute("height", "50px");
-        } else {
-            img.setAttribute("height", "100px");
-        }
-    } else if ("abilities" in skill) {
-        var skill3 = ReturnSkillItself(skillLoc.abilities[0].slug, rulerSubType);
-
-        if ("range" in skill3) {
-            img.setAttribute("height", "65px");
-        } else {
-            img.setAttribute("height", "50px");
-        }
-    } else {
-        img.setAttribute("height", "50px");
-    }
-
-    // add number for order
-    var numberHolder = document.createElement("DIV");
-    numberHolder.className = "numberOrder";
-    nodeElement.appendChild(numberHolder);
-
-    // create description span
-    var spa = document.createElement("SPAN");
-
-    spa.innerHTML = '<span style="display:block;color:  #d7c297;">' + skillLoc.name + "</span>" + "<br>";
-
-    if ("group_name" in skill) {
-        spa.innerHTML += '<span style=" display:block;color:  aliceblue;">' + skillLoc.group_name + "</span>" + "<br>";
-    }
-
-    if (skillLoc.description == undefined) {
-        spa.innerHTML += GetSkillData(skillLoc, rulerSubType);
-    } else {
-        var description = skillLoc.description;
-        description = description.replaceAll("<bulletlist></bullet>", "<bulletlist>");
-        description = description.replaceAll("</bullet></bulletlist>", "</bullet></bullet></bulletlist>");
-        description = description.replaceAll("<br></br>", "<br>");
-        description = AddTagIconsForStatusEffects(description);
-        spa.innerHTML += description + "<br>";
-    }
-
-    // newNode.appendChild(spa);
-    addTooltipListeners(img, spa);
 }
 
-function ChooseSignatures(slot, nodeElement, evt) {
-    var listOfSkills = GetAllAvailableSignatureSkills(slot);
-    //console.log("skills " + listOfSkills);
-    BuildChoicesPanel(listOfSkills, nodeElement, slot, evt);
+function ChooseSignatures(slot, nodeElement) {
+    if (getHeroSignatureLock(slot, getHeroSkillProgress().level, getHeroSignatures())) return;
+    BuildChoicesPanel(GetAllAvailableSignatureSkills(slot), nodeElement, slot);
 }
 
 function GetAllAvailableSignatureSkills(slot) {
@@ -909,120 +963,59 @@ function lookupDragonAffinity(type) {
     }
 }
 
-function BuildChoicesPanel(choiceslist, originButton, slot, evt) {
-    const selectionsHolder = document.getElementById("selectionsHolder");
-    selectionsHolder.style.display = "block";
-
+function BuildChoicesPanel(choices, origin, slot) {
+    const dialog = document.getElementById("selectionsHolder");
     const panel = document.getElementById("choicesPanel");
-    panel.innerHTML = "";
+    panel.replaceChildren();
+    for (const skill of choices) {
+        const row = document.createElement("div");
+        row.className = "hero-choice-row";
+        const node = document.createElement("button");
+        node.type = "button";
+        node.className = "hero-choice-skill";
+        SetSkillData(node, skill, undefined, true);
+        node.addEventListener("click", () => ClearAndSetSignature(skill, origin, slot));
 
-    choiceslist.forEach((choice) => {
-        const choiceNode = document.createElement("BUTTON");
-        const thisSkill = ReturnHeroSkillItself(null, choice.resid);
+        const localized = getLocalizedHeroSkill(skill);
+        const content = () => heroReferences.then(() => CreateHeroSkillTooltip(localized));
+        addTooltipListeners(node, content, undefined, true, true);
 
-        choiceNode.innerHTML = thisSkill.name;
-        SetSkillData(choiceNode, thisSkill, undefined, choice);
-
-        choiceNode.addEventListener("click", () => {
-            ClearAndSetSignature(thisSkill, originButton, slot);
-        });
-
-        panel.appendChild(choiceNode);
-    });
-
-    // Defer positioning until after the layout is calculated
-    requestAnimationFrame(() => {
-        const normalizedPos = getNormalizedPosition(evt);
-
-        const mouseX = evt.clientX;
-        const mouseY = evt.clientY;
-
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-
-        if (normalizedPos.x + getNormalizedWidth(selectionsHolder) > 0.95) {
-            selectionsHolder.style.left = mouseX - selectionsHolder.getBoundingClientRect().width + scrollLeft + "px";
-        } else {
-            selectionsHolder.style.left = mouseX + scrollLeft + "px";
-        }
-
-        if (normalizedPos.y + getNormalizedHeight(selectionsHolder) > 0.95) {
-            selectionsHolder.style.top = mouseY - selectionsHolder.getBoundingClientRect().height + scrollTop + "px";
-        } else {
-            selectionsHolder.style.top = mouseY + scrollTop + "px";
-        }
-    });
+        const info = document.createElement("button");
+        info.type = "button";
+        info.className = "hero-choice-info";
+        info.textContent = "ⓘ";
+        info.setAttribute("aria-label", `${heroText("skillInfo")} · ${node.getAttribute("aria-label")}`);
+        addTooltipListeners(info, content);
+        row.append(node, info);
+        panel.append(row);
+    }
+    closeTooltips();
+    dialog.showModal();
 }
 
 function ClearAndSetSignature(chosenSkill, origin, slot) {
-    if (slot == 1) {
-        signature1 = chosenSkill.resid;
-
-        SetBaseSignatureChoices(200, 100, 0, signature1, 1);
-    } else if (slot == 2) {
-        signature2 = chosenSkill.resid;
-
-        SetBaseSignatureChoices(200, 300, 0, signature2, 2);
-    } else if (slot == 3) {
-        signature3 = chosenSkill.resid;
-
-        SetBaseSignatureChoices(200, 500, 0, signature3, 3);
-    } else if (slot == 4) {
-        signature4 = chosenSkill.resid;
-        SetBaseSignatureChoices(200, 700, 0, signature4, 4);
-        //  console.log("signature4 " + signature4 + " " + chosenSkill.resid + " " + slot);
+    closePanel();
+    const signatures = getHeroSignatures();
+    if (signatures[slot - 1] !== chosenSkill.resid) {
+        signatures[slot - 1] = chosenSkill.resid;
+        [signature1, signature2, signature3, signature4] = signatures;
+        rebuildHeroBuild(currentSelectedSkillsArray, currentsignatureSelectionsArray);
     }
+    document.getElementById(origin.id).focus();
 }
 
 function closePanel() {
-    var selectionsHolder = document.getElementById("selectionsHolder");
-    selectionsHolder.setAttribute("style", "display:none");
-    //  var originWrapper = document.getElementById("originWrapperOptions");
-    //originWrapper.innerHTML = "";
-    // originWrapper.setAttribute("style", "display:none");
-    var selectionsText = document.getElementById("selections");
-    selectionsText.textContent = "";
+    document.getElementById("selectionsHolder").close();
 }
 
-function setSignatureSelection(chosenSkill, origin, slot, holder, treespace) {
-    closePanel();
-    var listOfFirstChoice = ["Mindbreaker", "Fleshweaver", "Madcaster"];
-
+function setSignatureSelection(chosenSkill, origin, holder, treespace) {
     SetSkillData(origin, chosenSkill);
-
-    if (chosenSkill == undefined) {
-        return;
-    }
-    if (slot == 1) {
-        signature1 = chosenSkill.resid;
-    } else if (slot == 2) {
-        signature2 = chosenSkill.resid;
-    } else if (slot == 3) {
-        signature3 = chosenSkill.resid;
-    } else if (slot == 4) {
-        signature4 = chosenSkill.resid;
-        //  console.log("signature4 " + signature4 + " " + chosenSkill.resid + " " + slot);
-    }
-    // rebuild the 2 choices in there
-    var skills = GetSignatureSkillUnlocks(chosenSkill);
-
-    let skill1 = skills[0];
-    let skill2 = skills[1];
-    var row = 0;
-
-    var extraOffset = [100, -150];
-    extraOffset[1] = extraOffset[1] + slot * 200;
-    var extraOffset2 = [100, -60];
-    extraOffset2[1] = extraOffset2[1] + slot * 200;
-
-    if (skills[0] != undefined) {
-        BuildLine(extraOffset, origin, treespace, 0, -12);
-        BuildSkillTreeEntry(skill1, row, holder, treespace, extraOffset);
-    }
-    if (skills[1] != undefined) {
-        BuildLine(extraOffset2, origin, treespace, 0, -10);
-
-        BuildSkillTreeEntry(skill2, row, holder, treespace, extraOffset2);
+    if (!chosenSkill) return;
+    const top = parseFloat(origin.style.top);
+    const source = heroNodeCenter(origin);
+    for (const [index, skill] of GetSignatureSkillUnlocks(chosenSkill).slice(0, 2).entries()) {
+        const node = BuildSkillTreeEntry(skill, 0, holder, [18, top - 8 + index * 72]);
+        BuildLine(source, heroNodeCenter(node), treespace, "branch-line", "white");
     }
 }
 
@@ -1048,7 +1041,7 @@ function GetSignatureSkillUnlocks(currentSig) {
                 // change name to Ancient One
                 if (dropdownOrigin.value == "Eldritch" || dropdownOrigin.value == "Vampire") {
                     // console.log("here");
-                    skill.name = "Ancient One";
+                    skill.name = document.documentElement.lang === "ru" ? "Древний" : "Ancient One";
                 }
 
                 unlockedSigs.push(skill);
@@ -1074,42 +1067,53 @@ function GetSignatureSkillUnlocks(currentSig) {
     return unlockedSigs;
 }
 
-function BuildLine(offset, targetnode, treespace, extraOffsetLeft, extraOffsetTop) {
-    // signature skil lines
-    let connectionLine = document.createElement("DIV");
-
-    var leftPosition = targetnode.offsetLeft + extraOffsetLeft; // Element's left position relative to the nearest positioned ancestor
-    var topPosition = targetnode.offsetTop + extraOffsetTop;
-    // Calculate the difference in x and y positions between the target and current node
-    var dx = offset[0] - leftPosition; // Switched to work backwards
-    var dy = offset[1] - topPosition;
-
-    // Calculate the angle between the current node and the target node
-    var angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-    // Calculate the position of the line
-    var leftpos = 50 + leftPosition; // Position starts from the prerequisite node
-    var toppos = 50 + topPosition;
-    color = "white";
-
-    // Calculate the length of the line
-    var lineLength = Math.sqrt(dx * dx + dy * dy); // Dynamic length based on distance
-
-    connectionLine.setAttribute(
-        "style",
-        `position: absolute; top: ${toppos}px; left: ${leftpos}px; width: ${lineLength}px; transform: rotate(${angle}deg); background-color: ${color};`
-    );
-
-    // Set class and data attributes for the line
-    connectionLine.className = "branch-line";
-    //  connectionLine.dataset.source = targetNode.resid.toString(); // Source is the prerequisite
-    // connectionLine.dataset.target = targetnode.resid.toString(); // Target is the current skill
-
-    // Append the connection line to the tree space
-    treespace.appendChild(connectionLine);
+function heroNodeCenter(node) {
+    const style = getComputedStyle(node);
+    // Use canvas coordinates so these are also available while a mobile tab is hidden.
+    return {
+        id: node.id,
+        x: parseFloat(node.style.left) + parseFloat(style.marginLeft) + parseFloat(style.width) / 2,
+        y: parseFloat(node.style.top) + parseFloat(style.marginTop) + parseFloat(style.height) / 2
+    };
 }
 
-function SetUpTreeNodes(keyword, subtype, row, color, holder, treespace) {
+function BuildLine(source, target, treespace, className = "branch-line", color) {
+    const dx = target.x - source.x;
+    const dy = target.y - source.y;
+    const line = document.createElement("div");
+    line.className = className;
+    line.dataset.source = source.id;
+    line.dataset.target = target.id;
+    line.style.left = `${source.x}px`;
+    line.style.top = `${source.y}px`;
+    line.style.width = `${Math.hypot(dx, dy)}px`;
+    line.style.transform = `translateY(-50%) rotate(${Math.atan2(dy, dx)}rad)`;
+    if (color) line.style.backgroundColor = color;
+    treespace.appendChild(line);
+}
+
+function drawHeroTreeConnections(holder, treespace) {
+    const nodes = new Map([...holder.children].map((node) => [Number(node.id), heroNodeCenter(node)]));
+    const exclusionLines = new Set();
+    for (const [id, node] of nodes) {
+        const skill = ReturnHeroSkillItself(null, id);
+        for (const { resid } of skill.required_skills ?? []) {
+            const prerequisite = nodes.get(resid);
+            const crossDiscipline = exclusionListElementalistDisplines.includes(resid) && exclusionListElementalistFinalSkills.includes(id);
+            if (prerequisite && !crossDiscipline) BuildLine(prerequisite, node, treespace);
+        }
+        for (const { resid } of skill.excluded_skills ?? []) {
+            const excluded = nodes.get(resid);
+            const pair = `${Math.min(id, resid)}:${Math.max(id, resid)}`;
+            if (excluded && !exclusionLines.has(pair)) {
+                exclusionLines.add(pair);
+                BuildLine(excluded, node, treespace, "dotted-line");
+            }
+        }
+    }
+}
+
+function SetUpTreeNodes(keyword, subtype, row, holder) {
     let overrideKeyword = keyword;
     for (var s = 0; s < jsonHeroSkills.length; s++) {
         let currentSkill = jsonHeroSkills[s];
@@ -1120,7 +1124,7 @@ function SetUpTreeNodes(keyword, subtype, row, color, holder, treespace) {
             // manually add in the 2 mission giant kings parts
             if (keyword == "Giant") {
                 if (currentSkill.resid == 5046586578724 || currentSkill.resid == 5046586579832) {
-                    BuildSkillTreeEntry(currentSkill, row, holder, treespace);
+                    BuildSkillTreeEntry(currentSkill, row, holder);
                 }
             }
 
@@ -1139,13 +1143,13 @@ function SetUpTreeNodes(keyword, subtype, row, color, holder, treespace) {
 
             if (currentSkill.tree_name.indexOf(overrideKeyword) != -1) {
                 if (currentSkill.id.indexOf("unlinked") == -1) {
-                    BuildSkillTreeEntry(currentSkill, row, holder, treespace, undefined, subtype);
+                    BuildSkillTreeEntry(currentSkill, row, holder, undefined, subtype);
                 }
             } else {
                 if ("group_name" in currentSkill) {
                     if (currentSkill.group_name.indexOf(overrideKeyword) != -1) {
                         if (currentSkill.id.indexOf("unlinked") == -1) {
-                            BuildSkillTreeEntry(currentSkill, row, holder, treespace, undefined, subtype);
+                            BuildSkillTreeEntry(currentSkill, row, holder, undefined, subtype);
                         }
                     }
                 }
@@ -1154,7 +1158,7 @@ function SetUpTreeNodes(keyword, subtype, row, color, holder, treespace) {
     }
 }
 
-function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, rulerSubType) {
+function BuildSkillTreeEntry(currentSkill, row, holder, extraOffset, rulerSubType) {
     // var currentSkillLoc = json;
     var nodeHeight = 50;
 
@@ -1205,7 +1209,9 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
         form = "shield";
     }
 
-    let newNode = document.createElement("DIV");
+    let newNode = document.createElement("button");
+    newNode.type = "button";
+    newNode.setAttribute("aria-pressed", "false");
 
     // Convert the x and y coordinates to pixel positions
 
@@ -1232,109 +1238,16 @@ function BuildSkillTreeEntry(currentSkill, row, holder, treespace, extraOffset, 
     }
 
     // Add event listener for node selection
-    newNode.addEventListener("click", function () {
-        toggleNodeSelection(currentSkill, newNode, isSig);
+    newNode.addEventListener("click", (event) => {
+        if (heroSkillNeedsDetails(event)) ShowHeroSkillDetails(currentSkill, rulerSubType, newNode);
+        else toggleNodeSelection(currentSkill, newNode, isSig);
     });
 
     if (!("required_skills" in currentSkill)) {
         newNode.classList.add("selectable");
     }
 
-    // Create connection lines for each linkto
-    if ("required_skills" in currentSkill) {
-        currentSkill.required_skills.forEach((link) => {
-            // Find the prerequisite node based on the name
-            let targetNode = jsonHeroSkills.find((node) => node.resid === link.resid);
-            // elementalist skills withering blizzard and the other elemental end points, incorrect lines
-            // discipline lines to exclude array
-
-            if (targetNode) {
-                if (
-                    exclusionListElementalistDisplines.includes(targetNode.resid) &&
-                    exclusionListElementalistFinalSkills.includes(currentSkill.resid)
-                ) {
-                    targetNode = null;
-                    console.log("here");
-                    return;
-                }
-                let connectionLine = document.createElement("DIV");
-                var extra = row * 200;
-                // Calculate the difference in x and y positions between the target and current node
-                var dx = currentSkill.tree_pos_x + extra - (targetNode.tree_pos_x + extra); // Switched to work backwards
-                var dy = currentSkill.tree_pos_y - targetNode.tree_pos_y;
-
-                // Calculate the angle between the current node and the target node
-                var angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-                // Calculate the position of the line
-                var leftpos = 50 + (targetNode.tree_pos_x + extra); // Position starts from the prerequisite node
-                var toppos = 50 + targetNode.tree_pos_y;
-                color = "black";
-
-                // Calculate the length of the line
-                var lineLength = Math.sqrt(dx * dx + dy * dy); // Dynamic length based on distance
-
-                if (targetNode.tree_pos_y != undefined) {
-                    connectionLine.setAttribute(
-                        "style",
-                        `position: absolute; top: ${toppos}px; left: ${leftpos}px; width: ${lineLength}px; transform: rotate(${angle}deg); background-color: ${color};`
-                    );
-
-                    // Set class and data attributes for the line
-                    connectionLine.className = "branch-line";
-                    connectionLine.dataset.source = targetNode.resid.toString(); // Source is the prerequisite
-                    connectionLine.dataset.target = currentSkill.resid.toString(); // Target is the current skill
-
-                    // Append the connection line to the tree space
-                    treespace.appendChild(connectionLine);
-                }
-                return;
-            } else {
-                console.log("missing Node here for: " + currentSkill.name + " node missing for : " + link.name);
-            }
-        });
-    }
-
-    if ("excluded_skills" in currentSkill) {
-        currentSkill.excluded_skills.forEach((link) => {
-            // Find the prerequisite node based on the name
-            var targetNode = jsonHeroSkills.find((node) => node.resid === link.resid);
-
-            if (targetNode) {
-                var connectionLine = document.createElement("DIV");
-                var extra = row * 200;
-                // Calculate the difference in x and y positions between the target and current node
-                var dx = currentSkill.tree_pos_x + extra - (targetNode.tree_pos_x + extra); // Switched to work backwards
-                var dy = currentSkill.tree_pos_y - targetNode.tree_pos_y;
-
-                // Calculate the angle between the current node and the target node
-                var angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-                // Calculate the position of the line
-                var leftpos = 50 + (targetNode.tree_pos_x + extra); // Position starts from the prerequisite node
-                var toppos = 50 + targetNode.tree_pos_y;
-
-                color = "blue";
-
-                // Calculate the length of the line
-                var lineLength = Math.sqrt(dx * dx + dy * dy); // Dynamic length based on distance
-
-                connectionLine.setAttribute(
-                    "style",
-                    `position: absolute; top: ${toppos}px; left: ${leftpos}px; width: ${lineLength}px; transform: rotate(${angle}deg);`
-                );
-
-                // Set class and data attributes for the line
-                connectionLine.className = "dotted-line";
-                connectionLine.dataset.source = targetNode.resid.toString(); // Source is the prerequisite
-                connectionLine.dataset.target = currentSkill.resid.toString(); // Target is the current skill
-
-                // Append the connection line to the tree space
-                treespace.appendChild(connectionLine);
-                return;
-            }
-        });
-    }
+    return newNode;
 }
 
 function toggleNodeSelection(nodeData, nodeElement, isSig) {
@@ -1352,18 +1265,17 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
     // console.log(nodeData);
     // If the node is not active, activate it
     if (!isActive) {
-        // Check if its blue or if its got no skills required and theres enough points left
+        // Check whether the skill has met its prerequisites.
         if (
-            currentSkillPoints > 0 &&
-            (!("required_skills" in nodeData) ||
-                nodeElement.classList.contains("selectable") ||
-                nodeData.group_name == "Affinity Hero Skill Group")
+            !("required_skills" in nodeData) ||
+            nodeElement.classList.contains("selectable") ||
+            nodeData.group_name == "Affinity Hero Skill Group"
         ) {
             // also check if excluded_skills isnt in there
             if ("excluded_skills" in nodeData) {
                 for (let i = 0; i < nodeData.excluded_skills.length; i++) {
                     const requiredNodeElement = document.getElementById(nodeData.excluded_skills[i].resid);
-                    if (requiredNodeElement.classList.contains("activated")) {
+                    if (requiredNodeElement?.classList.contains("activated")) {
                         // console.log("excluded");
                         return;
                     }
@@ -1442,20 +1354,7 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
             }
         });
         if (allowedToDisable) {
-            // dont turn off skill if its the starting ones
-            if (
-                nodeData.resid == 4273492481388 ||
-                nodeData.resid == 5111011084976 ||
-                nodeData.resid == 4273492487240 ||
-                nodeData.resid == 5046586576674 ||
-                // giant skills
-                nodeData.resid == 5046586578740 ||
-                nodeData.resid == 5046586582508 ||
-                nodeData.resid == 5046586578726 ||
-                nodeData.resid == 5046586578733
-            ) {
-                return;
-            }
+            if (nodeData.resid === getHeroStartingSkill()) return;
             deactivateNode(nodeElement, nodeData, isSig);
         }
     }
@@ -1463,17 +1362,32 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
 }
 
 function UpdateSkillPoints() {
-    var skillPointDiv = document.getElementById("currentSkillPoints");
-    skillPointDiv.innerHTML = currentSkillPoints.toString();
+    const { spent, total, level, bonusSpent, bonusEarned } = getHeroSkillProgress();
+    document.getElementById("hero-spent-points").textContent = spent;
+    document.getElementById("hero-total-points").textContent = total;
+    document.getElementById("hero-level").textContent = level;
+    document.getElementById("hero-bonus-spent").textContent = bonusSpent;
+    document.getElementById("hero-bonus-earned").textContent = bonusEarned;
 
-    // var selectedSkillsDiv = document.getElementById("selectedSkills");
-    //selectedSkillsDiv.innerHTML = currentSelectedSkillsArray.toString();
+    const signatures = getHeroSignatures();
+    for (const [index, signature] of signatures.entries()) {
+        const node = document.getElementById(`hero-signature-${index + 1}`);
+        const reason = getHeroSignatureLock(index + 1, level, signatures);
+        node.classList.toggle("signature-level-locked", level < heroSignatureLevels[index]);
+        node.setAttribute("aria-disabled", String(Boolean(reason)));
+        if (reason) node.setAttribute("aria-description", reason);
+        else node.removeAttribute("aria-description");
+        if (reason && !signature) node.title = reason;
+        else node.removeAttribute("title");
+    }
+    if (!document.getElementById("hero-share").hidden) GetQuickLinkHero();
 }
 
 function activateNode(newNode3, nodeData, isSig) {
     // Activate the node
     newNode3.classList.remove("selectable");
     newNode3.classList.add("activated");
+    newNode3.setAttribute("aria-pressed", "true");
 
     //  newNode3.style.backgroundColor = "green"; // Active color
 
@@ -1492,7 +1406,6 @@ function activateNode(newNode3, nodeData, isSig) {
         }
     });
     let idNumber = nodeData.resid;
-    currentSkillPoints--;
     if (isSig == true) {
         // console.log("here sig");
         currentsignatureSelectionsArray.push(idNumber);
@@ -1507,14 +1420,14 @@ function activateNode(newNode3, nodeData, isSig) {
     if ("excluded_skills" in nodeData) {
         nodeData.excluded_skills.forEach((skill) => {
             const requiredNodeElement = document.getElementById(skill.resid);
-            requiredNodeElement.classList.add("blocked");
+            requiredNodeElement?.classList.add("blocked");
 
             document.querySelectorAll(".dotted-line").forEach((line) => {
                 if (
                     line.dataset.source === nodeData.resid.toString() ||
                     line.dataset.target === nodeData.resid.toString()
                 ) {
-                    line.style.backgroundColor = "red";
+                    line.style.borderColor = "red";
                 }
             });
         });
@@ -1523,7 +1436,6 @@ function activateNode(newNode3, nodeData, isSig) {
 
 function deactivateNode(newNode, nodeData, isSig) {
     // Deactivate the node
-    currentSkillPoints++;
     if (isSig == true) {
         currentsignatureSelectionsArray = currentsignatureSelectionsArray.filter((item) => item !== nodeData.resid);
     } else {
@@ -1532,6 +1444,7 @@ function deactivateNode(newNode, nodeData, isSig) {
 
     UpdateSkillPoints();
     newNode.classList.remove("activated");
+    newNode.setAttribute("aria-pressed", "false");
     newNode.classList.remove("selectable");
 
     // if the required skills are still there, turn it blue again
@@ -1570,21 +1483,8 @@ function deactivateNode(newNode, nodeData, isSig) {
         }
 
         if ("excluded_skills" in otherNode) {
-            if (otherNode.excluded_skills && otherNode.excluded_skills.some((req) => req.resid === nodeData.resid)) {
-                const anyRequiredActive = otherNode.excluded_skills.some((req) => {
-                    let requiredNodeElement = document.getElementById(otherNode.resid);
-                    requiredNodeElement.classList.remove("blocked");
-
-                    // Revert the connection lines color
-                    document.querySelectorAll(`.dotted-line`).forEach((line) => {
-                        if (line.dataset.source === otherNode.resid.toString()) {
-                            line.style.removeProperty("background-color"); // Revert line color
-                        }
-                        if (line.dataset.source === nodeData.resid.toString()) {
-                            line.style.removeProperty("background-color"); // Revert line color
-                        }
-                    });
-                });
+            if (otherNode.excluded_skills.some((req) => req.resid === nodeData.resid)) {
+                document.getElementById(otherNode.resid)?.classList.remove("blocked");
             }
         }
 
@@ -1595,6 +1495,11 @@ function deactivateNode(newNode, nodeData, isSig) {
             }
         });
     });
+    for (const line of document.querySelectorAll(".dotted-line")) {
+        if (line.dataset.source === newNode.id || line.dataset.target === newNode.id) {
+            line.style.removeProperty("border-color");
+        }
+    }
 }
 
 function ReturnSkillItself(lookup, subTypeOverride) {
@@ -1613,7 +1518,7 @@ function ReturnSkillItself(lookup, subTypeOverride) {
                 (dropdownOrigin.value == "Eldritch" || dropdownOrigin.value == "Vampire")
             ) {
                 // console.log("here");
-                skill.name = "Ancient One";
+                skill.name = document.documentElement.lang === "ru" ? "Древний" : "Ancient One";
                 skill.description =
                     skill.description.split("</bullet>")[1] + "</bullet>" + skill.description.split("</bullet>")[2];
                 skill.description = skill.description.replace("+30", "+20");
@@ -1726,10 +1631,7 @@ function GetSkillData(a, subtype) {
         for (l in a.abilities) {
             let lookup = a.abilities[l].slug;
             let thisSkill = ReturnSkillItself(lookup, subtype);
-            let abilityName = thisSkill.name;
-
-            //   description = jsonUnit[j].description;
-            spa += GetAbilityInfo(thisSkill).innerHTML + "<br>";
+            if (thisSkill) spa += GetAbilityInfo(thisSkill).outerHTML + "<br>";
         }
     }
     return spa;

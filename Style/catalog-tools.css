@@ -1,0 +1,127 @@
+.wiki-catalog {
+    --catalog-text: #f4e9d5;
+    --catalog-muted: #c6baaa;
+    --catalog-gold: #e5c482;
+    --catalog-border: #454039;
+    --catalog-control-border: #645746;
+    --catalog-panel: #141419;
+    --catalog-control: #1e2128;
+    --catalog-selected: #34303b;
+    --catalog-focus: #e9c88e;
+    width: min(100% - 2rem, 76rem);
+    margin: 0 auto 3rem;
+    color: var(--catalog-text);
+    color-scheme: dark;
+}
+
+@media (hover: hover) and (min-width: 801px) {
+    .catalog-page .header-img { height: auto; }
+    .catalog-page .header-img > #menu {
+        display: flow-root;
+        min-width: 0;
+        height: auto;
+        min-height: 35px;
+    }
+}
+
+.wiki-catalog .catalog-title {
+    margin: 1.15rem 0 .85rem;
+    padding: 0;
+    color: var(--catalog-text);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.catalog-panel {
+    box-sizing: border-box;
+    background: var(--catalog-panel);
+    border: 1px solid var(--catalog-border);
+    border-radius: .5rem;
+}
+
+.catalog-views {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin: 0 0 1rem;
+}
+
+.wiki-catalog .catalog-control {
+    box-sizing: border-box;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding: .3rem .6rem;
+    border: 1px solid var(--catalog-control-border);
+    border-radius: .35rem;
+    background: var(--catalog-control);
+    color: var(--catalog-text);
+    font: inherit;
+}
+
+.wiki-catalog .catalog-control:is(a, button, summary) { cursor: pointer; }
+.wiki-catalog .catalog-control:is(a, button, summary):hover,
+.wiki-catalog .catalog-control[aria-current="page"],
+.wiki-catalog .catalog-control[aria-pressed="true"] {
+    background: var(--catalog-selected);
+    border-color: var(--catalog-gold);
+    color: var(--catalog-text);
+}
+
+.wiki-catalog :is(.catalog-control, .catalog-picker-options button):focus-visible {
+    outline: 2px solid var(--catalog-focus);
+    outline-offset: 2px;
+}
+
+.catalog-picker { position: relative; min-width: 0; }
+.catalog-picker > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    list-style: none;
+}
+.catalog-picker > summary::-webkit-details-marker { display: none; }
+.catalog-picker > summary::after { content: "▾"; flex: none; }
+.catalog-picker > summary > span { min-width: 0; }
+.catalog-picker > summary .catalog-option-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.catalog-picker-options {
+    position: absolute;
+    z-index: 40;
+    inset-block-start: calc(100% + .3rem);
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    width: min(23rem, calc(100vw - 3rem));
+    max-height: min(24rem, 52dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: .4rem;
+    background: #19191e;
+    border: 1px solid var(--catalog-control-border);
+    border-radius: .35rem;
+    box-shadow: 0 .55rem 1.1rem #0009;
+}
+.wiki-catalog .catalog-picker-options button {
+    width: 100%;
+    border-color: transparent;
+    background: transparent;
+    padding: .25rem .35rem;
+    text-align: start;
+}
+.wiki-catalog .catalog-picker-options button:not(:disabled):is(:hover, [aria-pressed="true"]) {
+    background: var(--catalog-selected);
+    border-color: var(--catalog-control-border);
+}
+.catalog-option-label { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; }
+.catalog-option-label img { flex: none; object-fit: contain; }
+.catalog-option-text { min-width: 0; }
+
+.catalog-views .catalog-control {
+    display: inline-flex;
+    align-items: center;
+    text-underline-offset: .15em;
+}

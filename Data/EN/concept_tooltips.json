@@ -1,4 +1,8 @@
 {
+  "GLOBAL.HitPointConcept": {
+    "name": "Hit Points",
+    "descriptionId": "CONCEPT@HITPOINTS"
+  },
   "GLOBAL.OutpostConcept": {
     "name": "Outpost",
     "icon": null,

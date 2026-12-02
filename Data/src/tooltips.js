@@ -1,8 +1,10 @@
 const tooltipTouchLayout = window.matchMedia("(max-width: 800px), (hover: none)");
+const tooltipHoverInput = window.matchMedia("(any-hover: hover)");
 
 function closeTooltips() {
     clearTimeout(tooltipSettleTimer);
     clearTimeout(tooltipSwitchTimer);
+    pendingNestedTooltip = undefined;
     closeNestedTooltips();
     document.getElementById("hoverDiv")?.close();
     document.getElementById("hoverDiv2")?.close();
@@ -22,7 +24,8 @@ function positionTouchTooltip(dialog) {
     dialog.style.left = `${viewport.offsetLeft}px`;
     dialog.style.width = `${viewport.width}px`;
     dialog.style.maxHeight = `${viewport.height * 0.45}px`;
-    dialog.style.top = `${viewport.offsetTop + viewport.height - dialog.offsetHeight}px`;
+    dialog.style.top = "auto";
+    dialog.style.bottom = `${Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)}px`;
 }
 
 for (const event of ["resize", "scroll"]) {
@@ -34,15 +37,30 @@ for (const event of ["resize", "scroll"]) {
 
 const nestedTooltips = [];
 const tooltipOrigins = new WeakMap();
-const initializedTooltipDialogs = new WeakSet();
 const TOOLTIP_HOVER_DELAY = 150;
 let tooltipSettleTimer;
 let tooltipSwitchTimer;
+let pendingNestedTooltip;
+
+function tooltipContentOverflows(dialog) {
+    const body = dialog.querySelector(":scope > .tooltip-content");
+    const topPadding = parseFloat(getComputedStyle(dialog).paddingTop);
+    return body && body.offsetHeight > dialog.clientHeight - topPadding;
+}
+
+const tooltipSizeObserver = new ResizeObserver((entries) => {
+    const dialogs = new Set(entries.map(({ target }) => target.closest("dialog.tooltiptextnew")));
+    for (const dialog of dialogs) {
+        if (dialog?.open) dialog.classList.toggle("tooltip-scrollable", tooltipContentOverflows(dialog));
+    }
+});
 
 function closeNestedTooltips(from = 0) {
     while (nestedTooltips.length > from) {
         const dialog = nestedTooltips.pop();
         dialog.previousElementSibling?.classList.remove("tooltip-covered");
+        tooltipSizeObserver.unobserve(dialog);
+        tooltipSizeObserver.unobserve(dialog.firstElementChild);
         dialog.remove();
     }
 }
@@ -54,7 +72,9 @@ function selectableTooltips() {
 function scheduleTooltipSettlement() {
     if (tooltipTouchLayout.matches) return;
     clearTimeout(tooltipSettleTimer);
-    tooltipSettleTimer = setTimeout(settleTooltipChain, TOOLTIP_HOVER_DELAY);
+    const origin = tooltipOrigins.get(nestedTooltips.at(-1));
+    const insideAffinityTooltip = origin?.closest("#selectionsHolder[data-tooltip-container] .tooltiptextnew");
+    tooltipSettleTimer = setTimeout(settleTooltipChain, insideAffinityTooltip ? 350 : TOOLTIP_HOVER_DELAY);
 }
 
 function settleTooltipChain() {
@@ -75,11 +95,18 @@ function settleTooltipChain() {
 
 function fillTooltip(dialog, content, origin) {
     tooltipOrigins.set(dialog, origin);
-    dialog.innerHTML = content.innerHTML;
-    if (!initializedTooltipDialogs.has(dialog)) {
+    let body = dialog.querySelector(":scope > .tooltip-content");
+    if (!body) {
+        body = document.createElement("div");
+        body.className = "tooltip-content";
+        dialog.replaceChildren(body);
         dialog.addEventListener("mouseleave", scheduleTooltipSettlement);
-        initializedTooltipDialogs.add(dialog);
+        tooltipSizeObserver.observe(dialog);
+        tooltipSizeObserver.observe(body);
     }
+    dialog.classList.remove("tooltip-scrollable");
+    dialog.scrollTop = 0;
+    body.innerHTML = content.innerHTML;
     if (origin?.dataset.key) {
         for (const link of dialog.querySelectorAll(".gameReference")) {
             if (link.dataset.key === origin.dataset.key) link.dataset.tooltipSkip = "true";
@@ -99,7 +126,7 @@ function fillTooltip(dialog, content, origin) {
             if (depth >= 0) closeNestedTooltips(depth);
             else closeTooltips();
         });
-        dialog.prepend(button);
+        body.prepend(button);
     }
 }
 
@@ -110,7 +137,7 @@ function showTooltipDialog(dialog) {
     dialog.inert = false;
 }
 
-function openNestedTooltip(parent, origin, content) {
+function openNestedTooltip(parent, origin, content, event) {
     const depth = nestedTooltips.indexOf(parent) + 1;
     if (tooltipOrigins.get(nestedTooltips[depth]) === origin) return;
     closeNestedTooltips(depth);
@@ -119,21 +146,64 @@ function openNestedTooltip(parent, origin, content) {
     dialog.className = "tooltiptextnew";
     // Later dialogs paint above the base windows when their bounds overlap.
     dialog.style.zIndex = 1001 + depth;
-    dialog.style.pointerEvents = "auto";
-    parent.after(dialog);
+    dialog.style.pointerEvents = selectableTooltips() ? "auto" : "none";
+    const container = parent.closest("[data-tooltip-container]");
+    if (container) {
+        dialog.style.position = "fixed";
+        dialog.style.margin = "0";
+    }
+    if (container && parent === container) container.append(dialog);
+    else parent.after(dialog);
     nestedTooltips.push(dialog);
     fillTooltip(dialog, content, origin);
     showTooltipDialog(dialog);
     if (tooltipTouchLayout.matches) {
-        parent.classList.add("tooltip-covered");
+        if (parent.matches(".tooltiptextnew")) parent.classList.add("tooltip-covered");
         positionTouchTooltip(dialog);
-    } else placeTooltipBesideOrigin(dialog, origin);
+    } else placeTooltipBesideOrigin(dialog, origin, event);
 }
 
-function placeTooltipBesideOrigin(dialog, origin) {
+function placeTooltipBesideOrigin(dialog, origin, event) {
     const anchor = origin.getBoundingClientRect();
     const box = dialog.getBoundingClientRect();
     const viewportHeight = window.innerHeight - 8;
+    const choices = origin.closest("#selectionsHolder[data-tooltip-container]");
+    if (choices) {
+        const pointerX = event?.clientX ?? anchor.left;
+        const pointerY = event?.clientY ?? anchor.top;
+        const preview = origin.closest(".tooltiptextnew");
+        let edge = anchor;
+        dialog.style.boxSizing = "border-box";
+        if (preview) {
+            const links = [...preview.querySelectorAll('[data-tooltip-bound="true"]')];
+            const bounds = links.flatMap((link) => [...link.getClientRects()]);
+            const left = Math.min(anchor.left, ...bounds.map((rect) => rect.left));
+            const rightEdge = Math.max(anchor.right, ...bounds.map((rect) => rect.right));
+            const spaceRight = window.innerWidth - rightEdge - 10;
+            const spaceLeft = left - 10;
+            const right = spaceRight >= box.width || spaceRight >= spaceLeft;
+            const space = right ? spaceRight : spaceLeft;
+            if (space >= 300) {
+                dialog.style.maxWidth = `${Math.min(space, box.width)}px`;
+                dialog.style.maxHeight = `${viewportHeight - 8}px`;
+                const width = dialog.getBoundingClientRect().width;
+                clampToViewport(dialog, right ? rightEdge + 2 : left - width - 2, pointerY - 12);
+                return;
+            }
+            const parent = preview.getBoundingClientRect();
+            if (Math.max(parent.top, viewportHeight - parent.bottom) > 110) edge = parent;
+        }
+        // Anchor to the hovered row or link so the pointer can reach the card across a small gap.
+        const spaceBelow = viewportHeight - edge.bottom - 2;
+        const spaceAbove = edge.top - 10;
+        const below = spaceBelow >= box.height || spaceBelow >= spaceAbove;
+        dialog.style.maxHeight = `${Math.max(40, below ? spaceBelow : spaceAbove)}px`;
+        if (tooltipContentOverflows(dialog)) dialog.classList.add("wide");
+        const height = dialog.getBoundingClientRect().height;
+        const top = below ? edge.bottom + 2 : edge.top - height - 2;
+        clampToViewport(dialog, pointerX - 10, top);
+        return;
+    }
     if (anchor.bottom + box.height + 3 <= viewportHeight || anchor.top - box.height - 3 >= 8) {
         const top = anchor.bottom + box.height + 3 <= viewportHeight ? anchor.bottom + 3 : anchor.top - box.height - 3;
         clampToViewport(dialog, anchor.left, top);
@@ -143,7 +213,7 @@ function placeTooltipBesideOrigin(dialog, origin) {
     clampToViewport(dialog, right ? anchor.right + 3 : anchor.left - box.width - 3, anchor.top);
 }
 
-function addTooltipListeners(tooltip, content, secondary) {
+function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, focusPreview = false) {
     if (!content) return;
     let span = typeof content === "function" ? undefined : content;
     const getContent = () => {
@@ -153,20 +223,40 @@ function addTooltipListeners(tooltip, content, secondary) {
 
     function open(event) {
         clearTimeout(tooltipSwitchTimer);
-        const parent = tooltip.closest("dialog.tooltiptextnew");
-        if (parent?.open && selectableTooltips()) {
+        const parent = tooltip.closest("dialog.tooltiptextnew, [data-tooltip-container]");
+        if (parent?.open && (parent.hasAttribute("data-tooltip-container") || selectableTooltips())) {
             const nestedContent = getContent();
-            if (nestedContent) openNestedTooltip(parent, tooltip, nestedContent);
+            if (nestedContent instanceof Promise) {
+                const request = {};
+                pendingNestedTooltip = request;
+                nestedContent.then((result) => {
+                    const stillPointed = event.type !== "pointerenter" || tooltip.matches(":hover");
+                    const stillFocused = event.type !== "focus" || tooltip.matches(":focus-visible");
+                    if (result && pendingNestedTooltip === request && parent.open && tooltip.isConnected && stillPointed && stillFocused) {
+                        openNestedTooltip(parent, tooltip, result, event);
+                    }
+                });
+            } else if (nestedContent) {
+                pendingNestedTooltip = undefined;
+                openNestedTooltip(parent, tooltip, nestedContent, event);
+            }
             return;
         }
         const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
         if (dialog.open && tooltipOrigins.get(dialog) === tooltip) return;
         const show = () => {
+            const render = (shownContent) => {
+                if (!shownContent) return;
+                TurnOnTooltip(shownContent, secondary, tooltip);
+                showTooltipDialog(dialog);
+                updateHoverDivPosition(event, secondary, tooltip);
+            };
             const shownContent = getContent();
-            if (!shownContent) return;
-            TurnOnTooltip(shownContent, secondary, tooltip);
-            showTooltipDialog(dialog);
-            updateHoverDivPosition(event, secondary, tooltip);
+            if (shownContent instanceof Promise) {
+                shownContent.then((result) => {
+                    if (tooltip.isConnected && tooltip.matches(":hover")) render(result);
+                });
+            } else render(shownContent);
         };
 
         if (checkboxTooltip.checked && !tooltipTouchLayout.matches
@@ -180,14 +270,20 @@ function addTooltipListeners(tooltip, content, secondary) {
         show();
     }
 
-    tooltip.addEventListener("mouseenter", (event) => {
-        if (!tooltipTouchLayout.matches) open(event);
+    tooltip.addEventListener("pointerenter", (event) => {
+        if (!tooltipTouchLayout.matches || (hoverOnly && event.pointerType === "mouse" && tooltipHoverInput.matches)) open(event);
     });
     tooltip.addEventListener("click", (event) => {
-        if (!tooltipTouchLayout.matches || tooltip.closest("a[href]")) return;
+        if (hoverOnly || !tooltipTouchLayout.matches || tooltip.closest("a[href]")) return;
         open(event);
     });
     tooltip.addEventListener("mouseleave", () => TurnOffTooltip(secondary, tooltip));
+    if (focusPreview) {
+        tooltip.addEventListener("focus", (event) => {
+            if (tooltip.matches(":focus-visible")) open(event);
+        });
+        tooltip.addEventListener("blur", scheduleTooltipSettlement);
+    }
 }
 
 function TurnOnTooltip(span, secondary, origin) {
@@ -283,6 +379,7 @@ function clampToViewport(el, viewportLeft, viewportTop, margin = 8) {
     const clampedLeft = Math.min(Math.max(viewportLeft, margin), Math.max(maxLeft, margin));
     const clampedTop = Math.min(Math.max(viewportTop, margin), Math.max(maxTop, margin));
 
-    el.style.left = (clampedLeft + window.pageXOffset) + "px";
-    el.style.top = (clampedTop + window.pageYOffset) + "px";
+    const fixed = el.style.position === "fixed";
+    el.style.left = (clampedLeft + (fixed ? 0 : window.pageXOffset)) + "px";
+    el.style.top = (clampedTop + (fixed ? 0 : window.pageYOffset)) + "px";
 }

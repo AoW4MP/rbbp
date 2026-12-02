@@ -1489,14 +1489,20 @@ hr {
     min-width: 300px;
     max-width: 400px;
     min-height: 40px;
+    padding-bottom: 9px;
 
     margin-left: 0;
     font-weight: lighter;
-      max-height: 80vh;
-    overflow-y: auto;
+    max-height: 80vh;
+    overflow: hidden;
 }
+.tooltiptextnew.tooltip-scrollable { overflow-y: auto; }
+.tooltip-content { display: flow-root; overflow-wrap: anywhere; }
 .tooltiptextnew.wide {
     max-width: 500px;
+}
+.tooltiptextnew span:has(> .abilityHighLighter) {
+    display: block;
 }
 
 hyperlink {

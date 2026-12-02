@@ -4,6 +4,7 @@
         <meta charset="UTF-8" />
         <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
         <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
+        <link rel="stylesheet" href="/rbbp/Style/catalog-tools.css" />
         <link rel="stylesheet" type="text/css" href="/rbbp/Style/infusions.css" />
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="/rbbp/Data/Init.js"></script>
@@ -11,27 +12,27 @@
         <script src="/rbbp/Data/src/infusions.js"></script>
         <title>AoW4 RbbP - Item Forge</title>
     </head>
-    <body class="infusions-page">
-        <main class="infusion-catalog" aria-busy="true">
-            <h1 class="textblocktitle" data-infusion-label="title">Item Forge</h1>
-            <nav class="forge-views" aria-label="Item Forge">
-                <a href="Infusions.html" id="forgeInfusionsLink">Infusions</a>
-                <a href="Infusions.html?view=templates" id="forgeTemplatesLink">Templates</a>
+    <body class="infusions-page catalog-page">
+        <main class="infusion-catalog wiki-catalog" aria-busy="true">
+            <h1 class="textblocktitle catalog-title" data-infusion-label="title">Item Forge</h1>
+            <nav class="forge-views catalog-views" aria-label="Item Forge">
+                <a class="catalog-control" href="Infusions.html" id="forgeInfusionsLink">Infusions</a>
+                <a class="catalog-control" href="Infusions.html?view=templates" id="forgeTemplatesLink">Templates</a>
             </nav>
             <section id="forgeTemplates" aria-labelledby="forgeTemplatesLink" hidden></section>
             <div id="forgeInfusions" aria-labelledby="forgeInfusionsLink">
-                <div class="infusion-controls">
+                <div class="infusion-controls catalog-panel">
                     <label>
                         <span data-infusion-label="query">Search</span>
                         <input type="search" data-infusion-field="query" />
                     </label>
                     <div class="infusion-item-field">
                         <span data-infusion-label="item" id="infusionItemLabel">Item type</span>
-                        <details class="infusion-item-picker">
-                            <summary aria-labelledby="infusionItemLabel infusionItemSelection">
+                        <details class="infusion-item-picker catalog-picker">
+                            <summary class="catalog-control" aria-labelledby="infusionItemLabel infusionItemSelection">
                                 <span id="infusionItemSelection"></span>
                             </summary>
-                            <div class="infusion-item-options"></div>
+                            <div class="infusion-item-options catalog-picker-options"></div>
                         </details>
                     </div>
                     <label>
