@@ -58644,7 +58644,7 @@
   "damage": "",
   "requisites": [{ "requisite": "Support" }],
   "accuracy": "Always Hits",
-  "actionPoints": "<singleuseaction></singleuseaction>",
+  "actionPoints": "<fullaction></fullaction>",
   "range": "6",
   "icon": "000004970000137C"
  }
