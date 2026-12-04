@@ -323,8 +323,18 @@
 .forge-types-results th:nth-child(1) { width: 22%; }
 .forge-types-results th:nth-child(2) { width: 27%; }
 .forge-types-results th:nth-child(3) { width: 24%; }
+.forge-types-results th { background: rgb(33 32 38 / 82%); }
+.forge-types-results tr:nth-child(even) { background: rgb(20 20 24 / 60%); }
 .forge-types-labels,
 .forge-types-abilities { display: flex; flex-wrap: wrap; gap: .35rem; }
+.wiki-catalog .forge-types-portrait {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    min-height: 36px;
+    padding: 3px;
+}
+.forge-types-portrait img { object-fit: contain; }
 .forge-types-labels span,
 .forge-types-abilities button {
     display: inline-flex;
