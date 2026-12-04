@@ -39,6 +39,7 @@ function getForgeItemTypes(lang, tr) {
         if (icon && !type.icon) type.icon = "UnitIcons/" + icon + ".png";
         type.variants.push({
             tags: (item.tags || []).map(({ tag }) => tag.toLowerCase()),
+            description: item.description,
             names: [base?.name, sanitizeLocalizationMacros(localizedBase?.name)].filter(Boolean)
         });
     }
@@ -106,19 +107,25 @@ function renderForgeTypes(panel, lang, tr) {
         }
         const shield = type.key === "Secondary:Shield";
         const abilityRefs = [...(type.base?.ability_slugs ?? [])];
-        if (shield) abilityRefs.push({ slug: "000003e300004c8f" });
-        if (type.key === "Primary:Armored Claw") {
-            // These built-in properties are documented on the forge template, outside ability_slugs.
+        const describes = text => type.variants.every(variant => variant.description?.includes(text));
+        // Some equipment properties are attached directly to the base item, outside ability_slugs.
+        if (shield || describes("Grants Shield Defense")) {
             abilityRefs.push({ slug: "000003e300004c8a" }, { slug: "000003e300004c8f" });
         }
+        if (describes("Grants Defense Mode: Warding")) abilityRefs.push({ slug: "000003e300004c97" });
+        if (describes("Charge Resistance, Cavalry Slayer, and Giant Slayer")) abilityRefs.push({ slug: "0000048b0000177f" });
+        if (type.key === "Miscellaneous:Immortality Stone") abilityRefs.push({ slug: "000003e300004a40" });
         const abilities = abilityRefs.map(({ slug }) =>
             localizedAbilities.get(slug) ?? englishAbilities.get(slug)).filter(Boolean);
         const isWeapon = type.slot === "Primary";
         const twoHanded = isWeapon && type.base?.disabled_slots?.some(({ slot_name }) => slot_name === "Secondary");
         const matchesTag = (tag, inherited = false) => type.variants.some(({ tags }) => hasInfusionTag(tags, tag, inherited));
         const slot = matchesTag("itemtypemisc.wand", true) ? "Wand" : type.slot;
-        const infusionKind = slot === "Wand" ? tr("Active abilities", "Активные способности") :
-            slot === "Miscellaneous" ? tr("Passive infusions", "Пассивные усиления") : "";
+        const infusionKinds = [
+            (isWeapon || shield || slot === "Wand") && tr("Active", "Активные"),
+            slot !== "Wand" && tr("Passive", "Пассивные"),
+            isWeapon && tr("Damage type", "Тип урона")
+        ].filter(Boolean).join(" · ");
         const dragonClaw = matchesTag("itemtypeweapon.dragonclaw", true);
         const grip = !isWeapon ? "" : twoHanded ? tr("Two-handed", "Двуручное") :
             dragonClaw ? tr("Dragon weapon", "Драконье оружие") : tr("One-handed", "Одноручное");
@@ -126,7 +133,7 @@ function renderForgeTypes(panel, lang, tr) {
         const damageSteps = [...new Set(damageRules.filter(({ rule }) =>
             type.variants.some(({ tags }) => matchInfusionRule(rule, tags) === true)
         ).map(({ step }) => step))];
-        return { type, slot, infusionKind, classes, rulers, abilities, grip, isWeapon, shield, shieldCompatible, damageSteps,
+        return { type, slot, infusionKinds, classes, rulers, abilities, grip, isWeapon, shield, shieldCompatible, damageSteps,
             dragonUsable: matchesTag("filters.dragonusable") };
     });
     const shieldWeapons = records.filter(record => record.shieldCompatible);
@@ -144,7 +151,7 @@ function renderForgeTypes(panel, lang, tr) {
                 rulers.set(name, label);
             }
         }
-        record.search = [type.name, type.english, slots[record.slot], record.infusionKind, grip, ...classes.keys(), ...rulers.keys(),
+        record.search = [type.name, type.english, slots[record.slot], record.infusionKinds, grip, ...classes.keys(), ...rulers.keys(),
             ...[...classes.values(), ...rulers.values()].map(({ name }) => name),
             ...abilities.flatMap(({ name, slug }) => [name, englishAbilities.get(slug)?.name])].join(" ").toLocaleLowerCase(lang);
     }
@@ -186,7 +193,7 @@ function renderForgeTypes(panel, lang, tr) {
     const damageNote = make("p", tr("Forge damage per hit before infusions. Items can be forged up to tier IV.",
         "Урон за попадание без усилений. В кузне доступны ранги I–IV."), "forge-types-damage-note");
     const table = make("table", "", "infusion-results forge-types-results catalog-panel-textured");
-    const headers = [tr("Item type", "Тип предмета"), tr("Classes", "Классы"), tr("Rulers", "Правители"), tr("Default abilities", "Способности по умолчанию")];
+    const headers = [tr("Item type", "Тип предмета"), tr("Classes", "Классы"), tr("Rulers", "Правители"), tr("Default abilities and traits", "Способности и свойства по умолчанию")];
     const heading = table.createTHead().insertRow();
     for (const title of headers) {
         const cell = make("th", title);
@@ -198,7 +205,7 @@ function renderForgeTypes(panel, lang, tr) {
         src: "/rbbp/Icons/" + path, alt: "", width: size, height: size, loading: "lazy"
     });
     for (const record of records) {
-        const { type, slot, infusionKind, classes, rulers, abilities, grip, isWeapon, shield, damageSteps } = record;
+        const { type, slot, infusionKinds, classes, rulers, abilities, grip, isWeapon, shield, damageSteps } = record;
         const row = record.row = body.insertRow();
         row.dataset.itemType = type.key;
         const cells = headers.map(title => {
@@ -209,7 +216,9 @@ function renderForgeTypes(panel, lang, tr) {
         const title = make("div", "", "infusion-title");
         if (type.icon) title.append(icon(type.icon, 36));
         const label = make("div");
-        label.append(make("strong", type.name), make("small", [slots[slot], grip || infusionKind].filter(Boolean).join(" · ")));
+        label.append(make("strong", type.name), make("small", [slots[slot], grip].filter(Boolean).join(" · ")),
+            make("small", tr("Infusions: ", "Усиления: ") + infusionKinds));
+        if (shield) label.append(make("small", tr("Active infusions replace the defense mode", "Активные усиления заменяют защитную стойку")));
         if (shield) label.append(make("small", tr("Requires a one-handed weapon", "Требуется одноручное оружие")));
         title.append(label);
         cells[0].append(title);
