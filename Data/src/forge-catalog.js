@@ -1,18 +1,19 @@
-async function makeInfusionCatalog(lang, tr) {
-    const collator = new Intl.Collator(lang, { numeric: true, sensitivity: "base" });
-    const categoryLabels = {
-        Active: tr("Active", "Активное"),
-        Passive: tr("Passive", "Пассивное"),
-        Damage: tr("Damage", "Тип урона")
+function forgeSlotLabels(tr) {
+    return {
+        Primary: tr("Weapons", "Оружие"),
+        Secondary: tr("Off hand", "Вторая рука"),
+        Head: tr("Head", "Голова"),
+        Torso: tr("Torso", "Туловище"),
+        Legs: tr("Legs", "Ноги"),
+        Ring: tr("Rings", "Кольца"),
+        Miscellaneous: tr("Accessories", "Аксессуары")
     };
-    const requirements = new Map([
-        ["always", { label: tr("Always available", "Доступно всегда") }],
-        ["pantheon", { label: tr("Pantheon", "Пантеон"), icon: "Text/pantheon.png" }],
-        ["giant", { label: tr("Giant King", "Король великанов"), icon: "FactionCreation/giant_king.png" }]
-    ]);
+}
+
+function getForgeItemTypes(lang, tr) {
+    const collator = new Intl.Collator(lang, { numeric: true, sensitivity: "base" });
     const byResid = list => new Map(list.map(item => [item.resid, item]));
     const localItems = byResid(jsonItemForgeTypesLocalized);
-    const localInfusions = byResid(jsonItemForgeUpgradesLocalized);
     const baseItems = byResid(jsonHeroItems);
     const localizedBaseItems = byResid(jsonHeroItemsLocalized);
     const types = new Map();
@@ -23,6 +24,7 @@ async function makeInfusionCatalog(lang, tr) {
             // This pair of forge templates shares a generic game label with magical weapons.
             const swordStaff = item.tags.some(({ tag }) => tag === "ItemTypeWeapon.MagicMeleeRanged.SwordStaff");
             const localized = swordStaff ? tr("Sword and Staff", "Меч и посох") :
+                item.name === "Short Spear" ? tr("Short Spear", "Короткое копьё") :
                 sanitizeLocalizationMacros(localItems.get(item.resid)?.name || item.name);
             const type = { key, slot: item.slot, english: swordStaff ? "Sword and Staff" : item.name, name: localized, variants: [] };
             types.set(key, type);
@@ -31,6 +33,8 @@ async function makeInfusionCatalog(lang, tr) {
         const type = types.get(key);
         const base = baseItems.get(item.base_hero_item_resid);
         const localizedBase = localizedBaseItems.get(item.base_hero_item_resid);
+        type.base ??= base;
+        type.localizedBase ??= localizedBase;
         const icon = base?.icon;
         if (icon && !type.icon) type.icon = "UnitIcons/" + icon + ".png";
         type.variants.push({
@@ -42,7 +46,232 @@ async function makeInfusionCatalog(lang, tr) {
     for (const type of sortedTypes) {
         if (names.get(type.name) > 1 && type.name !== type.english) type.name += " (" + type.english + ")";
     }
+    return sortedTypes;
+}
 
+function renderForgeTypes(panel, lang, tr) {
+    const make = (tag, text, className) => {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text) element.textContent = text;
+        return element;
+    };
+    const readable = (text) => sanitizeLocalizationMacros(cleanTranslation(text ?? "") ?? "").replace(/<[^>]*>/g, "").trim();
+    const slots = forgeSlotLabels(tr);
+    const classNames = new Map();
+    const rulerNames = new Map();
+    const localizedAbilities = new Map(jsonUnitAbilitiesLocalized.map(ability => [ability.slug, ability]));
+    const englishAbilities = new Map(jsonUnitAbilities.map(ability => [ability.slug, ability]));
+    const rulerLabels = {
+        Champion: "Герой",
+        "Elder Vampire Pureblood": "Чистокровный старший вампир"
+    };
+    const damageLabels = {
+        damagephysical: tr("Physical", "Физический"),
+        damagefire: tr("Fire", "Огонь"),
+        damagefrost: tr("Frost", "Холод"),
+        damagelightning: tr("Lightning", "Молния"),
+        damagespirit: tr("Spirit", "Дух"),
+        damageblight: tr("Blight", "Яд")
+    };
+    const damageRules = jsonItemForgeUpgrades.flatMap(upgrade => {
+        if (!/^equipment_upgrade__damage_channel_.+_physical$/.test(upgrade.id)) return [];
+        const step = /\+(\d+) damage per Item Tier/i.exec(readable(upgrade.description));
+        return step ? [{ rule: upgrade.tag_filter, step: Number(step[1]) }] : [];
+    });
+    const records = getForgeItemTypes(lang, tr).map(type => {
+        const classes = new Map();
+        for (const { name } of type.base?.hero_classes ?? []) {
+            const iconTag = /^<(class[a-z]+)>/i.exec(name)?.[1];
+            const localized = type.localizedBase?.hero_classes?.find(entry => entry.name.startsWith(`<${iconTag}>`));
+            const label = { name: readable(localized?.name || name), iconTag };
+            const key = readable(name);
+            classes.set(key, label);
+            classNames.set(key, label.name);
+        }
+        const rulers = new Map();
+        for (const [index, { name }] of (type.base?.hero_types ?? []).entries()) {
+            const label = tr(name, rulerLabels[name] || readable(type.localizedBase?.hero_types?.[index]?.name || name));
+            rulers.set(name, { name: label });
+            rulerNames.set(name, label);
+        }
+        const abilityRefs = [...(type.base?.ability_slugs ?? [])];
+        if (type.key === "Primary:Armored Claw") {
+            // These built-in properties are documented on the forge template, outside ability_slugs.
+            abilityRefs.push({ slug: "000003e300004c8a" }, { slug: "000003e300004c8f" });
+        }
+        const abilities = abilityRefs.map(({ slug }) =>
+            localizedAbilities.get(slug) ?? englishAbilities.get(slug)).filter(Boolean);
+        const isWeapon = type.slot === "Primary";
+        const twoHanded = isWeapon && type.base?.disabled_slots?.some(({ slot_name }) => slot_name === "Secondary");
+        const grip = isWeapon ? (twoHanded ? tr("Two-handed", "Двуручное") : tr("One-handed", "Одноручное")) : "";
+        const shield = type.key === "Secondary:Shield";
+        const matchesTag = (tag, inherited = false) => type.variants.some(({ tags }) => hasInfusionTag(tags, tag, inherited));
+        const shieldCompatible = isWeapon && !twoHanded && matchesTag("itemtypeweapon.onehanded", true);
+        const damageSteps = [...new Set(damageRules.filter(({ rule }) =>
+            type.variants.some(({ tags }) => matchInfusionRule(rule, tags) === true)
+        ).map(({ step }) => step))];
+        return { type, classes, rulers, abilities, grip, isWeapon, shield, shieldCompatible, damageSteps,
+            dragonUsable: matchesTag("filters.dragonusable") };
+    });
+    const shieldWeapons = records.filter(record => record.shieldCompatible);
+    for (const record of records) {
+        const { type, classes, rulers, abilities, grip, shield, dragonUsable } = record;
+        if (shield) {
+            record.shieldWeapons = shieldWeapons.filter(weapon => !classes.size ||
+                [...classes.keys()].some(heroClass => weapon.classes.has(heroClass)));
+        }
+        if (!rulers.size) {
+            for (const [name, label] of rulerNames) {
+                if (shield && !record.shieldWeapons.some(weapon => weapon.rulers.has(name))) continue;
+                if (name === "Dragon Lord" && !dragonUsable) continue;
+                if (name === "Eldritch Sovereign" && type.slot === "Legs") continue;
+                rulers.set(name, { name: label });
+            }
+        }
+        record.search = [type.name, type.english, slots[type.slot], grip, ...classes.keys(), ...rulers.keys(),
+            ...[...classes.values(), ...rulers.values()].map(({ name }) => name),
+            ...abilities.flatMap(({ name, slug }) => [name, englishAbilities.get(slug)?.name])].join(" ").toLocaleLowerCase(lang);
+    }
+
+    const controls = make("div", "", "infusion-controls catalog-panel catalog-panel-textured");
+    const query = make("input");
+    query.type = "search";
+    query.placeholder = tr("Type or skill", "Тип или навык");
+    const queryLabel = make("label", tr("Search", "Поиск"));
+    queryLabel.append(query);
+    controls.append(queryLabel);
+    const select = (fieldId, heading, empty, values) => {
+        const label = make("label");
+        const title = make("span", heading);
+        title.id = `${fieldId}Label`;
+        const field = make("select");
+        field.id = fieldId;
+        field.setAttribute("aria-labelledby", title.id);
+        field.append(new Option(empty, ""));
+        for (const [key, name] of [...values].sort((a, b) => a[1].localeCompare(b[1], lang))) {
+            field.append(new Option(name, key));
+        }
+        label.append(title, field);
+        controls.append(label);
+        return field;
+    };
+    const slot = select("forgeTypesSlot", tr("Slot", "Слот"), tr("All slots", "Все слоты"), Object.entries(slots));
+    const heroClass = select("forgeTypesClass", tr("Class", "Класс"), tr("All classes", "Все классы"), classNames);
+    const ruler = select("forgeTypesRuler", tr("Ruler type", "Тип правителя"), tr("Any ruler", "Любой"), rulerNames);
+    const status = make("p", "", "forge-types-status");
+    status.setAttribute("role", "status");
+    const damageNote = make("p", tr("Forge damage per hit before infusions. Items can be forged up to tier IV.",
+        "Урон за попадание без усилений. В кузне доступны ранги I–IV."), "forge-types-damage-note");
+    const table = make("table", "", "infusion-results forge-types-results");
+    const headers = [tr("Item type", "Тип предмета"), tr("Classes", "Классы"), tr("Rulers", "Правители"), tr("Default abilities", "Способности по умолчанию")];
+    const heading = table.createTHead().insertRow();
+    for (const title of headers) {
+        const cell = make("th", title);
+        cell.scope = "col";
+        heading.append(cell);
+    }
+    const body = table.createTBody();
+    const icon = (path, size) => Object.assign(make("img"), {
+        src: "/rbbp/Icons/" + path, alt: "", width: size, height: size, loading: "lazy"
+    });
+    for (const record of records) {
+        const { type, classes, rulers, abilities, grip, isWeapon, shield, damageSteps } = record;
+        const row = record.row = body.insertRow();
+        row.dataset.itemType = type.key;
+        const cells = headers.map(title => {
+            const cell = row.insertCell();
+            cell.dataset.label = title;
+            return cell;
+        });
+        const title = make("div", "", "infusion-title");
+        if (type.icon) title.append(icon(type.icon, 36));
+        const label = make("div");
+        label.append(make("strong", type.name), make("small", [slots[type.slot], grip].filter(Boolean).join(" · ")));
+        if (shield) label.append(make("small", tr("Requires a one-handed weapon", "Требуется одноручное оружие")));
+        title.append(label);
+        cells[0].append(title);
+        for (const [cell, values, empty] of [[cells[1], classes, tr("All classes", "Все классы")], [cells[2], rulers, tr("All rulers", "Все правители")]]) {
+            const unrestricted = !values.size || values === rulers && rulers.size === rulerNames.size;
+            const list = make("div", unrestricted ? empty : "", "forge-types-labels");
+            if (!unrestricted) {
+                for (const { name, iconTag } of values.values()) {
+                    const chip = make("span", name);
+                    if (iconTag) chip.prepend(make(iconTag));
+                    list.append(chip);
+                }
+            }
+            cell.append(list);
+        }
+        const abilityList = make("div", abilities.length ? "" : "—", "forge-types-abilities");
+        for (const [index, ability] of abilities.entries()) {
+            const button = make("button", "", "catalog-control");
+            button.type = "button";
+            button.dataset.ability = ability.slug;
+            if (ability.icon) button.append(icon("UnitIcons/" + ability.icon + ".png", 25));
+            const details = make("span", readable(ability.name));
+            if (isWeapon && ability.damage) {
+                const damage = [...ability.damage.matchAll(/(\d+)\s*<(damage[a-z]+)><\/\2>/gi)]
+                    .map(([, value, channel]) => ({ value: Number(value), channel: channel.toLowerCase() }));
+                const base = damage.reduce((total, { value }) => total + value, 0);
+                // Quick Stab has the same damage on weapons of all four tiers.
+                const quickStab = englishAbilities.get(ability.slug)?.name === "Quick Stab";
+                const step = quickStab ? 0 : index === 0 && damageSteps.length ? Math.min(...damageSteps) : undefined;
+                if (base) {
+                    const channels = [...new Set(damage.map(({ channel }) => channel))];
+                    const damageLine = make("small", "", "forge-types-damage");
+                    for (const channel of channels) {
+                        const damageType = make("span", damageLabels[channel]);
+                        damageType.prepend(make(channel));
+                        damageLine.append(damageType);
+                    }
+                    const values = step === undefined ? [base] : [base, base + step, base + 2 * step, base + 3 * step];
+                    const ranks = ["I", "II", "III", "IV"];
+                    damageLine.append(make("span", values.map((value, rank) => ranks[rank] + " " + value).join(" · ")));
+                    details.append(damageLine);
+                }
+            }
+            button.append(details);
+            addTooltipListeners(button, () => GetAbilityInfo(ability), undefined, false, true);
+            abilityList.append(button);
+        }
+        cells[3].append(abilityList);
+    }
+    panel.append(controls, status, damageNote, table);
+    function filter() {
+        const term = query.value.trim().toLocaleLowerCase(lang);
+        let count = 0;
+        for (const { type, classes, rulers, shieldWeapons, search, row } of records) {
+            const shieldAllowed = !shieldWeapons || shieldWeapons.some(weapon =>
+                (!ruler.value || weapon.rulers.has(ruler.value)) &&
+                (!heroClass.value || weapon.classes.has(heroClass.value)));
+            row.hidden = !search.includes(term) || (slot.value && type.slot !== slot.value) ||
+                (heroClass.value && classes.size && !classes.has(heroClass.value)) ||
+                (ruler.value && !rulers.has(ruler.value)) || !shieldAllowed;
+            if (!row.hidden) count++;
+        }
+        table.hidden = count === 0;
+        damageNote.hidden = count === 0;
+        status.textContent = count ? tr("Found · ", "Найдено · ") + count : tr("No item types found.", "Типы предметов не найдены.");
+    }
+    query.addEventListener("input", filter);
+    controls.addEventListener("change", filter);
+    filter();
+}
+
+async function makeInfusionCatalog(lang, tr) {
+    const categoryLabels = {
+        Active: tr("Active", "Активное"),
+        Passive: tr("Passive", "Пассивное"),
+        Damage: tr("Damage", "Тип урона")
+    };
+    const requirements = new Map([
+        ["always", { label: tr("Always available", "Доступно всегда") }],
+        ["pantheon", { label: tr("Pantheon", "Пантеон"), icon: "Text/pantheon.png" }],
+        ["giant", { label: tr("Giant King", "Король великанов"), icon: "FactionCreation/giant_king.png" }]
+    ]);
+    const sortedTypes = getForgeItemTypes(lang, tr);
+    const localInfusions = new Map(jsonItemForgeUpgradesLocalized.map(item => [item.resid, item]));
     // The dump omits the forge kind. Live game categories correct the name-based fallback.
     const overlays = await fetchJsonShared("/rbbp/Data/GEN/InfusionCategories.json");
     const abilityBySlug = new Map(jsonUnitAbilitiesLocalized.map(ability => [ability.slug, ability]));

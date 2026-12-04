@@ -2406,6 +2406,7 @@ span.number-highlight {
     .tooltip-close {
         position: sticky;
         top: 0;
+        z-index: 1;
         float: right;
         margin-left: 8px;
         min-width: 36px;

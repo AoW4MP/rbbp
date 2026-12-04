@@ -314,3 +314,49 @@
 .forge-template-effect > :not(.forge-template-effect-title) {
     max-width: 100%;
 }
+
+.forge-views { flex-wrap: wrap; }
+#forgeTypes .forge-types-status { margin: .65rem 0 .4rem; color: var(--catalog-muted); }
+.forge-types-damage-note { margin: 0 0 .5rem; color: var(--catalog-muted); font-size: .9em; }
+.forge-types-results[hidden],
+.forge-types-results tr[hidden] { display: none; }
+.forge-types-results th:nth-child(1) { width: 22%; }
+.forge-types-results th:nth-child(2) { width: 27%; }
+.forge-types-results th:nth-child(3) { width: 24%; }
+.forge-types-labels,
+.forge-types-abilities { display: flex; flex-wrap: wrap; gap: .35rem; }
+.forge-types-labels span,
+.forge-types-abilities button {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    border-radius: .35rem;
+    padding: .2rem .4rem;
+    text-align: start;
+    max-width: 100%;
+}
+.forge-types-labels span { background: var(--catalog-panel); border: 1px solid var(--catalog-border); }
+.forge-types-abilities img { flex: none; object-fit: contain; }
+.forge-types-damage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .4rem;
+    color: var(--catalog-muted);
+}
+.forge-types-damage > span { white-space: nowrap; }
+.forge-types-damage :is(damagephysical, damagefire, damagefrost, damagelightning, damagespirit, damageblight) {
+    margin-inline-end: .15rem;
+}
+
+@media (max-width: 720px) {
+    .forge-types-results tr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .forge-types-results td:first-child,
+    .forge-types-results td:last-child { grid-column: 1 / -1; }
+    .forge-types-results td:not(:first-child)::before {
+        display: block;
+        margin-bottom: .28rem;
+        color: var(--catalog-muted);
+        content: attr(data-label);
+    }
+}

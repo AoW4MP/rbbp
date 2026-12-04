@@ -850,6 +850,10 @@
     "name": "Коды диссонанса",
     "description": "Воины, не относящиеся к культуре мистиков, получают:<bulletlist><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.CIPHERS_OF_DISSONANCE]Коды диссонанса[/hyperlink]», которая применяет к вражеским воинам эффект «[hyperlink,GLOBAL.PROPERTIES.DISSONANCE]Диссонанс[/hyperlink]».</bullet></bulletlist>"
   },
+  "GLOBAL.PROPERTIES.CLEANSING_RAIN": {
+    "name": "Очищающий дождь",
+    "abilitySlug": "cleansing_rain"
+  },
   "GLOBAL.PROPERTIES.CLEANSING_FLAME_FLAME_BLESSED_CHAMPIONS_PROPERTY_GROUP": {
     "name": "Благословлённые огнём герои",
     "description": "Базовые атаки воинов под действием чар в <hyperlink>ближнем бою</hyperlink>:<bulletlist><bullet>с базовой вероятностью <eventColor>{BURNING_RESISTANCE>ResolvedStrength}</eventColor>% могут применить эффект «[hyperlink,GLOBAL.PROPERTIES.BURNING]Горение[/hyperlink]»;</bullet><bullet>на <eventColor>{CLEANSING_FLAME_PUREFLAME_STAVES_EFFECT_MARKER>Duration}</eventColor> <turn></turn> х. создают на выбранной клетке <<acc:<hyperlink>Очистительное пламя</hyperlink>>>.</bullet></bulletlist><br> "

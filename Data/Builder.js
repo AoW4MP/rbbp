@@ -248,6 +248,7 @@ let tooltipKeysByLabel;
 function tooltipReference(key) {
     const reference = window.jsonReferenceTooltipsLocalized?.[key] ?? window.jsonConceptTooltipsLocalized?.[key]
         ?? (typeof getSkillCatalogTooltipReference === "function" ? getSkillCatalogTooltipReference(key) : undefined);
+    if (reference?.abilitySlug) return findBy(window.jsonUnitAbilitiesLocalized ?? [], "slug", reference.abilitySlug);
     if (!reference?.descriptionId) return reference;
     const source = window.jsonAllFromPOLocalized?.find(({ id }) => id === reference.descriptionId);
     return source?.description ? { ...reference, description: source.description } : undefined;
@@ -371,19 +372,23 @@ function HandleExtraTooltips(specificDiv = document) {
             const entry = tooltipReference(el.dataset.key);
             if (!entry?.description) continue;
 
-            const title = document.createElement("strong");
-            title.textContent = sanitizeLocalizationMacros(el.dataset.tooltipTitle || entry.name || name);
-            const description = document.createElement("div");
-            description.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(entry.description)
-                .replace(/\[white\]([\s\S]*?)\[\/white\]/gi, '<span style="color: white">$1</span>'));
-            const iconName = reference?.icon ?? entry.unitIcon;
-            if (iconName) {
-                const icon = document.createElement("img");
-                icon.src = "/rbbp/Icons/UnitIcons/" + iconName + ".png";
-                icon.width = icon.height = 30;
-                content.append(icon, " ");
+            if (reference?.abilitySlug) {
+                content.append(GetAbilityToolTip(entry));
+            } else {
+                const title = document.createElement("strong");
+                title.textContent = sanitizeLocalizationMacros(el.dataset.tooltipTitle || entry.name || name);
+                const description = document.createElement("div");
+                description.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(entry.description)
+                    .replace(/\[white\]([\s\S]*?)\[\/white\]/gi, '<span style="color: white">$1</span>'));
+                const iconName = reference?.icon ?? entry.unitIcon;
+                if (iconName) {
+                    const icon = document.createElement("img");
+                    icon.src = "/rbbp/Icons/UnitIcons/" + iconName + ".png";
+                    icon.width = icon.height = 30;
+                    content.append(icon, " ");
+                }
+                content.append(title, description);
             }
-            content.append(title, description);
         } else {
             // The wrapper of a status tooltip is its heading, not another link.
             if (el.parentElement?.matches(".tooltip-content")) continue;

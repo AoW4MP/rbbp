@@ -4,31 +4,26 @@ async function HandlePage() {
     document.documentElement.lang = lang;
     const tr = (english, russian) => ru ? russian : english;
     const url = new URL(location.href);
-    const templates = url.searchParams.get("view") === "templates";
+    const view = url.searchParams.get("view");
+    const otherView = view === "templates" ? "forgeTemplates" : view === "types" ? "forgeTypes" : "";
     const section = document.querySelector(".infusion-catalog");
     document.getElementById("forgeInfusionsLink").textContent = tr("Infusions", "Усиления");
     document.getElementById("forgeTemplatesLink").textContent = tr("Templates", "Шаблоны");
-    document.getElementById(templates ? "forgeTemplatesLink" : "forgeInfusionsLink")
+    document.getElementById("forgeTypesLink").textContent = tr("Weapon types", "Типы оружия");
+    document.getElementById((otherView || "forgeInfusions") + "Link")
         .setAttribute("aria-current", "page");
-    if (templates) {
+    if (otherView) {
         section.querySelector("h1").textContent = tr("Item Forge", "Кузня");
         document.getElementById("forgeInfusions").hidden = true;
-        const panel = document.getElementById("forgeTemplates");
+        const panel = document.getElementById(otherView);
         panel.hidden = false;
-        await renderForgeTemplates(panel, lang, tr);
+        if (view === "types") renderForgeTypes(panel, lang, tr);
+        else await renderForgeTemplates(panel, lang, tr);
         section.setAttribute("aria-busy", "false");
         return;
     }
     const collator = new Intl.Collator(lang, { numeric: true, sensitivity: "base" });
-    const slotLabels = {
-        Primary: tr("Weapons", "Оружие"),
-        Secondary: tr("Off hand", "Вторая рука"),
-        Head: tr("Head", "Голова"),
-        Torso: tr("Torso", "Туловище"),
-        Legs: tr("Legs", "Ноги"),
-        Ring: tr("Rings", "Кольца"),
-        Miscellaneous: tr("Accessories", "Аксессуары")
-    };
+    const slotLabels = forgeSlotLabels(tr);
     const fields = Object.fromEntries([...document.querySelectorAll("[data-infusion-field]")]
         .map(input => [input.dataset.infusionField, input]));
     const label = (key, english, russian) => {
