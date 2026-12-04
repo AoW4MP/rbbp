@@ -66,6 +66,10 @@ function renderForgeTypes(panel, lang, tr) {
         Champion: "Герой",
         "Elder Vampire Pureblood": "Чистокровный старший вампир"
     };
+    const portraits = new Map(jsonFactionCreation
+        .filter(({ type }) => type === "Class" || type === "Ruler Origin")
+        .map(({ name, icon }) => [name, "FactionCreation/" + icon + ".png"]));
+    portraits.set("Elder Vampire Pureblood", "FactionCreation/elder_vampire_pureblood.png");
     const damageLabels = {
         damagephysical: tr("Physical", "Физический"),
         damagefire: tr("Fire", "Огонь"),
@@ -84,16 +88,20 @@ function renderForgeTypes(panel, lang, tr) {
         for (const { name } of type.base?.hero_classes ?? []) {
             const iconTag = /^<(class[a-z]+)>/i.exec(name)?.[1];
             const localized = type.localizedBase?.hero_classes?.find(entry => entry.name.startsWith(`<${iconTag}>`));
-            const label = { name: readable(localized?.name || name), iconTag };
             const key = readable(name);
+            const label = { name: readable(localized?.name || name), icon: portraits.get(key) };
             classes.set(key, label);
-            classNames.set(key, label.name);
+            classNames.set(key, label);
         }
         const rulers = new Map();
         for (const [index, { name }] of (type.base?.hero_types ?? []).entries()) {
-            const label = tr(name, rulerLabels[name] || readable(type.localizedBase?.hero_types?.[index]?.name || name));
-            rulers.set(name, { name: label });
-            rulerNames.set(name, label);
+            const giant = name.endsWith(" Giant King");
+            const key = giant ? "Giant King" : name;
+            const caption = giant ? tr("Giant King", "Король великанов") :
+                tr(name, rulerLabels[name] || readable(type.localizedBase?.hero_types?.[index]?.name || name));
+            const label = { name: caption, icon: portraits.get(key) };
+            rulers.set(key, label);
+            rulerNames.set(key, label);
         }
         const abilityRefs = [...(type.base?.ability_slugs ?? [])];
         if (type.key === "Primary:Armored Claw") {
@@ -104,9 +112,11 @@ function renderForgeTypes(panel, lang, tr) {
             localizedAbilities.get(slug) ?? englishAbilities.get(slug)).filter(Boolean);
         const isWeapon = type.slot === "Primary";
         const twoHanded = isWeapon && type.base?.disabled_slots?.some(({ slot_name }) => slot_name === "Secondary");
-        const grip = isWeapon ? (twoHanded ? tr("Two-handed", "Двуручное") : tr("One-handed", "Одноручное")) : "";
         const shield = type.key === "Secondary:Shield";
         const matchesTag = (tag, inherited = false) => type.variants.some(({ tags }) => hasInfusionTag(tags, tag, inherited));
+        const dragonClaw = matchesTag("itemtypeweapon.dragonclaw", true);
+        const grip = !isWeapon ? "" : twoHanded ? tr("Two-handed", "Двуручное") :
+            dragonClaw ? tr("Dragon weapon", "Драконье оружие") : tr("One-handed", "Одноручное");
         const shieldCompatible = isWeapon && !twoHanded && matchesTag("itemtypeweapon.onehanded", true);
         const damageSteps = [...new Set(damageRules.filter(({ rule }) =>
             type.variants.some(({ tags }) => matchInfusionRule(rule, tags) === true)
@@ -126,7 +136,7 @@ function renderForgeTypes(panel, lang, tr) {
                 if (shield && !record.shieldWeapons.some(weapon => weapon.rulers.has(name))) continue;
                 if (name === "Dragon Lord" && !dragonUsable) continue;
                 if (name === "Eldritch Sovereign" && type.slot === "Legs") continue;
-                rulers.set(name, { name: label });
+                rulers.set(name, label);
             }
         }
         record.search = [type.name, type.english, slots[type.slot], grip, ...classes.keys(), ...rulers.keys(),
@@ -135,6 +145,7 @@ function renderForgeTypes(panel, lang, tr) {
     }
 
     const controls = make("div", "", "infusion-controls catalog-panel catalog-panel-textured");
+    panel.append(controls);
     const query = make("input");
     query.type = "search";
     query.placeholder = tr("Type or skill", "Тип или навык");
@@ -142,28 +153,34 @@ function renderForgeTypes(panel, lang, tr) {
     queryLabel.append(query);
     controls.append(queryLabel);
     const select = (fieldId, heading, empty, values) => {
-        const label = make("label");
-        const title = make("span", heading);
+        const wrapper = make("div", "", "infusion-select-field");
+        const title = make("label", heading);
         title.id = `${fieldId}Label`;
+        title.htmlFor = fieldId;
         const field = make("select");
         field.id = fieldId;
         field.setAttribute("aria-labelledby", title.id);
         field.append(new Option(empty, ""));
-        for (const [key, name] of [...values].sort((a, b) => a[1].localeCompare(b[1], lang))) {
+        for (const [key, { name }] of [...values].sort((a, b) => a[1].name.localeCompare(b[1].name, lang))) {
             field.append(new Option(name, key));
         }
-        label.append(title, field);
-        controls.append(label);
+        wrapper.append(title, field);
+        controls.append(wrapper);
+        buildCatalogSelect(field, { iconFor: key => values.get(key)?.icon });
         return field;
     };
-    const slot = select("forgeTypesSlot", tr("Slot", "Слот"), tr("All slots", "Все слоты"), Object.entries(slots));
+    const slotIcons = { Primary: "onehanded.png", Secondary: "Shield.png", Head: "Head.png", Torso: "armor.png",
+        Legs: "Legs.png", Ring: "Ring.png", Miscellaneous: "amulet.png" };
+    const slotChoices = new Map(Object.entries(slots).map(([key, name]) =>
+        [key, { name, icon: "ItemForge/" + slotIcons[key] }]));
+    const slot = select("forgeTypesSlot", tr("Slot", "Слот"), tr("All slots", "Все слоты"), slotChoices);
     const heroClass = select("forgeTypesClass", tr("Class", "Класс"), tr("All classes", "Все классы"), classNames);
     const ruler = select("forgeTypesRuler", tr("Ruler type", "Тип правителя"), tr("Any ruler", "Любой"), rulerNames);
     const status = make("p", "", "forge-types-status");
     status.setAttribute("role", "status");
     const damageNote = make("p", tr("Forge damage per hit before infusions. Items can be forged up to tier IV.",
         "Урон за попадание без усилений. В кузне доступны ранги I–IV."), "forge-types-damage-note");
-    const table = make("table", "", "infusion-results forge-types-results");
+    const table = make("table", "", "infusion-results forge-types-results catalog-panel-textured");
     const headers = [tr("Item type", "Тип предмета"), tr("Classes", "Классы"), tr("Rulers", "Правители"), tr("Default abilities", "Способности по умолчанию")];
     const heading = table.createTHead().insertRow();
     for (const title of headers) {
@@ -195,10 +212,21 @@ function renderForgeTypes(panel, lang, tr) {
             const unrestricted = !values.size || values === rulers && rulers.size === rulerNames.size;
             const list = make("div", unrestricted ? empty : "", "forge-types-labels");
             if (!unrestricted) {
-                for (const { name, iconTag } of values.values()) {
-                    const chip = make("span", name);
-                    if (iconTag) chip.prepend(make(iconTag));
-                    list.append(chip);
+                for (const { name, icon: path } of values.values()) {
+                    if (!path) {
+                        list.append(make("span", name));
+                        continue;
+                    }
+                    const button = make("button", "", "catalog-control forge-types-portrait");
+                    button.type = "button";
+                    button.setAttribute("aria-label", name);
+                    button.append(icon(path, 26));
+                    addTooltipListeners(button, () => {
+                        const caption = make("span");
+                        caption.append(make("strong", name));
+                        return caption;
+                    }, undefined, false, true);
+                    list.append(button);
                 }
             }
             cell.append(list);
@@ -226,8 +254,7 @@ function renderForgeTypes(panel, lang, tr) {
                         damageLine.append(damageType);
                     }
                     const values = step === undefined ? [base] : [base, base + step, base + 2 * step, base + 3 * step];
-                    const ranks = ["I", "II", "III", "IV"];
-                    damageLine.append(make("span", values.map((value, rank) => ranks[rank] + " " + value).join(" · ")));
+                    damageLine.append(make("span", values.join(" – ")));
                     details.append(damageLine);
                 }
             }
@@ -237,7 +264,7 @@ function renderForgeTypes(panel, lang, tr) {
         }
         cells[3].append(abilityList);
     }
-    panel.append(controls, status, damageNote, table);
+    panel.append(status, damageNote, table);
     function filter() {
         const term = query.value.trim().toLocaleLowerCase(lang);
         let count = 0;
