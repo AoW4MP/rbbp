@@ -327,14 +327,20 @@
 .forge-types-results tr:nth-child(even) { background: rgb(20 20 24 / 60%); }
 .forge-types-labels,
 .forge-types-abilities { display: flex; flex-wrap: wrap; gap: .35rem; }
-.wiki-catalog .forge-types-portrait {
+.wiki-catalog :is(.forge-types-portrait, .forge-types-base-item) {
     display: inline-grid;
     place-items: center;
     width: 36px;
     min-height: 36px;
     padding: 3px;
 }
-.forge-types-portrait img { object-fit: contain; }
+:is(.forge-types-portrait, .forge-types-base-item) img { object-fit: contain; }
+.forge-types-variants { margin-top: .45rem; }
+.forge-types-variants summary { color: var(--catalog-muted); cursor: pointer; }
+.forge-types-variants .forge-types-labels { margin-top: .4rem; }
+.forge-types-item-tooltip { overflow-wrap: anywhere; }
+.forge-types-item-tooltip p { margin: .45rem 0; }
+.forge-types-ability-trait { display: block; color: var(--catalog-muted); }
 .forge-types-labels span,
 .forge-types-abilities button {
     display: inline-flex;
