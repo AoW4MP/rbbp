@@ -1,4 +1,8 @@
 {
+  "GLOBAL.SlowingConcept": {
+    "name": "Slowing Terrain",
+    "description": "Slowing terrain costs more movement points to cross in combat."
+  },
   "GLOBAL.AIPersonalityConcept": {
     "name": "AI Personality",
     "description": "The AI personality is an optional setting which determines the personality of a [hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink] when you encounter them as an AI controlled Ruler in different sessions. This setting does not affect your empire when you are playing as this Ruler.<br><br>The personality affects the choices and behavior of AI Rulers in terms of Diplomacy, Research, Economy, and Military. When using the Default option, the system will pick a personality based on the starting [hyperlink,GLOBAL.AffinityConcept]Affinity[/hyperlink] and [hyperlink,GLOBAL.AlignmentConcept]Alignment[/hyperlink] of your custom Ruler when it is AI controlled."

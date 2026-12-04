@@ -38,6 +38,7 @@ function getForgeItemTypes(lang, tr) {
         const icon = base?.icon;
         if (icon && !type.icon) type.icon = "UnitIcons/" + icon + ".png";
         type.variants.push({
+            resid: item.resid,
             tags: (item.tags || []).map(({ tag }) => tag.toLowerCase()),
             description: item.description,
             localizedDescription: localItems.get(item.resid)?.description,
@@ -51,26 +52,8 @@ function getForgeItemTypes(lang, tr) {
     return sortedTypes;
 }
 
-function renderForgeTypes(panel, lang, tr) {
-    const make = (tag, text, className) => {
-        const element = document.createElement(tag);
-        if (className) element.className = className;
-        if (text) element.textContent = text;
-        return element;
-    };
+function makeForgeTypeRecords(lang, tr) {
     const readable = (text) => sanitizeLocalizationMacros(cleanTranslation(text ?? "") ?? "").replace(/<[^>]*>/g, "").trim();
-    const polearmReferences = [
-        [tr("First Strike", "Первый удар"), "GLOBAL.FirstStrikeConcept"],
-        [tr("Charge Resistance", "Стойкость перед натиском"), "GLOBAL.PROPERTIES.CHARGE_RESISTANCE"],
-        [tr("Cavalry Slayer", "Убийца всадников"), "GLOBAL.PROPERTIES.CAVALRY_SLAYER"],
-        [tr("Giant Slayer", "Убийца великанов"), "GLOBAL.PROPERTIES.GIANT_SLAYER"]
-    ];
-    const referenceKeys = new Map([
-        [tr("heroes", "героем"), "GLOBAL.HeroConcept"],
-        [tr("hit points", "здоровья"), "GLOBAL.HitPointConcept"],
-        [tr("resistance", "сопротивлению"), "GLOBAL.ResistanceConcept"],
-        [tr("status resistance", "сопротивлению эффектам"), "GLOBAL.StatusResistanceConcept"]
-    ]);
     const slots = forgeSlotLabels(tr);
     slots.Wand = tr("Wands", "Жезлы");
     const classNames = new Map();
@@ -143,8 +126,9 @@ function renderForgeTypes(panel, lang, tr) {
         if (describes("Grants Defense Mode: Warding")) propertySlugs.push("000003e300004c97");
         if (describes("Charge Resistance, Cavalry Slayer, and Giant Slayer")) propertySlugs.push("0000048b0000177f");
         if (type.key === "Miscellaneous:Immortality Stone") propertySlugs.push("000003e300004a40");
-        const abilities = [...new Set([...(type.base?.ability_slugs ?? []).map(({ slug }) => slug), ...propertySlugs])]
+        const abilitiesFor = base => [...new Set([...(base?.ability_slugs ?? []).map(({ slug }) => slug), ...propertySlugs])]
             .map(forgeAbility).filter(Boolean);
+        const abilities = abilitiesFor(type.base);
         const isWeapon = type.slot === "Primary";
         const twoHanded = isWeapon && type.base?.disabled_slots?.some(({ slot_name }) => slot_name === "Secondary");
         const matchesTag = (tag, inherited = false) => type.variants.some(({ tags }) => hasInfusionTag(tags, tag, inherited));
@@ -161,7 +145,7 @@ function renderForgeTypes(panel, lang, tr) {
         const damageSteps = [...new Set(damageRules.filter(({ rule }) =>
             type.variants.some(({ tags }) => matchInfusionRule(rule, tags) === true)
         ).map(({ step }) => step))];
-        return { type, slot, infusionKinds, classes, rulers, abilities, grip, isWeapon, shield, shieldCompatible, damageSteps,
+        return { type, slot, infusionKinds, classes, rulers, abilities, abilitiesFor, grip, isWeapon, shield, shieldCompatible, damageSteps,
             dragonUsable: matchesTag("filters.dragonusable") };
     });
     const shieldWeapons = records.filter(record => record.shieldCompatible);
@@ -185,6 +169,111 @@ function renderForgeTypes(panel, lang, tr) {
             ...abilities.flatMap(({ name, slug }) => [name, englishAbilities.get(slug)?.name])].join(" ").toLocaleLowerCase(lang);
     }
 
+    return { records, slots, classNames, rulerNames, englishAbilities, damageLabels };
+}
+
+function makeForgeCompatibility(values, empty, allCount) {
+    const list = document.createElement("div");
+    list.className = "forge-types-labels";
+    if (!values.size || values.size === allCount) {
+        list.textContent = empty;
+        return list;
+    }
+    for (const { name, icon } of values.values()) {
+        if (!icon) {
+            const text = document.createElement("span");
+            text.textContent = name;
+            list.append(text);
+            continue;
+        }
+        const button = document.createElement("button");
+        button.className = "catalog-control forge-types-portrait";
+        button.type = "button";
+        button.setAttribute("aria-label", name);
+        const image = document.createElement("img");
+        image.src = "/rbbp/Icons/" + icon;
+        image.alt = "";
+        image.width = image.height = 26;
+        image.loading = "lazy";
+        button.append(image);
+        addTooltipListeners(button, () => {
+            const content = document.createElement("span");
+            const title = document.createElement("strong");
+            title.textContent = name;
+            content.append(title);
+            return content;
+        }, undefined, false, true);
+        list.append(button);
+    }
+    return list;
+}
+
+function makeForgeFilter(controls, lang, fieldId, heading, empty, values) {
+    const make = tag => document.createElement(tag);
+    const wrapper = make("div");
+    wrapper.className = "infusion-select-field";
+    const title = make("label");
+    title.textContent = heading;
+    title.id = `${fieldId}Label`;
+    title.htmlFor = fieldId;
+    const field = make("select");
+    field.id = fieldId;
+    field.setAttribute("aria-labelledby", title.id);
+    field.append(new Option(empty, ""));
+    for (const [key, { name }] of [...values].sort((a, b) => a[1].name.localeCompare(b[1].name, lang))) {
+        field.append(new Option(name, key));
+    }
+    wrapper.append(title, field);
+    controls.append(wrapper);
+    buildCatalogSelect(field, { iconFor: key => values.get(key)?.icon });
+    return field;
+}
+
+function bindForgeDescriptionLinks(table, tr) {
+    const referenceKeys = new Map([
+        [tr("heroes", "героем"), "GLOBAL.HeroConcept"],
+        [tr("hit points", "здоровья"), "GLOBAL.HitPointConcept"],
+        [tr("resistance", "сопротивлению"), "GLOBAL.ResistanceConcept"],
+        [tr("status resistance", "сопротивлению эффектам"), "GLOBAL.StatusResistanceConcept"],
+        [tr("turns", "ходы"), "GLOBAL.TurnConcept"],
+        [tr("melee", "ближнем бою"), "GLOBAL.MeleeConcept"],
+        [tr("magic", "магии"), "GLOBAL.MagicConcept"],
+        [tr("critical hit chance", "шанс критического удара"), "GLOBAL.CriticalHitConcept"],
+        [tr("large target", "крупную цель"), "GLOBAL.PROPERTIES.LARGE_TARGET"],
+        [tr("stone walls", "каменных стенов"), "GLOBAL.UNITS.STONE_WALL"],
+        [tr("crystal pillar", "кристаллический столп"), "GLOBAL.UNITS.CRYSTAL_PILLAR"],
+        [tr("lava runestone", "рунный камень лавы"), "GLOBAL.UNITS.LAVA_RUNESTONE"],
+        [tr("ice runestone", "рунный камень льда"), "GLOBAL.UNITS.ICE_RUNESTONE"],
+        [tr("physical damage", "физический"), "GLOBAL.PhysicalDamageConcept"],
+        [tr("fire damage", "огненный"), "GLOBAL.FireDamageConcept"],
+        [tr("lightning damage", "электрический"), "GLOBAL.LightningDamageConcept"],
+        [tr("blight damage", "ядовитый"), "GLOBAL.BlightDamageConcept"]
+    ]);
+    for (const link of table.querySelectorAll("hyperlink:not([data-key])")) {
+        const key = referenceKeys.get(tooltipLabel(link.textContent));
+        if (key) {
+            link.dataset.key = key;
+            link.classList.add("gameReference");
+        }
+    }
+    HandleExtraTooltips(table);
+}
+
+function renderForgeTypes(panel, lang, tr) {
+    const make = (tag, text, className) => {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text) element.textContent = text;
+        return element;
+    };
+    const readable = (text) => sanitizeLocalizationMacros(cleanTranslation(text ?? "") ?? "").replace(/<[^>]*>/g, "").trim();
+    const polearmReferences = [
+        [tr("First Strike", "Первый удар"), "GLOBAL.FirstStrikeConcept"],
+        [tr("Charge Resistance", "Стойкость перед натиском"), "GLOBAL.PROPERTIES.CHARGE_RESISTANCE"],
+        [tr("Cavalry Slayer", "Убийца всадников"), "GLOBAL.PROPERTIES.CAVALRY_SLAYER"],
+        [tr("Giant Slayer", "Убийца великанов"), "GLOBAL.PROPERTIES.GIANT_SLAYER"]
+    ];
+    const { records, slots, classNames, rulerNames, englishAbilities, damageLabels } = makeForgeTypeRecords(lang, tr);
     const controls = make("div", "", "infusion-controls catalog-panel catalog-panel-textured");
     panel.append(controls);
     const query = make("input");
@@ -193,30 +282,13 @@ function renderForgeTypes(panel, lang, tr) {
     const queryLabel = make("label", tr("Search", "Поиск"));
     queryLabel.append(query);
     controls.append(queryLabel);
-    const select = (fieldId, heading, empty, values) => {
-        const wrapper = make("div", "", "infusion-select-field");
-        const title = make("label", heading);
-        title.id = `${fieldId}Label`;
-        title.htmlFor = fieldId;
-        const field = make("select");
-        field.id = fieldId;
-        field.setAttribute("aria-labelledby", title.id);
-        field.append(new Option(empty, ""));
-        for (const [key, { name }] of [...values].sort((a, b) => a[1].name.localeCompare(b[1].name, lang))) {
-            field.append(new Option(name, key));
-        }
-        wrapper.append(title, field);
-        controls.append(wrapper);
-        buildCatalogSelect(field, { iconFor: key => values.get(key)?.icon });
-        return field;
-    };
     const slotIcons = { Primary: "onehanded.png", Secondary: "Shield.png", Head: "Head.png", Torso: "armor.png",
         Legs: "Legs.png", Ring: "Ring.png", Miscellaneous: "amulet.png", Wand: "Wand.png" };
     const slotChoices = new Map(Object.entries(slots).map(([key, name]) =>
         [key, { name, icon: "ItemForge/" + slotIcons[key] }]));
-    const slot = select("forgeTypesSlot", tr("Slot", "Слот"), tr("All slots", "Все слоты"), slotChoices);
-    const heroClass = select("forgeTypesClass", tr("Class", "Класс"), tr("All classes", "Все классы"), classNames);
-    const ruler = select("forgeTypesRuler", tr("Ruler type", "Тип правителя"), tr("Any ruler", "Любой"), rulerNames);
+    const slot = makeForgeFilter(controls, lang, "forgeTypesSlot", tr("Slot", "Слот"), tr("All slots", "Все слоты"), slotChoices);
+    const heroClass = makeForgeFilter(controls, lang, "forgeTypesClass", tr("Class", "Класс"), tr("All classes", "Все классы"), classNames);
+    const ruler = makeForgeFilter(controls, lang, "forgeTypesRuler", tr("Ruler type", "Тип правителя"), tr("Any ruler", "Любой"), rulerNames);
     const status = make("p", "", "forge-types-status");
     status.setAttribute("role", "status");
     const damageNote = make("p", tr("Forge damage per hit before infusions. Items can be forged up to tier IV.",
@@ -276,29 +348,8 @@ function renderForgeTypes(panel, lang, tr) {
             itemDescription.append(line);
         }
         cells[0].append(itemDescription);
-        for (const [cell, values, empty] of [[cells[1], classes, tr("All classes", "Все классы")], [cells[2], rulers, tr("All rulers", "Все правители")]]) {
-            const unrestricted = !values.size || values === rulers && rulers.size === rulerNames.size;
-            const list = make("div", unrestricted ? empty : "", "forge-types-labels");
-            if (!unrestricted) {
-                for (const { name, icon: path } of values.values()) {
-                    if (!path) {
-                        list.append(make("span", name));
-                        continue;
-                    }
-                    const button = make("button", "", "catalog-control forge-types-portrait");
-                    button.type = "button";
-                    button.setAttribute("aria-label", name);
-                    button.append(icon(path, 26));
-                    addTooltipListeners(button, () => {
-                        const caption = make("span");
-                        caption.append(make("strong", name));
-                        return caption;
-                    }, undefined, false, true);
-                    list.append(button);
-                }
-            }
-            cell.append(list);
-        }
+        cells[1].append(makeForgeCompatibility(classes, tr("All classes", "Все классы")));
+        cells[2].append(makeForgeCompatibility(rulers, tr("All rulers", "Все правители"), rulerNames.size));
         const abilityList = make("div", abilities.length ? "" : "—", "forge-types-abilities");
         for (const [index, ability] of abilities.entries()) {
             const card = "accuracy" in ability ? GetAbilityToolTip(ability) :
@@ -341,14 +392,7 @@ function renderForgeTypes(panel, lang, tr) {
         cells[3].append(abilityList);
     }
     panel.append(status, damageNote, table);
-    for (const link of table.querySelectorAll("hyperlink:not([data-key])")) {
-        const key = referenceKeys.get(tooltipLabel(link.textContent));
-        if (key) {
-            link.dataset.key = key;
-            link.classList.add("gameReference");
-        }
-    }
-    HandleExtraTooltips(table);
+    bindForgeDescriptionLinks(table, tr);
     function filter() {
         const term = query.value.trim().toLocaleLowerCase(lang);
         let count = 0;
