@@ -58635,5 +58635,17 @@
   "actionPoints": "<singleuseaction></singleuseaction>",
   "range": "6",
   "icon": "0000045E000007B1"
+ },
+ {
+  "notes": [{ "note": "Cannot target the caster." }],
+  "description": "In a 1-hex radius:<bulletlist><bullet>Dispels 2 [hyperlink,GLOBAL.NegativeStatusEffectConcept]negative status effects[/hyperlink] from friendly units.</bullet><bullet>Dispels 2 [hyperlink,GLOBAL.PositiveStatusEffectConcept]positive status effects[/hyperlink] from enemy units.</bullet></bulletlist>",
+  "name": "Cleansing Rain",
+  "slug": "cleansing_rain",
+  "damage": "",
+  "requisites": [{ "requisite": "Support" }],
+  "accuracy": "Always Hits",
+  "actionPoints": "<singleuseaction></singleuseaction>",
+  "range": "6",
+  "icon": "000004970000137C"
  }
 ]

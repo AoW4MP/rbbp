@@ -1002,10 +1002,12 @@
                 "description": "Their Support abilities grant 1 Grace."
             }
         ],
-        "passive": [
+        "active": [
             {
                 "slug": "cleansing_rain"
-            },
+            }
+        ],
+        "passive": [
             {
                 "slug": "inner_grace"
             }

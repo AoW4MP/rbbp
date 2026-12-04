@@ -998,6 +998,10 @@
     "name": "Ciphers of Dissonance",
     "description": "Grants non-Mystic units:<bulletlist><bullet><hyperlink>Ciphers of dissonance</hyperlink>, which inflicts <hyperlink>Dissonance</hyperlink> on enemy units.</bullet></bulletlist>"
   },
+  "GLOBAL.PROPERTIES.CLEANSING_RAIN": {
+    "name": "Cleansing Rain",
+    "abilitySlug": "cleansing_rain"
+  },
   "GLOBAL.PROPERTIES.CLEANSING_FLAME_FLAME_BLESSED_CHAMPIONS_PROPERTY_GROUP": {
     "name": "Flame Blessed Champions",
     "description": "Makes base <hyperlink>Melee</hyperlink> attacks of enchanted units:<bulletlist><bullet>Gain base <eventColor>{BURNING_RESISTANCE>ResolvedStrength}</eventColor>% chance of inflicting <hyperlink>Burning</hyperlink></bullet><bullet>Create <hyperlink>Cleansing Flames</hyperlink> on the target hex for <eventColor>{CLEANSING_FLAME_PUREFLAME_STAVES_EFFECT_MARKER>Duration}</eventColor> <turn></turn> <hyperlink>Turn</hyperlink></bullet></bulletlist><br> "

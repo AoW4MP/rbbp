@@ -58635,5 +58635,17 @@
   "actionPoints": "<singleuseaction></singleuseaction>",
   "range": "6",
   "icon": "0000045E000007B1"
+ },
+ {
+  "notes": [{ "note": "Нельзя выбрать целью самого заклинателя." }],
+  "description": "В радиусе 1 кл.:<bulletlist><bullet>снимает 2 [hyperlink,GLOBAL.NegativeStatusEffectConcept]отрицательных эффекта[/hyperlink] с дружественных воинов;</bullet><bullet>снимает 2 [hyperlink,GLOBAL.PositiveStatusEffectConcept]положительных эффекта[/hyperlink] с вражеских воинов.</bullet></bulletlist>",
+  "name": "Очищающий дождь",
+  "slug": "cleansing_rain",
+  "damage": "",
+  "requisites": [{ "requisite": "Поддержка" }],
+  "accuracy": "Всегда попадает в цель",
+  "actionPoints": "<singleuseaction></singleuseaction>",
+  "range": "6",
+  "icon": "000004970000137C"
  }
 ]
