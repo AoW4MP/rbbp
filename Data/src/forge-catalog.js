@@ -59,6 +59,18 @@ function renderForgeTypes(panel, lang, tr) {
         return element;
     };
     const readable = (text) => sanitizeLocalizationMacros(cleanTranslation(text ?? "") ?? "").replace(/<[^>]*>/g, "").trim();
+    const polearmReferences = [
+        [tr("First Strike", "Первый удар"), "GLOBAL.FirstStrikeConcept"],
+        [tr("Charge Resistance", "Стойкость перед натиском"), "GLOBAL.PROPERTIES.CHARGE_RESISTANCE"],
+        [tr("Cavalry Slayer", "Убийца всадников"), "GLOBAL.PROPERTIES.CAVALRY_SLAYER"],
+        [tr("Giant Slayer", "Убийца великанов"), "GLOBAL.PROPERTIES.GIANT_SLAYER"]
+    ];
+    const referenceKeys = new Map([
+        [tr("heroes", "героем"), "GLOBAL.HeroConcept"],
+        [tr("hit points", "здоровья"), "GLOBAL.HitPointConcept"],
+        [tr("resistance", "сопротивлению"), "GLOBAL.ResistanceConcept"],
+        [tr("status resistance", "сопротивлению эффектам"), "GLOBAL.StatusResistanceConcept"]
+    ]);
     const slots = forgeSlotLabels(tr);
     slots.Wand = tr("Wands", "Жезлы");
     const classNames = new Map();
@@ -253,7 +265,14 @@ function renderForgeTypes(panel, lang, tr) {
             const text = readable(paragraph);
             if (!text || text === type.name || text === itemName) continue;
             const line = make("p");
-            line.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(paragraph));
+            let markup = sanitizeLocalizationMacros(paragraph);
+            if (abilities.some(({ slug }) => slug === "0000048b0000177f")) {
+                for (const [label, key] of polearmReferences) {
+                    markup = markup.replace(new RegExp(`<hyperlink>${label}</hyperlink>|${label}`, "i"),
+                        match => `[hyperlink,${key}]${readable(match)}[/hyperlink]`);
+                }
+            }
+            line.innerHTML = AddTagIconsForStatusEffects(markup);
             itemDescription.append(line);
         }
         cells[0].append(itemDescription);
@@ -322,6 +341,13 @@ function renderForgeTypes(panel, lang, tr) {
         cells[3].append(abilityList);
     }
     panel.append(status, damageNote, table);
+    for (const link of table.querySelectorAll("hyperlink:not([data-key])")) {
+        const key = referenceKeys.get(tooltipLabel(link.textContent));
+        if (key) {
+            link.dataset.key = key;
+            link.classList.add("gameReference");
+        }
+    }
     HandleExtraTooltips(table);
     function filter() {
         const term = query.value.trim().toLocaleLowerCase(lang);

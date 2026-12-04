@@ -775,6 +775,11 @@
     "description": "Этот воин передвигается верхом на животном.",
     "icon": "0000038400000372"
   },
+  "GLOBAL.PROPERTIES.CAVALRY_SLAYER": {
+    "name": "Убийца всадников",
+    "description": "Воин наносит на 40% больше урона [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]всадникам[/hyperlink].",
+    "icon": "000003E3000055A5"
+  },
   "GLOBAL.PROPERTIES.CAVE_WALK": {
     "name": "Ходьба по пещерам",
     "description": "Передвижение по поверхности пещер расходует 5 <hyperlink>оч. перемещения</hyperlink> вместо 6.<br></br>Передвижение по грибным полям расходует 5 <hyperlink>оч. перемещения</hyperlink> вместо 6.<br></br>Передвижение по грибным лесам расходует 6 <hyperlink>оч. перемещения</hyperlink> вместо 8.",

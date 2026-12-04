@@ -919,6 +919,11 @@
     "description": "This unit is mounted on an animal.",
     "icon": "0000038400000372"
   },
+  "GLOBAL.PROPERTIES.CAVALRY_SLAYER": {
+    "name": "Cavalry Slayer",
+    "description": "This unit deals +40% damage to [hyperlink,GLOBAL.PROPERTIES.CAVALRY_GROUP]Cavalry[/hyperlink] units.",
+    "icon": "000003E3000055A5"
+  },
   "GLOBAL.PROPERTIES.CAVE_WALK": {
     "name": "Cave Walk",
     "description": "Moving through Cavern Floors costs 5 <movementgeneral></movementgeneral> <hyperlink>Move Points</hyperlink> instead of 6.<br></br>Moving through Fungus Fields costs 5 <movementgeneral></movementgeneral> <hyperlink>Move Points</hyperlink> instead of 6.<br></br>Moving through Mushroom Forests costs 6 <movementgeneral></movementgeneral> <hyperlink>Move Points</hyperlink> instead of 8.",
