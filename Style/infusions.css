@@ -347,6 +347,7 @@
 }
 .forge-types-labels span { background: var(--catalog-panel); border: 1px solid var(--catalog-border); }
 .forge-types-abilities img { flex: none; object-fit: contain; }
+.forge-types-ability-icon { background-position: center; background-repeat: no-repeat; background-size: contain; }
 .forge-types-damage {
     display: flex;
     flex-wrap: wrap;
