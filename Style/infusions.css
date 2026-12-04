@@ -320,29 +320,22 @@
 .forge-types-damage-note { margin: 0 0 .5rem; color: var(--catalog-muted); font-size: .9em; }
 .forge-types-results[hidden],
 .forge-types-results tr[hidden] { display: none; }
-.forge-types-results th:nth-child(1) { width: 22%; }
-.forge-types-results th:nth-child(2) { width: 27%; }
-.forge-types-results th:nth-child(3) { width: 24%; }
+.forge-types-results th:nth-child(1) { width: 25%; }
+.forge-types-results th:nth-child(2),
+.forge-types-results th:nth-child(3) { width: 15%; }
 .forge-types-results th { background: rgb(33 32 38 / 82%); }
 .forge-types-results tr:nth-child(even) { background: rgb(20 20 24 / 60%); }
-.forge-types-labels,
-.forge-types-abilities { display: flex; flex-wrap: wrap; gap: .35rem; }
-.wiki-catalog :is(.forge-types-portrait, .forge-types-base-item) {
+.forge-types-labels { display: flex; flex-wrap: wrap; gap: .35rem; }
+.wiki-catalog .forge-types-portrait {
     display: inline-grid;
     place-items: center;
     width: 36px;
     min-height: 36px;
     padding: 3px;
 }
-:is(.forge-types-portrait, .forge-types-base-item) img { object-fit: contain; }
-.forge-types-variants { margin-top: .45rem; }
-.forge-types-variants summary { color: var(--catalog-muted); cursor: pointer; }
-.forge-types-variants .forge-types-labels { margin-top: .4rem; }
-.forge-types-item-tooltip { overflow-wrap: anywhere; }
-.forge-types-item-tooltip p { margin: .45rem 0; }
-.forge-types-ability-trait { display: block; color: var(--catalog-muted); }
-.forge-types-labels span,
-.forge-types-abilities button {
+.forge-types-portrait img { object-fit: contain; }
+.forge-types-description p { margin: .55rem 0 0; }
+.forge-types-labels span {
     display: inline-flex;
     align-items: center;
     gap: .25rem;
@@ -352,8 +345,19 @@
     max-width: 100%;
 }
 .forge-types-labels span { background: var(--catalog-panel); border: 1px solid var(--catalog-border); }
-.forge-types-abilities img { flex: none; object-fit: contain; }
-.forge-types-ability-icon { background-position: center; background-repeat: no-repeat; background-size: contain; }
+.forge-types-abilities { display: grid; gap: .55rem; }
+.forge-types-results .forge-types-ability {
+    display: block;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: .5rem;
+    border: 1px solid var(--catalog-border);
+    border-radius: .35rem;
+    overflow-wrap: anywhere;
+}
+.forge-types-ability .abilityHighLighter > div { flex-wrap: wrap; gap: .25rem; }
+.forge-types-ability .abilityHighLighter img { object-fit: contain; }
 .forge-types-damage {
     display: flex;
     flex-wrap: wrap;
