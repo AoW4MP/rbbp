@@ -58,6 +58,7 @@ function renderForgeTypes(panel, lang, tr) {
     };
     const readable = (text) => sanitizeLocalizationMacros(cleanTranslation(text ?? "") ?? "").replace(/<[^>]*>/g, "").trim();
     const slots = forgeSlotLabels(tr);
+    slots.Wand = tr("Wands", "Жезлы");
     const classNames = new Map();
     const rulerNames = new Map();
     const localizedAbilities = new Map(jsonUnitAbilitiesLocalized.map(ability => [ability.slug, ability]));
@@ -103,7 +104,9 @@ function renderForgeTypes(panel, lang, tr) {
             rulers.set(key, label);
             rulerNames.set(key, label);
         }
+        const shield = type.key === "Secondary:Shield";
         const abilityRefs = [...(type.base?.ability_slugs ?? [])];
+        if (shield) abilityRefs.push({ slug: "000003e300004c8f" });
         if (type.key === "Primary:Armored Claw") {
             // These built-in properties are documented on the forge template, outside ability_slugs.
             abilityRefs.push({ slug: "000003e300004c8a" }, { slug: "000003e300004c8f" });
@@ -112,8 +115,10 @@ function renderForgeTypes(panel, lang, tr) {
             localizedAbilities.get(slug) ?? englishAbilities.get(slug)).filter(Boolean);
         const isWeapon = type.slot === "Primary";
         const twoHanded = isWeapon && type.base?.disabled_slots?.some(({ slot_name }) => slot_name === "Secondary");
-        const shield = type.key === "Secondary:Shield";
         const matchesTag = (tag, inherited = false) => type.variants.some(({ tags }) => hasInfusionTag(tags, tag, inherited));
+        const slot = matchesTag("itemtypemisc.wand", true) ? "Wand" : type.slot;
+        const infusionKind = slot === "Wand" ? tr("Active abilities", "Активные способности") :
+            slot === "Miscellaneous" ? tr("Passive infusions", "Пассивные усиления") : "";
         const dragonClaw = matchesTag("itemtypeweapon.dragonclaw", true);
         const grip = !isWeapon ? "" : twoHanded ? tr("Two-handed", "Двуручное") :
             dragonClaw ? tr("Dragon weapon", "Драконье оружие") : tr("One-handed", "Одноручное");
@@ -121,7 +126,7 @@ function renderForgeTypes(panel, lang, tr) {
         const damageSteps = [...new Set(damageRules.filter(({ rule }) =>
             type.variants.some(({ tags }) => matchInfusionRule(rule, tags) === true)
         ).map(({ step }) => step))];
-        return { type, classes, rulers, abilities, grip, isWeapon, shield, shieldCompatible, damageSteps,
+        return { type, slot, infusionKind, classes, rulers, abilities, grip, isWeapon, shield, shieldCompatible, damageSteps,
             dragonUsable: matchesTag("filters.dragonusable") };
     });
     const shieldWeapons = records.filter(record => record.shieldCompatible);
@@ -139,7 +144,7 @@ function renderForgeTypes(panel, lang, tr) {
                 rulers.set(name, label);
             }
         }
-        record.search = [type.name, type.english, slots[type.slot], grip, ...classes.keys(), ...rulers.keys(),
+        record.search = [type.name, type.english, slots[record.slot], record.infusionKind, grip, ...classes.keys(), ...rulers.keys(),
             ...[...classes.values(), ...rulers.values()].map(({ name }) => name),
             ...abilities.flatMap(({ name, slug }) => [name, englishAbilities.get(slug)?.name])].join(" ").toLocaleLowerCase(lang);
     }
@@ -170,7 +175,7 @@ function renderForgeTypes(panel, lang, tr) {
         return field;
     };
     const slotIcons = { Primary: "onehanded.png", Secondary: "Shield.png", Head: "Head.png", Torso: "armor.png",
-        Legs: "Legs.png", Ring: "Ring.png", Miscellaneous: "amulet.png" };
+        Legs: "Legs.png", Ring: "Ring.png", Miscellaneous: "amulet.png", Wand: "Wand.png" };
     const slotChoices = new Map(Object.entries(slots).map(([key, name]) =>
         [key, { name, icon: "ItemForge/" + slotIcons[key] }]));
     const slot = select("forgeTypesSlot", tr("Slot", "Слот"), tr("All slots", "Все слоты"), slotChoices);
@@ -193,7 +198,7 @@ function renderForgeTypes(panel, lang, tr) {
         src: "/rbbp/Icons/" + path, alt: "", width: size, height: size, loading: "lazy"
     });
     for (const record of records) {
-        const { type, classes, rulers, abilities, grip, isWeapon, shield, damageSteps } = record;
+        const { type, slot, infusionKind, classes, rulers, abilities, grip, isWeapon, shield, damageSteps } = record;
         const row = record.row = body.insertRow();
         row.dataset.itemType = type.key;
         const cells = headers.map(title => {
@@ -204,7 +209,7 @@ function renderForgeTypes(panel, lang, tr) {
         const title = make("div", "", "infusion-title");
         if (type.icon) title.append(icon(type.icon, 36));
         const label = make("div");
-        label.append(make("strong", type.name), make("small", [slots[type.slot], grip].filter(Boolean).join(" · ")));
+        label.append(make("strong", type.name), make("small", [slots[slot], grip || infusionKind].filter(Boolean).join(" · ")));
         if (shield) label.append(make("small", tr("Requires a one-handed weapon", "Требуется одноручное оружие")));
         title.append(label);
         cells[0].append(title);
@@ -236,7 +241,14 @@ function renderForgeTypes(panel, lang, tr) {
             const button = make("button", "", "catalog-control");
             button.type = "button";
             button.dataset.ability = ability.slug;
-            if (ability.icon) button.append(icon("UnitIcons/" + ability.icon + ".png", 25));
+            if (ability.icon) {
+                const abilityIcon = icon("UnitIcons/" + ability.icon + ".png", 36);
+                abilityIcon.className = "forge-types-ability-icon";
+                if (ability.damage) {
+                    abilityIcon.style.backgroundImage = `url(/rbbp/Icons/Interface/${GetAbilityBackground(ability.damage)}.png)`;
+                }
+                button.append(abilityIcon);
+            }
             const details = make("span", readable(ability.name));
             if (isWeapon && ability.damage) {
                 const damage = [...ability.damage.matchAll(/(\d+)\s*<(damage[a-z]+)><\/\2>/gi)]
@@ -249,7 +261,12 @@ function renderForgeTypes(panel, lang, tr) {
                     const channels = [...new Set(damage.map(({ channel }) => channel))];
                     const damageLine = make("small", "", "forge-types-damage");
                     for (const channel of channels) {
-                        const damageType = make("span", damageLabels[channel]);
+                        const damageType = make("span");
+                        if (damageLabels[channel]) {
+                            damageType.setAttribute("role", "img");
+                            damageType.setAttribute("aria-label", damageLabels[channel]);
+                            damageType.title = damageLabels[channel];
+                        }
                         damageType.prepend(make(channel));
                         damageLine.append(damageType);
                     }
@@ -268,11 +285,11 @@ function renderForgeTypes(panel, lang, tr) {
     function filter() {
         const term = query.value.trim().toLocaleLowerCase(lang);
         let count = 0;
-        for (const { type, classes, rulers, shieldWeapons, search, row } of records) {
+        for (const { slot: itemSlot, classes, rulers, shieldWeapons, search, row } of records) {
             const shieldAllowed = !shieldWeapons || shieldWeapons.some(weapon =>
                 (!ruler.value || weapon.rulers.has(ruler.value)) &&
                 (!heroClass.value || weapon.classes.has(heroClass.value)));
-            row.hidden = !search.includes(term) || (slot.value && type.slot !== slot.value) ||
+            row.hidden = !search.includes(term) || (slot.value && itemSlot !== slot.value) ||
                 (heroClass.value && classes.size && !classes.has(heroClass.value)) ||
                 (ruler.value && !rulers.has(ruler.value)) || !shieldAllowed;
             if (!row.hidden) count++;
