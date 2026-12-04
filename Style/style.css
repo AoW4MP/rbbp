@@ -1527,6 +1527,7 @@ hr {
 }
 .tooltiptextnew.tooltip-scrollable { overflow-y: auto; }
 .tooltip-content { display: flow-root; overflow-wrap: anywhere; }
+.tooltip-content .itemAbility { max-width: 100%; }
 .tooltiptextnew.wide {
     max-width: 500px;
 }

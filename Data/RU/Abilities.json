@@ -58644,7 +58644,7 @@
   "damage": "",
   "requisites": [{ "requisite": "Поддержка" }],
   "accuracy": "Всегда попадает в цель",
-  "actionPoints": "<singleuseaction></singleuseaction>",
+  "actionPoints": "<fullaction></fullaction>",
   "range": "6",
   "icon": "000004970000137C"
  }
