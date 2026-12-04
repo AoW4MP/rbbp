@@ -1,4 +1,8 @@
 {
+  "GLOBAL.SlowingConcept": {
+    "name": "Замедляющая местность",
+    "description": "В бою перемещение по замедляющей местности требует больше очков движения."
+  },
   "GLOBAL.AngelizeConcept": {
     "name": "Ангельская трансформация",
     "description": "Выбранный народ превращается в ангельских созданий со следующими способностями:<bulletlist><bullet>воины-[hyperlink,GLOBAL.PROPERTIES.CELESTIAL]ангел[/hyperlink];</bullet><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.FLYING_MOVEMENT]Летающий[/hyperlink]», повышающая мобильность;</bullet><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.FAITHFUL]Верный[/hyperlink]», снижающая стоимость <hyperlink>содержания</hyperlink>.</bullet><bullet>Количество бойцов в отряде уменьшается.</bullet></bulletlist>"

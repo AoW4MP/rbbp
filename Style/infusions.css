@@ -203,34 +203,16 @@
 }
 
 
-.forge-template-search input {
-    padding: .55rem .75rem;
-    color: inherit;
-    font: inherit;
-    background: #1e2128;
-    border: 1px solid #645746;
-    border-radius: .35rem;
+#forgeTemplates .infusion-controls {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    margin-bottom: .65rem;
 }
 
-#forgeTemplates {
-    max-width: 50rem;
-    margin: auto;
-}
+#forgeTemplates [role="status"]:empty { display: none; }
 
-#forgeTemplates [role="status"]:empty {
-    display: none;
-}
-
-.forge-template-search {
-    display: grid;
-    gap: .35rem;
-    margin-bottom: 1rem;
-}
-
-.forge-template-search input {
-    box-sizing: border-box;
-    width: 100%;
-    color-scheme: dark;
+@media (max-width: 720px) {
+    #forgeTemplates .infusion-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #forgeTemplates .infusion-controls > label { grid-column: 1 / -1; }
 }
 
 .forge-template-group {
@@ -246,37 +228,10 @@
     color: #e0c68e;
 }
 
-.forge-template-group ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.forge-template-row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: .75rem;
-    align-items: center;
-    padding: .6rem .9rem;
-    border-top: 1px solid #454039;
-}
-
-.forge-template-row[hidden] {
-    display: none;
-}
-
-.forge-template-row > div {
-    grid-column: 2;
-}
-
-.forge-template-row img {
-    object-fit: contain;
-}
-
-.forge-template-row small {
-    display: block;
-    color: #d5bf97;
-}
+.forge-template-group img { object-fit: contain; }
+.forge-template-effects { margin-bottom: .65rem; }
+.forge-template-effect-title { flex-wrap: wrap; }
+.forge-template-effect-title small { color: var(--catalog-muted); }
 
 .forge-template-effects {
     margin-top: .2rem;
