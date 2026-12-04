@@ -9,6 +9,7 @@ var currentsignatureSelectionsArray = [];
 const heroMaxLevel = 20;
 const heroSignatureLevels = [4, 8, 12, 16];
 let heroBonusSkillPoints = 0;
+let heroBonusPurchases = new Set();
 
 const heroStartingSkills = {
     Champion: 4273492481388,
@@ -113,6 +114,7 @@ function GetQuickLinkHero() {
     const url = new URL(location.pathname, location.origin);
     url.searchParams.set("u", code);
     if (heroBonusSkillPoints) url.searchParams.set("bonus", heroBonusSkillPoints);
+    url.searchParams.set("bp", [...heroBonusPurchases].map((id) => decimalToHex(LookUpHeroTableData(id))).join(":"));
     document.getElementById("shareLink").value = url.href;
 }
 
@@ -130,26 +132,30 @@ function parseHeroBonusPoints(value) {
     return Number.isSafeInteger(points) && points >= 0 && points <= maxBonus ? points : 0;
 }
 
+function getHeroPurchasedSkills() {
+    const selected = new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray]);
+    selected.delete(getHeroStartingSkill());
+    return selected;
+}
+
 function getHeroSkillProgress() {
-    const startingSkill = getHeroStartingSkill();
-    const affinitySelections = new Set(currentsignatureSelectionsArray);
-    affinitySelections.delete(startingSkill);
-    const selected = new Set([...currentSelectedSkillsArray, ...affinitySelections]);
-    selected.delete(startingSkill);
     const signatures = getHeroSignatures();
     const levelFloor = heroSignatureLevels[signatures.findLastIndex(Boolean)] ?? 1;
-    const affinityPoints = signatures.filter(Boolean).length;
     const total = heroMaxLevel - 1;
-    const affinityBonusSpent = Math.min(affinityPoints, affinitySelections.size);
-    const spent = Math.min(total, selected.size - affinityBonusSpent);
-    const bonusSpent = selected.size - spent;
+    const bonusSpent = heroBonusPurchases.size;
+    const spent = Math.min(total, getHeroPurchasedSkills().size - bonusSpent);
     return {
         spent,
         total,
         level: Math.max(levelFloor, 1 + spent),
         bonusSpent,
-        bonusEarned: Math.max(bonusSpent, affinityPoints + heroBonusSkillPoints)
+        bonusEarned: Math.max(bonusSpent, signatures.filter(Boolean).length + heroBonusSkillPoints)
     };
+}
+
+function heroSkillUsesBonusPoint() {
+    const { spent, total, bonusSpent, bonusEarned } = getHeroSkillProgress();
+    return bonusSpent < bonusEarned || spent >= total;
 }
 
 function getHeroSignatureLock(slot, level, signatures) {
@@ -166,23 +172,31 @@ function ResetAll() {
     rebuildHeroBuild();
 }
 
-function rebuildHeroBuild(skills = [], affinitySkills = []) {
+function rebuildHeroBuild(skills = [], affinitySkills = [], bonusSkills) {
     currentSelectedSkillsArray = [];
     currentsignatureSelectionsArray = [];
+    heroBonusPurchases = new Set();
     UpdatePage();
 
     const startingSkill = getHeroStartingSkill();
     const startingNode = document.getElementById(startingSkill);
-    if (startingNode) toggleNodeSelection(ReturnHeroSkillItself(null, startingSkill), startingNode, false);
+    if (startingNode) toggleNodeSelection(ReturnHeroSkillItself(null, startingSkill), startingNode, true);
 
-    for (const [ids, affinity] of [[affinitySkills, true], [skills, false]]) {
+    for (const ids of [affinitySkills, skills]) {
         for (const id of new Set(ids)) {
             const node = document.getElementById(id);
             if (node && !node.classList.contains("activated")) {
-                toggleNodeSelection(ReturnHeroSkillItself(null, id), node, affinity);
+                toggleNodeSelection(ReturnHeroSkillItself(null, id), node, true);
             }
         }
     }
+    const selected = getHeroPurchasedSkills();
+    // Older links encode selections but have no record of how each purchase was paid.
+    const legacyAffinityPoints = getHeroSignatures().filter(Boolean).length;
+    const savedBonusSkills = bonusSkills ?? [...new Set(currentsignatureSelectionsArray)].slice(0, legacyAffinityPoints);
+    heroBonusPurchases = new Set([...savedBonusSkills].filter((id) => selected.has(id)));
+    const ordinary = [...selected].filter((id) => !heroBonusPurchases.has(id));
+    for (const id of ordinary.slice(heroMaxLevel - 1)) heroBonusPurchases.add(id);
     UpdateSkillPoints();
 }
 
@@ -206,7 +220,8 @@ function LookupCode(code) {
     });
     document.getElementById("buildNameInput").value = parts.slice(5, -1).join(",") || parts[5] || "";
     const readSkills = (part) => (part ?? "").split(":").map(fromToken).filter(Boolean);
-    rebuildHeroBuild(readSkills(parts[2]), readSkills(parts[4]));
+    const bonusSkills = searchParams.has("bp") ? readSkills(searchParams.get("bp")) : undefined;
+    rebuildHeroBuild(readSkills(parts[2]), readSkills(parts[4]), bonusSkills);
 }
 
 function UpdatePage() {
@@ -1004,7 +1019,7 @@ function ClearAndSetSignature(chosenSkill, origin, slot) {
     if (signatures[slot - 1] !== chosenSkill.resid) {
         signatures[slot - 1] = chosenSkill.resid;
         [signature1, signature2, signature3, signature4] = signatures;
-        rebuildHeroBuild(currentSelectedSkillsArray, currentsignatureSelectionsArray);
+        rebuildHeroBuild(currentSelectedSkillsArray, currentsignatureSelectionsArray, heroBonusPurchases);
     }
     document.getElementById(origin.id).focus();
 }
@@ -1236,16 +1251,10 @@ function BuildSkillTreeEntry(currentSkill, row, holder, extraOffset, rulerSubTyp
 
     holder.appendChild(newNode);
 
-    let isSig = false;
-
-    if (currentSkill.group_name == "Affinity Hero Skill Group") {
-        isSig = true;
-    }
-
     // Add event listener for node selection
     newNode.addEventListener("click", (event) => {
         if (heroSkillNeedsDetails(event)) ShowHeroSkillDetails(currentSkill, rulerSubType, newNode);
-        else toggleNodeSelection(currentSkill, newNode, isSig);
+        else toggleNodeSelection(currentSkill, newNode);
     });
 
     if (!("required_skills" in currentSkill)) {
@@ -1255,7 +1264,11 @@ function BuildSkillTreeEntry(currentSkill, row, holder, extraOffset, rulerSubTyp
     return newNode;
 }
 
-function toggleNodeSelection(nodeData, nodeElement, isSig) {
+function isHeroAffinityNode(node) {
+    return Boolean(node.closest("#hero-affinity"));
+}
+
+function toggleNodeSelection(nodeData, nodeElement, restoring = false) {
     // `nodeData` is the data object for the skill
     // `nodeElement` is the HTML element representing the skill
     //
@@ -1267,6 +1280,7 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
 
     // Check if the node is already active
     const isActive = nodeElement.classList.contains("activated");
+    const isSig = isHeroAffinityNode(nodeElement);
     // console.log(nodeData);
     // If the node is not active, activate it
     if (!isActive) {
@@ -1274,7 +1288,7 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
         if (
             !("required_skills" in nodeData) ||
             nodeElement.classList.contains("selectable") ||
-            nodeData.group_name == "Affinity Hero Skill Group"
+            isSig
         ) {
             // also check if excluded_skills isnt in there
             if ("excluded_skills" in nodeData) {
@@ -1287,7 +1301,8 @@ function toggleNodeSelection(nodeData, nodeElement, isSig) {
                 }
             }
 
-            activateNode(nodeElement, nodeData, isSig);
+            const bonus = !restoring && nodeData.resid !== getHeroStartingSkill() && heroSkillUsesBonusPoint();
+            activateNode(nodeElement, nodeData, isSig, bonus);
 
             // Check other nodes to see if they require this skill
             jsonHeroSkills.forEach((otherNode) => {
@@ -1388,7 +1403,7 @@ function UpdateSkillPoints() {
     if (!document.getElementById("hero-share").hidden) GetQuickLinkHero();
 }
 
-function activateNode(newNode3, nodeData, isSig) {
+function activateNode(newNode3, nodeData, isSig, bonus) {
     // Activate the node
     newNode3.classList.remove("selectable");
     newNode3.classList.add("activated");
@@ -1417,6 +1432,7 @@ function activateNode(newNode3, nodeData, isSig) {
     } else {
         currentSelectedSkillsArray.push(idNumber);
     }
+    if (bonus) heroBonusPurchases.add(idNumber);
 
     UpdateSkillPoints();
     //  console.log("Activated this: " + newNode3.id);
@@ -1446,6 +1462,7 @@ function deactivateNode(newNode, nodeData, isSig) {
     } else {
         currentSelectedSkillsArray = currentSelectedSkillsArray.filter((item) => item !== nodeData.resid);
     }
+    heroBonusPurchases.delete(nodeData.resid);
 
     UpdateSkillPoints();
     newNode.classList.remove("activated");

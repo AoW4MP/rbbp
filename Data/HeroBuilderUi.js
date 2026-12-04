@@ -39,6 +39,7 @@ const heroStrings = {
     signatureRequiresPrevious: ["Choose the earlier affinity skills first", "Сначала выберите навыки приверженности выше"],
     close: ["Close", "Закрыть"],
     learn: ["Learn · 1 point", "Изучить · 1 очко"],
+    learnWithBonus: ["Learn · 1 bonus point", "Изучить · 1 бонусное очко"],
     remove: ["Remove skill", "Убрать навык"],
     skillInfo: ["Skill description", "Описание навыка"],
     locked: ["Locked", "Недоступен"],
@@ -228,13 +229,13 @@ function ShowHeroSkillDetails(skill, subtype, node) {
     const button = document.getElementById("hero-skill-action");
     const active = node.classList.contains("activated");
     const locked = !active && (node.classList.contains("blocked") ||
-        (!node.classList.contains("selectable") && skill.group_name !== "Affinity Hero Skill Group"));
+        (!node.classList.contains("selectable") && !isHeroAffinityNode(node)));
     document.getElementById("hero-skill-title").textContent = heroSkillName(skillLoc);
     state.textContent = locked ? heroText("locked") : "";
     button.disabled = locked;
-    button.textContent = heroText(active ? "remove" : "learn");
+    button.textContent = active ? heroText("remove") : heroText(heroSkillUsesBonusPoint() ? "learnWithBonus" : "learn");
     button.onclick = () => {
-        toggleNodeSelection(skill, node, skill.group_name === "Affinity Hero Skill Group");
+        toggleNodeSelection(skill, node);
         if (node.classList.contains("activated") !== active) dialog.close();
         else state.textContent = heroText(active ? "cannotRemove" : "locked");
     };
