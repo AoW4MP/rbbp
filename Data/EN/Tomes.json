@@ -2412,7 +2412,7 @@
   "icon": "0000048D00001A64",
   "skills": [
    {
-    "description": "Units in target friendly army:<bulletlist><bullet>Restore all <hyperlink><hp></hp> Hit Points</hyperlink>.</bullet><bullet>Gain Universal Camouflage for 3 <turn></turn> Turns.</bullet><bullet>Gain +15 <happiness></happiness> <hyperlink>Morale</hyperlink> until the end of their next combat.</bullet><bullet>Gain +20 <hyperlink><hp></hp> Hit Points</hyperlink> until the end of their next combat.</bullet></bulletlist>",
+    "description": "Units in target friendly army:<bulletlist><bullet>Restore all <hyperlink><hp></hp> Hit Points</hyperlink>.</bullet><bullet>Gain Universal Camouflage for 3 <turn></turn> Turns.</bullet><bullet>Gain +15 <happiness></happiness> <hyperlink>Morale</hyperlink> until the end of their next combat.</bullet><bullet>Gain +10 <hyperlink><hp></hp> Hit Points</hyperlink> until the end of their next combat.</bullet></bulletlist>",
     "name": "Morbid Sacrifice",
     "spell_slug": "morbid_sacrifice",
     "tier": 3,
@@ -5294,11 +5294,11 @@
     "type": "<caststrategic></caststrategic> <hyperlink>Summon Spell</hyperlink>"
    },
    {
-    "description": "For 2 <turn></turn> Turns, all friendly units gain the benefit from For the Monarch as though the Monarch were present.",
-    "name": "Monarch's Decree",
-    "spell_slug": "monarchs_decree",
+    "description": "Friendly units in a 1-hex radius for 1 <turn></turn> Turn gain:<bulletlist><bullet>Defensive Masters</bullet></bulletlist>",
+    "name": "Hold the Line",
+    "spell_slug": "hold_the_line",
     "tier": 3,
-    "type": "<casttactical></casttactical> <hyperlink>Combat Enchantment</hyperlink>"
+    "type": "<casttactical></casttactical> <hyperlink>Buff Spell</hyperlink>"
    },
    {
     "description": "For 3 <turn></turn> <hyperlink>Turns</hyperlink> all friendly units gain:<bulletlist><bullet>+5 <happiness></happiness> <hyperlink>Morale</hyperlink> at the start of your <turn></turn> <hyperlink>Turn</hyperlink>.</bullet></bulletlist>",
@@ -5386,7 +5386,7 @@
     "type": "<hyperlink>Siege Project</hyperlink>"
    },
    {
-    "description": "Friendly units in a -hex radius:<bulletlist><bullet>Heal for <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet><bullet>Have negative status effects dispelled.</bullet></bulletlist>",
+    "description": "Friendly units in a 1-hex radius:<bulletlist><bullet>Heal for 25 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet><bullet>Have their <hyperlink>Negative Status Effects</hyperlink> removed.</bullet></bulletlist>",
     "name": "Purifying Flame",
     "spell_slug": "purifying_flame",
     "tier": 5,
@@ -5446,7 +5446,7 @@
     "type": "<casttactical></casttactical> <hyperlink>Healing/Buff Spell</hyperlink>"
    },
    {
-    "description": "Grants enchanted units:<bulletlist><bullet> <hyperlink><xp></xp> Experience</hyperlink> per <turn></turn> Turn.</bullet><bullet>Slip Away healing them once per battle if their <hyperlink><hp></hp> Hit Points</hyperlink> would be reduced to zero.</bullet></bulletlist>",
+    "description": "Grants enchanted units:<bulletlist><bullet>15 <hyperlink><xp></xp> Experience</hyperlink> per <turn></turn> Turn.</bullet><bullet>Units with Evolve:<bulletlist><bullet>Slip Away</bullet></bulletlist></bullet><bullet>Units with Product of Evolution:<bulletlist><bullet>+10 <hyperlink><hp></hp> Hit Point</hyperlink></bullet><bullet>+1 <defense></defense> <hyperlink>Defense</hyperlink></bullet><bullet>+1 <resistance></resistance> <hyperlink>Resistance</hyperlink></bullet></bulletlist></bullet></bulletlist>",
     "name": "Rapid Evolution Enchantment",
     "spell_slug": "rapid_evolution_enchantment",
     "tier": 2,
@@ -5742,7 +5742,7 @@
     "type": "<hyperlink>Siege Project</hyperlink>"
    },
    {
-    "description": "Targets in a -hex radius suffer 2 Misfortune.",
+    "description": "Enemy units within 2 hexes:<bulletlist><bullet>Have a base 90% chance of becoming 2 Misfortune for 3 <turn></turn> Turns.</bullet></bulletlist>",
     "name": "Curse of Misfortune",
     "spell_slug": "curse_of_misfortune",
     "tier": 3,

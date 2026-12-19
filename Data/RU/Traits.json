@@ -664,7 +664,7 @@
  {
   "biography_description": "Кто-то называет это трусостью, но для них это просто инстинкт самосохранения.",
   "lore_description": "<helpcolor>Воины чаще обращаются в бегство.</helpcolor>",
-  "point_cost": -2,
+  "point_cost": -1,
   "id": "Трусливость",
   "name": "Трусливость",
   "incompatible_society_traits": [
@@ -1726,10 +1726,10 @@
     "name": "Вы можете создать до 2 дополнительных <hyperlink>торговые пути</hyperlink> за каждого вассала."
    },
    {
-    "name": "<hyperlink>Торговые пути</hyperlink> между их городом и <hyperlink>чужеземным городом</hyperlink> дают +5 ед. <influence></influence> <hyperlink>авторитета</hyperlink>."
+    "name": "<hyperlink>Город</hyperlink> получает дополнительную <hyperlink>ячейку для гильдий</hyperlink> и +4 <hyperlink>Торговых пути</hyperlink>."
    },
    {
-    "name": "<hyperlink>Торговые пути</hyperlink>, ведущие из этого города или в него, дают +10 к <happiness></happiness> <hyperlink>стабильности города</hyperlink>."
+    "name": "<hyperlink>Торговые пути</hyperlink>, ведущие из этого города или в него, дают +5 ед. <influence></influence> <hyperlink>авторитета</hyperlink> и +10 к <happiness></happiness> <hyperlink>стабильности города</hyperlink>."
    },
    {
     "name": "<hyperlink>Торговые пути</hyperlink> в этом городе стоят на 30% меньше."
@@ -2381,7 +2381,7 @@
   "screen_description": "",
   "effect_descriptions": [
    {
-    "name": "Городские сооружения стоят на 50% больше очков <structureprod></structureprod> производство, при этом они помимо своего обычного эффекта дают +1 к <happiness></happiness> стабильность города и +3 к <gold></gold> золоту."
+    "name": "Городские сооружения стоят на +50% больше очков <structureprod></structureprod> производство, при этом они помимо своего обычного эффекта дают +1 к <happiness></happiness> стабильность города и +3 к <gold></gold> золоту."
    },
    {
     "name": "Воины <hyperlink>ранга воина</hyperlink> 3 этого народа получают +1 к уровню."
@@ -2467,7 +2467,7 @@
     "name": "Нет штрафов к приросту <influence></influence> <hyperlink>авторитета</hyperlink> при объявлении <rs_war></rs_war> <hyperlink>войны</hyperlink> без <hyperlink>оправдания</hyperlink>."
    },
    {
-    "name": "+3 к лимиту <hyperlink>торговых путей</hyperlink>."
+    "name": "+1 к лимиту <hyperlink>торговых путей</hyperlink>."
    },
    {
     "name": "-10<evilact></evilact> очк. <hyperlink>мировоззрения</hyperlink>"
@@ -3574,7 +3574,7 @@
     "name": "+10<goodact></goodact> очк. <hyperlink>мировоззрения</hyperlink>"
    },
    {
-    "name": "Воины, не являющиеся героями, получают +10 ед. <xp></xp> <hyperlink>опыта</hyperlink> за <turn></turn> <hyperlink>ход</hyperlink> при максимальном уровне доброго <goodact></goodact> <hyperlink>мировоззрения</hyperlink>."
+    "name": "Воины получают +10 ед. <xp></xp> <hyperlink>опыта</hyperlink> за <turn></turn> <hyperlink>ход</hyperlink> при максимальном уровне доброго <goodact></goodact> <hyperlink>мировоззрения</hyperlink>."
    }
   ],
   "enabled": true,

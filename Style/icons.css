@@ -713,6 +713,20 @@ embalmedsacrifice {
     position: relative;
 }
 
+guildslot, traderoutetoken {
+    max-height: 20px;
+    top: 3px;
+    position: relative;
+}
+
+guildslot {
+    content: url(/rbbp/Icons/Text/guildslot.png);
+}
+
+traderoutetoken {
+    content: url(/rbbp/Icons/Text/traderoutetoken.png);
+}
+
 goodrelation {
     max-height: 20px;
     top: 3px;

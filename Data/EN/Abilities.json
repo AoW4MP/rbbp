@@ -44,7 +44,7 @@
   "description": "Target enemy unit suffers damage. <bulletlist><bullet>Inflicts Chilled for 3 <turn></turn> Turns.</bullet><bullet>Has a base 90% chance of inflicting 2 additional Chilled.</bullet></bulletlist>",
   "name": "Chilling Ray",
   "slug": "chilling_ray_ability_000004E000000133",
-  "damage": "35<damagefrost></damagefrost> ",
+  "damage": "30<damagefrost></damagefrost> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Debuff</hyperlink>"
@@ -200,7 +200,7 @@
   ],
   "accuracy": "90%",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "6",
+  "range": "4",
   "notes": [
    {
     "note": "Affected by <hyperlink>Line of Sight</hyperlink> rules."
@@ -1825,13 +1825,13 @@
  {
   "modifiers": [
    {
-    "description": "Ignore 50% of the target's <defense></defense> <hyperlink>Defense</hyperlink>.",
-    "name": "Piercing",
+    "description": "Base 90% chance of inflicting Electrified for 3 <turn></turn> Turns.",
+    "name": "Electrified",
     "count": 1
    },
    {
-    "description": "Base 90% chance of inflicting Electrified for 3 <turn></turn> Turns.",
-    "name": "Electrified",
+    "description": "Base 120% chance of inflicting Sundered Defense for 3 <turn></turn> Turns.",
+    "name": "Sundered Defense",
     "count": 1
    }
   ],
@@ -7162,7 +7162,7 @@
  {
   "modifiers": [
    {
-    "description": "Inflict Weakened for 3 <turn></turn> Turns.",
+    "description": "Base 90% chance of inflicting Weakened for 3 <turn></turn> Turns.",
     "name": "Weakened",
     "count": 1
    }
@@ -7917,6 +7917,11 @@
  {
   "modifiers": [
    {
+    "description": "Attacks inflict Condemned.",
+    "name": "Condemned",
+    "count": 1
+   },
+   {
     "description": "Inflict Sundered Defense for 3 <turn></turn> Turns.",
     "name": "Sundered Defense",
     "count": 1
@@ -7930,7 +7935,7 @@
   "description": "Deal damage to enemy units in a 2-hex cone. Condemned units sustain +20% damage.",
   "name": "Divine Sundering",
   "slug": "divine_sundering_ability_00000490000028FF",
-  "damage": "20<damagefire></damagefire> 20<damagespirit></damagespirit> ",
+  "damage": "25<damagefire></damagefire> 25<damagespirit></damagespirit> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Melee</hyperlink>"
@@ -7947,7 +7952,7 @@
   "range": "1",
   "notes": [
    {
-    "note": "Cooldown: 2 <turn></turn>"
+    "note": "Cooldown: 1 <turn></turn>"
    }
   ],
   "icon": "000004C00000049C"
@@ -10530,7 +10535,7 @@
  },
  {
   "modifiers": [],
-  "description": "Target unit sustains damage and has 1 (90%) <hyperlink>Positive Status Effect</hyperlink> removed.",
+  "description": "Target unit sustains damage and has 1 <hyperlink>Positive Status Effect</hyperlink> removed.",
   "name": "Purging Blast",
   "slug": "magic_blast_(single)_ability_0000049000000E8B_0000049700000fb5",
   "damage": "14<damagespirit></damagespirit> ",
@@ -10564,10 +10569,10 @@
     "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
    },
    {
-    "note": "Cooldown: 3 <turn></turn>"
+    "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Friendly units in a 1-hex radius heal for 20 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.",
+  "description": "Friendly units in a 1-hex radius heal for 25 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.",
   "name": "Vow of Healing",
   "slug": "vow_of_healing_ability_0000049000000E8B_0000049700000fb5",
   "damage": "",
@@ -10619,7 +10624,7 @@
     "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
    }
   ],
-  "description": "Target unit sustains damage and has 1 (90%) <hyperlink>Positive Status Effect</hyperlink> removed.",
+  "description": "Target unit sustains damage and has 1 <hyperlink>Positive Status Effect</hyperlink> removed.",
   "name": "Purging Blast",
   "slug": "magic_blast_(single)_ability_0000049000000E8B_0000049700000fb2",
   "damage": "14<damagespirit></damagespirit> ",
@@ -10645,10 +10650,10 @@
     "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
    },
    {
-    "note": "Cooldown: 3 <turn></turn>"
+    "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Friendly units in a 1-hex radius heal for 20 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.",
+  "description": "Friendly units in a 1-hex radius heal for 25 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.",
   "name": "Vow of Healing",
   "slug": "vow_of_healing_ability_0000049000000E8B_0000049700000fb2",
   "damage": "",
@@ -10694,7 +10699,7 @@
     "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
    }
   ],
-  "description": "Target unit sustains damage and has 1 (90%) <hyperlink>Positive Status Effect</hyperlink> removed.",
+  "description": "Target unit sustains damage and has 1 <hyperlink>Positive Status Effect</hyperlink> removed.",
   "name": "Purging Blast",
   "slug": "magic_blast_(single)_ability_0000049000000E8B_0000049700000fb8",
   "damage": "14<damagespirit></damagespirit> ",
@@ -10720,10 +10725,10 @@
     "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
    },
    {
-    "note": "Cooldown: 3 <turn></turn>"
+    "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Friendly units in a 1-hex radius heal for 20 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.",
+  "description": "Friendly units in a 1-hex radius heal for 25 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.",
   "name": "Vow of Healing",
   "slug": "vow_of_healing_ability_0000049000000E8B_0000049700000fb8",
   "damage": "",
@@ -11105,7 +11110,7 @@
  {
   "modifiers": [
    {
-    "description": "Inflict Weakened for 3 <turn></turn> Turns.",
+    "description": "Base 60% chance of inflicting Weakened for 3 <turn></turn> Turns.",
     "name": "Weakened",
     "count": 1
    }
@@ -11113,7 +11118,7 @@
   "description": "Adjacent enemy units sustain damage. Then this unit moves to target hex and enters <hyperlink>Defense Mode</hyperlink>.",
   "name": "Pestilent Escape",
   "slug": "pestilent_escape_ability_000004900000091E",
-  "damage": "6<damagephysical></damagephysical> 6<damageblight></damageblight> ",
+  "damage": "8<damagephysical></damagephysical> 8<damageblight></damageblight> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Movement</hyperlink>"
@@ -19358,7 +19363,7 @@
  },
  {
   "modifiers": [],
-  "description": "Enemy units in a 1-hex radius:<bulletlist><bullet>Sustain damage.</bullet><bullet>Gain Sundered Defense for 3 <turn></turn> Turns.</bullet><bullet>Gain Sundered Resistance for 3 <turn></turn> Turns.</bullet></bulletlist><br></br>If successful, grant Bolstered Defense and Bolstered Resistance for 3 <turn></turn> Turns to all friendly units within 2-hexes of the caster.",
+  "description": "Enemy units in a 1-hex radius:<bulletlist><bullet>Sustain damage.</bullet><bullet>Gain 2 Sundered Defense for 3 <turn></turn> Turns.</bullet></bulletlist><br></br>If successful, grant Bolstered Defense for 3 <turn></turn> Turns to all friendly units within 2-hexes of the caster.",
   "name": "Transmute",
   "slug": "transmute_ability_0000041B00001093",
   "damage": "12<damagephysical></damagephysical> 12<damagefire></damagefire> ",
@@ -19697,6 +19702,22 @@
   "range": "1",
   "notes": [],
   "icon": "000003EB0000040D"
+ },
+ {
+  "notes": [
+   {
+    "note": "Cooldown: 3 <turn></turn>"
+   }
+  ],
+  "description": "For 1 <turn></turn> grants:<bulletlist><bullet>+1 hex of movement</bullet><bullet>Fleeting</bullet></bulletlist>",
+  "name": "Sprint",
+  "slug": "hs_sprint_ability_0000041B00000BB2",
+  "damage": "",
+  "requisites": [],
+  "accuracy": "Always Hits",
+  "actionPoints": "<freeaction></freeaction>",
+  "range": "0",
+  "icon": "000003E3000054EB"
  },
  {
   "modifiers": [
@@ -22893,7 +22914,7 @@
  {
   "modifiers": [
    {
-    "description": "Base 60% chance of inflicting Stunned for 1 <turn></turn> Turn.",
+    "description": "Base 90% chance of inflicting Stunned for 1 <turn></turn> Turn.",
     "name": "Stunned",
     "count": 1
    },
@@ -23013,6 +23034,12 @@
   "name": "Spirit Aura",
   "slug": "000003e300006be6",
   "icon": "000003E300006BE7"
+ },
+ {
+  "description": "Unit is immune to Blind.",
+  "name": "Status Effect Immunity: Blinded",
+  "slug": "0000049700003539",
+  "icon": "000004970000353B"
  },
  {
   "damage": "<xpCol>10<damagespirit></damagespirit></xpCol>",
@@ -24846,7 +24873,7 @@
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -25673,7 +25700,7 @@
  {
   "modifiers": [
    {
-    "description": "Base 60% chance of:<bulletlist><bullet>Inflicting Status Vulnerability for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Healing self for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
+    "description": "Base 90% chance of:<bulletlist><bullet>Inflicting Status Vulnerability for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Healing self for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
     "name": "Exploit Vulnerability",
     "count": 1
    },
@@ -25712,7 +25739,7 @@
  {
   "modifiers": [
    {
-    "description": "Base 60% chance of:<bulletlist><bullet>Inflicting Status Vulnerability for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Healing self for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
+    "description": "Base 90% chance of:<bulletlist><bullet>Inflicting Status Vulnerability for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Healing self for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
     "name": "Exploit Vulnerability",
     "count": 1
    },
@@ -26004,7 +26031,7 @@
  {
   "modifiers": [
    {
-    "description": "Base 60% chance of:<bulletlist><bullet>Inflicting Status Vulnerability for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Healing self for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
+    "description": "Base 90% chance of:<bulletlist><bullet>Inflicting Status Vulnerability for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Healing self for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
     "name": "Exploit Vulnerability",
     "count": 1
    },
@@ -27827,7 +27854,7 @@
  {
   "modifiers": [
    {
-    "description": "Base 60% chance of inflicting Frozen for 1 <turn></turn> Turn. If unsuccessful, inflicts Chilled.",
+    "description": "Base 30% chance of inflicting Frozen for 1 <turn></turn> Turn. If unsuccessful, inflicts Chilled.",
     "name": "Frozen",
     "count": 1
    },
@@ -28723,7 +28750,7 @@
     "note": "Cooldown: 1 <turn></turn>"
    }
   ],
-  "description": "Target friendly unit:<bulletlist><bullet>Heals +35 <temphp></temphp> Temporary Hit Points.</bullet><bullet>Has their <hyperlink>Negative Status Effects</hyperlink> removed.</bullet></bulletlist>",
+  "description": "Target friendly unit:<bulletlist><bullet>Heals +60 <temphp></temphp> Temporary Hit Points.</bullet><bullet>Has their <hyperlink>Negative Status Effects</hyperlink> removed.</bullet></bulletlist>",
   "name": "Healing Prayer",
   "slug": "healing_prayer_ability_000003E300004830",
   "damage": "",
@@ -29083,10 +29110,10 @@
   "icon": "0000045E00000D30"
  },
  {
-  "description": "Immunity to becoming Poisoned.",
-  "name": "Status Effect Immunity: Poison",
+  "description": "Unit is immune to Poisoned.",
+  "name": "Status Effect Immunity: Poisoned",
   "slug": "0000048b00000086",
-  "icon": "0000049700000866"
+  "icon": "00000497000046E1"
  },
  {
   "modifiers": [
@@ -29254,7 +29281,7 @@
  {
   "modifiers": [
    {
-    "description": "Inflicts 3 stacks of Burning for 3 <turn></turn> Turns.",
+    "description": "Inflicts 5 stacks of Burning for 3 <turn></turn> Turns.",
     "name": "Burning",
     "count": 1
    }
@@ -29459,6 +29486,41 @@
    }
   ],
   "icon": "000003FE0000098F"
+ },
+ {
+  "notes": [
+   {
+    "note": "Affected by <hyperlink>Line of Sight</hyperlink> rules."
+   },
+   {
+    "note": "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>."
+   }
+  ],
+  "description": "Single magical attack at target unit.",
+  "name": "Steel Blast",
+  "slug": "magic_hero_blast_(physical)_ability_CBE7688B00000B80",
+  "damage": "16<damagephysical></damagephysical> ",
+  "requisites": [
+   {
+    "requisite": "<hyperlink>Base</hyperlink>"
+   },
+   {
+    "requisite": "<hyperlink>Magic</hyperlink>"
+   },
+   {
+    "requisite": "<hyperlink>Single Shot</hyperlink>"
+   }
+  ],
+  "accuracy": "90%",
+  "actionPoints": "<singleuseaction></singleuseaction>",
+  "range": "4",
+  "icon": "000003E600000566"
+ },
+ {
+  "description": "A tower unit, which:<bulletlist><bullet>Leaves no corpse when killed.</bullet><bullet>Is Immobilized.</bullet><bullet>Is immune to morale changes.</bullet><bullet>Immune to <hyperlink><flank></flank> Flanking</hyperlink>.</bullet></bulletlist>",
+  "name": "Tower",
+  "slug": "cbe7688b00000bac",
+  "icon": "0000041B00001911"
  },
  {
   "description": "At the start of combat, summon a <hyperlink>Vigil</hyperlink> unit.",
@@ -30633,7 +30695,7 @@
     "count": 1
    }
   ],
-  "description": "Deals damage and pushes units away in a 1-hex cone.<br></br>Heal caster for +20 <temphp></temphp> Temporary Hit Point.<br></br>Enter <hyperlink>Defense Mode</hyperlink> after use.",
+  "description": "Deals damage and pushes units away in a 1-hex cone.<br></br>Heal caster for +20 <temphp></temphp> Temporary Hit Point.",
   "name": "Pushing Attack",
   "slug": "rbbp_hs_defender_consolidating_push_ability_hs_defender_consolidating_push",
   "damage": "10<damagephysical></damagephysical> ",
@@ -30649,7 +30711,7 @@
    }
   ],
   "accuracy": "Always Hits",
-  "actionPoints": "<singleuseaction></singleuseaction>",
+  "actionPoints": "<freeaction></freeaction>",
   "range": "1",
   "notes": [
    {
@@ -30753,7 +30815,7 @@
   "icon": "000004BB00000029"
  },
  {
-  "description": "+20% damage via <hyperlink>Retaliation Attacks</hyperlink> and <hyperlink>Opportunity Attacks</hyperlink>.",
+  "description": "+40% damage via <hyperlink>Retaliation Attacks</hyperlink> and <hyperlink>Opportunity Attacks</hyperlink>.",
   "name": "Sentinel",
   "slug": "0000048d00000b46",
   "icon": "000004BB00000026"
@@ -30779,7 +30841,7 @@
   "icon": "000003E300005664"
  },
  {
-  "description": "Once per <turn></turn> Turn, when this unit is damaged by <hyperlink>Magic</hyperlink> attacks or spells it gains:<bulletlist><bullet>Bolstered Resistance</bullet><bullet>Status Protection</bullet></bulletlist>",
+  "description": "Once per <turn></turn> Turn, when this unit is damaged by <hyperlink>Magic</hyperlink> attacks or spells it gains:<bulletlist><bullet>Bolstered Resistance</bullet><bullet>Status Protection</bullet></bulletlist><br></br>When this unit's total <hyperlink><hp></hp> Hit Points</hyperlink> reach 33% or lower, it gains Steadfast.",
   "name": "Adaptive Armor",
   "slug": "0000048d00000b96",
   "icon": "000004BB00000027"
@@ -31263,7 +31325,7 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "description": "All friendly units gain:<bulletlist><bullet>Hastened for 1<turn></turn> <hyperlink>Turn</hyperlink>.</bullet></bulletlist>",
+  "description": "All friendly units gain:<bulletlist><bullet>Hastened for 1<turn></turn> <hyperlink>Turn</hyperlink>.</bullet><bullet>+1 Strengthened for 3 <turn></turn> Turns.</bullet></bulletlist>",
   "name": "Rite of Fury",
   "slug": "hs_ritualist_rite_of_fury_ability_hs_ritualist_rite_of_fury",
   "damage": "",
@@ -31279,7 +31341,7 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "description": "All friendly units gain:<bulletlist><bullet>+1 Bolstered Defense for 3 <turn></turn> Turns.</bullet><bullet>+1 Bolstered Resistance for 3 <turn></turn> Turns.</bullet></bulletlist>",
+  "description": "All friendly units gain:<bulletlist><bullet>+2 Bolstered Defense for 3 <turn></turn> Turns.</bullet><bullet>+2 Bolstered Resistance for 3 <turn></turn> Turns.</bullet></bulletlist>",
   "name": "Rite of Vigil",
   "slug": "hs_ritualist_rite_of_vigil_ability_hs_ritualist_rite_of_vigil",
   "damage": "",
@@ -31433,7 +31495,7 @@
     "note": "Cooldown: 3 <turn></turn>"
    }
   ],
-  "description": "All friendly units in combat:<bulletlist><bullet>Heal for +20 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet></bulletlist>",
+  "description": "All friendly units in combat:<bulletlist><bullet>Heal for +20 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet><bullet>Have 2 <hyperlink>Negative Status Effects</hyperlink> dispelled.</bullet></bulletlist>",
   "name": "Rite of Restoration",
   "slug": "hs_ritualist_rite_of_restoration_ability_hs_ritualist_rite_of_restoration",
   "damage": "",
@@ -31469,7 +31531,7 @@
  {
   "notes": [
    {
-    "note": "Cooldown: 2 <turn></turn>"
+    "note": "Cooldown: 1 <turn></turn>"
    }
   ],
   "description": "Create <hyperlink>Sharp</hyperlink> flora in a 1-hex radius.<br></br>Enemy units in the area of effect:<bulletlist><bullet>Suffer 15<damagePhysical></damagePhysical> <hyperlink>Physical Damage</hyperlink>.</bullet><bullet>Have a base 90% chance of gaining Bleeding.</bullet></bulletlist>",
@@ -31667,6 +31729,9 @@
   "notes": [
    {
     "note": "Cooldown: 1 <turn></turn>"
+   },
+   {
+    "note": "Starts on cooldown"
    }
   ],
   "description": "Target friendly non-Hero unit regains its <hyperlink>Action Points</hyperlink>.<br></br>This effect jumps to 1 additional target within 3 hexes. Enter <hyperlink>Defense Mode</hyperlink> after use.",
@@ -31690,6 +31755,9 @@
   "notes": [
    {
     "note": "Cooldown: 1 <turn></turn>"
+   },
+   {
+    "note": "Starts on cooldown"
    }
   ],
   "description": "Target friendly non-Hero unit regains its <hyperlink>Action Points</hyperlink>.",
@@ -31755,6 +31823,9 @@
   "notes": [
    {
     "note": "Cooldown: 1 <turn></turn>"
+   },
+   {
+    "note": "Starts on cooldown"
    }
   ],
   "description": "Target friendly non-Hero unit regains its <hyperlink>Action Points</hyperlink>.",
@@ -32070,7 +32141,7 @@
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -33724,7 +33795,7 @@
     "note": "Cooldown: 2 <turn></turn>"
    }
   ],
-  "description": "Target enemy unit:<bulletlist><bullet>Suffers Condemned until the end of combat.</bullet><bullet>Base 90% chance of suffering 2 Weakened for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet></bulletlist>",
+  "description": "Target enemy unit:<bulletlist><bullet>Suffers Condemned until the end of combat.</bullet><bullet>Suffering 2 Weakened for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet><bullet>Suffering Mana Drained for 1 <turn></turn> <hyperlink>Turn</hyperlink>.</bullet><bullet>Suffering 5 Burning for 3 <turn></turn> <hyperlink>Turns</hyperlink>.</bullet></bulletlist>",
   "name": "Condemnation",
   "slug": "hs_battlesaint_condemnation_ability_hs_battlesaint_condemnation",
   "damage": "",
@@ -33828,7 +33899,7 @@
     "note": "Cooldown: 1 <turn></turn>"
    }
   ],
-  "description": "Caster loses all stacks of Fervor and gains:<bulletlist><bullet>+1 Strengthened per stack of Fervor consumed.</bullet><bullet>+5<hyperlink><temphp></temphp> Temporary Hit Point</hyperlink> per stack of Fervor consumed.</bullet><bullet>Dispels 1 <hyperlink>Negative Status Effect</hyperlink> per stack of Fervor consumed.</bullet></bulletlist>",
+  "description": "Caster loses all stacks of Fervor and gains:<bulletlist><bullet>+1 Strengthened per stack of Fervor consumed.</bullet><bullet>+5<hyperlink><temphp></temphp> Temporary Hit Point</hyperlink> per stack of Fervor consumed.</bullet><bullet>Dispels 1 <hyperlink>Negative Status Effect</hyperlink> per stack of Fervor consumed.</bullet></bulletlist><br></br><br></br>Adjacent friendly units have 2 <hyperlink>Negative Status Effects</hyperlink> dispelled.",
   "name": "Warrior's Fervor",
   "slug": "hs_battlesaint_purifying_fervor_ability_hs_battlesaint_purifying_fervor",
   "damage": "",
@@ -35130,7 +35201,7 @@
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -35655,7 +35726,7 @@
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -36082,7 +36153,7 @@
  },
  {
   "modifiers": [],
-  "description": "Target unit sustains damage and has 1 (90%) <hyperlink>Positive Status Effect</hyperlink> removed.",
+  "description": "Target unit sustains damage and has 1 <hyperlink>Positive Status Effect</hyperlink> removed.",
   "name": "Purging Blast",
   "slug": "magic_blast_(single)_ability_oathsworn_staff_wisdom_2h_item_tier_i",
   "damage": "18<damagespirit></damagespirit> ",
@@ -41082,7 +41153,7 @@
  },
  {
   "modifiers": [],
-  "description": "Target unit sustains damage and has 1 (90%) <hyperlink>Positive Status Effect</hyperlink> removed.",
+  "description": "Target unit sustains damage and has 1 <hyperlink>Positive Status Effect</hyperlink> removed.",
   "name": "Purging Blast",
   "slug": "magic_blast_(single)_ability_oathsworn_staff_bravery_2h_item_tier_i",
   "damage": "18<damagespirit></damagespirit> ",
@@ -41131,7 +41202,7 @@
  },
  {
   "modifiers": [],
-  "description": "Target unit sustains damage and has 1 (90%) <hyperlink>Positive Status Effect</hyperlink> removed.",
+  "description": "Target unit sustains damage and has 1 <hyperlink>Positive Status Effect</hyperlink> removed.",
   "name": "Purging Blast",
   "slug": "magic_blast_(single)_ability_oathsworn_staff_righteousness_2h_item_tier_i",
   "damage": "18<damagespirit></damagespirit> ",
@@ -43119,7 +43190,7 @@
  {
   "modifiers": [
    {
-    "description": "Inflict Weakened for 3 <turn></turn> Turns.",
+    "description": "Base 60% chance of inflicting Weakened for 3 <turn></turn> Turns.",
     "name": "Weakened",
     "count": 1
    }
@@ -43127,7 +43198,7 @@
   "description": "Adjacent enemy units sustain damage. Then this unit moves to target hex and enters <hyperlink>Defense Mode</hyperlink>.",
   "name": "Pestilent Escape",
   "slug": "pestilent_escape_ability_death_beetle_mount_item_tier_ii",
-  "damage": "10<damagephysical></damagephysical> 10<damageblight></damageblight> ",
+  "damage": "8<damagephysical></damagephysical> 8<damageblight></damageblight> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Movement</hyperlink>"
@@ -54201,7 +54272,7 @@
   "icon": "0000042A000004CD"
  },
  {
-  "description": "Until the end of their next combat, this unit has:<bulletlist><bullet>+20 <hyperlink><hp></hp> Hit Points</hyperlink></bullet><bullet>+15 <happiness></happiness> <hyperlink>Morale</hyperlink></bullet></bulletlist>",
+  "description": "Until the end of their next combat, this unit has:<bulletlist><bullet>+10 <hyperlink><hp></hp> Hit Points</hyperlink></bullet><bullet>+15 <happiness></happiness> <hyperlink>Morale</hyperlink></bullet></bulletlist>",
   "name": "Morbid Sacrifice",
   "slug": "0000048d00001ba3",
   "icon": "0000048D00001A6E"
@@ -56871,7 +56942,7 @@
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -57291,7 +57362,7 @@
   ],
   "accuracy": "Always Hits",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {

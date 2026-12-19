@@ -2167,7 +2167,7 @@
   "resid": 4986457030787,
   "id": "Нексус_извлечения",
   "DLC": "EMPIRESANDASHES ",
-  "description": "",
+  "description": "Во время <hyperlink>сбора сеньоров</hyperlink> открывает доступ к <hyperlink>громобою</hyperlink>.",
   "name": "Нексус извлечения",
   "icon": "0000048900000084",
   "is_sector_upgrade": false
