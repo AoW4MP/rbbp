@@ -44,7 +44,7 @@
   "description": "Выбранный вражеский воин получает урон. <bulletlist><bullet>Применяет эффект «Озноб» на 3 <hyperlink>х.</hyperlink></bullet><bullet>С базовой вероятностью 90% может дополнительно наложить 2 ур. эффекта «Озноб».</bullet></bulletlist>",
   "name": "Леденящий луч",
   "slug": "chilling_ray_ability_000004E000000133",
-  "damage": "35<damagefrost></damagefrost> ",
+  "damage": "30<damagefrost></damagefrost> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Ослабление^N</hyperlink>"
@@ -200,7 +200,7 @@
   ],
   "accuracy": "90%",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "6",
+  "range": "4",
   "notes": [
    {
     "note": "Действует правило <hyperlink>прямой видимости</hyperlink>."
@@ -1825,13 +1825,13 @@
  {
   "modifiers": [
    {
-    "description": "Игнорирует 50% от <defense></defense> <hyperlink>защиты</hyperlink> цели.",
-    "name": "Бронебойная атака",
+    "description": "С базовой вероятностью 90% может на 3 <turn></turn> х. применить эффект «Наэлектризованность».",
+    "name": "Наэлектризованность",
     "count": 1
    },
    {
-    "description": "С базовой вероятностью 90% может на 3 <turn></turn> х. применить эффект «Наэлектризованность».",
-    "name": "Наэлектризованность",
+    "description": "С базовой вероятностью 120% может на 3 <turn></turn> х. применить эффект «Пробитая защита».",
+    "name": "Пробитая защита",
     "count": 1
    }
   ],
@@ -7162,7 +7162,7 @@
  {
   "modifiers": [
    {
-    "description": "Применяет эффект «Слабость» на 3 <turn></turn> х.",
+    "description": "С базовой вероятностью 90% может на 3 <turn></turn> х. применить эффект «Слабость».",
     "name": "Слабость",
     "count": 1
    }
@@ -7917,6 +7917,11 @@
  {
   "modifiers": [
    {
+    "description": "Атаки применяют эффект «Приговор».",
+    "name": "Приговор",
+    "count": 1
+   },
+   {
     "description": "Применяет эффект «Пробитая защита» на 3 <turn></turn> х.",
     "name": "Пробитая защита",
     "count": 1
@@ -7930,7 +7935,7 @@
   "description": "Наносит урон вражеским воинам в конусе размером 2 кл. Воины под воздействием эффекта «Приговор» получают на 20% ед. больше урона.",
   "name": "Божественное рассечение",
   "slug": "divine_sundering_ability_00000490000028FF",
-  "damage": "20<damagefire></damagefire> 20<damagespirit></damagespirit> ",
+  "damage": "25<damagefire></damagefire> 25<damagespirit></damagespirit> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Ближний бой^Ma{1}n{2}</hyperlink>"
@@ -7947,7 +7952,7 @@
   "range": "1",
   "notes": [
    {
-    "note": "Перезарядка: 2 <turn></turn>"
+    "note": "Перезарядка: 1 <turn></turn>"
    }
   ],
   "icon": "000004C00000049C"
@@ -10530,7 +10535,7 @@
  },
  {
   "modifiers": [],
-  "description": "Наносит выбранному воину урон и снимает с него 1 (90%) <hyperlink>положительный эффект</hyperlink>.",
+  "description": "Наносит выбранному воину урон и снимает с него 1 <hyperlink>положительный эффект</hyperlink>.",
   "name": "Очищающий взрыв",
   "slug": "magic_blast_(single)_ability_0000049000000E8B_0000049700000fb5",
   "damage": "14<damagespirit></damagespirit> ",
@@ -10564,10 +10569,10 @@
     "note": "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>."
    },
    {
-    "note": "Перезарядка: 3 <turn></turn>"
+    "note": "Перезарядка: 2 <turn></turn>"
    }
   ],
-  "description": "Дружественные воины в радиусе 1 кл. восстанавливают 20 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.",
+  "description": "Дружественные воины в радиусе 1 кл. восстанавливают 25 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.",
   "name": "Обет исцеления",
   "slug": "vow_of_healing_ability_0000049000000E8B_0000049700000fb5",
   "damage": "",
@@ -10619,7 +10624,7 @@
     "note": "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>."
    }
   ],
-  "description": "Наносит выбранному воину урон и снимает с него 1 (90%) <hyperlink>положительный эффект</hyperlink>.",
+  "description": "Наносит выбранному воину урон и снимает с него 1 <hyperlink>положительный эффект</hyperlink>.",
   "name": "Очищающий взрыв",
   "slug": "magic_blast_(single)_ability_0000049000000E8B_0000049700000fb2",
   "damage": "14<damagespirit></damagespirit> ",
@@ -10645,10 +10650,10 @@
     "note": "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>."
    },
    {
-    "note": "Перезарядка: 3 <turn></turn>"
+    "note": "Перезарядка: 2 <turn></turn>"
    }
   ],
-  "description": "Дружественные воины в радиусе 1 кл. восстанавливают 20 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.",
+  "description": "Дружественные воины в радиусе 1 кл. восстанавливают 25 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.",
   "name": "Обет исцеления",
   "slug": "vow_of_healing_ability_0000049000000E8B_0000049700000fb2",
   "damage": "",
@@ -10694,7 +10699,7 @@
     "note": "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>."
    }
   ],
-  "description": "Наносит выбранному воину урон и снимает с него 1 (90%) <hyperlink>положительный эффект</hyperlink>.",
+  "description": "Наносит выбранному воину урон и снимает с него 1 <hyperlink>положительный эффект</hyperlink>.",
   "name": "Очищающий взрыв",
   "slug": "magic_blast_(single)_ability_0000049000000E8B_0000049700000fb8",
   "damage": "14<damagespirit></damagespirit> ",
@@ -10720,10 +10725,10 @@
     "note": "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>."
    },
    {
-    "note": "Перезарядка: 3 <turn></turn>"
+    "note": "Перезарядка: 2 <turn></turn>"
    }
   ],
-  "description": "Дружественные воины в радиусе 1 кл. восстанавливают 20 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.",
+  "description": "Дружественные воины в радиусе 1 кл. восстанавливают 25 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.",
   "name": "Обет исцеления",
   "slug": "vow_of_healing_ability_0000049000000E8B_0000049700000fb8",
   "damage": "",
@@ -11105,7 +11110,7 @@
  {
   "modifiers": [
    {
-    "description": "Применяет эффект «Слабость» на 3 <turn></turn> х.",
+    "description": "С базовой вероятностью 60% может на 3 <turn></turn> х. применить эффект «Слабость».",
     "name": "Слабость",
     "count": 1
    }
@@ -11113,7 +11118,7 @@
   "description": "Вражеские воины по соседству получают урон, затем воин перемещается на указанную клетку и встаёт в <hyperlink>защитную позицию</hyperlink>.",
   "name": "Чумное бегство",
   "slug": "pestilent_escape_ability_000004900000091E",
-  "damage": "6<damagephysical></damagephysical> 6<damageblight></damageblight> ",
+  "damage": "8<damagephysical></damagephysical> 8<damageblight></damageblight> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Перемещение^N</hyperlink>"
@@ -19358,7 +19363,7 @@
  },
  {
   "modifiers": [],
-  "description": "Вражеские воины в радиусе 1 кл.:<bulletlist><bullet>получают урон;</bullet><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> получают эффект «Пробитая защита».</bullet><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> получают эффект «Пробитое сопротивление».</bullet></bulletlist><br></br>В случае успеха на 3 <hyperlink>х.</hyperlink> даёт эффекты «Усиленная защита» и «Усиленное сопротивление» всем дружественным воинам в радиусе 2 кл. от заклинателя.",
+  "description": "Вражеские воины в радиусе 1 кл.:<bulletlist><bullet>получают урон;</bullet><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> получают эффект «Пробитая защита» (2).</bullet></bulletlist><br></br>В случае успеха на 3 <hyperlink>х.</hyperlink> даёт эффект «Усиленная защита» всем дружественным воинам в радиусе 2 кл. от заклинателя.",
   "name": "Трансмутация",
   "slug": "transmute_ability_0000041B00001093",
   "damage": "12<damagephysical></damagephysical> 12<damagefire></damagefire> ",
@@ -19697,6 +19702,22 @@
   "range": "1",
   "notes": [],
   "icon": "000003EB0000040D"
+ },
+ {
+  "notes": [
+   {
+    "note": "Перезарядка: 3 <turn></turn>"
+   }
+  ],
+  "description": "На 1 <turn></turn> х. даёт:<bulletlist><bullet>+1 к очкам движения;</bullet><bullet>«Неуловимый»</bullet></bulletlist>",
+  "name": "Бег",
+  "slug": "hs_sprint_ability_0000041B00000BB2",
+  "damage": "",
+  "requisites": [],
+  "accuracy": "Всегда попадает в цель",
+  "actionPoints": "<freeaction></freeaction>",
+  "range": "0",
+  "icon": "000003E3000054EB"
  },
  {
   "modifiers": [
@@ -22893,7 +22914,7 @@
  {
   "modifiers": [
    {
-    "description": "С базовой вероятностью 60% может на 1 <turn></turn> х. применить эффект «Оглушение».",
+    "description": "С базовой вероятностью 90% может на 1 <turn></turn> х. применить эффект «Оглушение».",
     "name": "Оглушение",
     "count": 1
    },
@@ -23013,6 +23034,12 @@
   "name": "Аура духа",
   "slug": "000003e300006be6",
   "icon": "000003E300006BE7"
+ },
+ {
+  "description": "Этот воин невосприимчив к эффекту «Слепота».",
+  "name": "Невосприимчивость к эффекту: слепота",
+  "slug": "0000049700003539",
+  "icon": "000004970000353B"
  },
  {
   "damage": "<xpCol>10<damagespirit></damagespirit></xpCol>",
@@ -24846,7 +24873,7 @@
   ],
   "accuracy": "Всегда попадает в цель",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -25673,7 +25700,7 @@
  {
   "modifiers": [
    {
-    "description": "С базовой вероятностью 60% может:<bulletlist><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> применить эффект «Уязвимость к эффектам»;</bullet><bullet>исцелить себя на 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
+    "description": "С базовой вероятностью 90% может:<bulletlist><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> применить эффект «Уязвимость к эффектам»;</bullet><bullet>исцелить себя на 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
     "name": "Поиск слабого места",
     "count": 1
    },
@@ -25712,7 +25739,7 @@
  {
   "modifiers": [
    {
-    "description": "С базовой вероятностью 60% может:<bulletlist><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> применить эффект «Уязвимость к эффектам»;</bullet><bullet>исцелить себя на 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
+    "description": "С базовой вероятностью 90% может:<bulletlist><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> применить эффект «Уязвимость к эффектам»;</bullet><bullet>исцелить себя на 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
     "name": "Поиск слабого места",
     "count": 1
    },
@@ -26004,7 +26031,7 @@
  {
   "modifiers": [
    {
-    "description": "С базовой вероятностью 60% может:<bulletlist><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> применить эффект «Уязвимость к эффектам»;</bullet><bullet>исцелить себя на 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
+    "description": "С базовой вероятностью 90% может:<bulletlist><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> применить эффект «Уязвимость к эффектам»;</bullet><bullet>исцелить себя на 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
     "name": "Поиск слабого места",
     "count": 1
    },
@@ -27827,7 +27854,7 @@
  {
   "modifiers": [
    {
-    "description": "С базовой вероятностью 60% может на 1 <turn></turn> х. применить эффект «Заморожен». В случае неудачи применяет эффект «Озноб».",
+    "description": "С базовой вероятностью 30% может на 1 <turn></turn> х. применить эффект «Заморожен». В случае неудачи применяет эффект «Озноб».",
     "name": "Заморожен",
     "count": 1
    },
@@ -28723,7 +28750,7 @@
     "note": "Перезарядка: 1 <turn></turn>"
    }
   ],
-  "description": "Выбранный дружественный воин:<bulletlist><bullet>восстанавливает 35 ед. <temphp></temphp> временного здоровья.</bullet><bullet>избавляется от <hyperlink>отрицательных эффектов</hyperlink>.</bullet></bulletlist>",
+  "description": "Выбранный дружественный воин:<bulletlist><bullet>восстанавливает 60 ед. <temphp></temphp> временного здоровья.</bullet><bullet>избавляется от <hyperlink>отрицательных эффектов</hyperlink>.</bullet></bulletlist>",
   "name": "Целительная молитва",
   "slug": "healing_prayer_ability_000003E300004830",
   "damage": "",
@@ -29083,10 +29110,10 @@
   "icon": "0000045E00000D30"
  },
  {
-  "description": "Невосприимчивость к эффекту «Отравление».",
-  "name": "Невосприимчивость к эффекту: Отравление",
+  "description": "Этот воин невосприимчив к эффекту «Отравление».",
+  "name": "Невосприимчивость к эффекту: отравление",
   "slug": "0000048b00000086",
-  "icon": "0000049700000866"
+  "icon": "00000497000046E1"
  },
  {
   "modifiers": [
@@ -29254,7 +29281,7 @@
  {
   "modifiers": [
    {
-    "description": "Применяет эффект «Горение» (3 )на 3 <turn></turn> х.",
+    "description": "Применяет эффект «Горение» (5 )на 3 <turn></turn> х.",
     "name": "Горение",
     "count": 1
    }
@@ -29459,6 +29486,41 @@
    }
   ],
   "icon": "000003FE0000098F"
+ },
+ {
+  "notes": [
+   {
+    "note": "Действует правило <hyperlink>прямой видимости</hyperlink>."
+   },
+   {
+    "note": "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>."
+   }
+  ],
+  "description": "Магическая атака, направленная на выбранного воина.",
+  "name": "Взрыв стали",
+  "slug": "magic_hero_blast_(physical)_ability_CBE7688B00000B80",
+  "damage": "16<damagephysical></damagephysical> ",
+  "requisites": [
+   {
+    "requisite": "<hyperlink>Базовые^Pa{1}</hyperlink>"
+   },
+   {
+    "requisite": "<hyperlink>Магия^F</hyperlink>"
+   },
+   {
+    "requisite": "<hyperlink>Однократная атака^Fa{1}n{2}</hyperlink>"
+   }
+  ],
+  "accuracy": "90%",
+  "actionPoints": "<singleuseaction></singleuseaction>",
+  "range": "4",
+  "icon": "000003E600000566"
+ },
+ {
+  "description": "Башня обладает следующими особенностями:<bulletlist><bullet>не оставляет трупов в случае гибели;</bullet><bullet>свойство «Обездвижен»;</bullet><bullet>невосприимчивость к изменениям боевого духа;</bullet><bullet>невосприимчивость к <flank></flank> <hyperlink>атакам с фланга</hyperlink>.</bullet></bulletlist>",
+  "name": "Башня",
+  "slug": "cbe7688b00000bac",
+  "icon": "0000041B00001911"
  },
  {
   "description": "В начале боя призывает <hyperlink>смотрящего</hyperlink>.",
@@ -30633,7 +30695,7 @@
     "count": 1
    }
   ],
-  "description": "Наносит урон и отталкивает воинов в конусе размером 1 кл.<br></br>Восстанавливает заклинателю +20 ед. <temphp></temphp> временного здоровья.<br></br>После использования воин встаёт в <hyperlink>защитную позицию</hyperlink>.",
+  "description": "Наносит урон и отталкивает воинов в конусе размером 1 кл.<br></br>Восстанавливает заклинателю +20 ед. <temphp></temphp> временного здоровья.",
   "name": "Атака толчком",
   "slug": "rbbp_hs_defender_consolidating_push_ability_hs_defender_consolidating_push",
   "damage": "10<damagephysical></damagephysical> ",
@@ -30649,7 +30711,7 @@
    }
   ],
   "accuracy": "Всегда попадает в цель",
-  "actionPoints": "<singleuseaction></singleuseaction>",
+  "actionPoints": "<freeaction></freeaction>",
   "range": "1",
   "notes": [
    {
@@ -30753,7 +30815,7 @@
   "icon": "000004BB00000029"
  },
  {
-  "description": "+20% к урону <hyperlink>ответными ударами</hyperlink> и <hyperlink>неплановыми атаками</hyperlink>.",
+  "description": "+40% к урону <hyperlink>ответными ударами</hyperlink> и <hyperlink>неплановыми атаками</hyperlink>.",
   "name": "Страж",
   "slug": "0000048d00000b46",
   "icon": "000004BB00000026"
@@ -30779,7 +30841,7 @@
   "icon": "000003E300005664"
  },
  {
-  "description": "Один раз за <turn></turn> ход, когда этому воину наносится урон <hyperlink>магическими</hyperlink> атаками или заклинаниями, он получает:<bulletlist><bullet>«Усиленное сопротивление»;</bullet><bullet>«Защита от эффектов».</bullet></bulletlist>",
+  "description": "Один раз за <turn></turn> ход, когда этому воину наносится урон <hyperlink>магическими</hyperlink> атаками или заклинаниями, он получает:<bulletlist><bullet>«Усиленное сопротивление»;</bullet><bullet>«Защита от эффектов».</bullet></bulletlist><br></br>Когда <hp></hp> <hyperlink>здоровье</hyperlink> этого воина опускается до 33% и ниже, он получает способность «Стойкость».",
   "name": "Адаптивная броня",
   "slug": "0000048d00000b96",
   "icon": "000004BB00000027"
@@ -31263,7 +31325,7 @@
     "note": "Перезарядка: 3 <turn></turn>"
    }
   ],
-  "description": "Все дружественные воины получают:<bulletlist><bullet>эффект «Ускорение» на 1 <turn></turn> <hyperlink>х.</hyperlink></bullet></bulletlist>",
+  "description": "Все дружественные воины получают:<bulletlist><bullet>эффект «Ускорение» на 1 <turn></turn> <hyperlink>х.</hyperlink>;</bullet><bullet>эффект «Дополнительная сила» (1) на 3 <turn></turn> х.</bullet></bulletlist>",
   "name": "Обряд ярости",
   "slug": "hs_ritualist_rite_of_fury_ability_hs_ritualist_rite_of_fury",
   "damage": "",
@@ -31279,7 +31341,7 @@
     "note": "Перезарядка: 3 <turn></turn>"
    }
   ],
-  "description": "Все дружественные воины получают:<bulletlist><bullet>эффект «Усиленная защита» (1) на 3 <turn></turn> х.;</bullet><bullet>эффект «Усиленное сопротивление» (1) на 3 <turn></turn> х.</bullet></bulletlist>",
+  "description": "Все дружественные воины получают:<bulletlist><bullet>эффект «Усиленная защита» (2) на 3 <turn></turn> х.;</bullet><bullet>эффект «Усиленное сопротивление» (2) на 3 <turn></turn> х.</bullet></bulletlist>",
   "name": "Обряд дозора",
   "slug": "hs_ritualist_rite_of_vigil_ability_hs_ritualist_rite_of_vigil",
   "damage": "",
@@ -31433,7 +31495,7 @@
     "note": "Перезарядка: 3 <turn></turn>"
    }
   ],
-  "description": "Все дружественные воины в бою:<bulletlist><bullet>восстанавливают 20 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>",
+  "description": "Все дружественные воины в бою:<bulletlist><bullet>восстанавливают 20 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet><bullet>Избавляются от 2 <hyperlink>отрицательных эффектов</hyperlink>.</bullet></bulletlist>",
   "name": "Обряд восстановления",
   "slug": "hs_ritualist_rite_of_restoration_ability_hs_ritualist_rite_of_restoration",
   "damage": "",
@@ -31469,7 +31531,7 @@
  {
   "notes": [
    {
-    "note": "Перезарядка: 2 <turn></turn>"
+    "note": "Перезарядка: 1 <turn></turn>"
    }
   ],
   "description": "Создаёт <hyperlink>шипастую</hyperlink> растительность в радиусе 1 кл.<br></br>Вражеские воины в области действия эффекта:<bulletlist><bullet>получают 15 ед. <damagePhysical></damagePhysical> <hyperlink>физического урона</hyperlink>;</bullet><bullet>с базовой вероятностью 90% могут получить эффект «Кровотечение».</bullet></bulletlist>",
@@ -31667,6 +31729,9 @@
   "notes": [
    {
     "note": "Перезарядка: 1 <turn></turn>"
+   },
+   {
+    "note": "На перезарядке в начале битвы"
    }
   ],
   "description": "Выбранный дружественный воин (кроме героя) восстанавливает <hyperlink>очки действия</hyperlink>.<br></br>Затем эффект переходит на другие цели (до 1) в радиусе 3 кл. После использования встаёт в <hyperlink>защитную позицию</hyperlink>.",
@@ -31690,6 +31755,9 @@
   "notes": [
    {
     "note": "Перезарядка: 1 <turn></turn>"
+   },
+   {
+    "note": "На перезарядке в начале битвы"
    }
   ],
   "description": "Выбранный дружественный воин (кроме героя) восстанавливает <hyperlink>очки действия</hyperlink>.",
@@ -31755,6 +31823,9 @@
   "notes": [
    {
     "note": "Перезарядка: 1 <turn></turn>"
+   },
+   {
+    "note": "На перезарядке в начале битвы"
    }
   ],
   "description": "Выбранный дружественный воин (кроме героя) восстанавливает <hyperlink>очки действия</hyperlink>.",
@@ -32070,7 +32141,7 @@
   ],
   "accuracy": "Всегда попадает в цель",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -33724,7 +33795,7 @@
     "note": "Перезарядка: 2 <turn></turn>"
    }
   ],
-  "description": "Выбранный вражеский воин:<bulletlist><bullet>получает эффект «Приговор» до конца боя;</bullet><bullet>с базовой вероятностью 90% на 3 <turn></turn> <hyperlink>х.</hyperlink> получает эффект «Слабость» (2).</bullet></bulletlist>",
+  "description": "Выбранный вражеский воин:<bulletlist><bullet>получает эффект «Приговор» до конца боя;</bullet><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> получает эффект «Слабость» (2);</bullet><bullet>на 1 <turn></turn> <hyperlink>х.</hyperlink> получает эффект «Лишённый маны»;</bullet><bullet>на 3 <turn></turn> <hyperlink>х.</hyperlink> получает эффект «Горение» (5).</bullet></bulletlist>",
   "name": "Осуждение",
   "slug": "hs_battlesaint_condemnation_ability_hs_battlesaint_condemnation",
   "damage": "",
@@ -33828,7 +33899,7 @@
     "note": "Перезарядка: 1 <turn></turn>"
    }
   ],
-  "description": "Заклинатель тратит все накопленные уровни пыла и:<bulletlist><bullet>получает способность «Дополнительная сила» (1) за каждый потраченный уровень пыла;</bullet><bullet>восстанавливает 5 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink> за каждый потраченный уровень пыла;</bullet><bullet>избавляется от 1 <hyperlink>отрицательного эффекта</hyperlink> за каждый потраченный уровень пыла.</bullet></bulletlist>",
+  "description": "Заклинатель тратит все накопленные уровни пыла и:<bulletlist><bullet>получает способность «Дополнительная сила» (1) за каждый потраченный уровень пыла;</bullet><bullet>восстанавливает 5 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink> за каждый потраченный уровень пыла;</bullet><bullet>избавляется от 1 <hyperlink>отрицательного эффекта</hyperlink> за каждый потраченный уровень пыла.</bullet></bulletlist><br></br><br></br>Дружественные воины по соседству избавляются от 2 <hyperlink>отрицательных эффектов</hyperlink>.",
   "name": "Воинский пыл",
   "slug": "hs_battlesaint_purifying_fervor_ability_hs_battlesaint_purifying_fervor",
   "damage": "",
@@ -35130,7 +35201,7 @@
   ],
   "accuracy": "Всегда попадает в цель",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -35655,7 +35726,7 @@
   ],
   "accuracy": "Всегда попадает в цель",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -36082,7 +36153,7 @@
  },
  {
   "modifiers": [],
-  "description": "Наносит выбранному воину урон и снимает с него 1 (90%) <hyperlink>положительный эффект</hyperlink>.",
+  "description": "Наносит выбранному воину урон и снимает с него 1 <hyperlink>положительный эффект</hyperlink>.",
   "name": "Очищающий взрыв",
   "slug": "magic_blast_(single)_ability_oathsworn_staff_wisdom_2h_item_tier_i",
   "damage": "18<damagespirit></damagespirit> ",
@@ -41082,7 +41153,7 @@
  },
  {
   "modifiers": [],
-  "description": "Наносит выбранному воину урон и снимает с него 1 (90%) <hyperlink>положительный эффект</hyperlink>.",
+  "description": "Наносит выбранному воину урон и снимает с него 1 <hyperlink>положительный эффект</hyperlink>.",
   "name": "Очищающий взрыв",
   "slug": "magic_blast_(single)_ability_oathsworn_staff_bravery_2h_item_tier_i",
   "damage": "18<damagespirit></damagespirit> ",
@@ -41131,7 +41202,7 @@
  },
  {
   "modifiers": [],
-  "description": "Наносит выбранному воину урон и снимает с него 1 (90%) <hyperlink>положительный эффект</hyperlink>.",
+  "description": "Наносит выбранному воину урон и снимает с него 1 <hyperlink>положительный эффект</hyperlink>.",
   "name": "Очищающий взрыв",
   "slug": "magic_blast_(single)_ability_oathsworn_staff_righteousness_2h_item_tier_i",
   "damage": "18<damagespirit></damagespirit> ",
@@ -43119,7 +43190,7 @@
  {
   "modifiers": [
    {
-    "description": "Применяет эффект «Слабость» на 3 <turn></turn> х.",
+    "description": "С базовой вероятностью 60% может на 3 <turn></turn> х. применить эффект «Слабость».",
     "name": "Слабость",
     "count": 1
    }
@@ -43127,7 +43198,7 @@
   "description": "Вражеские воины по соседству получают урон, затем воин перемещается на указанную клетку и встаёт в <hyperlink>защитную позицию</hyperlink>.",
   "name": "Чумное бегство",
   "slug": "pestilent_escape_ability_death_beetle_mount_item_tier_ii",
-  "damage": "10<damagephysical></damagephysical> 10<damageblight></damageblight> ",
+  "damage": "8<damagephysical></damagephysical> 8<damageblight></damageblight> ",
   "requisites": [
    {
     "requisite": "<hyperlink>Перемещение^N</hyperlink>"
@@ -54201,7 +54272,7 @@
   "icon": "0000042A000004CD"
  },
  {
-  "description": "До конца своего следующего боя воин получает:<bulletlist><bullet>+20 ед. <hp></hp> <hyperlink>здоровья</hyperlink>;</bullet><bullet>+15 к <happiness></happiness> <hyperlink>боевому духу</hyperlink>.</bullet></bulletlist>",
+  "description": "До конца своего следующего боя воин получает:<bulletlist><bullet>+10 ед. <hp></hp> <hyperlink>здоровья</hyperlink>;</bullet><bullet>+15 к <happiness></happiness> <hyperlink>боевому духу</hyperlink>.</bullet></bulletlist>",
   "name": "Мрачное жертвоприношение",
   "slug": "0000048d00001ba3",
   "icon": "0000048D00001A6E"
@@ -56871,7 +56942,7 @@
   ],
   "accuracy": "Всегда попадает в цель",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {
@@ -57291,7 +57362,7 @@
   ],
   "accuracy": "Всегда попадает в цель",
   "actionPoints": "<singleuseaction></singleuseaction>",
-  "range": "4",
+  "range": "0",
   "icon": "000003E300005A62"
  },
  {

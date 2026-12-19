@@ -412,7 +412,7 @@
     "upgrade_slug": "Призматическая_башня"
    },
    {
-    "description": "За каждую вашу <hyperlink>приверженность</hyperlink>, уровень которых выше или равен 5, воины под действием чар получают:<bulletlist><bullet>+ к урону того типа, которому соответствует приверженность;</bullet><bullet>+ к защите от урона того типа, которому соответствует приверженность.</bullet></bulletlist><br></br>Эффекты <hyperlink>усиливаются</hyperlink> для однократных атак.",
+    "description": "Воины под действием чар получают:<bulletlist><bullet>+ к урону каждого типа;</bullet><bullet>+ к защите от каждого типа урона.</bullet></bulletlist><br></br>Эффекты <hyperlink>усиливаются</hyperlink> для однократных атак.",
     "name": "Пробуждение космоса",
     "spell_slug": "Пробуждение_космоса",
     "tier": 10,
@@ -2412,7 +2412,7 @@
   "icon": "0000048D00001A64",
   "skills": [
    {
-    "description": "Воины в выбранной дружественной армии:<bulletlist><bullet>восстанавливают всё <hp></hp> <hyperlink>здоровье</hyperlink>;</bullet><bullet>на 3 <turn></turn> х. получают свойство «Универсальный камуфляж»;</bullet><bullet>получают +15 к <happiness></happiness> <hyperlink>боевому духу</hyperlink> до конца своего следующего боя;</bullet><bullet>получают +20 к <hp></hp> <hyperlink>здоровью</hyperlink> до конца своего следующего боя.</bullet></bulletlist>",
+    "description": "Воины в выбранной дружественной армии:<bulletlist><bullet>восстанавливают всё <hp></hp> <hyperlink>здоровье</hyperlink>;</bullet><bullet>на 3 <turn></turn> х. получают свойство «Универсальный камуфляж»;</bullet><bullet>получают +15 к <happiness></happiness> <hyperlink>боевому духу</hyperlink> до конца своего следующего боя;</bullet><bullet>получают +10 к <hp></hp> <hyperlink>здоровью</hyperlink> до конца своего следующего боя.</bullet></bulletlist>",
     "name": "Мрачное жертвоприношение",
     "spell_slug": "Мрачное_жертвоприношение",
     "tier": 3,
@@ -5294,11 +5294,11 @@
     "type": "<caststrategic></caststrategic> <hyperlink>Заклинание призыва</hyperlink>"
    },
    {
-    "description": "Все дружественные воины на 2 <turn></turn> х. получают способность «За монарха!», словно монарх лично присутствует на поле сражения.",
-    "name": "Монарший указ",
-    "spell_slug": "Монарший_указ",
+    "description": "Дружественные воины в радиусе 1 кл. на 1 <turn></turn> х. получают:<bulletlist><bullet>«Мастер обороны».</bullet></bulletlist>",
+    "name": "Держать строй",
+    "spell_slug": "Держать_строй",
     "tier": 3,
-    "type": "<casttactical></casttactical> <hyperlink>Чары для битвы</hyperlink>"
+    "type": "<casttactical></casttactical> <hyperlink>Заклинание усиления</hyperlink>"
    },
    {
     "description": "Все дружественные воины на 3 <turn></turn> <hyperlink>х.</hyperlink> получают:<bulletlist><bullet>+5 к <happiness></happiness> <hyperlink>боевому духу</hyperlink> в начале вашего <turn></turn> <hyperlink>хода</hyperlink>.</bullet></bulletlist>",
@@ -5386,7 +5386,7 @@
     "type": "<hyperlink>Осадный проект</hyperlink>"
    },
    {
-    "description": "Дружественные воины в радиусе  кл.:<bulletlist><bullet>восстанавливают  ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>;</bullet><bullet>избавляются от отрицательных эффектов.</bullet></bulletlist>",
+    "description": "Дружественные воины в радиусе 1 кл.:<bulletlist><bullet>восстанавливают 25 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>;</bullet><bullet>избавляются от <hyperlink>отрицательных эффектов</hyperlink>.</bullet></bulletlist>",
     "name": "Очистительное пламя",
     "spell_slug": "Очистительное_пламя",
     "tier": 5,
@@ -5446,7 +5446,7 @@
     "type": "<casttactical></casttactical> <hyperlink>Заклинание усиления и исцеления</hyperlink>"
    },
    {
-    "description": "Воины под действием чар получают:<bulletlist><bullet>+ к <xp></xp> <hyperlink>опыту</hyperlink> каждый <turn></turn> ход;</bullet><bullet>способность «Исчезновение», благодаря которой воины, чьё <hp></hp> <hyperlink>здоровье</hyperlink> упало до нуля, исцеляются один раз за бой.</bullet></bulletlist>",
+    "description": "Воины под действием чар получают:<bulletlist><bullet>+15 к <xp></xp> <hyperlink>опыту</hyperlink> каждый <turn></turn> ход.</bullet><bullet>Воины со способностью «Развитие»:<bulletlist><bullet>«Исчезновение»</bullet></bulletlist></bullet><bullet>Воины со способностью «Продукт эволюции»:<bulletlist><bullet>+10 <hp></hp> <hyperlink>Здоровье</hyperlink></bullet><bullet>+1 <defense></defense> <hyperlink>Защита</hyperlink></bullet><bullet>+1 <resistance></resistance> <hyperlink>Сопротивление</hyperlink></bullet></bulletlist></bullet></bulletlist>",
     "name": "Чары ускоренной эволюции",
     "spell_slug": "Чары_ускоренной_эволюции",
     "tier": 2,
@@ -5742,7 +5742,7 @@
     "type": "<hyperlink>Осадный проект</hyperlink>"
    },
    {
-    "description": "Цели в радиусе  кл. получают эффект «Невезение» (2).",
+    "description": "Вражеские воины в радиусе 2 кл.:<bulletlist><bullet>с базовой вероятностью 90% на 3 <turn></turn> х. получают эффект «Невезение» (2).</bullet></bulletlist>",
     "name": "Проклятие невезучести",
     "spell_slug": "Проклятие_невезучести",
     "tier": 3,

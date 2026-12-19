@@ -287,7 +287,8 @@ async function BuildRbbpEntityIndexByEnglishName(contentLang) {
     };
     const itemsLocByResid = byKey(itemsLoc, "resid");
     for (const item of itemsEN) {
-        if (!item.icon || !RBBP_ITEM_NAMES.has(item.name)) continue;
+        const isBreachgunParley = item.id === "pirate_negotiations_non_magic_tier_3";
+        if (!item.icon || (!isBreachgunParley && !RBBP_ITEM_NAMES.has(item.name))) continue;
         add(item.name, {
             type: "item",
             icon: `/rbbp/Icons/UnitIcons/${item.icon}.png`,

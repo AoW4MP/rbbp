@@ -3,7 +3,7 @@ const tooltipHoverInput = window.matchMedia("(any-hover: hover)");
 
 function closeTooltips() {
     clearTimeout(tooltipSettleTimer);
-    clearTimeout(tooltipSwitchTimer);
+    cancelTooltipHover();
     pendingNestedTooltip = undefined;
     closeNestedTooltips();
     document.getElementById("hoverDiv")?.close();
@@ -11,6 +11,7 @@ function closeTooltips() {
 }
 
 document.addEventListener("pointerdown", event => {
+    cancelTooltipHover();
     if (tooltipTouchLayout.matches && !event.target.closest("dialog.tooltiptextnew")) closeTooltips();
 });
 
@@ -38,9 +39,16 @@ for (const event of ["resize", "scroll"]) {
 const nestedTooltips = [];
 const tooltipOrigins = new WeakMap();
 const TOOLTIP_HOVER_DELAY = 150;
+const TOOLTIP_OPEN_DELAY = 350;
 let tooltipSettleTimer;
-let tooltipSwitchTimer;
+let tooltipHoverTimer;
+let pendingTooltipHover;
 let pendingNestedTooltip;
+
+function cancelTooltipHover() {
+    clearTimeout(tooltipHoverTimer);
+    pendingTooltipHover = undefined;
+}
 
 function tooltipContentOverflows(dialog) {
     const body = dialog.querySelector(":scope > .tooltip-content");
@@ -221,8 +229,11 @@ function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, foc
         return span;
     };
 
-    function open(event) {
-        clearTimeout(tooltipSwitchTimer);
+    function open(event, hoverRequest) {
+        if (!hoverRequest) cancelTooltipHover();
+        const stillTriggered = () => tooltip.isConnected
+            && (!hoverRequest || (pendingTooltipHover === hoverRequest && tooltip.matches(":hover")))
+            && (event.type !== "focus" || tooltip.matches(":focus-visible"));
         const parent = tooltip.closest("dialog.tooltiptextnew, [data-tooltip-container]");
         if (parent?.open && (parent.hasAttribute("data-tooltip-container") || selectableTooltips())) {
             const nestedContent = getContent();
@@ -230,9 +241,7 @@ function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, foc
                 const request = {};
                 pendingNestedTooltip = request;
                 nestedContent.then((result) => {
-                    const stillPointed = event.type !== "pointerenter" || tooltip.matches(":hover");
-                    const stillFocused = event.type !== "focus" || tooltip.matches(":focus-visible");
-                    if (result && pendingNestedTooltip === request && parent.open && tooltip.isConnected && stillPointed && stillFocused) {
+                    if (result && pendingNestedTooltip === request && parent.open && stillTriggered()) {
                         openNestedTooltip(parent, tooltip, result, event);
                     }
                 });
@@ -244,34 +253,28 @@ function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, foc
         }
         const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
         if (dialog.open && tooltipOrigins.get(dialog) === tooltip) return;
-        const show = () => {
-            const render = (shownContent) => {
-                if (!shownContent) return;
-                TurnOnTooltip(shownContent, secondary, tooltip);
-                showTooltipDialog(dialog);
-                updateHoverDivPosition(event, secondary, tooltip);
-            };
-            const shownContent = getContent();
-            if (shownContent instanceof Promise) {
-                shownContent.then((result) => {
-                    if (tooltip.isConnected && tooltip.matches(":hover")) render(result);
-                });
-            } else render(shownContent);
+        const render = (shownContent) => {
+            if (!shownContent || !stillTriggered()) return;
+            TurnOnTooltip(shownContent, secondary, tooltip);
+            showTooltipDialog(dialog);
+            updateHoverDivPosition(event, secondary, tooltip);
         };
-
-        if (checkboxTooltip.checked && !tooltipTouchLayout.matches
-            && document.querySelector("#hoverDiv[open], #hoverDiv2[open]")) {
-            // The pointer can cross a neighboring trigger in the gap before it reaches the active dialog.
-            tooltipSwitchTimer = setTimeout(() => {
-                if (tooltip.isConnected && tooltip.matches(":hover")) show();
-            }, TOOLTIP_HOVER_DELAY);
-            return;
-        }
-        show();
+        const shownContent = getContent();
+        if (shownContent instanceof Promise) shownContent.then(render);
+        else render(shownContent);
     }
 
     tooltip.addEventListener("pointerenter", (event) => {
-        if (!tooltipTouchLayout.matches || (hoverOnly && event.pointerType === "mouse" && tooltipHoverInput.matches)) open(event);
+        if (tooltipTouchLayout.matches && !(hoverOnly && event.pointerType === "mouse" && tooltipHoverInput.matches)) return;
+        cancelTooltipHover();
+        const request = { origin: tooltip };
+        pendingTooltipHover = request;
+        tooltipHoverTimer = setTimeout(() => {
+            if (pendingTooltipHover === request && tooltip.isConnected && tooltip.matches(":hover")) open(event, request);
+        }, TOOLTIP_OPEN_DELAY);
+    });
+    tooltip.addEventListener("pointerleave", () => {
+        if (pendingTooltipHover?.origin === tooltip) cancelTooltipHover();
     });
     tooltip.addEventListener("click", (event) => {
         if (hoverOnly || !tooltipTouchLayout.matches || tooltip.closest("a[href]")) return;

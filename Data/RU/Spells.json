@@ -1121,7 +1121,7 @@
   "id": "Пробуждение_космоса",
   "DLC": "SECRETSOFTHEARCHMAGES ",
   "tactical": false,
-  "description": "За каждую вашу <hyperlink>приверженность</hyperlink>, уровень которых выше или равен 5, воины под действием чар получают:<bulletlist><bullet>+1 к урону того типа, которому соответствует приверженность;</bullet><bullet>+1 к защите от урона того типа, которому соответствует приверженность.</bullet></bulletlist><br></br>Эффекты <hyperlink>усиливаются</hyperlink> для однократных атак.",
+  "description": "Воины под действием чар получают:<bulletlist><bullet>+1 к урону каждого типа;</bullet><bullet>+1 к защите от каждого типа урона.</bullet></bulletlist><br></br>Эффекты <hyperlink>усиливаются</hyperlink> для однократных атак.",
   "enchantment_requisites": [
    {
     "requisite": "<unitShield></unitShield> Воин со щитом"
@@ -4114,7 +4114,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Постоянное заклинание для мира</hyperlink>",
   "id": "Подчинить_золотое_древнее_чудо",
   "tactical": false,
-  "description": "<bulletlist><bullet>Выбранное золотое <siteGold></siteGold> <hyperlink>древнее чудо</hyperlink>, захваченное и присоединённое игроком, подчиняется его воле.</bullet><bullet>Подчинённое чудо даёт +50 <knowledge></knowledge>.</bullet><bullet>Чтобы одержать <hyperlink>магическую победу</hyperlink>, необходимо подчинить своей воле несколько золотых древних чудес.</bullet><bullet>Если подчинённое древнее чудо будет захвачено противником или сменит владельца, действие заклинания прекратится.</bullet></bulletlist>",
+  "description": "<bulletlist><bullet>Выбранное золотое <siteGold></siteGold> <hyperlink>древнее чудо</hyperlink>, захваченное и присоединённое игроком, подчиняется его воле.</bullet><bullet>Подчинённое чудо даёт +20 <knowledge></knowledge>.</bullet><bullet>Чтобы одержать <hyperlink>магическую победу</hyperlink>, необходимо подчинить своей воле несколько золотых древних чудес.</bullet><bullet>Если подчинённое древнее чудо будет захвачено противником или сменит владельца, действие заклинания прекратится.</bullet></bulletlist>",
   "name": "Подчинить золотое древнее чудо",
   "operation_point_cost": 100,
   "icon": "0000049300000004"
@@ -4559,7 +4559,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание для дружественной армии</hyperlink>",
   "id": "Мрачное_жертвоприношение",
   "tactical": false,
-  "description": "Воины в выбранной дружественной армии:<bulletlist><bullet>восстанавливают всё [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink];</bullet><bullet>на 3 <turn></turn> х. получают свойство «[hyperlink,GLOBAL.PROPERTIES.UNIVERSAL_CAMOUFLAGE]Универсальный камуфляж[/hyperlink]»;</bullet><bullet>получают +15 к [hyperlink,GLOBAL.UnitMoraleConcept]Боевой дух[/hyperlink] до конца своего следующего боя;</bullet><bullet>получают +20 к [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink] до конца своего следующего боя.</bullet></bulletlist>",
+  "description": "Воины в выбранной дружественной армии:<bulletlist><bullet>восстанавливают всё [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink];</bullet><bullet>на 3 <turn></turn> х. получают свойство «[hyperlink,GLOBAL.PROPERTIES.UNIVERSAL_CAMOUFLAGE]Универсальный камуфляж[/hyperlink]»;</bullet><bullet>получают +15 к [hyperlink,GLOBAL.UnitMoraleConcept]Боевой дух[/hyperlink] до конца своего следующего боя;</bullet><bullet>получают +10 к [hyperlink,GLOBAL.HitPointConcept]Здоровье[/hyperlink] до конца своего следующего боя.</bullet></bulletlist>",
   "name": "Мрачное жертвоприношение",
   "operation_point_cost": 60,
   "icon": "0000048D00001A6E"
@@ -5767,7 +5767,7 @@
   "icon": "000003E300005C88"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567758,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание магической победы</hyperlink>",
@@ -5775,11 +5775,11 @@
   "tactical": false,
   "description": "Начните Век тени, чтобы добиться <hyperlink>магической победы</hyperlink>. В процессе сотворения заклинания:<bulletlist><bullet>Ваши <hyperlink>заклинания</hyperlink> <shadow></shadow> <hyperlink>приверженности тени</hyperlink> тратят на 20% меньше <mana></mana> <hyperlink>маны</hyperlink>, <caststrategic></caststrategic> <hyperlink>очков глобальных заклинаний</hyperlink> и <optactical></optactical> <hyperlink>очков боевых заклинаний</hyperlink>.</bullet><bullet>В сражениях случайные трупы восстают каждый ход как <hyperlink>гниющий зомби</hyperlink> до конца боя.</bullet></bulletlist>",
   "name": "Век тени",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A0000000F"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567754,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание магической победы</hyperlink>",
@@ -5787,11 +5787,11 @@
   "tactical": false,
   "description": "Начните Век порядка, чтобы добиться <hyperlink>магической победы</hyperlink>. В процессе сотворения заклинания:<bulletlist><bullet>ваши <hyperlink>заклинания</hyperlink> <order></order> <hyperlink>приверженности порядку</hyperlink> тратят на 20% меньше <mana></mana> <hyperlink>маны</hyperlink>, <caststrategic></caststrategic> <hyperlink>очков глобальных заклинаний</hyperlink> и <optactical></optactical> <hyperlink>очков боевых заклинаний</hyperlink>;</bullet><bullet>в сражениях каждый ход случайный союзник получает случайно выбранные <hyperlink>положительные эффекты</hyperlink> (до 3) и теряет все <hyperlink>отрицательные эффекты</hyperlink>.</bullet></bulletlist>",
   "name": "Век порядка",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A0000000B"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567750,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание магической победы</hyperlink>",
@@ -5799,11 +5799,11 @@
   "tactical": false,
   "description": "Начните Век природы, чтобы добиться <hyperlink>магической победы</hyperlink>. В процессе сотворения заклинания:<bulletlist><bullet>Ваши <hyperlink>заклинания</hyperlink> <nature></nature> <hyperlink>приверженности природе</hyperlink> тратят на 20% меньше <mana></mana> <hyperlink>маны</hyperlink>, <caststrategic></caststrategic> <hyperlink>очков глобальных заклинаний</hyperlink> и <optactical></optactical> <hyperlink>очков боевых заклинаний</hyperlink>.</bullet><bullet>В сражениях раз в 2 х. к вам присоединяется воин природы рангом от II до III.</bullet></bulletlist>",
   "name": "Век природы",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A00000007"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567746,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание магической победы</hyperlink>",
@@ -5811,7 +5811,7 @@
   "tactical": false,
   "description": "Начните Век материи, чтобы добиться <hyperlink>магической победы</hyperlink>. В процессе сотворения заклинания:<bulletlist><bullet>Ваши <hyperlink>заклинания</hyperlink> <matter></matter> <hyperlink>приверженности материи</hyperlink> тратят на 20% меньше <mana></mana> <hyperlink>маны</hyperlink>, <caststrategic></caststrategic> <hyperlink>очков глобальных заклинаний</hyperlink> и <optactical></optactical> <hyperlink>очков боевых заклинаний</hyperlink>.</bullet><bullet>В сражениях к дружественным воинам каждый ход применяются эффекты «Усиленная защита» и «Усиленное сопротивление». Действие повторяется от 2 до 4 р.</bullet></bulletlist>",
   "name": "Век материи",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A00000003"
  },
  {
@@ -5838,7 +5838,7 @@
   "icon": "0000044500000057"
  },
  {
-  "casting_cost": "150<mana></mana> 2<secretscrolls></secretscrolls> ",
+  "casting_cost": "150<mana></mana> 2<personalityAstral03></personalityAstral03> ",
   "resid": 4694399254676,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание исцеления</hyperlink>",
   "id": "Массовое_восстановление",
@@ -5849,7 +5849,7 @@
   "icon": "000004450000005F"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4694399254591,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание магической победы</hyperlink>",
@@ -5857,7 +5857,7 @@
   "tactical": false,
   "description": "Начните Век хаоса, чтобы добиться <hyperlink>магической победы</hyperlink>. В процессе сотворения заклинания:<bulletlist><bullet>ваши <hyperlink>заклинания</hyperlink> <chaos></chaos> <hyperlink>приверженности хаосу</hyperlink> тратят на 20% меньше <mana></mana> <hyperlink>маны</hyperlink>, <caststrategic></caststrategic> <hyperlink>очков глобальных заклинаний</hyperlink> и <optactical></optactical> <hyperlink>очков боевых заклинаний</hyperlink>;</bullet><bullet>в сражениях случайный враг каждый <turn></turn> ход получает 15 ед. урона случайного типа. С базовой вероятностью 90% к нему применяется случайный <hyperlink>отрицательный эффект</hyperlink>.</bullet></bulletlist>",
   "name": "Век хаоса",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000044500000040"
  },
  {
@@ -5872,7 +5872,7 @@
   "icon": "0000044000000079"
  },
  {
-  "casting_cost": "150<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "150<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4672924418199,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание усиления</hyperlink>",
   "id": "Демонический_натиск",
@@ -5916,7 +5916,7 @@
   "icon": "0000041B000019D1"
  },
  {
-  "casting_cost": "150<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "150<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634979,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание усиления</hyperlink>",
   "id": "Благородный_воитель",
@@ -5927,7 +5927,7 @@
   "icon": "0000041B000019C9"
  },
  {
-  "casting_cost": "200<mana></mana> 2<secretscrolls></secretscrolls> ",
+  "casting_cost": "200<mana></mana> 2<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634969,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание призыва для битвы</hyperlink>",
   "id": "Массовое_воскрешение",
@@ -6129,7 +6129,7 @@
   "icon": "0000041B0000176C"
  },
  {
-  "casting_cost": "50<souls></souls> 2<secretscrolls></secretscrolls> ",
+  "casting_cost": "50<souls></souls> 2<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634391,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание призыва для битвы</hyperlink>",
   "id": "Реанимация_на_поле_боя",
@@ -6326,7 +6326,7 @@
   "icon": "0000041B00001721"
  },
  {
-  "casting_cost": "100<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "100<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634103,
   "spellType": "<casttactical></casttactical> <hyperlink>Чары для битвы</hyperlink>",
   "id": "Иссушающий_туман",
@@ -6405,7 +6405,7 @@
   "icon": "0000041B00001298"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4514010633567,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание магической победы</hyperlink>",
@@ -6413,7 +6413,7 @@
   "tactical": false,
   "description": "Начните Век астрала, чтобы добиться <hyperlink>магической победы</hyperlink>. В процессе сотворения заклинания:<bulletlist><bullet>Ваши <hyperlink>заклинания</hyperlink> <arcana></arcana> <hyperlink>приверженности астралу</hyperlink> тратят на 20% меньше <mana></mana> <hyperlink>маны</hyperlink>, <caststrategic></caststrategic> <hyperlink>очков глобальных заклинаний</hyperlink> и <optactical></optactical> <hyperlink>очков боевых заклинаний</hyperlink>.</bullet><bullet>В сражениях случайный враг каждый ход получает 15 ед. смешанного урона от огня, холода и электричества, а также эффекты «Пробитое сопротивление» (2) и «Уязвимость к эффектам» (2).</bullet></bulletlist>",
   "name": "Век астрала",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000041B00001560"
  },
  {
@@ -6448,7 +6448,7 @@
   "icon": "0000041B000012D2"
  },
  {
-  "casting_cost": "200<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "200<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010633542,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание ослабления</hyperlink>",
   "id": "Остановка_времени",
@@ -6459,7 +6459,7 @@
   "icon": "0000041B000012CE"
  },
  {
-  "casting_cost": "300<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "300<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010633535,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание усиления и ослабления</hyperlink>",
   "id": "Прерывающая_волна",
@@ -6672,7 +6672,7 @@
   "icon": "0000041B00001100"
  },
  {
-  "casting_cost": "200<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "200<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010632479,
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание урона и ослабления</hyperlink>",
   "id": "Тектонический_обвал",
@@ -7292,7 +7292,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Заклинание ослабления</hyperlink>",
   "id": "Проклятие_невезучести",
   "tactical": true,
-  "description": "Цели в радиусе 2 кл. получают эффект «Невезение» (2).",
+  "description": "Вражеские воины в радиусе 2 кл.:<bulletlist><bullet>с базовой вероятностью 90% на 3 <turn></turn> х. получают эффект «Невезение» (2).</bullet></bulletlist>",
   "name": "Проклятие невезучести",
   "operation_point_cost": 25,
   "icon": "0000041B00000AC2"
@@ -8046,7 +8046,7 @@
   "id": "Очистительное_пламя",
   "DLC": "DRAGONLORDS ",
   "tactical": true,
-  "description": "Дружественные воины в радиусе 1 кл.:<bulletlist><bullet>восстанавливают 25 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>;</bullet><bullet>избавляются от 2 отрицательных эффектов.</bullet></bulletlist>",
+  "description": "Дружественные воины в радиусе 1 кл.:<bulletlist><bullet>восстанавливают 25 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>;</bullet><bullet>избавляются от <hyperlink>отрицательных эффектов</hyperlink>.</bullet></bulletlist>",
   "name": "Очистительное пламя",
   "operation_point_cost": 35,
   "icon": "000003E300006B8F"
@@ -8139,7 +8139,7 @@
   "id": "Чары_ускоренной_эволюции",
   "DLC": "DRAGONLORDS ",
   "tactical": false,
-  "description": "Воины под действием чар получают:<bulletlist><bullet>+15 к <xp></xp> <hyperlink>опыту</hyperlink> каждый <turn></turn> ход;</bullet><bullet>способность «Исчезновение», благодаря которой воины, чьё <hp></hp> <hyperlink>здоровье</hyperlink> упало до нуля, исцеляются один раз за бой.</bullet></bulletlist>",
+  "description": "Воины под действием чар получают:<bulletlist><bullet>+15 к <xp></xp> <hyperlink>опыту</hyperlink> каждый <turn></turn> ход.</bullet><bullet>Воины со способностью «Развитие»:<bulletlist><bullet>«Исчезновение»</bullet></bulletlist></bullet><bullet>Воины со способностью «Продукт эволюции»:<bulletlist><bullet>+10 <hp></hp> <hyperlink>Здоровье</hyperlink></bullet><bullet>+1 <defense></defense> <hyperlink>Защита</hyperlink></bullet><bullet>+1 <resistance></resistance> <hyperlink>Сопротивление</hyperlink></bullet></bulletlist></bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "Воины, способные к эволюции"
@@ -10174,7 +10174,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Заклинание для изменения ландшафта</hyperlink>",
   "id": "Раскопки",
   "tactical": false,
-  "description": "Выбранная обитаемая или непригодная для жизни <hyperlink>провинция</hyperlink> теряет особенности ландшафта «<hyperlink>Горы</hyperlink>» и «<hyperlink>Сталагмиты</hyperlink>».<br><br>После применения заклинание недоступно 1 <turn></turn> ход.",
+  "description": "Выбранная обитаемая или непригодная для жизни <hyperlink>провинция</hyperlink> теряет особенности ландшафта «<hyperlink>Горы</hyperlink>» и «<hyperlink>Сталагмиты</hyperlink>».",
   "name": "Раскопки",
   "operation_point_cost": 80,
   "icon": "CBE7688B00000B00"
@@ -10210,38 +10210,5 @@
   "name": "Жест доброй воли",
   "operation_point_cost": 0,
   "icon": "CBE7688B0000080C"
- },
- {
-  "casting_cost": "100<warspoils></warspoils> ",
-  "resid": -3753916818180275545,
-  "spellType": "<caststrategic></caststrategic> <hyperlink>Глобальное заклинание</hyperlink>",
-  "id": "Переработка_iii",
-  "tactical": false,
-  "description": "Преобразует <warspoils></warspoils> <hyperlink>Добыча</hyperlink> в 20 <bindingfragments></bindingfragments> <hyperlink>Binding Fragments</hyperlink>",
-  "name": "Переработка III",
-  "operation_point_cost": 60,
-  "icon": "CBE7688B000006D6"
- },
- {
-  "casting_cost": "100<warspoils></warspoils> ",
-  "resid": -3753916818180275548,
-  "spellType": "<caststrategic></caststrategic> <hyperlink>Глобальное заклинание</hyperlink>",
-  "id": "Переработка_ii",
-  "tactical": false,
-  "description": "Преобразует <warspoils></warspoils> <hyperlink>Добыча</hyperlink> в 100 <bindingessence></bindingessence> <hyperlink>Связующая квинтэссенция</hyperlink>",
-  "name": "Переработка II",
-  "operation_point_cost": 60,
-  "icon": "CBE7688B000006D6"
- },
- {
-  "casting_cost": "100<warspoils></warspoils> ",
-  "resid": -3753916818180275563,
-  "spellType": "<caststrategic></caststrategic> <hyperlink>Глобальное заклинание</hyperlink>",
-  "id": "Переработка_i",
-  "tactical": false,
-  "description": "Преобразует <warspoils></warspoils> <hyperlink>Добыча</hyperlink> в 250 <gold></gold> <hyperlink>Золото</hyperlink>",
-  "name": "Переработка I",
-  "operation_point_cost": 60,
-  "icon": "CBE7688B000006D6"
  }
 ]

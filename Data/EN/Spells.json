@@ -4114,7 +4114,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Sustained World Spell</hyperlink>",
   "id": "bind_gold_ancient_wonder",
   "tactical": false,
-  "description": "<bulletlist><bullet>Target owned and annexed Gold <siteGold></siteGold> <hyperlink>Ancient Wonder</hyperlink> becomes bound.</bullet><bullet>While bound, it grants +50 <knowledge></knowledge>.</bullet><bullet>A number of bound Golden Ancient Wonders are required for <hyperlink>Magic Victory</hyperlink>.</bullet><bullet>This spell is canceled if the Bound Ancient Wonder is occupied or changes ownership.</bullet></bulletlist>",
+  "description": "<bulletlist><bullet>Target owned and annexed Gold <siteGold></siteGold> <hyperlink>Ancient Wonder</hyperlink> becomes bound.</bullet><bullet>While bound, it grants +20 <knowledge></knowledge>.</bullet><bullet>A number of bound Golden Ancient Wonders are required for <hyperlink>Magic Victory</hyperlink>.</bullet><bullet>This spell is canceled if the Bound Ancient Wonder is occupied or changes ownership.</bullet></bulletlist>",
   "name": "Bind Gold Ancient Wonder",
   "operation_point_cost": 100,
   "icon": "0000049300000004"
@@ -4559,7 +4559,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Friendly Army Spell</hyperlink>",
   "id": "morbid_sacrifice",
   "tactical": false,
-  "description": "Units in target friendly army:<bulletlist><bullet>Restore all [hyperlink,GLOBAL.HitPointConcept]Hit Point[/hyperlink].</bullet><bullet>Gain [hyperlink,GLOBAL.PROPERTIES.UNIVERSAL_CAMOUFLAGE]Universal Camouflage[/hyperlink] for 3 [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gain +15 [hyperlink,GLOBAL.UnitMoraleConcept]Morale[/hyperlink] until the end of their next combat.</bullet><bullet>Gain +20 [hyperlink,GLOBAL.HitPointConcept]Hit Point[/hyperlink] until the end of their next combat.</bullet></bulletlist>",
+  "description": "Units in target friendly army:<bulletlist><bullet>Restore all [hyperlink,GLOBAL.HitPointConcept]Hit Point[/hyperlink].</bullet><bullet>Gain [hyperlink,GLOBAL.PROPERTIES.UNIVERSAL_CAMOUFLAGE]Universal Camouflage[/hyperlink] for 3 [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Gain +15 [hyperlink,GLOBAL.UnitMoraleConcept]Morale[/hyperlink] until the end of their next combat.</bullet><bullet>Gain +10 [hyperlink,GLOBAL.HitPointConcept]Hit Point[/hyperlink] until the end of their next combat.</bullet></bulletlist>",
   "name": "Morbid Sacrifice",
   "operation_point_cost": 60,
   "icon": "0000048D00001A6E"
@@ -5767,7 +5767,7 @@
   "icon": "000003E300005C88"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567758,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Spell Victory</hyperlink>",
@@ -5775,11 +5775,11 @@
   "tactical": false,
   "description": "Channel the Age of Shadow to reach the <hyperlink>Magic Victory</hyperlink>. While channeling:<bulletlist><bullet>Your <shadow></shadow> <hyperlink>Shadow Affinity</hyperlink> <hyperlink>Spells</hyperlink> cost -20% <mana></mana> <hyperlink>Mana</hyperlink>, <caststrategic></caststrategic> <hyperlink>World Map Casting Points</hyperlink>, and <optactical></optactical> <hyperlink> Combat Casting Points</hyperlink>.</bullet><bullet>Each turn in combat, a random corpse is reanimated as a <hyperlink>Decaying Zombie</hyperlink> until the end of combat.</bullet></bulletlist>",
   "name": "Age of Shadow",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A0000000F"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567754,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Spell Victory</hyperlink>",
@@ -5787,11 +5787,11 @@
   "tactical": false,
   "description": "Channel the Age of Order to reach the <hyperlink>Magic Victory</hyperlink>. While channeling:<bulletlist><bullet>Your <order></order> <hyperlink>Order Affinity</hyperlink> <hyperlink>Spells</hyperlink> cost -20% <mana></mana> <hyperlink>Mana</hyperlink>, <caststrategic></caststrategic> <hyperlink>World Map Casting Points</hyperlink>, and <optactical></optactical> <hyperlink> Combat Casting Points</hyperlink>.</bullet><bullet>Each turn in combat, a random ally gains 3 random <hyperlink>Positive Status Effects</hyperlink> and loses all <hyperlink>Negative Status Effects</hyperlink>.</bullet></bulletlist>",
   "name": "Age of Order",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A0000000B"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567750,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Spell Victory</hyperlink>",
@@ -5799,11 +5799,11 @@
   "tactical": false,
   "description": "Channel the Age of Nature to reach the <hyperlink>Magic Victory</hyperlink>. While channeling:<bulletlist><bullet>Your <nature></nature> <hyperlink>Nature Affinity</hyperlink> <hyperlink>Spells</hyperlink> cost -20% <mana></mana> <hyperlink>Mana</hyperlink>, <caststrategic></caststrategic> <hyperlink>World Map Casting Points</hyperlink>, and <optactical></optactical> <hyperlink> Combat Casting Points</hyperlink>.</bullet><bullet>Every 2 turns in combat, a Tier II-III nature unit is summoned on your side.</bullet></bulletlist>",
   "name": "Age of Nature",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A00000007"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4784593567746,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Spell Victory</hyperlink>",
@@ -5811,7 +5811,7 @@
   "tactical": false,
   "description": "Channel the Age of Materium to reach the <hyperlink>Magic Victory</hyperlink>. While channeling:<bulletlist><bullet>Your <matter></matter> <hyperlink>Materium Affinity</hyperlink> <hyperlink>Spells</hyperlink> cost -20% <mana></mana> <hyperlink>Mana</hyperlink>, <caststrategic></caststrategic> <hyperlink>World Map Casting Points</hyperlink>, and <optactical></optactical> <hyperlink> Combat Casting Points</hyperlink>.</bullet><bullet>Each turn in combat, a friendly unit gains Bolstered Defense and Bolstered Resistance. Repeats 2-4 times.</bullet></bulletlist>",
   "name": "Age of Materium",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000045A00000003"
  },
  {
@@ -5838,7 +5838,7 @@
   "icon": "0000044500000057"
  },
  {
-  "casting_cost": "150<mana></mana> 2<secretscrolls></secretscrolls> ",
+  "casting_cost": "150<mana></mana> 2<personalityAstral03></personalityAstral03> ",
   "resid": 4694399254676,
   "spellType": "<casttactical></casttactical> <hyperlink>Healing Spell</hyperlink>",
   "id": "mass_rejuvenation",
@@ -5849,7 +5849,7 @@
   "icon": "000004450000005F"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4694399254591,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Spell Victory</hyperlink>",
@@ -5857,7 +5857,7 @@
   "tactical": false,
   "description": "Channel the Age of Chaos to reach the <hyperlink>Magic Victory</hyperlink>. While channeling:<bulletlist><bullet>Your <chaos></chaos> <hyperlink>Chaos Affinity</hyperlink> <hyperlink>Spells</hyperlink> cost -20% <mana></mana> <hyperlink>Mana</hyperlink>, <caststrategic></caststrategic> <hyperlink>World Map Casting Points</hyperlink>, and <optactical></optactical> <hyperlink> Combat Casting Points</hyperlink>.</bullet><bullet>Each <turn></turn> Turn in combat, a random enemy unit sustains 15 damage of a random type and has a base 90% chance of receiving a random <hyperlink>Negative Status Effect</hyperlink>.</bullet></bulletlist>",
   "name": "Age of Chaos",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000044500000040"
  },
  {
@@ -5872,7 +5872,7 @@
   "icon": "0000044000000079"
  },
  {
-  "casting_cost": "150<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "150<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4672924418199,
   "spellType": "<casttactical></casttactical> <hyperlink>Buff Spell</hyperlink>",
   "id": "demonic_onslaught",
@@ -5916,7 +5916,7 @@
   "icon": "0000041B000019D1"
  },
  {
-  "casting_cost": "150<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "150<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634979,
   "spellType": "<casttactical></casttactical> <hyperlink>Buff Spell</hyperlink>",
   "id": "exalted_champion",
@@ -5927,7 +5927,7 @@
   "icon": "0000041B000019C9"
  },
  {
-  "casting_cost": "200<mana></mana> 2<secretscrolls></secretscrolls> ",
+  "casting_cost": "200<mana></mana> 2<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634969,
   "spellType": "<casttactical></casttactical> <hyperlink>Combat Summon Spell</hyperlink>",
   "id": "mass_revive",
@@ -6129,7 +6129,7 @@
   "icon": "0000041B0000176C"
  },
  {
-  "casting_cost": "50<souls></souls> 2<secretscrolls></secretscrolls> ",
+  "casting_cost": "50<souls></souls> 2<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634391,
   "spellType": "<casttactical></casttactical> <hyperlink>Combat Summon Spell</hyperlink>",
   "id": "battlefield_reanimation",
@@ -6326,7 +6326,7 @@
   "icon": "0000041B00001721"
  },
  {
-  "casting_cost": "100<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "100<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010634103,
   "spellType": "<casttactical></casttactical> <hyperlink>Combat Enchantment</hyperlink>",
   "id": "withering_mist",
@@ -6405,7 +6405,7 @@
   "icon": "0000041B00001298"
  },
  {
-  "casting_cost": "100<mana></mana> ",
+  "casting_cost": "800<mana></mana> ",
   "resid": 4514010633567,
   "upkeep": "50<mana></mana> ",
   "spellType": "<caststrategic></caststrategic> <hyperlink>Spell Victory</hyperlink>",
@@ -6413,7 +6413,7 @@
   "tactical": false,
   "description": "Channel the Age of Astral to reach the <hyperlink>Magic Victory</hyperlink>. While channeling:<bulletlist><bullet>Your <arcana></arcana> <hyperlink>Astral Affinity</hyperlink> <hyperlink>Spells</hyperlink> cost -20% <mana></mana> <hyperlink>Mana</hyperlink>, <caststrategic></caststrategic> <hyperlink>World Map Casting Points</hyperlink>, and <optactical></optactical> <hyperlink> Combat Casting Points</hyperlink>.</bullet><bullet>Each turn in combat, a random enemy takes 15 mixed Fire, Lightning, and Frost, damage and gets 2 Sundered Resistance and 2 Status Vulnerability.</bullet></bulletlist>",
   "name": "Age of Astral",
-  "operation_point_cost": 100,
+  "operation_point_cost": 400,
   "icon": "0000041B00001560"
  },
  {
@@ -6448,7 +6448,7 @@
   "icon": "0000041B000012D2"
  },
  {
-  "casting_cost": "200<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "200<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010633542,
   "spellType": "<casttactical></casttactical> <hyperlink>Debuff Spell</hyperlink>",
   "id": "time_stop",
@@ -6459,7 +6459,7 @@
   "icon": "0000041B000012CE"
  },
  {
-  "casting_cost": "300<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "300<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010633535,
   "spellType": "<casttactical></casttactical> <hyperlink>Buff/Debuff Spell</hyperlink>",
   "id": "disruption_wave",
@@ -6672,7 +6672,7 @@
   "icon": "0000041B00001100"
  },
  {
-  "casting_cost": "200<mana></mana> 1<secretscrolls></secretscrolls> ",
+  "casting_cost": "200<mana></mana> 1<personalityAstral03></personalityAstral03> ",
   "resid": 4514010632479,
   "spellType": "<casttactical></casttactical> <hyperlink>Damage/Debuff Spell</hyperlink>",
   "id": "tectonic_shatter",
@@ -7292,7 +7292,7 @@
   "spellType": "<casttactical></casttactical> <hyperlink>Debuff Spell</hyperlink>",
   "id": "curse_of_misfortune",
   "tactical": true,
-  "description": "Targets in a 2-hex radius suffer 2 Misfortune.",
+  "description": "Enemy units within 2 hexes:<bulletlist><bullet>Have a base 90% chance of becoming 2 Misfortune for 3 <turn></turn> Turns.</bullet></bulletlist>",
   "name": "Curse of Misfortune",
   "operation_point_cost": 25,
   "icon": "0000041B00000AC2"
@@ -8046,7 +8046,7 @@
   "id": "purifying_flame",
   "DLC": "DRAGONLORDS ",
   "tactical": true,
-  "description": "Friendly units in a 1-hex radius:<bulletlist><bullet>Heal for 25 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet><bullet>Have 2 negative status effects dispelled.</bullet></bulletlist>",
+  "description": "Friendly units in a 1-hex radius:<bulletlist><bullet>Heal for 25 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink>.</bullet><bullet>Have their <hyperlink>Negative Status Effects</hyperlink> removed.</bullet></bulletlist>",
   "name": "Purifying Flame",
   "operation_point_cost": 35,
   "icon": "000003E300006B8F"
@@ -8139,7 +8139,7 @@
   "id": "rapid_evolution_enchantment",
   "DLC": "DRAGONLORDS ",
   "tactical": false,
-  "description": "Grants enchanted units:<bulletlist><bullet>15 <hyperlink><xp></xp> Experience</hyperlink> per <turn></turn> Turn.</bullet><bullet>Slip Away healing them once per battle if their <hyperlink><hp></hp> Hit Points</hyperlink> would be reduced to zero.</bullet></bulletlist>",
+  "description": "Grants enchanted units:<bulletlist><bullet>15 <hyperlink><xp></xp> Experience</hyperlink> per <turn></turn> Turn.</bullet><bullet>Units with Evolve:<bulletlist><bullet>Slip Away</bullet></bulletlist></bullet><bullet>Units with Product of Evolution:<bulletlist><bullet>+10 <hyperlink><hp></hp> Hit Point</hyperlink></bullet><bullet>+1 <defense></defense> <hyperlink>Defense</hyperlink></bullet><bullet>+1 <resistance></resistance> <hyperlink>Resistance</hyperlink></bullet></bulletlist></bullet></bulletlist>",
   "enchantment_requisites": [
    {
     "requisite": "Units that Evolve"
@@ -10174,7 +10174,7 @@
   "spellType": "<caststrategic></caststrategic> <hyperlink>Terraforming Spell</hyperlink>",
   "id": "excavation",
   "tactical": false,
-  "description": "Removes the <hyperlink>Mountain</hyperlink> and <hyperlink>Stalagmites</hyperlink> terrain features from the target habitable or uninhabitable <hyperlink>Province</hyperlink>.<br><br>This spell cannot be cast again for 1 <turn></turn> turn.",
+  "description": "In target habitable or uninhabitable <hyperlink>Province</hyperlink> loses any <hyperlink>Mountain</hyperlink> and <hyperlink>Stalagmites</hyperlink>.",
   "name": "Excavation",
   "operation_point_cost": 80,
   "icon": "CBE7688B00000B00"
@@ -10210,38 +10210,5 @@
   "name": "Gesture of Goodwill",
   "operation_point_cost": 0,
   "icon": "CBE7688B0000080C"
- },
- {
-  "casting_cost": "100<warspoils></warspoils> ",
-  "resid": -3753916818180275545,
-  "spellType": "<caststrategic></caststrategic> <hyperlink>World Spell</hyperlink>",
-  "id": "recycling_iii",
-  "tactical": false,
-  "description": "Converts <warspoils></warspoils> <hyperlink>War Spoils</hyperlink> to 20 <bindingfragments></bindingfragments> <hyperlink>Binding Fragments</hyperlink>",
-  "name": "Recycling III",
-  "operation_point_cost": 60,
-  "icon": "CBE7688B000006D6"
- },
- {
-  "casting_cost": "100<warspoils></warspoils> ",
-  "resid": -3753916818180275548,
-  "spellType": "<caststrategic></caststrategic> <hyperlink>World Spell</hyperlink>",
-  "id": "recycling_ii",
-  "tactical": false,
-  "description": "Converts <warspoils></warspoils> <hyperlink>War Spoils</hyperlink> to 100 <bindingessence></bindingessence> <hyperlink>Binding Essence</hyperlink>",
-  "name": "Recycling II",
-  "operation_point_cost": 60,
-  "icon": "CBE7688B000006D6"
- },
- {
-  "casting_cost": "100<warspoils></warspoils> ",
-  "resid": -3753916818180275563,
-  "spellType": "<caststrategic></caststrategic> <hyperlink>World Spell</hyperlink>",
-  "id": "recycling_i",
-  "tactical": false,
-  "description": "Converts <warspoils></warspoils> <hyperlink>War Spoils</hyperlink> to 250 <gold></gold> <hyperlink>Gold</hyperlink>",
-  "name": "Recycling I",
-  "operation_point_cost": 60,
-  "icon": "CBE7688B000006D6"
  }
 ]

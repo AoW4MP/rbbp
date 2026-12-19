@@ -103,6 +103,8 @@ async function run() {
             .find((element) => element.childElementCount === 0 && element.textContent.trim() === "Assign Bounty"
                 && element.getBoundingClientRect().width));
         await ability.asElement().hover();
+        await magewright.waitForFunction(() =>
+            document.querySelector("dialog[open]")?.innerText.startsWith("Assign Bounty"));
         const crossing = await magewright.evaluate(() => {
             const dialog = document.querySelector("dialog[open]");
             const box = dialog.getBoundingClientRect();
@@ -121,6 +123,8 @@ async function run() {
         await magewright.keyboard.press("Escape");
         await magewright.mouse.move(0, 0);
         await ability.asElement().hover();
+        await magewright.waitForFunction(() =>
+            document.querySelector("dialog[open]")?.innerText.startsWith("Assign Bounty"));
         await magewright.mouse.move(crossing.x, crossing.gap);
         await magewright.waitForFunction(() =>
             document.querySelector("dialog[open]")?.innerText.startsWith("Steel Blast"));

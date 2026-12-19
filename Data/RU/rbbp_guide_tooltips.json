@@ -1,4 +1,8 @@
 {
+  "Siege Projects": {
+    "name": "Осадный проект",
+    "referenceKey": "GLOBAL.SiegeProjectConcept"
+  },
   "Magic Victory": {
     "name": "Магическая победа",
     "icon": "Text/victory_magic.png",

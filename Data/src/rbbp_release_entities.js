@@ -46,6 +46,21 @@ async function AddRbbpReleaseEntities(index, lang, abilitiesEN, abilitiesLoc, sk
         }
     }
 
+    for (const [label, slug] of Object.entries({
+        "Battlesaint Condemnation": "hs_battlesaint_condemnation_ability_hs_battlesaint_condemnation",
+        "Defender Adaptive Armor": "0000048d00000b96",
+        "Forge Fire Breath": "fire_breath_item_forge_ability_equipment_upgrade_active_wand_fire_breath",
+        "Forge Frost Breath": "frost_breath_item_forge_ability_equipment_upgrade_active_wand_frost_breath",
+        "Forge Putrid Breath": "putrid_breath_item_forge_ability_equipment_upgrade_active_wand_putrid_breath"
+    })) {
+        const ability = abilitiesEN.find((entry) => entry.slug === slug);
+        if (!ability) continue;
+        const localized = abilitiesLoc.find((entry) => entry.slug === slug);
+        index.set(label, {
+            type: "ability", icon: path + unitIcon(ability.icon), obj: ability, loc: localized
+        });
+    }
+
     const [upgrades, upgradesLoc] = await Promise.all(["EN", lang].map((language) =>
         fetchJsonShared(path + "Data/" + language + "/ItemForgeUpgrades.json")));
     for (const [name, id] of Object.entries({
@@ -99,9 +114,11 @@ async function AddRbbpReleaseEntities(index, lang, abilitiesEN, abilitiesLoc, sk
         "HTML/FactionCreation.html");
 
     for (const [name, id, icon] of [
+        ["Subdued Umbral Abyss", "DLC@ELDRITCHREALMS@META_EMPIRE@TRAIT_SHADOW_ENABLED_MINOR", "umbral_abyss"],
         ["Umbral Abyss", "DLC@ELDRITCHREALMS@META_EMPIRE@TRAIT_SHADOW_ENABLED", "umbral_abyss"],
         ["Crystal Dwelling", "DLC@GIANTKINGS@REALM_TRAIT@CRYSTAL_DWELLING", "crystal_dwelling"],
-        ["Shrouded Isles", "DLC@SECRETSOFTHEARCHMAGES@META_EMPIRE@TRAIT_SHROUDED_REGIONS", "shrouded_isles"]
+        ["Shrouded Isles", "DLC@SECRETSOFTHEARCHMAGES@META_EMPIRE@TRAIT_SHROUDED_REGIONS", "shrouded_isles"],
+        ["Subdued Shrouded Isles", "RBBP@DLC@SECRETSOFTHEARCHMAGES@META_EMPIRE@TRAIT_SUBDUED_SHROUDED_REGIONS", "subdued_shrouded_isles"]
     ]) {
         // Art from the Age of Wonders Fandom realms gallery (RU).
         fromPO(name, id, "Icons/RealmTraits/" + icon + ".png");

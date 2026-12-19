@@ -67,7 +67,7 @@
  },
  {
   "resid": 4853313044741,
-  "cost": "150<gold></gold> ",
+  "cost": "100<gold></gold> ",
   "id": "Построить_большую_бомбарду",
   "DLC": "EMPIRESANDASHES ",
   "description": "К сражению на стороне атакующих до конца боя присоединяется <hyperlink>большая бомбарда</hyperlink>.<bulletlist><bullet>Большая бомбарда — это статичное осадное орудие.</bullet><bullet>В <hyperlink>сражении</hyperlink> можно использовать только один вид осадных орудий.</bullet></bulletlist>",

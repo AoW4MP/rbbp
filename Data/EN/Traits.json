@@ -664,7 +664,7 @@
  {
   "biography_description": "To some, they are cowards; to themselves, survivors.",
   "lore_description": "<helpcolor>Easier to rout in combat.</helpcolor>",
-  "point_cost": -2,
+  "point_cost": -1,
   "id": "coward",
   "name": "Coward",
   "incompatible_society_traits": [
@@ -1726,10 +1726,10 @@
     "name": "Gain +2 <hyperlink>Trade Route</hyperlink> capacity for each Vassal."
    },
    {
-    "name": "<hyperlink>Trade Routes</hyperlink> connecting their city to a <hyperlink>Foreign City</hyperlink> grant +5 <influence></influence> <hyperlink>Imperium</hyperlink>."
+    "name": "<hyperlink>City</hyperlink> gain an additional <hyperlink>Guild Slot</hyperlink> and +4 <hyperlink>Trade Route</hyperlink>."
    },
    {
-    "name": "<hyperlink>Trade Routes</hyperlink> connecting to or from this city grant +10 <happiness></happiness> <hyperlink>City Stability</hyperlink>."
+    "name": "<hyperlink>Trade Routes</hyperlink> connecting to or from this city grant +5 <influence></influence> <hyperlink>Imperium</hyperlink> and +10 <happiness></happiness> <hyperlink>City Stability</hyperlink>."
    },
    {
     "name": "<hyperlink>Trade Routes</hyperlink> cost -30% less to establish in this city."
@@ -2381,7 +2381,7 @@
   "screen_description": "",
   "effect_descriptions": [
    {
-    "name": "City Structures cost 50% more <structureprod></structureprod> Production but grant +1 <happiness></happiness> City Stability and +3 <gold></gold> Gold in addition to their normal effects."
+    "name": "City Structures cost +50% more <structureprod></structureprod> Production but grant +1 <happiness></happiness> City Stability and +3 <gold></gold> Gold in addition to their normal effects."
    },
    {
     "name": "Racial <hyperlink>Unit tier</hyperlink> 3 Units have +1 Rank"
@@ -2467,7 +2467,7 @@
     "name": "No <influence></influence> <hyperlink>Imperium</hyperlink> income penalties from <rs_war></rs_war> <hyperlink>War</hyperlink> without <hyperlink>War Justification</hyperlink>."
    },
    {
-    "name": "+3 <hyperlink>Trade Route</hyperlink> capacity."
+    "name": "+1 <hyperlink>Trade Route</hyperlink> capacity."
    },
    {
     "name": "-10 <evilact></evilact> <hyperlink>Alignment</hyperlink>."
@@ -3574,7 +3574,7 @@
     "name": "+10 <goodact></goodact> <hyperlink>Alignment</hyperlink>."
    },
    {
-    "name": "Units other than heroes get +10 <hyperlink><xp></xp> Experience</hyperlink> per <turn></turn> <hyperlink>Turn</hyperlink> while you are at the maximum good <goodact></goodact> <hyperlink>Alignment</hyperlink>."
+    "name": "Units gain +10 <hyperlink><xp></xp> Experience</hyperlink> per <turn></turn> <hyperlink>Turn</hyperlink> while you are at the maximum good <goodact></goodact> <hyperlink>Alignment</hyperlink>."
    }
   ],
   "enabled": true,

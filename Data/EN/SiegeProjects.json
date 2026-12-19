@@ -67,7 +67,7 @@
  },
  {
   "resid": 4853313044741,
-  "cost": "150<gold></gold> ",
+  "cost": "100<gold></gold> ",
   "id": "construct_great_bombard",
   "DLC": "EMPIRESANDASHES ",
   "description": "At the start of the battle, gain <hyperlink>Great Bombard</hyperlink> on the attacker's side until the end of battle. <bulletlist><bullet>Great Bombard is an immobile Siegecraft <hyperlink>Unit</hyperlink>.</bullet><bullet> Only one type of Siegecraft unit can be brought into <hyperlink>Combat</hyperlink>.</bullet></bulletlist>",

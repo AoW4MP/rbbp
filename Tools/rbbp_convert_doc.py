@@ -49,6 +49,7 @@ INLINE_TAG_CODES = {
     "secretscrolls": "secretscrolls", "combatsummons": "combatsummons",
     "renownpoints": "rbbprenown", "infusionpoints": "infusionpoint", "combat_speed": "combatspeed",
     # ресурсы
+    "guildslot": "guildslot", "traderoutetoken": "traderoutetoken",
     "gold": "gold", "mana": "mana", "food": "food", "draft": "draft",
     "production": "production", "happiness": "happiness", "influence": "influence",
     "knowledge": "knowledge", "globalspell": "caststrategic", "combatspell": "casttactical",

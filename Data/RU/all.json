@@ -30396,7 +30396,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@META_EMPIRE@TRAIT_SHADOW_ENABLED_MINOR",
-    "description": "Уменьшенный вариант <<gen:<hyperlink>Пучина мракаn{1}x{2}</hyperlink>>>:<bulletlist><bullet>Здесь отсутствуют <hyperlink>Обиталища Тьмы</hyperlink>.</bullet><bullet>Здесь реже встречаются острова с <hyperlink>логовами</hyperlink>.</bullet><bullet>Здесь меньше островов и Врат мрака.</bullet></bulletlist>",
+    "description": "Уменьшенный вариант [hyperlink,GLOBAL.UmbralAbyssConcept]Пучины мрака[/hyperlink]:<bulletlist><bullet>Здесь реже встречаются [hyperlink,GLOBAL.DwellingConcept]Обиталища Тьмы[/hyperlink].</bullet><bullet>Здесь реже встречаются острова с [hyperlink,GLOBAL.InfestationConcept]логовами[/hyperlink].</bullet><bullet>Здесь меньше островов и Врат мрака.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "Ослабленная Пучина мрака"
   },
@@ -116532,5 +116532,11 @@
     "name": "Воинская дисциплина",
     "description": "В сражениях с участием живых игроков каждая сторона может использовать не более 5 юнитов одного типа и 4 героев. В конце первого раунда случайно выбранные избыточные юниты отступают. Лимиты общие для всех игроков на одной стороне и не распространяются на нейтральные армии и защитников чудес.",
     "icon": "Interface/Header/RbbP_RealmTraits_MartialDiscipline.png"
+  },
+  {
+    "id": "RBBP@DLC@SECRETSOFTHEARCHMAGES@META_EMPIRE@TRAIT_SUBDUED_SHROUDED_REGIONS",
+    "name": "Ослабленные Омрачённые острова",
+    "description": "По этому миру рассеяны древние врата, которые ведут на острова, парящие внутри загадочного измерения.<br><bulletlist><bullet>К миру добавляется дополнительный слой карты — Омрачённые земли.</bullet><bullet>Этот слой содержит [hyperlink,GLOBAL.BreachedIsleConcept]Раскрытые острова[/hyperlink].</bullet><bullet>На острова можно попасть через порталы, разбросанные по поверхности и в подземелье.</bullet></bulletlist>",
+    "icon": "RealmTraits/subdued_shrouded_isles.png"
   }
 ]

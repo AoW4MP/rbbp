@@ -174,7 +174,8 @@
 .hero-canvas .shape-diamond.activated { background-image: url(/rbbp/Icons/Interface/ability_iconActive.png); }
 .hero-canvas .shape-square.activated { border-color: #8cebc1; background-color: #23473b; }
 .hero-canvas .blocked { filter: grayscale(1) brightness(.53); }
-.hero-canvas .unittype_ic:is(:hover, :focus-visible) { z-index: 2; filter: brightness(1.16); }
+.hero-canvas .unittype_ic:is(:hover, :focus-visible) { z-index: 2; }
+.hero-canvas .unittype_ic.selectable:is(:hover, :focus-visible) { filter: brightness(1.16); }
 .hero-canvas .empireNodeIcon { display: block; width: auto; max-width: 100%; object-fit: contain; pointer-events: none; }
 .hero-canvas .numberOrder { position: absolute; inset: auto 0 0; }
 
@@ -256,6 +257,7 @@ body:has([data-hero-builder]) .tooltiptextnew .itemAbility { max-width: 100%; }
 .hero-tooltip-title:has(img) { display: flex; align-items: center; gap: .45rem; }
 .hero-tooltip-title img { object-fit: contain; flex: none; }
 .hero-tooltip-subtitle { margin-bottom: 8px; color: #c5cdc0; font-size: .86em; }
+.hero-skill-requirements { margin: .55em 0 0; color: #c5cdc0; font-size: .86em; }
 
 @media (max-width: 1000px) {
     .hero-trees { display: block; width: 100%; left: auto; transform: none; margin-top: 8px; }

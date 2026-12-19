@@ -316,18 +316,6 @@
    },
    {
     "name": "<classSpellblade></classSpellblade> Spellblade"
-   },
-   {
-    "name": "<classDeathknight></classDeathknight> Death Knight"
-   },
-   {
-    "name": "<classRanger></classRanger> Ranger"
-   },
-   {
-    "name": "<classDefender></classDefender> Defender"
-   },
-   {
-    "name": "<classWarrior></classWarrior> Warrior"
    }
   ],
   "slot": "Primary",
@@ -11565,19 +11553,7 @@
     "name": "<classBattlesaint></classBattlesaint> Battlesaint"
    },
    {
-    "name": "<classWarlock></classWarlock> Warlock"
-   },
-   {
     "name": "<classSpellblade></classSpellblade> Spellblade"
-   },
-   {
-    "name": "<classMage></classMage> Elementalist"
-   },
-   {
-    "name": "<classRitualist></classRitualist> Ritualist"
-   },
-   {
-    "name": "<classDeathknight></classDeathknight> Death Knight"
    }
   ],
   "slot": "Primary",
@@ -11731,19 +11707,7 @@
     "name": "<classBattlesaint></classBattlesaint> Battlesaint"
    },
    {
-    "name": "<classWarlock></classWarlock> Warlock"
-   },
-   {
     "name": "<classSpellblade></classSpellblade> Spellblade"
-   },
-   {
-    "name": "<classMage></classMage> Elementalist"
-   },
-   {
-    "name": "<classRitualist></classRitualist> Ritualist"
-   },
-   {
-    "name": "<classDeathknight></classDeathknight> Death Knight"
    }
   ],
   "slot": "Primary",

@@ -221,6 +221,24 @@ function heroSkillNeedsDetails(event) {
     return heroTouch.matches || heroCompact.matches || event.detail === 0;
 }
 
+function heroSkillIsLocked(node) {
+    return !node.classList.contains("activated") && (node.classList.contains("blocked") ||
+        (!node.classList.contains("selectable") && !isHeroAffinityNode(node)));
+}
+
+function appendHeroSkillRequirements(content, skill) {
+    const prerequisites = (skill.required_skills ?? []).map(({ resid }) => {
+        const required = ReturnHeroSkillItself(null, resid);
+        return required && heroSkillName(getLocalizedHeroSkill(required));
+    }).filter(Boolean);
+    if (!prerequisites.length) return;
+
+    const hint = document.createElement("p");
+    hint.className = "hero-skill-requirements";
+    hint.textContent = heroText("requires") + " · " + prerequisites.join(" / ");
+    content.append(hint);
+}
+
 function ShowHeroSkillDetails(skill, subtype, node) {
     const dialog = document.getElementById("hero-skill-detail");
     const skillLoc = getLocalizedHeroSkill(skill);
@@ -228,8 +246,7 @@ function ShowHeroSkillDetails(skill, subtype, node) {
     const state = document.getElementById("hero-skill-state");
     const button = document.getElementById("hero-skill-action");
     const active = node.classList.contains("activated");
-    const locked = !active && (node.classList.contains("blocked") ||
-        (!node.classList.contains("selectable") && !isHeroAffinityNode(node)));
+    const locked = heroSkillIsLocked(node);
     document.getElementById("hero-skill-title").textContent = heroSkillName(skillLoc);
     state.textContent = locked ? heroText("locked") : "";
     button.disabled = locked;
@@ -242,21 +259,11 @@ function ShowHeroSkillDetails(skill, subtype, node) {
     closeTooltips();
     const initial = CreateHeroSkillTooltip(skillLoc, subtype, false, false);
     content.replaceChildren(initial);
+    if (locked) appendHeroSkillRequirements(content, skill);
     dialog.showModal();
     heroReferences.then(() => {
         if (!initial.isConnected || !dialog.open) return;
         initial.replaceWith(CreateHeroSkillTooltip(skillLoc, subtype, false));
-        if (locked && skill.required_skills?.length) {
-            const prerequisites = skill.required_skills.map(({ resid }) => {
-                const required = ReturnHeroSkillItself(null, resid);
-                return required && heroSkillName(getLocalizedHeroSkill(required));
-            }).filter(Boolean);
-            if (prerequisites.length) {
-                const hint = document.createElement("p");
-                hint.textContent = `${heroText("requires")} · ${prerequisites.join(" / ")}`;
-                content.append(hint);
-            }
-        }
         HandleExtraTooltips(content);
     });
 }

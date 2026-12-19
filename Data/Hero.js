@@ -674,7 +674,11 @@ function SetSkillData(node, skill, subtype, choice = false) {
         label.textContent = name;
         node.append(label);
     } else {
-        addTooltipListeners(node, () => heroReferences.then(() => CreateHeroSkillTooltip(localized, subtype)), undefined, true);
+        addTooltipListeners(node, () => heroReferences.then(() => {
+            const tooltip = CreateHeroSkillTooltip(localized, subtype);
+            if (skill.type !== "signature" && heroSkillIsLocked(node)) appendHeroSkillRequirements(tooltip, skill);
+            return tooltip;
+        }), undefined, true);
     }
 }
 

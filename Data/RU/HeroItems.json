@@ -316,18 +316,6 @@
    },
    {
     "name": "<classSpellblade></classSpellblade> Боевой маг"
-   },
-   {
-    "name": "<classDeathknight></classDeathknight> Рыцарь смерти"
-   },
-   {
-    "name": "<classRanger></classRanger> Охотник"
-   },
-   {
-    "name": "<classDefender></classDefender> Защитник"
-   },
-   {
-    "name": "<classWarrior></classWarrior> Воин"
    }
   ],
   "slot": "Основное",
@@ -11565,19 +11553,7 @@
     "name": "<classBattlesaint></classBattlesaint> Святой битвы^Mla{1}x{2}"
    },
    {
-    "name": "<classWarlock></classWarlock> Чернокнижник^Ml"
-   },
-   {
     "name": "<classSpellblade></classSpellblade> Боевой маг"
-   },
-   {
-    "name": "<classMage></classMage> Элементалист^Ml"
-   },
-   {
-    "name": "<classRitualist></classRitualist> Жрец"
-   },
-   {
-    "name": "<classDeathknight></classDeathknight> Рыцарь смерти"
    }
   ],
   "slot": "Основное",
@@ -11731,19 +11707,7 @@
     "name": "<classBattlesaint></classBattlesaint> Святой битвы^Mla{1}x{2}"
    },
    {
-    "name": "<classWarlock></classWarlock> Чернокнижник^Ml"
-   },
-   {
     "name": "<classSpellblade></classSpellblade> Боевой маг"
-   },
-   {
-    "name": "<classMage></classMage> Элементалист^Ml"
-   },
-   {
-    "name": "<classRitualist></classRitualist> Жрец"
-   },
-   {
-    "name": "<classDeathknight></classDeathknight> Рыцарь смерти"
    }
   ],
   "slot": "Основное",

@@ -30173,7 +30173,7 @@
   },
   {
     "id": "DLC@ELDRITCHREALMS@META_EMPIRE@TRAIT_SHADOW_ENABLED_MINOR",
-    "description": "A lesser version of the <hyperlink>Umbral Abyss</hyperlink>:<bulletlist><bullet>No Umbral <minorcity></minorcity> <hyperlink>Dwelling</hyperlink> present.</bullet><bullet>Reduced amount of Umbral islands with <hyperlink>Infestation</hyperlink>.</bullet><bullet>Reduced amount of Umbral islands and Umbral Gates overall.</bullet></bulletlist>",
+    "description": "A lesser version of the [hyperlink,GLOBAL.UmbralAbyssConcept]Umbral Abyss[/hyperlink]:<bulletlist><bullet>Reduced amount of Umbral <minorcity></minorcity>[hyperlink,GLOBAL.DwellingConcept]Dwellings[/hyperlink] present.</bullet><bullet>Reduced amount of Umbral islands with [hyperlink,GLOBAL.InfestationConcept]Infestations[/hyperlink].</bullet><bullet>Reduced amount of Umbral islands and Umbral Gates overall.</bullet></bulletlist>",
     "DLC": "ELDRITCHREALMS",
     "name": "Subdued Umbral Abyss"
   },
@@ -116098,5 +116098,11 @@
     "name": "Martial Discipline",
     "description": "In battles involving human players, each side may field no more than 5 units of the same type and 4 heroes. At the end of the first round, randomly selected excess units retreat. These limits are shared by all players on the same side and do not apply to neutral armies or Ancient Wonder defenders.",
     "icon": "Interface/Header/RbbP_RealmTraits_MartialDiscipline.png"
+  },
+  {
+    "id": "RBBP@DLC@SECRETSOFTHEARCHMAGES@META_EMPIRE@TRAIT_SUBDUED_SHROUDED_REGIONS",
+    "name": "Subdued Shrouded Isles",
+    "description": "Ancient gates are scattered throughout the realm.<br><bulletlist><bullet>A new Shrouded map layer is added to the realm.</bullet><bullet>This layer contains [hyperlink,GLOBAL.BreachedIsleConcept]Breached Isles[/hyperlink].</bullet><bullet>Various portals can be found on the Surface and Underground which lead to these Isles.</bullet></bulletlist>",
+    "icon": "RealmTraits/subdued_shrouded_isles.png"
   }
 ]
