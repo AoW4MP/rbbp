@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-CC3NE8PT7K"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-CC3NE8PT7K");
+        </script>
+
+        <link rel="shortcut icon" type="image/x-icon" href="/rbbp/favicon.ico?v=2" />
+        <link rel="stylesheet" type="text/css" href="/rbbp/Style/style.css" />
+        <link rel="stylesheet" type="text/css" href="/rbbp/Style/icons.css" />
+
+        <meta charset="UTF-8" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="/rbbp/Data/Init.js"></script>
+
+        <style>
+                                            button {
+                                                font-family: "Regular", sans-serif;
+                                            }
+
+                                            .small_title {
+                                                font-family: "Decorative";
+                                                color: burlywood;
+                                                font-size: 14px;
+                                            }
+
+                                            /* CSS styles for buttons */
+                                            .button {
+                                                background-color: #007bff00;
+                                                color: #fff;
+                                                border: none;
+                                                position: relative;
+                                                display: flex;
+                                                justify-content: space-between;
+
+                                                align-items: center;
+
+                                                cursor: pointer;
+                                            }
+
+                                            /* CSS styles for buttons */
+                                            .button2 {
+                                                background-color: #007bff00;
+                                                color: #fff;
+                                                border: none;
+                                                position: relative;
+                                                display: flex;
+                                                justify-content: space-between;
+
+                                                align-items: center;
+
+                                                cursor: pointer;
+                                            }
+
+                                            /* CSS styles for origin buttons */
+                                            .origin-button {
+                                                padding: 5px;
+                                                background-color: #007bff;
+                                                color: #fff;
+                                                border: none;
+                                                cursor: pointer;
+                                                margin: 5px;
+                                                border-radius: 5px;
+                                            }
+
+             .add-button {
+                                                background-color: #007bff00;
+                                                color: #b5b5b1;
+                                                border: none;
+                                                cursor: pointer;
+                                                position: relative;
+
+                                            }
+                                            .add-button:hover{
+                                                 filter:brightness(2);
+                                                background-color: green;
+                                            }
+
+                                            .button-inset {
+                                                background-color: #007bff00;
+                                                color: #b5b5b1;
+                                                border: none;
+                                                cursor: pointer;
+                                                position: relative;
+                                                left: 30px;
+
+                                                align-items: center;
+
+                                                display: flex;
+                                                justify-content: space-between;
+                                            }
+                                            .button-inset:hover{
+                                                 color: #fff;
+                                            }
+
+                                            .list-button {
+                                                border-width: 3px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                                border-image-repeat: stretch;
+                                                width: 100%;
+                                                background-color: #111;
+                                                color: #fff;
+                                                /* border: none; */
+                                                cursor: pointer;
+                                                position: relative;
+                                                z-index: 2;
+                                                display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+                                            }
+
+                                            .list-button.selected {
+                                                background-color: #4caf50;
+                                                color: white;
+                                            }
+
+                                            .list-button-small {
+                                                border-width: 3px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                                border-image-repeat: stretch;
+                                                width: 60px;
+
+                                                background-color: #111;
+                                                color: #fff;
+                                                /* border: none; */
+                                                cursor: pointer;
+                                                position: relative;
+                                            }
+
+                                            .list-button-disabled {
+                                                border-width: 3px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                                border-image-repeat: stretch;
+                                                width: 100%;
+                                                background-color: #111;
+                                                color: #ff1111;
+                                                /* border: none; */
+                                                cursor: pointer;
+                                                position: relative;
+
+                                                display: flex;
+                                                filter: brightness(0.5);
+                                                justify-content: normal;
+                                            }
+
+                                            .list-button-currentequipped {
+                                                border-width: 3px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                                border-image-repeat: stretch;
+                                                width: 100%;
+                                                background-color: #347634;
+                                                color: #fff;
+                                                /* border: none; */
+                                                cursor: pointer;
+                                                position: relative;
+
+                                                display: flex;
+                                                justify-content: normal;
+                                            }
+
+                                            .list-button-long {
+
+    /* border-width: 3px; */
+    /* border-style: solid; */
+    /* border-image: url(/rbbp/Icons/9slicetooltip.png); */
+    /* border-image-slice: 10 10 10 10; */
+    /* border-image-repeat: stretch; */
+    width: 200px;
+    height: 30px;
+    background-color: #111;
+    color: #fff;
+    height: 60px;
+    display: flex;
+    /* border: none; */
+    cursor: pointer;
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+}
+                                            }
+
+                                            .padded-image{
+                                                padding:15px;
+                                            }
+                                            .tome-button-small {
+                                                width: 60px;
+                                                height: 70px;
+
+                                                color: #fff;
+                                                /* border: none; */
+                                                cursor: pointer;
+                                                position: relative;
+                                            }
+
+                                            .skill-button-small {
+                                                width: 80px;
+                                                height: 80px;
+
+                                                color: #fff;
+                                                /* border: none; */
+                                                cursor: pointer;
+                                                position: relative;
+                                            }
+
+                                            .subDivider {
+                                                display: flex;
+                                                justify-content: space-between;
+                                            }
+
+
+
+                                            .list-button-small:hover,
+                                            .list-button:hover,
+                                            .button:hover,
+                                            .button-inset:hover,
+                                            .skill-button-small:hover,
+                                            .tome-button-small:hover,
+                                            .button-random:hover,
+                                            .button-overview:hover {
+                                                filter: brightness(200%);
+                                            }
+
+                                            .test {
+                                                width: 20px;
+                                                height: 20px;
+                                                border-width: 5px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                            }
+
+                                            .wrappers {
+                                                position: relative;
+
+                                                display: grid;
+                                                grid-template-columns: repeat(7, 2fr);
+                                                overflow-y: auto;
+                                                max-height: 300px;
+                                                height: fit-content;
+                                            }
+
+                                            .subSubDiv {
+                                                min-height: 240px;
+                                                width: 350px;
+                                            }
+
+                                            .subSubDiv2 {
+                                                min-height: 130px;
+                                                width: 350px;
+                                            }
+
+                                            .shield {
+                                                float: left;
+                                            }
+
+                                            .symbol {
+                                                position: absolute;
+                                                /* float: left; */
+                                                top: 12px;
+                                                left: 14px;
+                                            }
+
+                                           .selectionsHolder {
+                        display: none;           /* JS toggles a class to show it */
+                        position: fixed;
+                        inset: 0;
+                        z-index: 999;           /* above the hamburger menu (1000) and its backdrop (999) */
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    @media (max-width: 800px) {
+                        html, body { overflow-x: clip; }
+                        #capture .container { width: 100%; box-sizing: border-box; }
+                        #capture .subDivider { flex-wrap: wrap; }
+                        #shareLink { max-width: 95vw; }
+                        #tomePathButton { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)) !important; }
+                        #originWrapperOptions { grid-template-columns: minmax(0, 1fr) !important; }
+                    }
+
+                    .selectionsHolder.open {
+                        display: flex;           /* flex + centered children = automatic centering */
+                    }
+
+                    .selections-backdrop {
+                        position: fixed;
+                        inset: 0;
+                        background: rgba(0, 0, 0, 0.6);
+                        z-index: 1;              /* below .selections, but that's fine — separate stacking context now */
+                    }
+
+                    .selections {
+                        position: relative;      /* no longer absolute/pixel-positioned */
+                        z-index: 2;
+                        width: fit-content;
+                        max-width: 90vw;
+                        height: fit-content;
+
+            max-height: 50vh;
+                        overflow-y: auto;
+                        color: white;
+                        border-width: 10px;
+                        border-style: solid;
+                        border-image: url(/rbbp/Icons/9slicetooltip.png);
+                        border-image-slice: 10 10 10 10;
+                        background-color: black;
+                    }
+
+                                            .container {
+                                                display: inline-block;
+                                                position: relative;
+
+                                                width: 700px;
+
+                                                background-image: url(/rbbp/Icons/tooltipBG.png);
+
+                                                background-size: cover;
+                                                font-size: 13px;
+                                                color: #bbcdf6;
+                                                text-align: left;
+                                                border-width: 10px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                                text-shadow: 2px 2px black;
+                                            }
+
+                                            .affinityText {
+                                                top: 20px;
+                                                max-width: 300px;
+                                                font-size: 15px;
+                                                position: relative;
+                                            }
+
+                                            .factioncreator {
+                                                position: relative;
+                                                display: flex;
+
+                                                justify-content: center;
+                                            }
+
+                                            .AddSubtract {
+                                                margin: -2px;
+                                                font-weight: 900;
+                                                color: white;
+                                                background-color: transparent;
+                                                border: none;
+                                            }
+
+                                            .overview {
+                                                max-height: 650px;
+                                                display: flex;
+                                                align-content: flex-start;
+                                                align-items: flex-start;
+                                                flex-wrap: wrap;
+                                                flex-direction: column;
+                                            }
+
+                                            .column {
+                                                padding: 6px;
+                                                font-size: 14px;
+                                                font-family: "Decorative";
+                                                color: burlywood;
+                                            }
+
+                                            .overview_list_entry {
+                                                display: flex;
+                                                box-sizing: border-box;
+                                                min-width: 180px;
+                                                min-height: 30px;
+                                                max-width: 180px;
+                                                text-overflow: ellipsis;
+                                                white-space: nowrap;
+                                                border-width: 3px;
+                                                border-style: solid;
+                                                border-image: url(/rbbp/Icons/9slicetooltip.png);
+                                                border-image-slice: 10 10 10 10;
+                                                border-image-repeat: stretch;
+                                                overflow: hidden;
+                                                background-color: rgb(17, 17, 17);
+
+                                                font-size: 12px;
+                                                color: white;
+                                            }
+
+                                            .overview_list_entry.highlighted {
+                                                background-image: url(/rbbp/Icons/Interface/fav.png);
+                                                background-repeat: no-repeat;
+                                                background-position-x: 156px;
+                                                background-size: 20px;
+                                                background-color: rgb(24 42 64);
+                                            }
+
+                                            .overview_list_entry:hover {
+                                                filter: brightness(200%);
+                                            }
+
+                                            .AddSubtract:hover {
+                                                margin: -2px;
+                                                font-weight: 1900;
+                                               filter: brightness(200%);
+                                                background-color: transparent;
+                                                border: none;
+                                            }
+
+                                            .sortingButton:hover {
+                                                background-color: dimgrey;
+                                            }
+
+                                            .tome-remove-btn {
+                                                display: none;
+                                                position: absolute;
+                                                top: -18px;
+                                                right: 2px;
+                                                color: #ccc;
+                                                font-size: 13px;
+                                                font-weight: bold;
+                                                cursor: pointer;
+                                                z-index: 10;
+                                                line-height: 1;
+                                                background: rgba(0, 0, 0, 0.55);
+                                                border-radius: 3px;
+                                                padding: 0 2px;
+                                            }
+                                            .tome-button-small::before {
+                                                content: '';
+                                                position: absolute;
+                                                top: -18px;
+                                                left: 0;
+                                                right: 0;
+                                                height: 18px;
+                                            }
+                                            .tome-button-small:hover .tome-remove-btn {
+                                                display: block;
+                                            }
+                                            .tome-remove-btn:hover {
+                                                color: #ff6666;
+                                            }
+                                            .tome-warning-icon {
+                                                position: absolute;
+                                                top: -18px;
+                                                left: 2px;
+                                                font-size: 12px;
+                                                font-weight: bold;
+                                                color: #e05252;
+                                                pointer-events: none;
+                                                z-index: 10;
+                                                text-shadow: 0 0 3px #000;
+                                            }
+                                            .tome-invalid {
+                                                outline: 2px solid #e05252;
+                                                outline-offset: 3px;
+                                            }
+                                            .tome-add-slot {
+                                                display: inline-flex;
+                                                align-items: center;
+                                                justify-content: center;
+                                                width: 60px;
+                                                height: 70px;
+                                                border: 2px dashed #555;
+                                                border-radius: 4px;
+                                                cursor: pointer;
+                                                color: #555;
+                                                font-size: 28px;
+                                                box-sizing: border-box;
+                                                align-self: center;
+                                                transition: border-color 0.15s, color 0.15s;
+                                            }
+                                            .tome-add-slot:hover {
+                                                border-color: #d7c297;
+                                                color: #d7c297;
+                                            }
+
+
+                                }
+        </style>
+
+        <script>
+            const namePrefixes = ["Arcane", "Feral", "Divine", "Cursed", "Mystic"];
+            const nameTypes = ["Warlord", "Summoner", "Champion", "Sorcerer", "Guardian"];
+
+            const placeHolderTomes = [];
+
+            function HandlePage() {
+                jsonTomes = [...jsonTomes, ...placeHolderTomes];
+                SetRandomStart();
+            }
+        </script>
+
+        <title>AoW4 RbbP - Faction Creator</title>
+    </head>
+
+    <body>
+        <div id="header"></div>
+
+        <div class="tome_name">Faction creator</div>
+
+        <div style="color: white; display: table; margin: 5px; margin-left: auto; margin-right: auto">
+            <div></div>
+            <div id="note"></div>
+            <div id="shareSection">
+                <button class="button-random" onclick="GetQuickLink()">Make Share Link</button>
+
+                <input type="text" value="" class="inputfield" id="shareLink" style="width: 600px" />
+
+                <button class="button-random" id="copyButton" onclick="CopyShareLink()">Copy</button><br />
+            </div>
+            <div style="display: flex; flex-direction: row; justify-content: space-around">
+                <button class="button-random" onclick="SetRandomStart(true)">Randomise</button><br />
+
+            </div>
+        </div>
+
+        <div class="factioncreator" id="capture">
+            <div class="typeHolder" id="factioncreator">
+                <div class="container">
+                    <div style="height: 90px">
+                        <div class="playerSigil">
+                            <!-- <canvas id="myCanvas" class="shield" width="70" height="70" style="float:left"></canvas>
+                        <canvas class="symbol" id="myCanvas2" width="50" height="50" style="float:left"></canvas>-->
+                            <img
+                                class="shield"
+                                id="shield"
+                                src="/rbbp/Icons/Interface/Sigil.png"
+                                width="70px"
+                                height="70px" />
+                            <img class="symbol" id="symbol" src="/rbbp/Icons/Interface/symbol.png" height="45px" />
+                        </div>
+                        <!--  <button class="test" id="shieldColor" onclick="ChangeShieldCol()"> </button>
+                    <button class="test" id="symbolColor" onclick="ChangeSymbolCol()"> </button>-->
+                        <div style="display: flex; flex-direction: row; justify-content: space-between">
+                            <div id="currentAffinity" class="affinityText"></div>
+                            <div>
+                                Extra Affinity Points
+                                <div
+                                    id="extraAffinity"
+                                    style="
+                                        max-width: 300px;
+                                        display: flex;
+                                        justify-content: space-evenly;
+                                        background-color: #f0f8ff2b;
+                                        position: relative;
+                                    ">
+                                    <div style="display: flex; height: 50px">
+                                        <div id="extraOrder"></div>
+                                        <div style="display: flex; flex-direction: column">
+                                            <button class="AddSubtract" onclick="AddExtra('order','⮝')">
+                                                <img src="/rbbp/Icons/Interface/arrow_up.png" width="15px" />
+                                            </button>
+                                            <button class="AddSubtract" onclick="AddExtra('order','⮟')">
+                                                <img src="/rbbp/Icons/Interface/arrow_down.png" width="15px" />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; height: 50px">
+                                        <div id="extraChaos"></div>
+
+                                        <div style="display: flex; flex-direction: column">
+                                            <button class="AddSubtract" onclick="AddExtra('chaos','⮝')">
+                                                <img src="/rbbp/Icons/Interface/arrow_up.png" width="15px" />
+                                            </button>
+                                            <button class="AddSubtract" onclick="AddExtra('chaos','⮟')">
+                                                <img src="/rbbp/Icons/Interface/arrow_down.png" width="15px" />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; height: 50px">
+                                        <div id="extraNature"></div>
+                                        <div style="display: flex; flex-direction: column">
+                                            <button class="AddSubtract" onclick="AddExtra('nature','⮝')">
+                                                <img src="/rbbp/Icons/Interface/arrow_up.png" width="15px" />
+                                            </button>
+                                            <button class="AddSubtract" onclick="AddExtra('nature','⮟')">
+                                                <img src="/rbbp/Icons/Interface/arrow_down.png" width="15px" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; height: 50px">
+                                        <div id="extraShadow"></div>
+
+                                        <div style="display: flex; flex-direction: column">
+                                            <button class="AddSubtract" onclick="AddExtra('shadow','⮝')">
+                                                <img src="/rbbp/Icons/Interface/arrow_up.png" width="15px" />
+                                            </button>
+                                            <button class="AddSubtract" onclick="AddExtra('shadow','⮟')">
+                                                <img src="/rbbp/Icons/Interface/arrow_down.png" width="15px" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; height: 50px">
+                                        <div id="extraMaterium"></div>
+
+                                        <div style="display: flex; flex-direction: column">
+                                            <button class="AddSubtract" onclick="AddExtra('materium','⮝')">
+                                                <img src="/rbbp/Icons/Interface/arrow_up.png" width="15px" />
+                                            </button>
+                                            <button class="AddSubtract" onclick="AddExtra('materium','⮟')">
+                                                <img src="/rbbp/Icons/Interface/arrow_down.png" width="15px" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; height: 50px">
+                                        <div id="extraAstral"></div>
+
+                                        <div style="display: flex; flex-direction: column">
+                                            <button class="AddSubtract" onclick="AddExtra('astral','⮝')">
+                                                <img src="/rbbp/Icons/Interface/arrow_up.png" width="15px" />
+                                            </button>
+                                            <button class="AddSubtract" onclick="AddExtra('astral','⮟')">
+                                                <img src="/rbbp/Icons/Interface/arrow_down.png" width="15px" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <hr />
+                    </div>
+
+                    <div class="subDivider">
+                        <div style="width: 280px">
+                            <div class="subSubDiv">
+                                <div style="min-height: 200px">
+                                    <span class="small_title"> Ruler</span>
+                                    <input
+                                        type="text"
+                                        value="Ruler Name"
+                                        pattern="[a-zA-Z0-9\s]+"
+                                        class="inputfield"
+                                        id="fname1"
+                                        maxlength="35"
+                                        name="fname" />
+
+                                    <!--<input type="text" value="Title" class="inputfield" id="fname2" name="fname">-->
+                                    <div id="buttonContainer">
+                                        <button
+                                            class="button"
+                                            id="originButtonOrigin"
+                                            onclick="SetupButtons(event,'Origin')"></button>
+                                    </div>
+
+                                    <div id="buttonContainer10">
+                                        <button
+                                            class="button-inset"
+                                            id="originButtonSubType"
+                                            onclick="SetupButtons(event,'SubType')"></button>
+                                    </div>
+                                    <div id="buttonContainer8">
+                                        <button
+                                            class="button-inset"
+                                            id="originButtonClass"
+                                            onclick="SetupButtons(event,'Class')"></button>
+                                    </div>
+                                    <div id="buttonContainer9">
+                                        <button
+                                            class="button-inset"
+                                            id="originButtonTome"
+                                            onclick="SetupButtons(event,'Tome')"></button>
+                                    </div>
+                                    <br /><br />
+                                    <div id="buttonContainer7">
+                                        <span class="small_title"> Ascension</span>
+                                        <button
+                                            style="float: right; color: red"
+                                            class="button"
+                                            onclick="ClearAscensionSkill()">
+                                            <img src="/rbbp/Icons/Interface/CloseX.png" height="20px" />
+                                        </button>
+                                        <button
+                                            class="button-inset"
+                                            id="originButtonAscension"
+                                            onclick="SetupButtons(event,'Ascension')">
+                                            <img
+                                                class="padded-image"
+                                                src="/rbbp/Icons/Interface/addsymbol.png"
+                                                height="20px" />
+                                        </button>
+                                    </div>
+                                    <br /><br />
+                                    <div id="buttonContainer15">
+                                        <span class="small_title"> Ambition</span>
+                                        <button
+                                            style="float: right; color: red"
+                                            class="button"
+                                            onclick="ClearAmbition()">
+                                            <img src="/rbbp/Icons/Interface/CloseX.png" height="20px" />
+                                        </button>
+                                        <button
+                                            class="button-inset"
+                                            id="originButtonAmbition"
+                                            onclick="SetupButtons(event,'Ambition')">
+                                            <img
+                                                class="padded-image"
+                                                src="/rbbp/Icons/Interface/addsymbol.png"
+                                                height="20px" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="subSubDiv2">
+                                <span class="small_title">Signature Skills</span>
+                                <button style="float: right; color: red" class="button" onclick="RemoveLastSkill()">
+                                    X
+                                </button>
+                                <div id="buttonContainer6" style="height: 100px">
+                                    <button
+                                        class="button2"
+                                        id="originButtonSignature"
+                                        onclick="SetupButtons(event,'Signature')">
+                                        +
+                                    </button>
+                                </div>
+                            </div>-->
+                        </div>
+
+                        <div style="width: 300px">
+                            <div class="subSubDiv" style="min-height: 200px">
+                                <span class="small_title"> Race</span>
+                                <input
+                                    type="text"
+                                    class="inputfield"
+                                    pattern="[a-zA-Z0-9\s]+"
+                                    value="Race Name"
+                                    id="fname"
+                                    maxlength="35"
+                                    name="fname" />
+
+                                <div id="buttonContainer5">
+                                    <button
+                                        class="button"
+                                        id="originButtonForm"
+                                        onclick="SetupButtons(event,'Form')"></button>
+                                </div>
+
+                                <div id="buttonContainer4">
+                                    <button
+                                        style="
+                                            background-color: transparent;
+                                            min-height: 40px;
+                                            min-width: 200px;
+                                            border: none;
+                                        "
+                                        id="originButtonFormTrait"
+                                        onclick="SetupButtons(event,'FormTrait')">
+                                        <span id="selected-options-container" style="color: white"></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="subSubDiv2">
+                                <div id="buttonContainer3">
+                                    <span class="small_title"> Culture & Society</span>
+                                    <button
+                                        class="button"
+                                        id="originButtonCulture"
+                                        onclick="SetupButtons(event,'Culture')"></button>
+                                    <button
+                                        class="button-inset"
+                                        id="originButtonSubCulture"
+                                        onclick="SetupButtons(event,'SubCulture')"></button>
+                                </div>
+
+                                <div id="buttonContainer2">
+                                    <button
+                                        class="button-inset"
+                                        id="originButtonSociety1"
+                                        onclick="SetupButtons(event,'Society1')"></button>
+                                    <button
+                                        class="button-inset"
+                                        id="originButtonSubSociety1"
+                                        onclick="SetupButtons(event,'SubSociety1')"></button>
+                                </div>
+                                <div id="buttonContainer1">
+                                    <button
+                                        class="button-inset"
+                                        id="originButtonSociety2"
+                                        onclick="SetupButtons(event,'Society2')"></button>
+                                    <button
+                                        class="button-inset"
+                                        id="originButtonSubSociety2"
+                                        onclick="SetupButtons(event,'SubSociety2')"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <hr />
+
+                        <button class="button-inset" id="originButtonTome2"></button>
+
+                        <span class="small_title"> Tome Path</span>
+
+                        <button style="float: right; color: red" class="button" onclick="ClearTomePath()">
+                            <img src="/rbbp/Icons/Interface/CloseX.png" height="20px" /> Clear All
+                        </button>
+                        <br />
+                        <div
+                            style="display: grid; grid-template-columns: repeat(8, 2fr); margin: 15px"
+                            id="tomePathButton"></div>
+                    </div>
+                </div>
+
+            </div>
+             <button class="button-overview" style="left: 0px" id="toggleButton">◀ Hide Overview</button>
+            <div style="color: white; display: block" id="overviewPanel">
+                <button class="button-random" onclick="ResetHighlights()" id="toggleButton1">
+                    Reset <favourite></favourite>
+                </button>
+                <button class="button-random" onclick="ShowHideUnFavs()" id="toggleButton2">
+                    Show/Hide non-<favourite></favourite>
+                </button>
+                <p><span id="active-indices"></span></p>
+                <div class="overview" id="mainoverview">
+                    <div class="column" id="overviewHeroSkillsHolder"></div>
+                    <div class="column" id="overviewPassivesHolder"></div>
+                    <div class="column" id="overviewSummonHolder"></div>
+                    <div class="column" id="overviewCombatSpellsHolder"></div>
+                    <div class="column" id="overviewTransformationsHolder"></div>
+                    <div class="column" id="overviewEnchantmentsHolder"></div>
+                    <div class="column" id="overviewOtherSpellHolder"></div>
+
+                    <div class="column" id="overviewUnitsHolder"></div>
+                    <div class="column" id="overviewUpgradesHolder"></div>
+                    <div class="column" id="overviewSPIHolder"></div>
+                    <div class="column" id="overviewSiegeHolder"></div>
+                    <div class="column" id="overviewEmpireHolder"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hiddentooltips" style="display: none"></div>
+
+        <div class="selectionsHolder" id="selectionsHolder">
+            <div id="selectionsBackdrop" class="selections-backdrop"></div>
+            <div class="selections">
+                <p id="selections" style="text-align: center"></p>
+                <button
+                    style="float: right; position: relative; top: -20px; color: red"
+                    class="button"
+                    onclick="toggleOriginButtons()">
+                    <img src="/rbbp/Icons/Interface/CloseX.png" height="20px" />
+                </button>
+                <div id="originWrapperOptions" class="wrappers"></div>
+            </div>
+        </div>
+
+        <script>
+            function CopyShareLink() {
+                const link = document.getElementById("shareLink");
+                link.select();
+                link.setSelectionRange(0, link.value.length);
+                navigator.clipboard.writeText(link.value);
+            }
+
+            document.getElementById("toggleButton").addEventListener("click", event => {
+                const panel = document.getElementById("overviewPanel");
+                const show = panel.style.display === "none" || panel.style.display === "";
+                panel.style.display = show ? "block" : "none";
+                event.currentTarget.textContent = show ? "◀ Hide Overview" : "▶ Show Overview";
+            });
+        </script>
+    </body>
+</html>
+<footer><br /><br /></footer>
