@@ -1,0 +1,1257 @@
+{
+  "vision_of_destiny_order": {
+    "EN": {
+      "title": "Destiny of Order",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Vassalize City (50p)",
+              50
+            ],
+            [
+              "Destroy Infestation (25p)",
+              25
+            ],
+            [
+              "Form Defensive Pact (100p)",
+              100
+            ],
+            [
+              "Form Alliance (150p)",
+              150
+            ]
+          ],
+          "html": "Order Established<bulletlist><bullet>[hyperlink,GLOBAL.PactOfVassalageConcept]Vassalize[/hyperlink] [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink]</bullet><bullet>Destroy [hyperlink,GLOBAL.InfestationConcept]Infestations[/hyperlink]</bullet><bullet>Form a Diplomatic bond with another [hyperlink,GLOBAL.PlayerConcept]Player[/hyperlink]<bulletlist><bullet><rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Defensive Pact[/hyperlink]</bullet><bullet><rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Alliance[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+        },
+        {
+          "html": "Increase Order Affinity",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All owned units gain [hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_ORDER]Mark of Order[/hyperlink]."
+        },
+        {
+          "html": "The [hyperlink,GLOBAL.UNITS.LIGHT_SPIRIT]Light Spirit[/hyperlink], [hyperlink,GLOBAL.UNITS.BLESSED_SOUL]Blessed Soul[/hyperlink], and [hyperlink,GLOBAL.UNITS.ARCHON_ASTRA]Astra[/hyperlink] become available in the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]."
+        }
+      ],
+      "granted": [
+        [
+          "Mark of Order",
+          "This unit bears the mark of Order and gains:<bulletlist><bullet>+4 <statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Status Resistance[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.INSPIRING_KILLER]Inspiring Killer[/hyperlink]</bullet></bulletlist>"
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Пророчество порядка",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +2 к приверженности <<dat,c:<order></order> [hyperlink,GLOBAL.OrderConcept]Приверженность порядку<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Vassalize City (50p)",
+              50
+            ],
+            [
+              "Destroy Infestation (25p)",
+              25
+            ],
+            [
+              "Form Defensive Pact (100p)",
+              100
+            ],
+            [
+              "Form Alliance (150p)",
+              150
+            ]
+          ],
+          "html": "Установление порядка<bulletlist><bullet>Делать [hyperlink,GLOBAL.PactOfVassalageConcept]вассалами[/hyperlink] <<acc,cm:[hyperlink,GLOBAL.CityConcept]Город[/hyperlink]>></bullet><bullet>Уничтожать <<acc,cm:[hyperlink,GLOBAL.InfestationConcept]Вторжение[/hyperlink]>></bullet><bullet>Укреплять дипломатические связи с другими <<ins,cm:[hyperlink,GLOBAL.PlayerConcept]Игрок[/hyperlink]>>:<bulletlist><bullet><rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Оборонительный пакт<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]</bullet><bullet><rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Союз[/hyperlink]</bullet></bulletlist></bullet></bulletlist>"
+        },
+        {
+          "html": "Повысить acc,cПриверженность порядку",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все принадлежащие вам воины получают способность «[hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_ORDER]Знак порядка[/hyperlink]»."
+        },
+        {
+          "html": "Во время <<gen,c:[hyperlink,GLOBAL.RequestMilitaryAidConcept]Сбор сеньоров<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> становятся доступны <<c:[hyperlink,GLOBAL.UNITS.LIGHT_SPIRIT]Дух света<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>, <<c:[hyperlink,GLOBAL.UNITS.BLESSED_SOUL]Благословенная душа<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>||Благословенные души<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> и <<c:[hyperlink,GLOBAL.UNITS.ARCHON_ASTRA]Астра[/hyperlink]>>."
+        }
+      ],
+      "granted": [
+        [
+          "Знак порядка",
+          "Этот воин отмечен знаком порядка. Он получает:<bulletlist><bullet>+4 к <<dat,c:<statuseffectresistance></statuseffectresistance> [hyperlink,GLOBAL.StatusResistanceConcept]Сопротивление эффектам<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>;</bullet><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.INSPIRING_KILLER]Вдохновляющий убийца[/hyperlink]».</bullet></bulletlist>"
+        ]
+      ]
+    }
+  },
+  "vision_of_destiny_chaos": {
+    "EN": {
+      "title": "Destiny of Chaos",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Slay Hero (10p)",
+              10
+            ],
+            [
+              "Defeat Empire (500p)",
+              500
+            ],
+            [
+              "Conquer City (80p)",
+              80
+            ]
+          ],
+          "html": "Chaos Incited<bulletlist><bullet>Conquer [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink]</bullet><bullet>Slay [hyperlink,GLOBAL.HeroConcept]Heroes[/hyperlink]</bullet><bullet>Defeat an [hyperlink,GLOBAL.EmpireConcept]Empire[/hyperlink]</bullet></bulletlist>"
+        },
+        {
+          "html": "Increase Chaos Affinity",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All owned units gain [hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_CHAOS]Mark of Chaos[/hyperlink]."
+        },
+        {
+          "html": "The [hyperlink,GLOBAL.UNITS.INFERNO_HOUND]Inferno Hound[/hyperlink], [hyperlink,GLOBAL.UNITS.NIGHTMARE_UNIT]Nightmare[/hyperlink], and [hyperlink,GLOBAL.UNITS.BALOR]Balor[/hyperlink] become available in the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]."
+        }
+      ],
+      "granted": [
+        [
+          "Mark of Chaos",
+          "This unit bears the mark of Chaos and gains:<bulletlist><bullet>+10% [hyperlink,GLOBAL.CriticalHitConcept]Critical Hit[/hyperlink]</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.NEW_LIFE_STEAL]Life Steal[/hyperlink]</bullet></bulletlist>"
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Пророчество хаоса",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +2 к приверженности <<dat,c:<chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Приверженность хаосу<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Slay Hero (10p)",
+              10
+            ],
+            [
+              "Defeat Empire (500p)",
+              500
+            ],
+            [
+              "Conquer City (80p)",
+              80
+            ]
+          ],
+          "html": "Разжигание хаоса<bulletlist><bullet>Захватывать <<acc,cm:[hyperlink,GLOBAL.CityConcept]Город[/hyperlink]>></bullet><bullet>Убивать <<acc,cm:[hyperlink,GLOBAL.HeroConcept]Герой[/hyperlink]||[hyperlink,GLOBAL.HeroConcept]Герои[/hyperlink]>></bullet><bullet>Побеждать <<acc,cm:[hyperlink,GLOBAL.EmpireConcept]Империя[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "html": "Повысить acc,cПриверженность хаосу",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все принадлежащие вам воины получают способность «[hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_CHAOS]Знак хаоса[/hyperlink]»."
+        },
+        {
+          "html": "Во время <<gen,c:[hyperlink,GLOBAL.RequestMilitaryAidConcept]Сбор сеньоров<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> становятся доступны <<c:[hyperlink,GLOBAL.UNITS.INFERNO_HOUND]Адская гончая<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>||Адские гончие<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>, <<c:[hyperlink,GLOBAL.UNITS.NIGHTMARE_UNIT]Кошмар||Кошмары[/hyperlink]>> и <<c:[hyperlink,GLOBAL.UNITS.BALOR]Балор[/hyperlink]>>."
+        }
+      ],
+      "granted": [
+        [
+          "Знак хаоса",
+          "Этот воин отмечен знаком хаоса. Он получает:<bulletlist><bullet>+10% к <<dat,c:[hyperlink,GLOBAL.CriticalHitConcept]Критический удар<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>;</bullet><bullet>способность «[hyperlink,GLOBAL.PROPERTIES.NEW_LIFE_STEAL]Вампиризм[/hyperlink]».</bullet></bulletlist>"
+        ]
+      ]
+    }
+  },
+  "vision_of_destiny_astral": {
+    "EN": {
+      "title": "Destiny of Astral",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Explore Bronze Wonder (50p)",
+              50
+            ],
+            [
+              "Explore Silver Wonder (100p)",
+              100
+            ],
+            [
+              "Explore Gold Wonder (150p)",
+              150
+            ],
+            [
+              "Unlock Tome",
+              25
+            ]
+          ],
+          "html": "Astral Achieved<bulletlist><bullet>Clear [hyperlink,GLOBAL.AncientWonderConcept]Ancient Wonders[/hyperlink]</bullet><bullet>Unlock [hyperlink,GLOBAL.TomeConcept]Tomes[/hyperlink]</bullet></bulletlist>"
+        },
+        {
+          "html": "Increase Astral Affinity",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All owned units gain [hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_ASTRAL]Mark of Astral[/hyperlink]."
+        },
+        {
+          "html": "The [hyperlink,GLOBAL.UNITS.LOST_WIZARD_UNIT]Lost Wizard[/hyperlink] and [hyperlink,GLOBAL.UNITS.MAGE_BANE_UNIT]Mage Bane[/hyperlink] become available in the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]."
+        }
+      ],
+      "granted": [
+        [
+          "Mark of Astral",
+          "This unit bears the mark of Astral and gains:<bulletlist><bullet>+30% increased [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] gain.</bullet><bullet>+1 <resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Resistance[/hyperlink].</bullet></bulletlist>"
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Пророчество астрала",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +2 к приверженности <<dat,c:<arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Приверженность астралу<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Explore Bronze Wonder (50p)",
+              50
+            ],
+            [
+              "Explore Silver Wonder (100p)",
+              100
+            ],
+            [
+              "Explore Gold Wonder (150p)",
+              150
+            ],
+            [
+              "Unlock Tome",
+              25
+            ]
+          ],
+          "html": "Постижение астрала<bulletlist><bullet>Освобождать <<acc,cm:[hyperlink,GLOBAL.AncientWonderConcept]Древнее чудо<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>></bullet><bullet>Открывать <<acc,cm:[hyperlink,GLOBAL.TomeConcept]Книга[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "html": "Повысить acc,cПриверженность астралу",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все принадлежащие вам воины получают способность «[hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_ASTRAL]Знак астрала[/hyperlink]»."
+        },
+        {
+          "html": "Во время <<gen,c:[hyperlink,GLOBAL.RequestMilitaryAidConcept]Сбор сеньоров<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> становятся доступны <<c:[hyperlink,GLOBAL.UNITS.LOST_WIZARD_UNIT]Заблудший маг<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>||Заблудшие маги<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> и <<c:[hyperlink,GLOBAL.UNITS.MAGE_BANE_UNIT]Погибель магов<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>||Погибели магов<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "granted": [
+        [
+          "Знак астрала",
+          "Этот воин отмечен знаком астрала. Он получает:<bulletlist><bullet>прирост <<gen,c:<xp></xp> [hyperlink,GLOBAL.ExperienceConcept]Опыт[/hyperlink]>> увеличивается на 30%;</bullet><bullet>+1 к <<dat,c:<resistance></resistance> [hyperlink,GLOBAL.ResistanceConcept]Сопротивление[/hyperlink]>>.</bullet></bulletlist>"
+        ]
+      ]
+    }
+  },
+  "vision_of_destiny_materium": {
+    "EN": {
+      "title": "Destiny of Materium",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Construct SPI (20p)",
+              20
+            ],
+            [
+              "Construct City Structure (5p)",
+              5
+            ],
+            [
+              "Construct T2 Structure (25p)",
+              25
+            ],
+            [
+              "Construct T3 Structure (50p)",
+              50
+            ],
+            [
+              "Construct T4 Structure (75p)",
+              75
+            ]
+          ],
+          "html": "Materium Shaped<bulletlist><bullet>Construct [hyperlink,GLOBAL.SpecialImprovementConcept]Special Province Improvements[/hyperlink]</bullet><bullet>Construct [hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink]</bullet><bullet>Construct [hyperlink,GLOBAL.CityTierConcept]City Tier[/hyperlink] Structures</bullet></bulletlist>"
+        },
+        {
+          "html": "Increase Materium Affinity",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All owned units gain [hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_MATERIUM]Mark of Materium[/hyperlink]."
+        },
+        {
+          "html": "The [hyperlink,GLOBAL.UNITS.EARTH_TITAN_UNIT]Earth Titan[/hyperlink], and [hyperlink,GLOBAL.UNITS.GOLD_GOLEM]Golden Golem[/hyperlink] become available in the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]."
+        }
+      ],
+      "granted": [
+        [
+          "Mark of Materium",
+          "This unit bears the mark of Materium and gains:<bulletlist><bullet>+50% damage on [hyperlink,GLOBAL.RetaliationConcept]Retaliation Attacks[/hyperlink].</bullet><bullet>Fighter, Shield, Polearm, and Mythic units gain +1 [hyperlink,GLOBAL.RetaliationConcept]Retaliation Attack[/hyperlink].</bullet></bulletlist>"
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Пророчество материи",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +2 к приверженности <<dat,c:<matter></matter> [hyperlink,GLOBAL.MateriumConcept]Приверженность материи<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Construct SPI (20p)",
+              20
+            ],
+            [
+              "Construct City Structure (5p)",
+              5
+            ],
+            [
+              "Construct T2 Structure (25p)",
+              25
+            ],
+            [
+              "Construct T3 Structure (50p)",
+              50
+            ],
+            [
+              "Construct T4 Structure (75p)",
+              75
+            ]
+          ],
+          "html": "Сотворение материи<bulletlist><bullet>Строить <<acc,cm:[hyperlink,GLOBAL.SpecialImprovementConcept]Особое улучшение провинции<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor>[/hyperlink]>></bullet><bullet>Строить <<acc,cm:[hyperlink,GLOBAL.CityStructureConcept]Городское сооружение<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>></bullet><bullet>Повышать <<acc,c:[hyperlink,GLOBAL.CityTierConcept]Ранг города<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "html": "Повысить acc,cПриверженность материи",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все принадлежащие вам воины получают способность «[hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_MATERIUM]Знак материи[/hyperlink]»."
+        },
+        {
+          "html": "Во время <<gen,c:[hyperlink,GLOBAL.RequestMilitaryAidConcept]Сбор сеньоров<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> становятся доступны <<c:[hyperlink,GLOBAL.UNITS.EARTH_TITAN_UNIT]Титан земли<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>||Титаны земли<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> и <<c:[hyperlink,GLOBAL.UNITS.GOLD_GOLEM]Золотой голем<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "granted": [
+        [
+          "Знак материи",
+          "Этот воин отмечен знаком материи. Он получает:<bulletlist><bullet>+50% к урону от <<gen,cm:[hyperlink,GLOBAL.RetaliationConcept]Ответный удар<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>;</bullet><bullet>Бойцы, воины со щитами, воины с пиками и мифические создания получают +1 <<acc,c:[hyperlink,GLOBAL.RetaliationConcept]Ответный удар<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>.</bullet></bulletlist>"
+        ]
+      ]
+    }
+  },
+  "vision_of_destiny_nature": {
+    "EN": {
+      "title": "Destiny of Nature",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Claim Province (10p)",
+              10
+            ],
+            [
+              "Lose Province (-10p)",
+              -10
+            ]
+          ],
+          "html": "Nature Flourished<bulletlist><bullet>Gain <population></population> [hyperlink,GLOBAL.PopulationConcept]Population[/hyperlink]</bullet></bulletlist>"
+        },
+        {
+          "html": "Increase Nature Affinity",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All owned units gain [hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_NATURE]Mark of Nature[/hyperlink]."
+        },
+        {
+          "html": "The [hyperlink,GLOBAL.UNITS.ENTWINED_SCOURGE_UNIT]Entwined Scourge[/hyperlink] and [hyperlink,GLOBAL.UNITS.HORNED_GOD]Horned God[/hyperlink] become available in the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]."
+        },
+        {
+          "html": "All cities gain <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] income equal to 50% of their <food></food> [hyperlink,GLOBAL.FoodConcept]Food[/hyperlink] income."
+        }
+      ],
+      "granted": [
+        [
+          "Mark of Nature",
+          "This unit bears the mark of Nature and gains:<bulletlist><bullet>Whenever a friendly unit dies, this unit gains:<br>[hyperlink,GLOBAL.PROPERTIES.GRACE]Grace[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet><bullet>Whenever an enemy unit dies, this unit gains:<br>[hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Strengthened[/hyperlink] for 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turns[/hyperlink].</bullet></bulletlist><br>Does not trigger on the death of [hyperlink,GLOBAL.PROPERTIES.COMBAT_SUMMON]Combat Summons[/hyperlink], [hyperlink,GLOBAL.PROPERTIES.TOWER_UNIT]Tower[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.SIEGECRAFT_UNIT]Siegecraft[/hyperlink] units."
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Пророчество природы",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +2 к приверженности <<dat,c:<nature></nature> [hyperlink,GLOBAL.NatureConcept]Приверженность природе<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "Claim Province (10p)",
+              10
+            ],
+            [
+              "Lose Province (-10p)",
+              -10
+            ]
+          ],
+          "html": "Расцвет природы<bulletlist><bullet>Прирост <<gen,c:<population></population> [hyperlink,GLOBAL.PopulationConcept]Население[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "html": "Повысить acc,cПриверженность природе",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все принадлежащие вам воины получают способность «[hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_NATURE]Знак природы[/hyperlink]»."
+        },
+        {
+          "html": "Во время <<gen,c:[hyperlink,GLOBAL.RequestMilitaryAidConcept]Сбор сеньоров<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> становятся доступны <<c:[hyperlink,GLOBAL.UNITS.ENTWINED_SCOURGE_UNIT]Опутанная погибель<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>||Опутанные погибели<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> и <<c:[hyperlink,GLOBAL.UNITS.HORNED_GOD]Рогатый бог<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>||Рогатые боги<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>."
+        },
+        {
+          "html": "Все города получают бонус к доходу <<gen,c:<mana></mana> [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink]>>, равный 50% от дохода <<gen,c:<food></food> [hyperlink,GLOBAL.FoodConcept]Пища[/hyperlink]>>."
+        }
+      ],
+      "granted": [
+        [
+          "Знак природы",
+          "Этот воин отмечен знаком природы. Он получает:<bulletlist><bullet>Когда погибает дружественный воин:<br>способность «[hyperlink,GLOBAL.PROPERTIES.GRACE]Благодать[/hyperlink]» на 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]х.[/hyperlink]</bullet><bullet>Когда погибает вражеский воин:<br>способность «[hyperlink,GLOBAL.PROPERTIES.STRENGTHENED]Дополнительная сила[/hyperlink]» на 3 <turn></turn> [hyperlink,GLOBAL.TurnConcept]хs.[/hyperlink]</bullet></bulletlist><br>Не срабатывает при гибели <<gen,cm:[hyperlink,GLOBAL.PROPERTIES.COMBAT_SUMMON]Призванный на бой<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor>[/hyperlink]>>, <<gen,cm:[hyperlink,GLOBAL.PROPERTIES.TOWER_UNIT]Башня[/hyperlink]>> и <<gen,cm:[hyperlink,GLOBAL.PROPERTIES.SIEGECRAFT_UNIT]Осадное орудие<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>."
+        ]
+      ]
+    }
+  },
+  "vision_of_destiny_shadow": {
+    "EN": {
+      "title": "Destiny of Shadow",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +2 <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "T1 Enemy Unit is killed (1p)",
+              1
+            ],
+            [
+              "T2 Enemy Unit is killed (2p)",
+              2
+            ],
+            [
+              "T3 Enemy Unit is killed (3p)",
+              3
+            ],
+            [
+              "T4 Enemy Unit is killed (4p)",
+              4
+            ],
+            [
+              "T5/Hero Enemy Unit is killed (5p)",
+              5
+            ],
+            [
+              "T1 Friendly Unit is killed (2p)",
+              2
+            ],
+            [
+              "T2 Friendly Unit is killed (4p)",
+              4
+            ],
+            [
+              "T3 Friendly Unit is killed (6p)",
+              6
+            ],
+            [
+              "T4 Friendly Unit is killed (8p)",
+              8
+            ],
+            [
+              "T5/Hero Friendly Unit is killed (10p)",
+              10
+            ]
+          ],
+          "html": "Shadow Grown<bulletlist><bullet>[hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] slain or lost</bullet></bulletlist>"
+        },
+        {
+          "html": "Increase Shadow Affinity",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All owned units gain [hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_SHADOW_AUTOSPELL]Mark of Shadow[/hyperlink]."
+        },
+        {
+          "html": "The [hyperlink,GLOBAL.UNITS.FALLEN_ANGEL]Fallen Angel[/hyperlink], [hyperlink,GLOBAL.UNITS.UNDEAD_TITAN]Undead Titan[/hyperlink], and [hyperlink,GLOBAL.UNITS.BONE_DRAGON]Bone Dragon[/hyperlink] become available in the [hyperlink,GLOBAL.RequestMilitaryAidConcept]Rally of the Lieges[/hyperlink]."
+        }
+      ],
+      "granted": [
+        [
+          "Mark of Shadow",
+          "This unit bears the mark of Shadow and gains:<bulletlist><bullet>Whenever an enemy unit dies, this unit heals for +10 [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink] and gains [hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Slippery[/hyperlink] and [hyperlink,GLOBAL.PROPERTIES.FLANKER]Flanker[/hyperlink] for 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink].</bullet></bulletlist>"
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Пророчество тени",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +2 к приверженности <<dat,c:<shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Приверженность тени<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "T1 Enemy Unit is killed (1p)",
+              1
+            ],
+            [
+              "T2 Enemy Unit is killed (2p)",
+              2
+            ],
+            [
+              "T3 Enemy Unit is killed (3p)",
+              3
+            ],
+            [
+              "T4 Enemy Unit is killed (4p)",
+              4
+            ],
+            [
+              "T5/Hero Enemy Unit is killed (5p)",
+              5
+            ],
+            [
+              "T1 Friendly Unit is killed (2p)",
+              2
+            ],
+            [
+              "T2 Friendly Unit is killed (4p)",
+              4
+            ],
+            [
+              "T3 Friendly Unit is killed (6p)",
+              6
+            ],
+            [
+              "T4 Friendly Unit is killed (8p)",
+              8
+            ],
+            [
+              "T5/Hero Friendly Unit is killed (10p)",
+              10
+            ]
+          ],
+          "html": "Наступление тени<bulletlist><bullet>Гибель и потеря <<gen,cm:[hyperlink,GLOBAL.UnitConcept]Воин[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "html": "Повысить acc,cПриверженность тени",
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все принадлежащие вам воины получают способность «[hyperlink,GLOBAL.PROPERTIES.PROPHECY_MARK_OF_SHADOW_AUTOSPELL]Знак тени[/hyperlink]»."
+        },
+        {
+          "html": "Во время <<gen,c:[hyperlink,GLOBAL.RequestMilitaryAidConcept]Сбор сеньоров<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> становятся доступны <<c:[hyperlink,GLOBAL.UNITS.FALLEN_ANGEL]Падший ангел<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>, <<c:[hyperlink,GLOBAL.UNITS.UNDEAD_TITAN]Восставший титан<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> и <<c:[hyperlink,GLOBAL.UNITS.BONE_DRAGON]Костяной дракон<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>||Костяные драконы<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "granted": [
+        [
+          "Знак тени",
+          "Этот воин отмечен знаком тени:<bulletlist><bullet>Когда погибает вражеский воин, этот воин восстанавливает 10 ед. <<gen,c:<temphp></temphp> [hyperlink,GLOBAL.TemporaryHitPointConcept]Временное здоровье<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> и на 1 <turn></turn> [hyperlink,GLOBAL.TurnConcept]х.[/hyperlink] получает способности «[hyperlink,GLOBAL.PROPERTIES.SLIPPERY]Увёртливость[/hyperlink]» и «[hyperlink,GLOBAL.PROPERTIES.FLANKER]Боец фланга[/hyperlink]».</bullet></bulletlist>"
+        ]
+      ]
+    }
+  },
+  "vision_of_promise_order": {
+    "EN": {
+      "title": "Promise of Paradise",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <order></order> [hyperlink,GLOBAL.OrderConcept]Order Affinity[/hyperlink]."
+        },
+        {
+          "html": "You gain a [hyperlink,GLOBAL.UNITS.PALADIN]Paladin[/hyperlink] of the <eventColor>{EventRace}</eventColor>."
+        }
+      ],
+      "objectives": [
+        {
+          "html": "0/1 Your Prophesied Land conquered"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "You gain 1 [hyperlink,GLOBAL.CityCapConcept]City Cap[/hyperlink]."
+        },
+        {
+          "html": "The Shrine of Fulfilled Promise is built in your Throne City, granting a +10% bonus to all resources."
+        }
+      ],
+      "granted": []
+    },
+    "RU": {
+      "title": "Обещание рая",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +1 к <<dat,c:<order></order> [hyperlink,GLOBAL.OrderConcept]Приверженность порядку<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        },
+        {
+          "html": "Вы получаете [hyperlink,GLOBAL.UNITS.PALADIN]Паладин[/hyperlink] <<gen:<eventColor>{EventRace}</eventColor>>>."
+        }
+      ],
+      "objectives": [
+        {
+          "html": "Завоевать Землю Пророчества: 0 из 1"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Ваш <<c:[hyperlink,GLOBAL.CityCapConcept]Предел городов<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> увеличивается на 1."
+        },
+        {
+          "html": "В тронном городе построена часовня Исполненного обещания. Она увеличивает доход всех ресурсов на 10%."
+        }
+      ],
+      "granted": []
+    }
+  },
+  "vision_of_promise_nature": {
+    "EN": {
+      "title": "Paradise, Lost",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <nature></nature> [hyperlink,GLOBAL.NatureConcept]Nature Affinity[/hyperlink]."
+        },
+        {
+          "html": "You gain a [hyperlink,GLOBAL.UNITS.]Glade Runner[/hyperlink] of the <eventColor>{EventRace}</eventColor>."
+        }
+      ],
+      "objectives": [
+        {
+          "html": "0/1 City Raised at the Ruins"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "You gain 1 [hyperlink,GLOBAL.CityCapConcept]City Cap[/hyperlink]."
+        },
+        {
+          "html": "The Shrine of Fulfilled Promise is built in your Throne City, granting a +20% bonus to all resources."
+        }
+      ],
+      "granted": []
+    },
+    "defenders": [
+      [
+        {
+          "unit": 4110283712772,
+          "count": 1
+        },
+        {
+          "unit": 4273492479840,
+          "count": 3
+        },
+        {
+          "unit": 4312147171461,
+          "count": 2
+        }
+      ],
+      [
+        {
+          "unit": 4273492482736,
+          "count": 1
+        },
+        {
+          "unit": 4264902529363,
+          "count": 1
+        },
+        {
+          "unit": 4273492478523,
+          "count": 2
+        },
+        {
+          "unit": 4514010630880,
+          "count": 2
+        }
+      ],
+      [
+        {
+          "unit": 4273492480620,
+          "count": 1
+        },
+        {
+          "unit": 4312147173757,
+          "count": 1
+        },
+        {
+          "unit": 4514010628985,
+          "count": 1
+        },
+        {
+          "unit": 4514010631775,
+          "count": 1
+        },
+        {
+          "unit": 4312147173755,
+          "count": 2
+        }
+      ]
+    ],
+    "RU": {
+      "title": "Потерянный рай",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +1 к <<dat,c:<nature></nature> [hyperlink,GLOBAL.NatureConcept]Приверженность природе<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        },
+        {
+          "html": "Вы получаете [hyperlink,GLOBAL.UNITS.]Озёрный бегун[/hyperlink] <<gen:<eventColor>{EventRace}</eventColor>>>."
+        }
+      ],
+      "objectives": [
+        {
+          "html": "Возродить город из руин: 0/1"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Ваш <<c:[hyperlink,GLOBAL.CityCapConcept]Предел городов<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> увеличивается на 1."
+        },
+        {
+          "html": "В тронном городе построена часовня Исполненного обещания. Она увеличивает доход всех ресурсов на 20%."
+        }
+      ],
+      "granted": []
+    }
+  },
+  "vision_of_promise_materium": {
+    "city": [
+      4,
+      10,
+      80
+    ],
+    "EN": {
+      "title": "Foundations of Paradise",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <matter></matter> [hyperlink,GLOBAL.MateriumConcept]Materium Affinity[/hyperlink]."
+        },
+        {
+          "html": "Your [hyperlink,GLOBAL.ThroneCityConcept]Throne City[/hyperlink] gains 10 <happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]City Stability[/hyperlink] per [hyperlink,GLOBAL.MagicMaterialConcept]Magic Material[/hyperlink] you control."
+        }
+      ],
+      "objectives": [
+        {
+          "html": "Capital Improved to Tier IV."
+        }
+      ],
+      "rewards": [
+        {
+          "html": "The Shrine of Fulfilled Promise is built in your Throne City, granting a +20% bonus to all resources."
+        },
+        {
+          "html": "An [hyperlink,GLOBAL.UNITS.EARTH_TITAN_UNIT]Earth Titan[/hyperlink] is summoned next to one of the owner's units at the start of Combat."
+        }
+      ],
+      "granted": []
+    },
+    "RU": {
+      "title": "Основание рая",
+      "start": [
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +1 к <<dat,c:<matter></matter> [hyperlink,GLOBAL.MateriumConcept]Приверженность материи<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        },
+        {
+          "html": "Ваш <<c:[hyperlink,GLOBAL.ThroneCityConcept]Тронный город<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> получает 10 к <<dat,c:<happiness></happiness> [hyperlink,GLOBAL.CityStabilityConcept]Стабильность города<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>> за каждый <<acc,c:[hyperlink,GLOBAL.MagicMaterialConcept]Магический материал<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]||[hyperlink,GLOBAL.MagicMaterialConcept]Магические материалы[/hyperlink]>>, которым вы владеете."
+        }
+      ],
+      "objectives": [
+        {
+          "html": "Столица улучшена до ранга IV."
+        }
+      ],
+      "rewards": [
+        {
+          "html": "В тронном городе построена часовня Исполненного обещания. Она увеличивает доход всех ресурсов на 20%."
+        },
+        {
+          "html": "В начале боя на клетку рядом с одним из воинов владельца призывается <<c:[hyperlink,GLOBAL.UNITS.EARTH_TITAN_UNIT]Титан земли<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>||Титаны земли<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "granted": []
+    }
+  },
+  "vision_of_ruin_astral": {
+    "EN": {
+      "title": "Desolations of Magic",
+      "start": [
+        {
+          "html": "Gain 10 <mana></mana> [hyperlink,GLOBAL.ManaConcept]Mana[/hyperlink] per turn."
+        },
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Astral Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 2000,
+          "html": "<caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Point[/hyperlink] and <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Point[/hyperlink] Spent"
+        },
+        {
+          "html": "0/1 Gold [hyperlink,GLOBAL.AncientWonderConcept]Ancient Wonder[/hyperlink] bound"
+        },
+        {
+          "html": "0/2 [hyperlink,GLOBAL.MagicMaterialConcept]Magic Material[/hyperlink] Sets collected"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Your spells cost 50% less <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Points[/hyperlink] and <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Points[/hyperlink]."
+        },
+        {
+          "html": "All Rulers can cast an additional spell per turn in combat."
+        }
+      ],
+      "granted": [
+        [
+          "Age of Magic",
+          "<bulletlist><bullet>All rulers may cast an additional [hyperlink,GLOBAL.SpellConcept]Spell[/hyperlink] each <turn></turn> [hyperlink,GLOBAL.TurnConcept]Turn[/hyperlink] in combat.</bullet><bullet>The ruler that foresaw the Vision of Ruin may cast [hyperlink,GLOBAL.SpellConcept]Spells[/hyperlink] for -50% less <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Combat Casting Points[/hyperlink] and <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]World Map Casting Points[/hyperlink].</bullet></bulletlist>"
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Магическое опустошение",
+      "start": [
+        {
+          "html": "Вы получаете 10 ед. <<gen,c:<mana></mana> [hyperlink,GLOBAL.ManaConcept]Мана[/hyperlink]>> за ход."
+        },
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +1 к <<dat,c:<arcana></arcana> [hyperlink,GLOBAL.AstralConcept]Приверженность астралу<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 2000,
+          "html": "Потрачено очков <caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]глобальных[/hyperlink] и <optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]боевых[/hyperlink] заклинаний"
+        },
+        {
+          "html": "Подчинить золотые <<acc,cm:[hyperlink,GLOBAL.AncientWonderConcept]Древнее чудо<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>: 0/1"
+        },
+        {
+          "html": "Собрать наборы <<gen,cm:[hyperlink,GLOBAL.MagicMaterialConcept]Магический материал<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]||[hyperlink,GLOBAL.MagicMaterialConcept]Магические материалы[/hyperlink]>>: 0/2"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Стоимость ваших заклинаний в <<pre,c:<caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]Очки глобальных заклинаний<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor>[/hyperlink]>> и <<pre,c:<optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Очки боевых заклинаний<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor>[/hyperlink]>> снижается на 50%."
+        },
+        {
+          "html": "В сражении все правители могут каждый ход использовать дополнительное заклинание."
+        }
+      ],
+      "granted": [
+        [
+          "Эпоха магии",
+          "<bulletlist><bullet>Все правители могут использовать дополнительное <<acc,c:[hyperlink,GLOBAL.SpellConcept]Заклинание[/hyperlink]>> на каждом <<pre,c:<turn></turn> [hyperlink,GLOBAL.TurnConcept]Ход[/hyperlink]>> сражения.</bullet><bullet>Для правителя, который увидел наступление эпохи разрушения, <<cm:[hyperlink,GLOBAL.SpellConcept]Заклинание[/hyperlink]>> стоят на 50% меньше <<gen,c:<optactical></optactical> [hyperlink,GLOBAL.CombatCastingPointConcept]Очки боевых заклинаний<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor>[/hyperlink]>> и <<gen,c:<caststrategic></caststrategic> [hyperlink,GLOBAL.WorldMapCastingPointConcept]Очки глобальных заклинаний<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>x<eventColor>{3}</eventColor>[/hyperlink]>>.</bullet></bulletlist>"
+        ]
+      ]
+    }
+  },
+  "vision_of_ruin_chaos": {
+    "EN": {
+      "title": "Desolations of War",
+      "start": [
+        {
+          "html": "Your [hyperlink,GLOBAL.ThroneCityConcept]Throne City[/hyperlink] gains 20 <unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Draft[/hyperlink] per turn."
+        },
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Chaos Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 100,
+          "points": [
+            [
+              "Ruler slayed (20p)",
+              20
+            ],
+            [
+              "T1 Unit Dies (1p)",
+              1
+            ],
+            [
+              "T2 Unit Dies (2p)",
+              2
+            ],
+            [
+              "T3 Unit Dies (3p)",
+              3
+            ],
+            [
+              "T4 Unit Dies (4p)",
+              4
+            ],
+            [
+              "T5/Hero Dies (5p)",
+              5
+            ],
+            [
+              "T1 City Conquered (20p)",
+              20
+            ],
+            [
+              "T2 City Conquered (40p)",
+              40
+            ],
+            [
+              "T3 City Conquered (60p)",
+              60
+            ],
+            [
+              "T4 City Conquered (80p)",
+              80
+            ]
+          ],
+          "html": "Fuel the Fires of War<bulletlist><bullet>Slay [hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] that belong to other [hyperlink,GLOBAL.EmpireConcept]Empires[/hyperlink]</bullet><bullet>Conquer [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink]</bullet><bullet>Slay a [hyperlink,GLOBAL.LeaderConcept]Ruler[/hyperlink]</bullet></bulletlist>"
+        },
+        {
+          "count": 4,
+          "points": [
+            [
+              "Declare Justified War (1p)",
+              1
+            ]
+          ],
+          "html": "Wars with Major [hyperlink,GLOBAL.CasusBelliConcept]Justification[/hyperlink] Declared"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "All [hyperlink,GLOBAL.PlayerConcept]Rulers[/hyperlink] that are not <rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]Allied[/hyperlink], have <rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]Defensive Pacts[/hyperlink], or are <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other and unvassalized <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink]."
+        },
+        {
+          "html": "All <minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Free Cities[/hyperlink] that are not <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]Vassalized[/hyperlink] declare <rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]War[/hyperlink] on each other."
+        },
+        {
+          "html": "Your units gain [hyperlink,GLOBAL.PROPERTIES.POWER_FROM_SLAUGHTER]Power from Slaughter[/hyperlink] and earn [hyperlink,GLOBAL.ExperienceConcept]<xp></xp> Experience[/hyperlink] 50% faster."
+        }
+      ],
+      "granted": []
+    },
+    "RU": {
+      "title": "Опустошение войны",
+      "start": [
+        {
+          "html": "Прирост <<gen,c:<unitprod></unitprod> [hyperlink,GLOBAL.UnitProductionConcept]Наём[/hyperlink]>> за ход в вашем <<pre,c:[hyperlink,GLOBAL.ThroneCityConcept]Тронный город<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>> возрастает на 20."
+        },
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +1 к <<dat,c:<chaos></chaos> [hyperlink,GLOBAL.ChaosConcept]Приверженность хаосу<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 100,
+          "points": [
+            [
+              "Ruler slayed (20p)",
+              20
+            ],
+            [
+              "T1 Unit Dies (1p)",
+              1
+            ],
+            [
+              "T2 Unit Dies (2p)",
+              2
+            ],
+            [
+              "T3 Unit Dies (3p)",
+              3
+            ],
+            [
+              "T4 Unit Dies (4p)",
+              4
+            ],
+            [
+              "T5/Hero Dies (5p)",
+              5
+            ],
+            [
+              "T1 City Conquered (20p)",
+              20
+            ],
+            [
+              "T2 City Conquered (40p)",
+              40
+            ],
+            [
+              "T3 City Conquered (60p)",
+              60
+            ],
+            [
+              "T4 City Conquered (80p)",
+              80
+            ]
+          ],
+          "html": "Пусть пылает пожар войны<bulletlist><bullet>Убивать <<acc,cm:[hyperlink,GLOBAL.UnitConcept]Воин[/hyperlink]>> других <<gen,cm:[hyperlink,GLOBAL.EmpireConcept]Империя[/hyperlink]>></bullet><bullet>Захватывать <<acc,cm:[hyperlink,GLOBAL.CityConcept]Город[/hyperlink]>></bullet><bullet>Убить <<acc,c:[hyperlink,GLOBAL.LeaderConcept]Правитель[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "count": 4,
+          "points": [
+            [
+              "Declare Justified War (1p)",
+              1
+            ]
+          ],
+          "html": "Объявлено войн с серьёзными [hyperlink,GLOBAL.CasusBelliConcept]оправданиями[/hyperlink]"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Все [hyperlink,GLOBAL.PlayerConcept]правители[/hyperlink], которые не состоят в <rs_alliance></rs_alliance> [hyperlink,GLOBAL.DSAllianceConcept]союзе[/hyperlink], не заключали <rs_defensivepact></rs_defensivepact> [hyperlink,GLOBAL.DefensivePactConcept]оборонительных пактов[/hyperlink] и не являются <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]вассалами[/hyperlink], объявляют <<acc,c:<rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]Война[/hyperlink]>> друг другу, а также всем независимым <<dat,cm:<minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Свободный город<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>."
+        },
+        {
+          "html": "Все <<cm:<minorcity></minorcity> [hyperlink,GLOBAL.IndependentCityConcept]Свободный город<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>, не являющиеся <rs_vassalage></rs_vassalage> [hyperlink,GLOBAL.PactOfVassalageConcept]вассалами[/hyperlink], объявляют друг другу <<acc,c:<rs_war></rs_war> [hyperlink,GLOBAL.WarConcept]Война[/hyperlink]>>."
+        },
+        {
+          "html": "Ваши воины получают способность «[hyperlink,GLOBAL.PROPERTIES.POWER_FROM_SLAUGHTER]Зверская мощь[/hyperlink]» и на 50% быстрее зарабатывают <<acc,c:<xp></xp> [hyperlink,GLOBAL.ExperienceConcept]Опыт[/hyperlink]>>."
+        }
+      ],
+      "granted": []
+    }
+  },
+  "vision_of_ruin_shadow": {
+    "EN": {
+      "title": "Desolations of Death",
+      "start": [
+        {
+          "html": "Gain 5 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] per turn."
+        },
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> gains +1 <shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Shadow Affinity[/hyperlink]."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "T1 Unit is killed (1p)",
+              1
+            ],
+            [
+              "T2 Unit is killed (2p)",
+              2
+            ],
+            [
+              "T3 Unit is killed (3p)",
+              3
+            ],
+            [
+              "T4 Unit is killed (4p)",
+              4
+            ],
+            [
+              "T5/Hero Unit is killed (5p)",
+              5
+            ],
+            [
+              "T1 City Razed (20p)",
+              20
+            ],
+            [
+              "T2 City Razed (40p)",
+              40
+            ],
+            [
+              "T3 City Razed (60p)",
+              60
+            ],
+            [
+              "T4 City Razed (80p)",
+              80
+            ]
+          ],
+          "html": "Let Death Reign<bulletlist><bullet>[hyperlink,GLOBAL.UnitConcept]Units[/hyperlink] slain or lost</bullet><bullet>Raze [hyperlink,GLOBAL.CityConcept]Cities[/hyperlink]</bullet></bulletlist>"
+        },
+        {
+          "count": 10,
+          "html": "Heroes in [hyperlink,GLOBAL.CryptConcept]Crypt[/hyperlink]"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "[hyperlink,GLOBAL.PROPERTIES.AGE_OF_DEATH]Age of Death[/hyperlink] is now active during all battles, with Player Leader as the Prophet."
+        },
+        {
+          "html": "As the Prophet, you gain +20 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] per <turn></turn> turn."
+        }
+      ],
+      "granted": [
+        [
+          "Age of Death",
+          "<bulletlist><bullet>All non-[hyperlink,GLOBAL.PROPERTIES.UNDEAD]Undead[/hyperlink] receive 50% less [hyperlink,GLOBAL.TemporaryHitPointConcept]<temphp></temphp> Temporary Hit Points[/hyperlink] when healed.</bullet><bullet>In combat with the Prophet's armies, all non-friendly units gain [hyperlink,GLOBAL.PROPERTIES.AGE_OF_DEATH_WIGHTBORN_CURSE_PROPERTY]Curse of Servitude[/hyperlink].</bullet><bullet>The Prophet gains +20 <souls></souls> [hyperlink,GLOBAL.SoulConcept]Souls[/hyperlink] per turn.</bullet></bulletlist>The ruler that foresaw the Vision of Ruin and brought about this age is the Prophet."
+        ]
+      ]
+    },
+    "RU": {
+      "title": "Опустошение смерти",
+      "start": [
+        {
+          "html": "Вы получаете 5 ед. <<gen,cm:<souls></souls> [hyperlink,GLOBAL.SoulConcept]Душа[/hyperlink]>> за ход."
+        },
+        {
+          "html": "<eventColor>{PlayerLeader}</eventColor> получает +1 к <<dat,c:<shadow></shadow> [hyperlink,GLOBAL.ShadowConcept]Приверженность тени<eventColor>{1}</eventColor>x<eventColor>{2}</eventColor>[/hyperlink]>>."
+        }
+      ],
+      "objectives": [
+        {
+          "count": 500,
+          "points": [
+            [
+              "T1 Unit is killed (1p)",
+              1
+            ],
+            [
+              "T2 Unit is killed (2p)",
+              2
+            ],
+            [
+              "T3 Unit is killed (3p)",
+              3
+            ],
+            [
+              "T4 Unit is killed (4p)",
+              4
+            ],
+            [
+              "T5/Hero Unit is killed (5p)",
+              5
+            ],
+            [
+              "T1 City Razed (20p)",
+              20
+            ],
+            [
+              "T2 City Razed (40p)",
+              40
+            ],
+            [
+              "T3 City Razed (60p)",
+              60
+            ],
+            [
+              "T4 City Razed (80p)",
+              80
+            ]
+          ],
+          "html": "Да правит смерть<bulletlist><bullet>Гибель и потеря <<gen,cm:[hyperlink,GLOBAL.UnitConcept]Воин[/hyperlink]>></bullet><bullet>Разрушать <<acc,cm:[hyperlink,GLOBAL.CityConcept]Город[/hyperlink]>></bullet></bulletlist>"
+        },
+        {
+          "count": 10,
+          "html": "Герои в <<pre,c:[hyperlink,GLOBAL.CryptConcept]Склеп[/hyperlink]>>"
+        }
+      ],
+      "rewards": [
+        {
+          "html": "Во всех сражениях действует эффект «[hyperlink,GLOBAL.PROPERTIES.AGE_OF_DEATH]Эпоха смерти[/hyperlink]», а Player Leader провозглашается пророком."
+        },
+        {
+          "html": "Как пророк, вы получаете +20 ед. <<gen,cm:<souls></souls> [hyperlink,GLOBAL.SoulConcept]Душа[/hyperlink]>> за <turn></turn> ход."
+        }
+      ],
+      "granted": [
+        [
+          "Эпоха смерти",
+          "<bulletlist><bullet>Все воины, не являющиеся <<ins,c:[hyperlink,GLOBAL.PROPERTIES.UNDEAD]Нежить[/hyperlink]>>, при исцелении восстанавливают на 50% меньше <<gen,c:<temphp></temphp> [hyperlink,GLOBAL.TemporaryHitPointConcept]Временное здоровье<eventColor>{1}</eventColor>n<eventColor>{2}</eventColor>[/hyperlink]>>.</bullet><bullet>В бою с армиями пророка ко всем недружественным воинам применяется эффект «[hyperlink,GLOBAL.PROPERTIES.AGE_OF_DEATH_WIGHTBORN_CURSE_PROPERTY]Проклятие служения[/hyperlink]».</bullet><bullet>Пророк получает на 20 <<gen,cm:<souls></souls> [hyperlink,GLOBAL.SoulConcept]Душа[/hyperlink]>> больше за ход.</bullet></bulletlist>Пророком считается правитель, который увидел наступление эпохи разрушения и помог видению осуществиться."
+        ]
+      ]
+    }
+  }
+}

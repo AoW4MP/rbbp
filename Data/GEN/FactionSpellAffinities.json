@@ -1,0 +1,1620 @@
+{
+  "conjure_adventurer_captain": [
+    "materium",
+    "chaos"
+  ],
+  "conjure_protector_captain": [
+    "materium",
+    "chaos"
+  ],
+  "conjure_family_captain": [
+    "materium",
+    "chaos"
+  ],
+  "conjure_maniac-hunter_captain": [
+    "materium",
+    "chaos"
+  ],
+  "conjure_demonic_captain": [
+    "materium",
+    "chaos"
+  ],
+  "conjure_gold-cursed_captain": [
+    "materium",
+    "chaos"
+  ],
+  "gust_of_the_seven_seas": [
+    "materium"
+  ],
+  "cosmic_wake": [
+    "materium",
+    "astral",
+    "chaos",
+    "nature",
+    "order",
+    "shadow"
+  ],
+  "spiders_embrace": [
+    "nature",
+    "shadow"
+  ],
+  "glittering_waters": [
+    "astral",
+    "nature"
+  ],
+  "requiem_of_the_damned": [
+    "chaos",
+    "shadow"
+  ],
+  "tear_fracture": [
+    "chaos",
+    "astral"
+  ],
+  "detonate_infestation": [
+    "astral",
+    "chaos"
+  ],
+  "divert_devouring_winds": [
+    "astral",
+    "chaos"
+  ],
+  "irradiant_flare": [
+    "astral",
+    "chaos"
+  ],
+  "mend_fracture": [
+    "astral",
+    "materium"
+  ],
+  "umbral_incursion": [
+    "astral",
+    "shadow"
+  ],
+  "corrupted_boon": [
+    "astral",
+    "shadow"
+  ],
+  "treacherous_reflection": [
+    "shadow",
+    "astral"
+  ],
+  "summon_umbral_mistress": [
+    "astral",
+    "shadow"
+  ],
+  "umbral_exile": [
+    "shadow"
+  ],
+  "umbral_rift": [
+    "shadow"
+  ],
+  "nevermoors_curse": [
+    "shadow"
+  ],
+  "conjure_pirate_cannon_tower": [
+    "materium",
+    "chaos"
+  ],
+  "construct_pirate_cove": [
+    "chaos",
+    "materium"
+  ],
+  "summon_ancient_hoarfrost_manta": [
+    "shadow"
+  ],
+  "ice_fusion": [
+    "shadow"
+  ],
+  "ice_focus": [
+    "shadow"
+  ],
+  "eternal_ice_blades": [
+    "shadow"
+  ],
+  "deep_freeze": [
+    "shadow"
+  ],
+  "whiteout": [
+    "shadow"
+  ],
+  "raiders_of_the_sea": [
+    "materium",
+    "chaos"
+  ],
+  "plundering_blades": [
+    "materium",
+    "chaos"
+  ],
+  "ember_dust_residue": [
+    "materium",
+    "chaos"
+  ],
+  "ember_cloud": [
+    "chaos",
+    "materium"
+  ],
+  "curse_of_the_damned": [
+    "chaos",
+    "shadow"
+  ],
+  "accursed_blades": [
+    "chaos",
+    "shadow"
+  ],
+  "accursed_undertow": [
+    "chaos",
+    "shadow"
+  ],
+  "summon_accursed_lamenter": [
+    "shadow",
+    "chaos"
+  ],
+  "riptide": [
+    "materium",
+    "nature"
+  ],
+  "revitalizing_rush": [
+    "materium",
+    "nature"
+  ],
+  "summon_lesser_tide_spirit": [
+    "materium",
+    "nature"
+  ],
+  "flowing_imbuement": [
+    "materium",
+    "nature"
+  ],
+  "staves_of_the_river": [
+    "materium",
+    "nature"
+  ],
+  "fanfare_of_mercy": [
+    "order"
+  ],
+  "ysariels_fallen_form": [
+    "order",
+    "shadow"
+  ],
+  "bhajifs_disruption": [
+    "astral",
+    "shadow"
+  ],
+  "zaethyls_paradise": [
+    "nature"
+  ],
+  "karissas_immolation": [
+    "chaos"
+  ],
+  "cinrens_temptation": [
+    "chaos",
+    "shadow"
+  ],
+  "ydgaards_trade": [
+    "materium"
+  ],
+  "noctus_mastery": [
+    "shadow"
+  ],
+  "yakas_feline_infusion": [
+    "chaos"
+  ],
+  "frikkas_revelation": [
+    "astral",
+    "chaos"
+  ],
+  "nimues_failure": [
+    "astral",
+    "shadow"
+  ],
+  "thulyanas_contortion": [
+    "astral",
+    "nature"
+  ],
+  "belbedors_folly": [
+    "astral",
+    "nature"
+  ],
+  "cosmos_awakening": [
+    "chaos",
+    "astral",
+    "materium",
+    "nature",
+    "order",
+    "shadow"
+  ],
+  "conjure_weaver_spiders": [
+    "nature",
+    "shadow"
+  ],
+  "dreadful_bind": [
+    "shadow",
+    "nature"
+  ],
+  "dread_hunters": [
+    "shadow",
+    "nature"
+  ],
+  "summon_sprite": [
+    "astral",
+    "nature"
+  ],
+  "captivating_lights": [
+    "astral",
+    "nature"
+  ],
+  "catnap": [
+    "astral",
+    "nature"
+  ],
+  "fiery_heart": [
+    "chaos"
+  ],
+  "thrill_of_combat": [
+    "chaos"
+  ],
+  "conjure_orb_of_desire": [
+    "chaos"
+  ],
+  "strength_sapping_imbuement": [
+    "chaos"
+  ],
+  "blazing_aura": [
+    "chaos"
+  ],
+  "summon_gluttonous_imp": [
+    "chaos"
+  ],
+  "infernal_jaws": [
+    "chaos"
+  ],
+  "illusory_feast": [
+    "chaos"
+  ],
+  "demonic_hunger": [
+    "chaos"
+  ],
+  "conjure_abjurer_pylon": [
+    "astral",
+    "order"
+  ],
+  "abjure_violence": [
+    "order",
+    "astral"
+  ],
+  "curse_reversal": [
+    "order",
+    "astral"
+  ],
+  "city_wards": [
+    "astral",
+    "order"
+  ],
+  "mage_armor": [
+    "astral",
+    "order"
+  ],
+  "abjurer_glyphs": [
+    "astral",
+    "order"
+  ],
+  "flamer_focus": [
+    "chaos"
+  ],
+  "summon_flame_incarnate": [
+    "chaos"
+  ],
+  "might_of_the_battlefield": [
+    "chaos"
+  ],
+  "training_regimen": [
+    "chaos",
+    "materium"
+  ],
+  "commanders_call": [
+    "chaos",
+    "materium"
+  ],
+  "bred_for_war": [
+    "materium",
+    "chaos"
+  ],
+  "summon_war_golem": [
+    "chaos"
+  ],
+  "flame_volley": [
+    "chaos"
+  ],
+  "relentless_might": [
+    "chaos"
+  ],
+  "summon_sand_scorpion": [
+    "materium",
+    "nature"
+  ],
+  "sandstorm": [
+    "materium",
+    "nature"
+  ],
+  "scorpion_venom_weapons": [
+    "materium",
+    "nature"
+  ],
+  "dunestalkers": [
+    "nature",
+    "materium"
+  ],
+  "desertification": [
+    "nature",
+    "materium"
+  ],
+  "sanguine_focus": [
+    "materium"
+  ],
+  "summon_blood_exarch": [
+    "chaos",
+    "shadow"
+  ],
+  "mantle_of_the_blood_noble": [
+    "chaos",
+    "shadow"
+  ],
+  "tears_of_the_crimson_sovereign": [
+    "chaos",
+    "shadow"
+  ],
+  "gift_of_the_old_blood": [
+    "shadow",
+    "chaos"
+  ],
+  "agonize": [
+    "shadow"
+  ],
+  "tormenting_imbuement": [
+    "shadow"
+  ],
+  "painbound": [
+    "shadow",
+    "chaos"
+  ],
+  "flesh_carved_runes": [
+    "shadow",
+    "chaos"
+  ],
+  "rite_of_bloodletting": [
+    "shadow",
+    "chaos"
+  ],
+  "rite_of_life_leeching": [
+    "shadow",
+    "chaos"
+  ],
+  "blood_drinking_blades": [
+    "shadow",
+    "chaos"
+  ],
+  "blooming_imbuement": [
+    "nature"
+  ],
+  "summon_lesser_light_spirit": [
+    "order"
+  ],
+  "summon_lightbringer": [
+    "order"
+  ],
+  "summon_light_spirit": [
+    "order"
+  ],
+  "summon_blessed_soul": [
+    "order"
+  ],
+  "unholy_champion": [
+    "shadow",
+    "order"
+  ],
+  "undead_resentment": [
+    "order",
+    "shadow"
+  ],
+  "summon_fallen_angel": [
+    "order",
+    "shadow"
+  ],
+  "holy_aura": [
+    "order"
+  ],
+  "celestial_guardians": [
+    "order"
+  ],
+  "ascended_rebirth": [
+    "order"
+  ],
+  "pure_soul": [
+    "order"
+  ],
+  "summon_astra": [
+    "order"
+  ],
+  "prescient_circlets": [
+    "astral",
+    "order"
+  ],
+  "fateful_imbuement": [
+    "materium"
+  ],
+  "battle_divination": [
+    "astral",
+    "order"
+  ],
+  "heroic_stand": [
+    "order"
+  ],
+  "virtuous_spirit": [
+    "order"
+  ],
+  "summon_vigil": [
+    "order"
+  ],
+  "raiders_of_the_deep": [
+    "materium"
+  ],
+  "summon_ice_runestele": [
+    "shadow"
+  ],
+  "summon_storm_runestele": [
+    "astral"
+  ],
+  "summon_rock_runestele": [
+    "materium"
+  ],
+  "summon_lava_runestele": [
+    "chaos"
+  ],
+  "resonant_weapons": [
+    "astral",
+    "materium"
+  ],
+  "summon_elemental": [
+    "materium",
+    "astral"
+  ],
+  "ley_line_focus": [
+    "materium"
+  ],
+  "geomantic_crystallization": [
+    "astral",
+    "materium"
+  ],
+  "dungeon_hazard": [
+    "materium"
+  ],
+  "crystallize_essence": [
+    "astral",
+    "materium"
+  ],
+  "crystal_crash": [
+    "materium",
+    "astral"
+  ],
+  "crystal_focus": [
+    "materium",
+    "astral"
+  ],
+  "accursed_imbuement": [
+    "chaos",
+    "shadow"
+  ],
+  "accursed_armors": [
+    "chaos",
+    "shadow"
+  ],
+  "desecrate_land": [
+    "chaos",
+    "shadow"
+  ],
+  "comet_of_calamity": [
+    "chaos",
+    "shadow"
+  ],
+  "summon_calamity_dragon": [
+    "chaos",
+    "shadow"
+  ],
+  "blessed_armors": [
+    "nature",
+    "order"
+  ],
+  "staves_of_grace": [
+    "nature",
+    "order"
+  ],
+  "grand_protection": [
+    "nature",
+    "order"
+  ],
+  "summon_prosperity_dragon": [
+    "nature",
+    "order"
+  ],
+  "astral_travel": [
+    "astral"
+  ],
+  "devout_radiance": [
+    "order"
+  ],
+  "counter_stance": [
+    "order"
+  ],
+  "monstrous_rebirth": [
+    "chaos"
+  ],
+  "obsidian_weapons": [
+    "materium"
+  ],
+  "astral_wisp_ritual": [
+    "astral"
+  ],
+  "mage_bane_ritual": [
+    "astral"
+  ],
+  "astral_siphoner_ritual": [
+    "astral"
+  ],
+  "purging_arrows": [
+    "materium"
+  ],
+  "ancestral_harmony": [
+    "nature",
+    "order"
+  ],
+  "downpour": [
+    "astral",
+    "nature"
+  ],
+  "lightning_storm": [
+    "astral",
+    "nature"
+  ],
+  "bounty_of_the_sea": [
+    "astral",
+    "nature"
+  ],
+  "feytouched": [
+    "nature",
+    "astral"
+  ],
+  "lingering_mists": [
+    "astral",
+    "nature"
+  ],
+  "fey_embrace": [
+    "nature",
+    "astral"
+  ],
+  "staves_of_mist": [
+    "astral",
+    "nature"
+  ],
+  "summon_mistling": [
+    "astral",
+    "nature"
+  ],
+  "conjure_primal_spider": [
+    "nature"
+  ],
+  "conjure_primal_mammoth": [
+    "nature",
+    "shadow"
+  ],
+  "conjure_primal_crow": [
+    "nature",
+    "astral"
+  ],
+  "conjure_primal_serpent": [
+    "nature",
+    "materium"
+  ],
+  "conjure_primal_sabertooth": [
+    "nature",
+    "chaos"
+  ],
+  "conjure_primal_crocodile": [
+    "nature"
+  ],
+  "conjure_primal_wolf": [
+    "nature",
+    "order"
+  ],
+  "temporary_crabification": [
+    "nature",
+    "astral"
+  ],
+  "brimstone_bind": [
+    "chaos"
+  ],
+  "ritual_of_the_gloomveil": [
+    "shadow"
+  ],
+  "living_shadows": [
+    "materium",
+    "shadow"
+  ],
+  "umbral_flesh": [
+    "shadow"
+  ],
+  "gloom_strider": [
+    "astral",
+    "shadow"
+  ],
+  "mark_bounty": [
+    "shadow"
+  ],
+  "scry_leverage": [
+    "shadow"
+  ],
+  "revitalizing_alliance": [
+    "order",
+    "materium"
+  ],
+  "sundering_barrage": [
+    "materium",
+    "order"
+  ],
+  "improvised_remedy": [
+    "materium"
+  ],
+  "empowering_trophies": [
+    "materium"
+  ],
+  "watchful_eye": [
+    "chaos"
+  ],
+  "swiftstrike_blessing": [
+    "chaos"
+  ],
+  "call_young_dragon": [
+    "nature",
+    "chaos"
+  ],
+  "morbid_sacrifice": [
+    "shadow"
+  ],
+  "deathwaltz": [
+    "shadow"
+  ],
+  "conjure_elemental": [
+    "order"
+  ],
+  "resilient_incarnation": [
+    "order",
+    "materium",
+    "astral",
+    "chaos",
+    "nature",
+    "shadow"
+  ],
+  "call_militia": [
+    "order"
+  ],
+  "monarchs_decree": [
+    "order",
+    "materium"
+  ],
+  "arcane_studies": [
+    "astral"
+  ],
+  "zealous_ignition": [
+    "chaos",
+    "order"
+  ],
+  "flame_blessed_champions": [
+    "order",
+    "chaos"
+  ],
+  "pureflame_staves": [
+    "order",
+    "chaos"
+  ],
+  "conjure_astral_ward": [
+    "astral"
+  ],
+  "retaliating_growths": [
+    "shadow",
+    "astral"
+  ],
+  "conjure_tentacle": [
+    "shadow",
+    "astral"
+  ],
+  "constricting_focus": [
+    "shadow",
+    "astral"
+  ],
+  "conjure_spellward": [
+    "shadow",
+    "materium"
+  ],
+  "tuning_kits": [
+    "materium",
+    "chaos"
+  ],
+  "mark_of_the_damned": [
+    "chaos",
+    "shadow"
+  ],
+  "static_shields": [
+    "astral"
+  ],
+  "staves_of_life": [
+    "nature"
+  ],
+  "break_shackles": [
+    "shadow"
+  ],
+  "rending_shadows": [
+    "materium",
+    "shadow"
+  ],
+  "shadow_weapons": [
+    "materium",
+    "shadow"
+  ],
+  "focus_aim": [
+    "materium",
+    "order"
+  ],
+  "empowered_strikes": [
+    "materium",
+    "order"
+  ],
+  "inner_mastery": [
+    "materium",
+    "order"
+  ],
+  "mantra_of_purification": [
+    "materium",
+    "order"
+  ],
+  "summon_umbral_juggernaut": [
+    "shadow"
+  ],
+  "pall_of_gloom": [
+    "shadow"
+  ],
+  "naga_transformation": [
+    "astral",
+    "nature"
+  ],
+  "summon_avatar_of_the_cosmos": [
+    "materium",
+    "astral",
+    "chaos",
+    "nature",
+    "order",
+    "shadow"
+  ],
+  "consecrating_firestorm": [
+    "chaos",
+    "order"
+  ],
+  "destabilized_mana_core": [
+    "materium",
+    "chaos"
+  ],
+  "disrupting_blades": [
+    "materium",
+    "shadow"
+  ],
+  "null_shield": [
+    "shadow",
+    "materium"
+  ],
+  "final_banishment": [
+    "shadow",
+    "materium"
+  ],
+  "astral_severance": [
+    "materium",
+    "shadow"
+  ],
+  "compounding_defense": [
+    "materium",
+    "order"
+  ],
+  "linked_minds": [
+    "order",
+    "materium"
+  ],
+  "cascading_command_reposition": [
+    "order",
+    "materium"
+  ],
+  "cascading_command_defend": [
+    "order",
+    "materium"
+  ],
+  "construct_population": [
+    "order",
+    "materium"
+  ],
+  "warding_metals": [
+    "materium",
+    "chaos"
+  ],
+  "pinning_barrage": [
+    "materium",
+    "chaos"
+  ],
+  "soul_collection": [
+    "shadow"
+  ],
+  "abyssal_flames": [
+    "chaos"
+  ],
+  "flash_freeze": [
+    "shadow"
+  ],
+  "demonic_summoning": [
+    "chaos"
+  ],
+  "destructive_regrowth": [
+    "nature"
+  ],
+  "magical_wards": [
+    "astral"
+  ],
+  "earthkin": [
+    "materium"
+  ],
+  "age_of_shadow": [
+    "shadow"
+  ],
+  "age_of_order": [
+    "order"
+  ],
+  "age_of_nature": [
+    "nature"
+  ],
+  "age_of_materium": [
+    "materium"
+  ],
+  "forest_awareness": [
+    "nature"
+  ],
+  "gaias_chosen": [
+    "nature"
+  ],
+  "mass_rejuvenation": [
+    "nature"
+  ],
+  "age_of_chaos": [
+    "chaos"
+  ],
+  "call_forth_avatar_of_chaos": [
+    "chaos"
+  ],
+  "demonic_onslaught": [
+    "chaos"
+  ],
+  "demonkin": [
+    "chaos"
+  ],
+  "wrath_of_the_emperor": [
+    "order"
+  ],
+  "exalted_champion": [
+    "order"
+  ],
+  "mass_revive": [
+    "order"
+  ],
+  "condemn_army": [
+    "order"
+  ],
+  "supreme_magic": [
+    "order"
+  ],
+  "anthem_of_victory": [
+    "order"
+  ],
+  "burden_of_guilt": [
+    "order"
+  ],
+  "inquisitors_mark": [
+    "order"
+  ],
+  "mass_condemnation": [
+    "order"
+  ],
+  "summon_zealot": [
+    "order"
+  ],
+  "fanatical_workforce": [
+    "order"
+  ],
+  "legion_of_zeal": [
+    "order"
+  ],
+  "inspiring_chant": [
+    "order"
+  ],
+  "condemnation": [
+    "order"
+  ],
+  "true_death_magic": [
+    "shadow"
+  ],
+  "battlefield_reanimation": [
+    "shadow"
+  ],
+  "raise_undead_army": [
+    "shadow"
+  ],
+  "desecrate_structure": [
+    "shadow"
+  ],
+  "domain_of_death": [
+    "shadow"
+  ],
+  "fetid_legion": [
+    "shadow"
+  ],
+  "wightborn": [
+    "shadow"
+  ],
+  "fog_of_insanity": [
+    "shadow"
+  ],
+  "devouring_void": [
+    "shadow"
+  ],
+  "summon_living_fog": [
+    "shadow"
+  ],
+  "sleep_of_oblivion": [
+    "shadow"
+  ],
+  "ritual_of_somnia": [
+    "shadow"
+  ],
+  "marching_winter": [
+    "shadow"
+  ],
+  "frostling_transformation": [
+    "shadow"
+  ],
+  "withering_mist": [
+    "shadow"
+  ],
+  "summon_frost_giant": [
+    "shadow"
+  ],
+  "blizzard": [
+    "shadow"
+  ],
+  "cascading_power": [
+    "astral"
+  ],
+  "explosive_manifestation": [
+    "astral"
+  ],
+  "astral_attunement": [
+    "astral"
+  ],
+  "age_of_astral": [
+    "astral"
+  ],
+  "cosmic_overdrive": [
+    "astral"
+  ],
+  "time_stop": [
+    "astral"
+  ],
+  "disruption_wave": [
+    "astral"
+  ],
+  "phasing_enchantment": [
+    "astral"
+  ],
+  "mass_recall": [
+    "astral"
+  ],
+  "summon_phase_beast": [
+    "astral"
+  ],
+  "emergency_teleportation": [
+    "astral"
+  ],
+  "astral_blood": [
+    "astral"
+  ],
+  "conjure_amplification_pylon": [
+    "astral"
+  ],
+  "amplify_minds": [
+    "astral"
+  ],
+  "chain_lightning": [
+    "astral"
+  ],
+  "frenzying_imbuement": [
+    "astral"
+  ],
+  "lightning_blades": [
+    "astral"
+  ],
+  "lightning_torrent": [
+    "astral"
+  ],
+  "fulmination": [
+    "astral"
+  ],
+  "shapers_touch": [
+    "materium"
+  ],
+  "tectonic_shatter": [
+    "materium"
+  ],
+  "call_the_titan_of_the_earth": [
+    "materium"
+  ],
+  "transmute_resources": [
+    "materium"
+  ],
+  "meteor_imbuement": [
+    "materium"
+  ],
+  "pyroclastic_eruption": [
+    "materium"
+  ],
+  "awakened_tools": [
+    "materium"
+  ],
+  "sundering_blades": [
+    "materium"
+  ],
+  "seeker_arrows": [
+    "materium"
+  ],
+  "spell-tempered_shields": [
+    "materium"
+  ],
+  "lava_burst": [
+    "materium"
+  ],
+  "meteor_shower": [
+    "materium"
+  ],
+  "favorable_winds": [
+    "materium"
+  ],
+  "summon_wind_rager": [
+    "materium"
+  ],
+  "abducting_cyclone": [
+    "materium"
+  ],
+  "dust_storm": [
+    "materium"
+  ],
+  "steel_skin": [
+    "materium"
+  ],
+  "adaptive_armor": [
+    "materium"
+  ],
+  "melt_armor": [
+    "materium"
+  ],
+  "awaken_the_forest": [
+    "nature"
+  ],
+  "devolve": [
+    "nature"
+  ],
+  "awaken_instincts": [
+    "nature"
+  ],
+  "animate_flora": [
+    "nature"
+  ],
+  "restore_the_land": [
+    "nature"
+  ],
+  "blossom_of_life": [
+    "nature"
+  ],
+  "summon_nymph": [
+    "nature"
+  ],
+  "mark_as_prey": [
+    "nature"
+  ],
+  "vine_prison": [
+    "nature"
+  ],
+  "aspect_of_the_root": [
+    "nature"
+  ],
+  "poison_arrows": [
+    "nature"
+  ],
+  "healing_roots": [
+    "nature"
+  ],
+  "incite_revolution": [
+    "chaos"
+  ],
+  "scion_of_flame": [
+    "chaos"
+  ],
+  "gremlin_ambushers": [
+    "chaos"
+  ],
+  "demonic_siphon": [
+    "chaos"
+  ],
+  "fan_the_inferno": [
+    "chaos"
+  ],
+  "vessels_of_chaos": [
+    "chaos"
+  ],
+  "havoc_magic": [
+    "chaos"
+  ],
+  "summon_chaos_eater": [
+    "chaos"
+  ],
+  "mass_hysteria": [
+    "chaos"
+  ],
+  "summon_gremlin": [
+    "chaos"
+  ],
+  "infectious_insanity": [
+    "chaos"
+  ],
+  "curse_of_misfortune": [
+    "chaos"
+  ],
+  "mark_of_misfortune": [
+    "chaos"
+  ],
+  "staves_of_mending": [
+    "order"
+  ],
+  "wrath_of_the_faithful": [
+    "order"
+  ],
+  "create_bone_horror": [
+    "shadow"
+  ],
+  "ice_coffin": [
+    "shadow"
+  ],
+  "searing_blades": [
+    "chaos"
+  ],
+  "soul_overflow": [
+    "shadow"
+  ],
+  "call_greater_animal": [
+    "nature"
+  ],
+  "immolate": [
+    "chaos"
+  ],
+  "totem_of_the_wild": [
+    "nature"
+  ],
+  "call_of_the_wild": [
+    "nature"
+  ],
+  "call_wild_animal": [
+    "nature"
+  ],
+  "awaken_inner_radiance": [
+    "order"
+  ],
+  "song_of_the_reckless": [
+    "chaos",
+    "nature"
+  ],
+  "vision_of_victory": [
+    "chaos",
+    "nature"
+  ],
+  "warding_blessing": [
+    "order"
+  ],
+  "hold_the_line": [
+    "order",
+    "nature",
+    "materium"
+  ],
+  "call_to_glory": [
+    "order",
+    "nature",
+    "materium"
+  ],
+  "harvest_population": [
+    "shadow"
+  ],
+  "force_of_nature": [
+    "nature"
+  ],
+  "summon_entwined_protector": [
+    "nature"
+  ],
+  "animal_kinship": [
+    "nature"
+  ],
+  "summon_entwined_thrall": [
+    "nature"
+  ],
+  "blight_blades": [
+    "nature"
+  ],
+  "ignite": [
+    "chaos"
+  ],
+  "elemental_bane": [
+    "chaos"
+  ],
+  "suppressing_barrage": [
+    "materium",
+    "chaos"
+  ],
+  "designate_target": [
+    "chaos",
+    "materium"
+  ],
+  "antimagic_tincture": [
+    "nature",
+    "materium"
+  ],
+  "disperse_afflicting_miasma": [
+    "nature",
+    "materium"
+  ],
+  "mysterious_tonic": [
+    "nature",
+    "materium"
+  ],
+  "summon_banshee": [
+    "shadow"
+  ],
+  "purifying_flame": [
+    "nature",
+    "chaos"
+  ],
+  "dragonstrike_infusion": [
+    "nature",
+    "chaos"
+  ],
+  "draconian_transformation": [
+    "chaos",
+    "nature"
+  ],
+  "draconic_vitality": [
+    "nature",
+    "chaos"
+  ],
+  "summon_wyvern_fledgling": [
+    "chaos",
+    "nature"
+  ],
+  "youthful_rejuvenation": [
+    "chaos",
+    "nature"
+  ],
+  "rapid_evolution_enchantment": [
+    "nature",
+    "chaos"
+  ],
+  "golden_horde": [
+    "chaos"
+  ],
+  "summon_lesser_magma_spirit": [
+    "chaos"
+  ],
+  "conjure_astral_keeper": [
+    "astral"
+  ],
+  "rotting_explosion": [
+    "shadow"
+  ],
+  "necrotize": [
+    "shadow"
+  ],
+  "summon_lesser_storm_spirit": [
+    "astral"
+  ],
+  "enchanted_bloom": [
+    "nature"
+  ],
+  "astral_revelation": [
+    "astral"
+  ],
+  "guided_projectiles": [
+    "astral"
+  ],
+  "covenant_of_the_faith": [
+    "order"
+  ],
+  "astral_shattering": [
+    "astral"
+  ],
+  "lightning_focus": [
+    "astral"
+  ],
+  "amplifying_imbuement": [
+    "astral"
+  ],
+  "fiery_imbuement": [
+    "chaos"
+  ],
+  "divine_protection": [
+    "order"
+  ],
+  "spawnkin": [
+    "chaos"
+  ],
+  "summon_lesser_snow_spirit": [
+    "shadow"
+  ],
+  "resurrect_unit": [
+    "order"
+  ],
+  "ascended_warriors": [
+    "order"
+  ],
+  "angelic_transformation": [
+    "order"
+  ],
+  "salvation": [
+    "order"
+  ],
+  "keepers_mark": [
+    "order"
+  ],
+  "anointed_people": [
+    "order"
+  ],
+  "consecrated_domain": [
+    "order"
+  ],
+  "conjure_divine_beacon": [
+    "order"
+  ],
+  "mighty_meek": [
+    "order"
+  ],
+  "faithful_whispers": [
+    "order"
+  ],
+  "army_heal": [
+    "order"
+  ],
+  "summon_copper_golem": [
+    "materium"
+  ],
+  "summon_reaper": [
+    "shadow"
+  ],
+  "greater_reanimation": [
+    "shadow"
+  ],
+  "marked_for_death": [
+    "shadow"
+  ],
+  "necrotic_imbuement": [
+    "shadow"
+  ],
+  "feast_of_souls": [
+    "shadow"
+  ],
+  "revenant_whispers": [
+    "shadow",
+    "order"
+  ],
+  "soulbinders": [
+    "shadow"
+  ],
+  "raise_zombies": [
+    "shadow"
+  ],
+  "summon_corrupt_soul": [
+    "shadow"
+  ],
+  "prelude_of_doom": [
+    "shadow"
+  ],
+  "cause_despair": [
+    "shadow"
+  ],
+  "cruel_weaponry": [
+    "shadow"
+  ],
+  "joy_siphoners": [
+    "shadow"
+  ],
+  "summon_rock_giant": [
+    "materium"
+  ],
+  "summon_lesser_stone_spirit": [
+    "materium"
+  ],
+  "arcane_supercharge": [
+    "astral"
+  ],
+  "arcane_restoration": [
+    "astral"
+  ],
+  "arcane_bond": [
+    "astral"
+  ],
+  "summon_astral_serpent": [
+    "astral"
+  ],
+  "mental_mark": [
+    "astral"
+  ],
+  "summon_watcher": [
+    "astral"
+  ],
+  "scry_enemy": [
+    "astral"
+  ],
+  "summon_phantasm_warrior": [
+    "astral"
+  ],
+  "staves_of_warding": [
+    "astral"
+  ],
+  "mark_of_invulnerability": [
+    "astral"
+  ],
+  "goldtouched": [
+    "materium"
+  ],
+  "gilding_blast": [
+    "materium"
+  ],
+  "siege_magic": [
+    "materium"
+  ],
+  "artisan_armaments": [
+    "materium"
+  ],
+  "seismic_shock": [
+    "materium"
+  ],
+  "crushing_earth": [
+    "materium"
+  ],
+  "earth_shatter": [
+    "materium"
+  ],
+  "stone_skin": [
+    "materium"
+  ],
+  "rock_blast": [
+    "materium"
+  ],
+  "fortress_of_vines": [
+    "nature"
+  ],
+  "exhilarating_pollen": [
+    "nature"
+  ],
+  "natures_bounty": [
+    "nature"
+  ],
+  "supergrowth": [
+    "nature"
+  ],
+  "blades_of_decay": [
+    "nature"
+  ],
+  "cycle_of_seasons": [
+    "nature"
+  ],
+  "parting_gifts": [
+    "nature"
+  ],
+  "diffuse_health": [
+    "nature"
+  ],
+  "leafskin": [
+    "nature"
+  ],
+  "create_forest": [
+    "nature"
+  ],
+  "revels_of_carnage": [
+    "chaos"
+  ],
+  "summon_irregulars": [
+    "chaos"
+  ],
+  "sacrificial_slaughter": [
+    "chaos"
+  ],
+  "fight_for_power": [
+    "chaos"
+  ],
+  "summon_balor": [
+    "chaos"
+  ],
+  "bloodfury_weapons": [
+    "chaos"
+  ],
+  "revelers_heart": [
+    "chaos"
+  ],
+  "blaze_of_the_horde": [
+    "chaos"
+  ],
+  "fury_of_the_horde": [
+    "chaos"
+  ],
+  "magic_shield": [
+    "astral"
+  ],
+  "cosmic_ablation": [
+    "astral"
+  ],
+  "summon_horned_god": [
+    "nature"
+  ],
+  "baneful_curse": [
+    "shadow"
+  ],
+  "unleash_beast": [
+    "nature"
+  ],
+  "focus_of_devastation": [
+    "chaos"
+  ],
+  "summon_mirror_mimic": [
+    "astral"
+  ],
+  "mirror_veil": [
+    "astral"
+  ],
+  "summon_astral_reflection": [
+    "astral"
+  ],
+  "intimidation_aura": [
+    "order"
+  ],
+  "flameburst_weapons": [
+    "chaos"
+  ],
+  "empowered_beasts": [
+    "nature"
+  ],
+  "steelfury_chant": [
+    "materium"
+  ],
+  "bolstering_chant": [
+    "materium"
+  ],
+  "final_ultimatum": [
+    "order"
+  ],
+  "soulcurse_of_pride": [
+    "shadow",
+    "order"
+  ],
+  "soulcurse_of_gluttony": [
+    "shadow",
+    "nature"
+  ],
+  "soulcurse_of_greed": [
+    "shadow",
+    "materium"
+  ]
+}

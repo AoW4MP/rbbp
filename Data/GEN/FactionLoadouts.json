@@ -1,0 +1,2048 @@
+{
+  "0000048B00001531": {
+    "weapon": "magic_blight_sword_and_staff_combo_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect",
+      "reaver",
+      "primal",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn"
+    ]
+  },
+  "0000048B00001525": {
+    "weapon": "magic_fire_sword_and_staff_combo_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect",
+      "reaver",
+      "primal",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn"
+    ]
+  },
+  "0000048B0000152B": {
+    "weapon": "magic_frost_sword_and_staff_combo_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect",
+      "reaver",
+      "primal",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn"
+    ]
+  },
+  "0000048B00001528": {
+    "weapon": "magic_lightning_sword_and_staff_combo_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect",
+      "reaver",
+      "primal",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn"
+    ]
+  },
+  "0000048B00001534": {
+    "weapon": "magic_physical_sword_and_staff_combo_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect",
+      "reaver",
+      "primal",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn"
+    ]
+  },
+  "0000048B0000152E": {
+    "weapon": "magic_spirit_sword_and_staff_combo_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect",
+      "reaver",
+      "primal",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn"
+    ]
+  },
+  "0000048D000018A7": {
+    "weapon": "architect_bow_2h_item_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018A9": {
+    "weapon": "architect_hammer_2h_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018A8": {
+    "weapon": "architect_staff_order_spirit_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018AA": {
+    "weapon": "architect_shortspear_1h_item_tier_i_(default)",
+    "gear": [
+      "architect_shield_tier_i_(default)",
+      "helmet_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018AF": {
+    "weapon": "architect_orb_order_spirit_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018B0": {
+    "weapon": "architect_orb_chaos_fire_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018B1": {
+    "weapon": "architect_orb_astral_lightning_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018B2": {
+    "weapon": "architect_orb_materium_physical_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018B3": {
+    "weapon": "architect_orb_nature_blight_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048D000018B4": {
+    "weapon": "architect_orb_shadow_frost_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048B00000D59": {
+    "weapon": "architect_staff_astral_lightning_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048B00000D58": {
+    "weapon": "architect_staff_chaos_fire_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048B00000D5A": {
+    "weapon": "architect_staff_materium_physical_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048B00000D5B": {
+    "weapon": "architect_staff_nature_blight_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000048B00000D5C": {
+    "weapon": "architect_staff_shadow_frost_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "architect"
+    ]
+  },
+  "0000049700003342": {
+    "weapon": "staff_of_the_wanderer_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000049700003343": {
+    "weapon": "orb_of_the_far_traveler_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "000003E300006B03": {
+    "weapon": "dragon_claw_astral_dragon_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967543
+    ]
+  },
+  "0000048B000008F3": {
+    "weapon": "dragon_claw_astral_dragon_item_(armored)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967543
+    ]
+  },
+  "0000048B000008F2": {
+    "weapon": "dragon_claw_astral_dragon_item_(warclaw)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967543
+    ]
+  },
+  "0000048B000008EB": {
+    "weapon": "dragon_claw_chaos_dragon_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967544
+    ]
+  },
+  "0000048B000008EA": {
+    "weapon": "dragon_claw_chaos_dragon_item_(armored)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967544
+    ]
+  },
+  "000003E300006AFA": {
+    "weapon": "dragon_claw_chaos_dragon_item_(warclaw)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967544
+    ]
+  },
+  "0000048B000008F5": {
+    "weapon": "dragon_claw_materium_dragon_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967545
+    ]
+  },
+  "000003E300006B04": {
+    "weapon": "dragon_claw_materium_dragon_item_(armored)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967545
+    ]
+  },
+  "0000048B000008F4": {
+    "weapon": "dragon_claw_materium_dragon_item_(warclaw)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967545
+    ]
+  },
+  "000003E300006B06": {
+    "weapon": "dragon_claw_nature_dragon_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967546
+    ]
+  },
+  "0000048B000008EE": {
+    "weapon": "dragon_claw_nature_dragon_item_(armored)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967546
+    ]
+  },
+  "0000048B000008EF": {
+    "weapon": "dragon_claw_nature_dragon_item_(warclaw)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967546
+    ]
+  },
+  "0000048B000008ED": {
+    "weapon": "dragon_claw_order_dragon_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967547
+    ]
+  },
+  "000003E300006B00": {
+    "weapon": "dragon_claw_order_dragon_item_(armored)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967547
+    ]
+  },
+  "0000048B000008EC": {
+    "weapon": "dragon_claw_order_dragon_item_(warclaw)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967547
+    ]
+  },
+  "0000048B000008F1": {
+    "weapon": "dragon_claw_shadow_dragon_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967548
+    ]
+  },
+  "0000048B000008F0": {
+    "weapon": "dragon_claw_shadow_dragon_item_(armored)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967548
+    ]
+  },
+  "000003E300006B02": {
+    "weapon": "dragon_claw_shadow_dragon_item_(warclaw)",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dragon_lord"
+    ],
+    "perks": [
+      4995046967548
+    ]
+  },
+  "00000497000009B9": {
+    "weapon": "relic_of_the_cosmos_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "eldritch_sovereign"
+    ],
+    "perks": [
+      5046586576375,
+      5046586576674
+    ]
+  },
+  "00000497000009B7": {
+    "weapon": "relic_of_flesh_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "eldritch_sovereign"
+    ],
+    "perks": [
+      5046586576674,
+      5046586575836
+    ]
+  },
+  "00000497000009B8": {
+    "weapon": "relic_of_havoc_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "eldritch_sovereign"
+    ],
+    "perks": [
+      5046586576674,
+      5046586575238
+    ]
+  },
+  "0000049300000383": {
+    "weapon": "relic_of_mind_item",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "eldritch_sovereign"
+    ],
+    "perks": [
+      5046586576674,
+      5046586575804
+    ]
+  },
+  "0000048D0000024F": {
+    "weapon": "reaver_sabre_1h_item_tier_i_(default)",
+    "gear": [
+      "reaver_shield_tier_i",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "000003E3000073B2": {
+    "weapon": "reaver_halberd_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "000003E3000073B1": {
+    "weapon": "heavy_magelock_rifle_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "000003E3000073B0": {
+    "weapon": "pistol_and_sword_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "0000048D0000113F": {
+    "weapon": "sword_and_net_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "primal:spider",
+      "nomad",
+      "barbarian",
+      "dark",
+      "feudal",
+      "industrious",
+      "mystic"
+    ]
+  },
+  "0000041B00000CF4": {
+    "weapon": "fire_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "primal:sabertooth",
+      "primal:serpent",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000048D00001140": {
+    "weapon": "reaver_staff_of_fire_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "0000041B00000CF6": {
+    "weapon": "poison_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "primal:crocodile",
+      "primal:spider",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000041B00000CF0": {
+    "weapon": "staff_of_poison_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "nomad",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000041B00000CF7": {
+    "weapon": "frost_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "primal:mammoth",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000041B00000CF1": {
+    "weapon": "staff_of_frost_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "nomad",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000041B00000CF5": {
+    "weapon": "lightning_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "primal:crow",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000041B00000CEF": {
+    "weapon": "staff_of_lightning_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "nomad",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000041B00000CF3": {
+    "weapon": "spirit_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver",
+      "primal:wolf",
+      "nomad",
+      "mercantile",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000048D0000201A": {
+    "weapon": "breachgun_and_axe_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "0000048D00002083": {
+    "weapon": "reaver_staff_of_spirit_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "reaver"
+    ]
+  },
+  "000004900000136D": {
+    "weapon": "giant_king_storm_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "storm_giant_king"
+    ],
+    "perks": [
+      5046586583020
+    ]
+  },
+  "000004900000136F": {
+    "weapon": "giant_king_storm_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "storm_giant_king"
+    ],
+    "perks": [
+      5046586578726
+    ]
+  },
+  "000004900000136E": {
+    "weapon": "giant_king_storm_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "storm_giant_king"
+    ],
+    "perks": [
+      5046586583020
+    ]
+  },
+  "0000049700002979": {
+    "weapon": "giant_king_bone_weapons_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "storm_giant_king"
+    ],
+    "perks": [
+      5046586583020
+    ]
+  },
+  "0000049700002977": {
+    "weapon": "giant_king_bone_weapons_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "storm_giant_king"
+    ],
+    "perks": [
+      5046586578726
+    ]
+  },
+  "0000049700002978": {
+    "weapon": "giant_king_bone_weapons_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "storm_giant_king"
+    ],
+    "perks": [
+      5046586583020
+    ]
+  },
+  "0000049700001629": {
+    "weapon": "giant_king_stone_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "rock_giant_king"
+    ],
+    "perks": [
+      5046586578641
+    ]
+  },
+  "000004970000162B": {
+    "weapon": "giant_king_stone_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "rock_giant_king"
+    ],
+    "perks": [
+      5046586578733
+    ]
+  },
+  "000004970000162A": {
+    "weapon": "giant_king_stone_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "rock_giant_king"
+    ],
+    "perks": [
+      5046586578641
+    ]
+  },
+  "0000049700002974": {
+    "weapon": "giant_king_bone_weapons_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "rock_giant_king"
+    ],
+    "perks": [
+      5046586578641
+    ]
+  },
+  "0000049700002976": {
+    "weapon": "giant_king_bone_weapons_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "rock_giant_king"
+    ],
+    "perks": [
+      5046586578733
+    ]
+  },
+  "0000049700002975": {
+    "weapon": "giant_king_bone_weapons_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "rock_giant_king"
+    ],
+    "perks": [
+      5046586578641
+    ]
+  },
+  "000004970000162C": {
+    "weapon": "giant_king_fire_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "fire_giant_king"
+    ],
+    "perks": [
+      5046586583018
+    ]
+  },
+  "000004970000162E": {
+    "weapon": "giant_king_fire_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "fire_giant_king"
+    ],
+    "perks": [
+      5046586578740
+    ]
+  },
+  "000004970000162D": {
+    "weapon": "giant_king_fire_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "fire_giant_king"
+    ],
+    "perks": [
+      5046586583018
+    ]
+  },
+  "0000049700002971": {
+    "weapon": "giant_king_bone_weapons_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "fire_giant_king"
+    ],
+    "perks": [
+      5046586583018
+    ]
+  },
+  "0000049700002973": {
+    "weapon": "giant_king_bone_weapons_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "fire_giant_king"
+    ],
+    "perks": [
+      5046586578740
+    ]
+  },
+  "0000049700002972": {
+    "weapon": "giant_king_bone_weapons_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "fire_giant_king"
+    ],
+    "perks": [
+      5046586583018
+    ]
+  },
+  "00000490000014AE": {
+    "weapon": "giant_king_frost_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "frost_giant_king"
+    ],
+    "perks": [
+      5046586583019
+    ]
+  },
+  "00000490000014B0": {
+    "weapon": "giant_king_frost_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "frost_giant_king"
+    ],
+    "perks": [
+      5046586582508
+    ]
+  },
+  "00000490000014AF": {
+    "weapon": "giant_king_frost_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "frost_giant_king"
+    ],
+    "perks": [
+      5046586583019
+    ]
+  },
+  "000004970000296D": {
+    "weapon": "giant_king_bone_weapons_giant_axe_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "frost_giant_king"
+    ],
+    "perks": [
+      5046586583019
+    ]
+  },
+  "000004970000296F": {
+    "weapon": "giant_king_bone_weapons_magic_obelisk_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "frost_giant_king"
+    ],
+    "perks": [
+      5046586582508
+    ]
+  },
+  "0000049700002970": {
+    "weapon": "giant_king_bone_weapons_warhammer_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "frost_giant_king"
+    ],
+    "perks": [
+      5046586583019
+    ]
+  },
+  "00000497000012DF": {
+    "weapon": "lance_of_glory__2h_item_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000049700000114": {
+    "weapon": "handaxe_1h_item_tier_i",
+    "gear": [
+      "primal_shield_tier_i_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "primal:wolf",
+      "primal:sabertooth",
+      "primal:crocodile",
+      "primal:serpent",
+      "primal:crow",
+      "primal:mammoth",
+      "primal:spider"
+    ]
+  },
+  "0000049700000127": {
+    "weapon": "primal_spear_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:wolf",
+      "primal:sabertooth",
+      "primal:crocodile",
+      "primal:serpent",
+      "primal:crow",
+      "primal:mammoth",
+      "primal:spider"
+    ]
+  },
+  "0000049700000126": {
+    "weapon": "primal_fury_axe_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:wolf",
+      "primal:sabertooth",
+      "primal:crocodile",
+      "primal:serpent",
+      "primal:crow",
+      "primal:mammoth",
+      "primal:spider"
+    ]
+  },
+  "0000049700000128": {
+    "weapon": "primal_blowgun_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:wolf",
+      "primal:sabertooth",
+      "primal:crocodile",
+      "primal:serpent",
+      "primal:crow",
+      "primal:mammoth",
+      "primal:spider"
+    ]
+  },
+  "0000048D0000113E": {
+    "weapon": "javelin_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:wolf",
+      "primal:sabertooth",
+      "primal:crocodile",
+      "primal:serpent",
+      "primal:crow",
+      "primal:mammoth",
+      "barbarian",
+      "feudal"
+    ]
+  },
+  "00000497000003F3": {
+    "weapon": "staff_of_the_moon_wolf_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:wolf"
+    ]
+  },
+  "00000497000003FB": {
+    "weapon": "staff_of_the_ash_sabertooth_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:sabertooth"
+    ]
+  },
+  "00000497000003FA": {
+    "weapon": "staff_of_the_bog_crocodile_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:crocodile"
+    ]
+  },
+  "00000497000003FC": {
+    "weapon": "staff_of_the_sand_serpent_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:serpent"
+    ]
+  },
+  "00000497000003FD": {
+    "weapon": "staff_of_the_storm_crow_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:crow"
+    ]
+  },
+  "00000497000003FE": {
+    "weapon": "staff_of_the_glacial_mammoth_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:mammoth"
+    ]
+  },
+  "00000497000003FF": {
+    "weapon": "staff_of_the_lurking_spider_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "primal:spider"
+    ]
+  },
+  "0000041B00000CED": {
+    "weapon": "staff_of_spirit_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "nomad",
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "oathsworn:strife"
+    ]
+  },
+  "0000048D00001E89": {
+    "weapon": "nomad_firestaff_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "nomad"
+    ]
+  },
+  "0000048D00001D67": {
+    "weapon": "nomad_bow_2h_item_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "nomad"
+    ]
+  },
+  "0000048D00001E8C": {
+    "weapon": "nomad_bardiche_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "nomad"
+    ]
+  },
+  "0000048D00001E8D": {
+    "weapon": "nomad_halberd_polearm_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "nomad"
+    ]
+  },
+  "0000048D00001E8B": {
+    "weapon": "nomad_crossbow_and_sword_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "nomad"
+    ]
+  },
+  "0000048D00001E8A": {
+    "weapon": "nomad_sword_onehander_item_tier_1-_default",
+    "gear": [
+      "nomad_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "nomad"
+    ]
+  },
+  "0000041B00000CFD": {
+    "weapon": "lightning_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "mercantile",
+      "wizard_king"
+    ]
+  },
+  "0000048D000022DB": {
+    "weapon": "mercantile_carbine_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D000022C3": {
+    "weapon": "mercantile_greatsword_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D000022DA": {
+    "weapon": "mercantile_jezzail_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D000022D9": {
+    "weapon": "mercantile_shortspear_1h_item_tier_i_(default)",
+    "gear": [
+      "mercantile_shield_tier_i_(default)",
+      "helmet_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D000022E0": {
+    "weapon": "mercantile_noble_cutlass_1h_item_tier_1",
+    "gear": [
+      "mercantile_noble_shield_tier_i",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D00002338": {
+    "weapon": "mercantile_staff_of_fire_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D00002342": {
+    "weapon": "mercantile_staff_of_frost_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D0000233F": {
+    "weapon": "mercantile_staff_of_lightning_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D00002340": {
+    "weapon": "mercantile_staff_of_poison_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D00002341": {
+    "weapon": "mercantile_staff_of_spirit_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000048D000023BA": {
+    "weapon": "mercantile_pistol_and_sword_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "mercantile"
+    ]
+  },
+  "0000049700002FC7": {
+    "weapon": "vampire_lord_floating_daggers_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "elder_vampire"
+    ]
+  },
+  "0000049700003032": {
+    "weapon": "blood_orb_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "elder_vampire"
+    ]
+  },
+  "0000049700003025": {
+    "weapon": "vampire_lord_sword_tier_i",
+    "gear": [
+      "vampire_lord_shield_tier_i",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "elder_vampire"
+    ]
+  },
+  "0000049700003026": {
+    "weapon": "vampire_lord_sword_and_whip_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "elder_vampire"
+    ]
+  },
+  "0000049700003024": {
+    "weapon": "vampire_lord_heavy_morningstar_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "elder_vampire"
+    ]
+  },
+  "00000497000034BF": {
+    "weapon": "staff_of_blood_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "elder_vampire"
+    ]
+  },
+  "0000041B00000CEE": {
+    "weapon": "staff_of_fire_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "elder_vampire",
+      "barbarian",
+      "dark",
+      "feudal",
+      "high",
+      "industrious",
+      "mystic",
+      "wizard_king",
+      "oathsworn:harmony",
+      "oathsworn:righteousness"
+    ]
+  },
+  "00000464000003A2": {
+    "weapon": "barbarian_axe_onehander_item_tier_1-_default",
+    "gear": [
+      "barbarian_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "barbarian"
+    ]
+  },
+  "0000041B00000CE8": {
+    "weapon": "greataxe_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "barbarian"
+    ]
+  },
+  "0000041B00000CEC": {
+    "weapon": "bow_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "barbarian",
+      "feudal",
+      "mystic"
+    ]
+  },
+  "00000464000003A3": {
+    "weapon": "dark_cleaver_onehander_item_tier_1-_default",
+    "gear": [
+      "dark_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "dark"
+    ]
+  },
+  "0000049A0000007B": {
+    "weapon": "greatsword_(dark)_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "dark"
+    ]
+  },
+  "0000048D000010ED": {
+    "weapon": "dark_crossbow_and_sword_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "dark"
+    ]
+  },
+  "00000497000029ED": {
+    "weapon": "dark_bow_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "dark"
+    ]
+  },
+  "00000497000029EF": {
+    "weapon": "lance_lance_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "dark"
+    ]
+  },
+  "00000464000003A1": {
+    "weapon": "feudal_longsword_onehander_item_tier_1-_default",
+    "gear": [
+      "feudal_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "feudal"
+    ]
+  },
+  "0000041B00001653": {
+    "weapon": "greatsword_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "feudal"
+    ]
+  },
+  "0000041B00000D16": {
+    "weapon": "lance_lance_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "feudal",
+      "high"
+    ]
+  },
+  "0000048D000010E1": {
+    "weapon": "feudal_crossbow_and_sword_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "feudal"
+    ]
+  },
+  "00000464000003A0": {
+    "weapon": "high_scimitar_onehander_item_tier_1-_default",
+    "gear": [
+      "high_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "high"
+    ]
+  },
+  "0000048D000010EC": {
+    "weapon": "high_crossbow_and_sword_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "high"
+    ]
+  },
+  "00000497000029EE": {
+    "weapon": "high_bow_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "high"
+    ]
+  },
+  "0000041B00000CE7": {
+    "weapon": "industrious_hammer_onehander_item_tier_1-_default",
+    "gear": [
+      "industrious_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "industrious"
+    ]
+  },
+  "0000041B00001C73": {
+    "weapon": "greathammer_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "industrious"
+    ]
+  },
+  "0000041B00000CEB": {
+    "weapon": "crossbow_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "industrious"
+    ]
+  },
+  "0000041B00000CCE": {
+    "weapon": "mystic_mace_onehander_item_tier_1-_default",
+    "gear": [
+      "mystic_shield_tier_1_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "mystic"
+    ]
+  },
+  "0000041B00001CA0": {
+    "weapon": "bladed_greatmace_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "mystic"
+    ]
+  },
+  "0000049700003FE2": {
+    "weapon": "grimoire_good_blight_item",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000049700003FE0": {
+    "weapon": "grimoire_evil_fire_item",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000049700003FE3": {
+    "weapon": "grimoire_evil_frost_item",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000049700003FE1": {
+    "weapon": "grimoire_arcane_lightning_item",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000049700003FDF": {
+    "weapon": "grimoire_good_spirit_item",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "000004D000000B4B": {
+    "weapon": "flying_broom_item_tier_2",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000041B00000CF8": {
+    "weapon": "godir_sword_onehander_item_tier_1-_default",
+    "gear": [
+      "godir_shield_tier_1",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "wizard_king"
+    ]
+  },
+  "0000041B00000CF9": {
+    "weapon": "godir_greataxe_twohander_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "wizard_king"
+    ]
+  },
+  "0000041B00000CFC": {
+    "weapon": "godir_bow_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "wizard_king"
+    ]
+  },
+  "0000041B00000CFB": {
+    "weapon": "staff_of_spirit_item_tier_1",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "wizard_king"
+    ]
+  },
+  "00000497000011C1": {
+    "weapon": "oathsworn_sword_1h_item_tier_i_(default)",
+    "gear": [
+      "oathsworn_shield_tier_i_(default)",
+      "helmet_item_tier_1",
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000011C3": {
+    "weapon": "oathsworn_glaive_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000011C8": {
+    "weapon": "oathsworn_greatsword_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000014EA": {
+    "weapon": "oathsworn_cestus_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000011C4": {
+    "weapon": "oathsworn_bow_2h_item_tier_i",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "0000048D00001149": {
+    "weapon": "oathsworn_sword_and_throwing_dagger_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony",
+      "oathsworn:righteousness",
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000011C5": {
+    "weapon": "oathsworn_staff_wisdom_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:harmony"
+    ]
+  },
+  "00000497000011C9": {
+    "weapon": "oathsworn_staff_righteousness_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:righteousness"
+    ]
+  },
+  "00000497000011C2": {
+    "weapon": "flaming_greatclub_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000011CA": {
+    "weapon": "oathsworn_staff_bravery_2h_item_tier_i",
+    "gear": [],
+    "generated": true,
+    "sources": [
+      "oathsworn:strife"
+    ]
+  },
+  "00000497000045FE": {
+    "weapon": "tempest_orbs_item_tier_1",
+    "gear": [
+      "horse_mount_item_tier_1"
+    ],
+    "generated": true,
+    "sources": [
+      "common"
+    ]
+  },
+  "0000045A00000442": {
+    "weapon": "feudal_longsword_onehander_item_tier_1-_default",
+    "gear": [
+      "tyrants_shield_tier_1"
+    ],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000045A00000440": {
+    "weapon": "berserkers_greataxe_twohander_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000045A0000043C": {
+    "weapon": "cryomancers_staff_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000045A0000043E": {
+    "weapon": "druids_staff_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000045A00000444": {
+    "weapon": "staff_of_necromancy_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000045A00000446": {
+    "weapon": "earthshaker_hammer_twohander_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D000001EA": {
+    "weapon": "veterans_pike_polearm_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D000001F4": {
+    "weapon": "hunters_crossbow_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D000001FE": {
+    "weapon": "battle_axe_onehander_item_tier_2",
+    "gear": [
+      "captains_shield_tier_1"
+    ],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D00000364": {
+    "weapon": "crowmasters_bow_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D000009CE": {
+    "weapon": "lashers_sword_1h_item_tier_i",
+    "gear": [
+      "umbral_shield_tier_i"
+    ],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D000009E6": {
+    "weapon": "umbral_greataxe_2h_item_tier_i",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D000009F3": {
+    "weapon": "umbral_staff_item_tier_i",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000048D00000A0F": {
+    "weapon": "umbral_bow_item_tier_i",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "000004930000088A": {
+    "weapon": "martial_cestus_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "00000493000008A9": {
+    "weapon": "slayer_sword_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049300000C5F": {
+    "weapon": "shatterblades_tier_i",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049300000C6C": {
+    "weapon": "giantslayers_spear_tier_i",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049300000C82": {
+    "weapon": "titans_greatbow_tier_i",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049300000C8C": {
+    "weapon": "goldseekers_pickaxe_tier_i",
+    "gear": [
+      "goldseekers_shield_tier_1"
+    ],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049300000CAB": {
+    "weapon": "lithorite_orb_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049300000CB0": {
+    "weapon": "magma_orb_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  },
+  "0000049700003DD1": {
+    "weapon": "fractured_orb_item_tier_1",
+    "gear": [],
+    "generated": false,
+    "sources": [
+      "pantheon"
+    ]
+  }
+}
