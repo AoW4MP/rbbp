@@ -234,6 +234,8 @@ async function LoadHeroBuilderData(language) {
 
 async function LoadHeroBuilderReferences(language) {
     const files = {
+        jsonSpells: "/rbbp/Data/EN/Spells.json",
+        jsonSpellsLocalized: `/rbbp/Data/${language}/Spells.json`,
         jsonUIGeneric: "/rbbp/Data/GEN/UI.json",
         jsonUILocalized: `/rbbp/Data/${language}/UI.json`,
         jsonAllFromPOLocalized: `/rbbp/Data/${language}/all.json`,

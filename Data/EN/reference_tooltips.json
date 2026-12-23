@@ -2090,7 +2090,8 @@
   },
   "GLOBAL.PROPERTIES.HS_SPIRITBREAKER_MOD": {
     "name": "Willbreaker",
-    "description": "Gain:<bulletlist><bullet><hyperlink>Vicious killer</hyperlink></bullet><bullet><hyperlink>Hs spiritbreaker mod</hyperlink></bullet></bulletlist>"
+    "description": "When this unit kills, enemies within <eventColor>3</eventColor> hexes of the target suffer:<bulletlist><bullet>2 [hyperlink,GLOBAL.PROPERTIES.WEAKENED]Weakened[/hyperlink] for <eventColor>3</eventColor> <turn></turn> <hyperlink>Turn</hyperlink>.</bullet><bullet>[hyperlink,GLOBAL.PROPERTIES.REMORSE]Remorse[/hyperlink] for <eventColor>3</eventColor> <turn></turn> <hyperlink>Turn</hyperlink>.</bullet></bulletlist>",
+    "icon": "0000048D00001019"
   },
   "GLOBAL.PROPERTIES.HS_UNDYIND_LOYALTY": {
     "name": "Undying Loyalty",
@@ -5215,5 +5216,55 @@
   "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_ROCK": {
     "name": "Giant King Governor",
     "description": "While Governor, the governed city gains benefits based on the Renown level of this Hero:<bulletlist><bullet>[white]Renown level 1[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +5 <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]Production[/hyperlink].</bullet><bullet>[white]Renown level 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] cost 20% less <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink].</bullet><bullet>[white]Renown level 3[/white]<br>Each <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Quarry[/hyperlink] grants +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]Binding Fragment[/hyperlink].</bullet><bullet>[white]Renown level 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]City Structures[/hyperlink] grant +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]Gold[/hyperlink] in addition to their normal effects.<br>Enables drafting of [hyperlink,GLOBAL.UNITS.ROCK_GIANT]Rock Giant[/hyperlink] units.</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.SHIELD_OF_FAITH_MAGIC_SHIELD": {
+    "name": "Shield of Faith",
+    "description": "Attackers have a <eventColor>60</eventColor>% chance of suffering [hyperlink,GLOBAL.PROPERTIES.REMORSE]Remorse[/hyperlink].",
+    "icon": "000004A6000009D5"
+  },
+  "GLOBAL.PROPERTIES.CHAOS_DRAGON_ABILITY_MOD_PROP": {
+    "name": "Elder of Chaos",
+    "description": "On kill, gain [hyperlink,GLOBAL.PROPERTIES.FIRES_OF_WAR]Fires of War[/hyperlink] until end of battle.",
+    "icon": "0000048D00000ED3"
+  },
+  "GLOBAL.PROPERTIES.DRAGON_MINOR_PROP_MOD": {
+    "name": "Materium Aspect",
+    "description": "<hyperlink>Retaliation Attack</hyperlink> and <hyperlink>Opportunity Attack</hyperlink> deal +<eventColor>50</eventColor>% damage.",
+    "icon": "0000048D00000ED2"
+  },
+  "GLOBAL.PROPERTIES.NATURE_DRAGON_MINOR_PROP_MOD": {
+    "name": "Nature Aspect",
+    "description": "Abilities that are not base attacks grant a Friendly unit in <eventColor>3</eventColor>-hex range of the target +<eventColor>10</eventColor> <hyperlink><temphp></temphp></hyperlink>",
+    "icon": "0000048D00000ED4"
+  },
+  "GLOBAL.PROPERTIES.DRAGON_MINOR_HALO": {
+    "name": "Order Aspect",
+    "description": "Adjacent friendly units gain +<eventColor>2</eventColor><resistance></resistance> <hyperlink>Resistance</hyperlink>.",
+    "icon": "0000048D00000ED5"
+  },
+  "GLOBAL.PROPERTIES.MATERIUM_DRAGON_ELDER_PROPERTY_AUTO_SPELL": {
+    "name": "Materium Scales",
+    "description": "At the start of this unit's turn, it gains a stack of [hyperlink,GLOBAL.PROPERTIES.MATERIUM_HARDENING]Materium Hardening[/hyperlink]",
+    "icon": "0000048D00000ED1"
+  },
+  "HERO.PASSIVE.0000048D00000EAE": {
+    "name": "Elder of Nature",
+    "icon": "0000048D00000EAB",
+    "description": "<bulletlist><bullet>Using non-attack abilities heals all other friendly units for 10 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink></bullet></bulletlist>"
+  },
+  "HERO.PASSIVE.0000048D00000E4B": {
+    "name": "Elder of Order",
+    "icon": "0000048D00000E52",
+    "description": "<bulletlist><bullet>All friendly units in combat gain Control Loss Immunity</bullet><bullet>At the start of this unit's turn, all friendly units gain +5 <happiness></happiness> <hyperlink>Morale</hyperlink></bullet></bulletlist>"
+  },
+  "HERO.PASSIVE.0000048D00000D96": {
+    "name": "Lead by Example",
+    "icon": "0000048D00000D9A",
+    "description": "<bulletlist><bullet>On kill: All friendly units gain +15 <hyperlink><temphp></temphp> Temporary Hit Points</hyperlink> and +15 <happiness></happiness> <hyperlink>Morale</hyperlink>.</bullet><bullet>When using a Support ability: All friendly units gain +5 <happiness></happiness> <hyperlink>Morale</hyperlink>.</bullet></bulletlist>"
+  },
+  "HERO.PASSIVE.0000049700002F03": {
+    "name": "Vampiric Flight",
+    "icon": "0000049700002EFD",
+    "description": "When not mounted this unit gains:<bulletlist><bullet>Flying movement.</bullet><bullet>Fast Movement.</bullet><bullet>Slippery.</bullet><bullet>30% evasion against <hyperlink>Missile</hyperlink> and <hyperlink>Magic</hyperlink> attacks.</bullet></bulletlist>"
   }
 }

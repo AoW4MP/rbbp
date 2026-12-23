@@ -94,6 +94,8 @@
 .hero-tree-card {
     min-width: 0;
     padding: 12px;
+}
+.hero-tree-card, .hero-abilities {
     background: #1c2b30 url(/rbbp/Icons/Interface/background_Hero.png) center top / cover no-repeat;
 }
 #hero-origin { background-position: left top; }
@@ -253,6 +255,21 @@ body:has([data-hero-builder]) .tooltiptextnew .itemAbility { max-width: 100%; }
     .hero-choice-grid { grid-template-columns: minmax(0, 1fr); }
     .hero-choice-row .hero-choice-info { display: block; }
 }
+a.hero-spell-grant {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3rem .4rem;
+    color: #eee5ce;
+    text-decoration: none;
+    border-top: 1px solid #e4c48744;
+}
+.hero-spell-grant:first-of-type { margin-top: .55rem; }
+.hero-spell-grant img { width: 32px; height: 32px; object-fit: contain; }
+.hero-spell-grant span { text-decoration: underline; }
+.hero-spell-grant:is(:hover, :focus-visible) { background: #e4c48722; color: #f4d48a; }
+.hero-spell-detail { margin-top: .5rem; border-top: 1px solid #e4c48744; padding-top: .5rem; }
+a.hero-spell-wiki { display: block; width: fit-content; margin: .7rem 0 0 auto; color: #e4c487; }
 .hero-tooltip-title { display: block; color: #e4c487; font-size: 1.15em; }
 .hero-tooltip-title:has(img) { display: flex; align-items: center; gap: .45rem; }
 .hero-tooltip-title img { object-fit: contain; flex: none; }
@@ -294,3 +311,159 @@ body:has([data-hero-builder]) .tooltiptextnew .itemAbility { max-width: 100%; }
     #hero-copy-status { width: 100%; }
     .hero-dialog { margin: auto auto max(8px, env(safe-area-inset-bottom)); max-height: 80dvh; }
 }
+
+.hero-crit-bonus {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-inline-end: 12px;
+    white-space: nowrap;
+    color: #f0cd83;
+    vertical-align: middle;
+}
+
+.hero-perks {
+    display: grid;
+    row-gap: 11px;
+    margin-block: 8px 4px;
+    color: #addd9e;
+    font-size: 14px;
+    line-height: 1.25;
+}
+.hero-perk-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+}
+.hero-perk-row > .hero-perk {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 4px;
+    align-self: start;
+}
+.hero-perk img { object-fit: contain; }
+button.hero-perk { cursor: help; }
+button.hero-perk:is(:hover, :focus-visible) { outline: 1px solid #e4c487; }
+.hero-perk-effect { overflow-wrap: anywhere; }
+.hero-perk-effect bulletlist, .hero-perk-effect bullet {
+    display: block;
+    padding: 0;
+    margin: 0;
+}
+.hero-perk-effect bullet::before { content: none; }
+
+.hero-abilities {
+    margin-top: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+.hero-abilities h2 { margin: 0; color: var(--hero-gold); font: bold 1.05rem Georgia, serif; }
+.hero-passives, .hero-unit-types { margin-top: 6px; }
+.hero-unit-types[hidden] { display: none; }
+.hero-unit-types { padding-block: 6px; }
+#hero-unit-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    min-width: 0;
+}
+#hero-unit-types > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: help;
+    font-size: .95rem;
+}
+#hero-unit-types img { width: 30px; height: 30px; object-fit: contain; }
+#hero-unit-types > span:is(:hover, :focus-visible) img { filter: drop-shadow(0 0 4px var(--hero-gold)); }
+#hero-passive-list {
+    display: flex;
+    flex: 1 1 60%;
+    min-width: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    min-height: 36px;
+    color: var(--hero-muted);
+}
+#hero-passive-list img {
+    width: clamp(31px, 4vw, 39px);
+    aspect-ratio: 1;
+    object-fit: contain;
+    cursor: help;
+}
+#hero-passive-list img:is(:hover, :focus-visible) {
+    filter: drop-shadow(0 0 4px var(--hero-gold));
+}
+#hero-ability-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 52px;
+    color: var(--hero-muted);
+}
+#hero-ability-list button {
+    position: relative;
+    width: clamp(62px, 8vw, 78px);
+    aspect-ratio: 1;
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+#hero-ability-list img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: center / contain no-repeat;
+}
+#hero-ability-list button:is(:hover, :focus-visible) img {
+    filter: brightness(1.2) drop-shadow(0 0 5px #f4cb7899);
+}
+#hero-ability-list button span {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    background: #231b30;
+    border: 1px solid #c8a05b;
+    color: #ffe2a1;
+    border-radius: 50%;
+    min-width: 20px;
+    font: bold 13px/18px Georgia, serif;
+}
+.hero-ability-effects { margin-block: 6px; color: #addd9e; font-size: 14px; line-height: 1.25; }
+.hero-ability-effects > .hero-perk-effect {
+    position: relative;
+    padding-inline-start: 15px;
+}
+.hero-ability-effects > .hero-perk-effect::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 2px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translateY(-50%) rotate(45deg);
+    background: #e4c487;
+}
+.hero-ability-effects > .hero-perk-effect + .hero-perk-effect { margin-top: 11px; }
+.hero-perk-row + .hero-perk-row::after,
+.hero-ability-effects > .hero-perk-effect + .hero-perk-effect::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -6px;
+    height: 1px;
+    background: linear-gradient(to right, rgba(228, 196, 135, .38), rgba(228, 196, 135, .12));
+}
+.hero-perk-effect br + br { display: none; }
+.hero-applied-title { display: block; border-top: 1px solid var(--hero-border); padding-top: 10px; color: var(--hero-gold); }

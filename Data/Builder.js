@@ -342,6 +342,20 @@ function prepareTooltipLinks(root) {
 }
 
 function HandleExtraTooltips(specificDiv = document) {
+    if (typeof bindHeroSpellTooltip === "function") {
+        for (const row of specificDiv.querySelectorAll("[data-hero-spell]")) {
+            if (boundTooltipLinks.has(row)) continue;
+            bindHeroSpellTooltip(row);
+            boundTooltipLinks.add(row);
+        }
+    }
+    if (typeof bindHeroPerkTooltip === "function") {
+        for (const item of specificDiv.querySelectorAll("[data-hero-perk]")) {
+            if (boundTooltipLinks.has(item)) continue;
+            bindHeroPerkTooltip(item);
+            boundTooltipLinks.add(item);
+        }
+    }
     prepareTooltipLinks(specificDiv);
     const selector = ".gameReference, .statusEffectHandler, hyperlink:not([data-tooltip-skip])";
     const links = [...specificDiv.querySelectorAll(selector)];
@@ -1461,7 +1475,7 @@ function addAbilityslot(a, holder, list, enchant, championRewards = []) {
     addTooltipListeners(tex, spa);
 }
 
-function GetAbilityBackground(abilityDam) {
+function GetAbilityBackground(abilityDam, preferred) {
     if (!abilityDam) return "ability_icon";
 
     const splitDamageString = abilityDam.split(">");
@@ -1476,7 +1490,18 @@ function GetAbilityBackground(abilityDam) {
         lightning: "ability_icon_light"
     };
 
-    // find the first key that matches
+    // Combine repeated channels. Prefer the chosen breath on ties, otherwise keep display order.
+    const totals = new Map();
+    for (const [, amount, type] of abilityDam.matchAll(/(\d+(?:\.\d+)?)\s*<damage(physical|phys|frost|blight|spirit|fire|lightning)>/gi)) {
+        const key = type.toLowerCase() === "physical" ? "phys" : type.toLowerCase();
+        totals.set(key, (totals.get(key) ?? 0) + Number(amount));
+    }
+    if (totals.size) {
+        const strongest = Math.max(...totals.values());
+        if (totals.get(preferred) === strongest) return map[preferred];
+        for (const [key, total] of totals) if (total === strongest) return map[key];
+    }
+    // Some tooltip sources supply a damage icon without a number.
     for (const key in map) {
         if (damageType.includes(key)) {
             return map[key];
@@ -1534,7 +1559,7 @@ function GetAbilityToolTip(ability, championBonuses = []) {
 
     // ability icon
     let abilityIcon = element.querySelector("#abilityIcon");
-    let abilityBackground = GetAbilityBackground(ability.damage);
+    let abilityBackground = GetAbilityBackground(ability.damage, ability.preferredDamage);
     abilityIcon.setAttribute("src", "/rbbp/Icons/UnitIcons/" + ability.icon + ".png");
     abilityIcon.style.backgroundImage = "url(/rbbp/Icons/Interface/" + abilityBackground + ".png";
 
@@ -1608,7 +1633,7 @@ function GetAbilityToolTip(ability, championBonuses = []) {
         }
     }
 
-    modifierSpan.innerHTML += '<span style="color:#a4a4a6; font-size: 13px">' + abilityNote + "</span>";
+    modifierSpan.innerHTML += '<span class="ability-notes" style="color:#a4a4a6; font-size: 13px">' + abilityNote + "</span>";
 
     let reqs = element.querySelector("#abilityTags");
     reqs.innerHTML = "";
@@ -4771,7 +4796,7 @@ function GetAbilityInfo(ability) {
         abilityRange = ability.range + "<range></range>";
         abilityAcc = ability.accuracy + "<accuracy></accuracy>";
 
-        let abilityIconType = GetAbilityBackground(ability.damage);
+        let abilityIconType = GetAbilityBackground(ability.damage, ability.preferredDamage);
         spa = GetAbilityToolTip(ability);
     } else {
         spa = CreatePassiveSlotToolTip(ability.icon, ability.name, ability.description);

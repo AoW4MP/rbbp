@@ -465,6 +465,28 @@ function CreateHeroSkillTooltip(skill, subtype, showTitle = true, enhance = true
         detail.innerHTML = descriptions.map((description) => sanitizeLocalizationMacros(description)
             .replace(/<\/?hyperlink(?:\s[^>]*)?>|\[\/?(?:hyperlink|spellref)(?:,[\w.@:-]+)?\]/gi, "")).join("<br>");
     }
+    if (typeof heroSpellUnlocksRpk !== "undefined" && window.jsonSpellsLocalized) {
+        for (const id of heroSpellUnlocksRpk[skill.resid] ?? []) {
+            const spell = findBy(jsonSpellsLocalized, "resid", id);
+            if (!spell) continue;
+            const original = window.jsonSpells && findBy(jsonSpells, "resid", id);
+            if (!original) continue;
+            const row = document.createElement("a");
+            row.className = "hero-spell-grant";
+            row.dataset.heroSpell = id;
+            row.href = "/rbbp/HTML/Spells.html?spell=" + encodeURIComponent(original.id);
+            row.target = "_blank";
+            row.rel = "noopener";
+            const icon = document.createElement("img");
+            icon.src = "/rbbp/Icons/" + (original.icon && !incorrectIconOverrideList.includes(original.id)
+                ? "SpellIcons/" + original.icon : "SummonIcons/" + original.id) + ".png";
+            icon.alt = "";
+            const label = document.createElement("span");
+            label.textContent = heroSkillName(spell);
+            row.append(icon, label, "↗");
+            detail.append(row);
+        }
+    }
     content.append(detail);
     return content;
 }
@@ -511,9 +533,21 @@ const heroSignatureStatusKeys = {
 function getDragonStormcallDescription() {
     const entry = findBy(jsonAllFromPOLocalized, "id", dragonStormcallTextId);
     if (!entry?.ability_description) return;
-    // The exported description has a distance variable without a resolved value.
-    const description = entry.ability_description.replace(/ (?:up to|на) <eventColor>[^<]+<\/eventColor> (?:hexes|кл)\.$/, ".");
-    return { name: entry.ability_name, description };
+    const rule = heroAbilitiesRpk.astral_elder_dragon_signature_skill;
+    const ru = document.documentElement.lang === "ru";
+    // The Russian string says all units, but the circle targeter is Enemies Only.
+    const description = entry.ability_description
+        .replace("Все воины по соседству смещаются на", "Враги по соседству смещаются на расстояние до")
+        .replace(/<eventColor>[^<]*MaxDistance[^<]*<\/eventColor>/i, rule.distance);
+    return {
+        name: entry.ability_name, description, icon: rule.icon, damage: "",
+        accuracy: ru ? "Всегда попадает в цель" : "Always Hits",
+        actionPoints: "<freeaction></freeaction>", range: "0",
+        notes: [{ note: (ru ? "Перезарядка: " : "Cooldown: ") + rule.cooldown + " <turn></turn>" }],
+        requisites: [{ requisite: "<hyperlink>" + (ru ? "Магия" : "Magic") + "</hyperlink>" }],
+        modifiers: [{ name: breathStatuses.ELECTRIFIED[Number(ru)], count: 1,
+            description: (ru ? "Гарантированно на " : "Guaranteed for ") + rule.turns + " <turn></turn>" }]
+    };
 }
 
 function LinkHeroSignatureAbilities(detail, skill) {
@@ -610,6 +644,17 @@ function LinkHeroSignatureAbilities(detail, skill) {
     }
 }
 
+function localizeHeroAbilityCard(card, ability) {
+    if (!ability.accuracy || getUserSettings().language !== "RU") return;
+    const cooldowns = card.querySelector("#abilityCooldowns");
+    cooldowns.innerHTML = cooldowns.innerHTML.replace("Cooldown:", "Перезарядка:");
+    const notes = card.querySelector("#abilityMods");
+    notes.innerHTML = notes.innerHTML.replace("Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>.",
+        "Нельзя использовать в зоне контроля противника.");
+    const labels = { Support: "Поддержка", Magic: "Магия", Debuff: "Ослабление", "Single Shot": "Однократная атака", "Forgotten Tome": "Забытая книга" };
+    for (const tag of card.querySelectorAll(".requisiteSlot")) tag.textContent = labels[tag.textContent] ?? tag.textContent;
+}
+
 function GetHeroAbilityReferenceTooltip(key) {
     const extra = jsonExtraTooltips.find(({ slug }) => slug === key);
     if (extra?.heroTooltipRU) {
@@ -618,15 +663,7 @@ function GetHeroAbilityReferenceTooltip(key) {
         if (russian && ability.accuracy === "Always Hits") ability.accuracy = "Всегда попадает в цель";
         const card = GetAbilityInfo(ability);
         if (forgottenTomeAbilitySlugs.has(key)) card.querySelector("#abilityRange").remove();
-        if (russian && ability.accuracy) {
-            const cooldowns = card.querySelector("#abilityCooldowns");
-            cooldowns.innerHTML = cooldowns.innerHTML.replace("Cooldown:", "Перезарядка:");
-            const notes = card.querySelector("#abilityMods");
-            notes.innerHTML = notes.innerHTML.replace("Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>.",
-                "Нельзя использовать в зоне контроля противника.");
-            const labels = { Support: "Поддержка", Magic: "Магия", Debuff: "Ослабление", "Single Shot": "Однократная атака", "Forgotten Tome": "Забытая книга" };
-            for (const tag of card.querySelectorAll(".requisiteSlot")) tag.textContent = labels[tag.textContent] ?? tag.textContent;
-        }
+        localizeHeroAbilityCard(card, ability);
         return card.outerHTML;
     }
     if (key === eldritchMindControlTextId) {
@@ -635,9 +672,7 @@ function GetHeroAbilityReferenceTooltip(key) {
     }
     if (key === dragonStormcallTextId) {
         const entry = getDragonStormcallDescription();
-        // The separate ability icon is absent from the export; use the granting signature's icon.
-        const icon = ReturnHeroSkillItself(null, 5003636903623)?.icon;
-        return entry && (icon ? GetAbilityInfo({ ...entry, icon }).outerHTML : createStatusEffectTooltip(entry));
+        return entry && GetAbilityInfo(entry).outerHTML;
     }
     const ability = findBy(jsonUnitAbilitiesLocalized, "slug", key);
     if (ability?.description) {
@@ -678,7 +713,7 @@ function SetSkillData(node, skill, subtype, choice = false) {
             const tooltip = CreateHeroSkillTooltip(localized, subtype);
             if (skill.type !== "signature" && heroSkillIsLocked(node)) appendHeroSkillRequirements(tooltip, skill);
             return tooltip;
-        }), undefined, true);
+        }), undefined, true, false, { dynamic: true });
     }
 }
 
@@ -1386,6 +1421,7 @@ function toggleNodeSelection(nodeData, nodeElement, restoring = false) {
 }
 
 function UpdateSkillPoints() {
+    scheduleHeroAbilities();
     const { spent, total, level, bonusSpent, bonusEarned } = getHeroSkillProgress();
     document.getElementById("hero-spent-points").textContent = spent;
     document.getElementById("hero-total-points").textContent = total;
@@ -1528,7 +1564,348 @@ function deactivateNode(newNode, nodeData, isSig) {
     }
 }
 
-function ReturnSkillItself(lookup, subTypeOverride) {
+function effectiveHeroProperties(selected) {
+    const replaced = new Set(selected.map(s => heroPropertyReplacementsRpk[s.id]).filter(Boolean));
+    return selected.filter(s => !replaced.has(s.id));
+}
+
+function resolveHeroAbilityTags(ability, perks) {
+    const plugin = ability.label && perks.flatMap(p => heroModifiersRpk[p.id] ?? [])
+        .find(rule => rule.label === ability.label);
+    const extra = plugin ? plugin.pluginTags : ability.pluginTags;
+    return extra ? { ...ability, tags: [...new Set([...ability.tags, ...extra])] } : ability;
+}
+
+function heroAbilityRequisites(tags) {
+    const labels = new Set();
+    for (const tag of tags) {
+        const key = heroTagLabelsRpk[tag];
+        if (!key) continue;
+        const text = findBy(jsonAllFromPOLocalized, "id", key[0])?.[key[1]];
+        if (text) labels.add(text);
+    }
+    return [...labels].map(requisite => ({ requisite }));
+}
+
+function matchesHeroAbility(rule, ability, skill, heroTags) {
+    if (rule.heroAll?.some(tag => !heroTags.has(tag)) || rule.heroNone?.some(tag => heroTags.has(tag))) return false;
+    const has = tag => ability.tags.includes(tag);
+    if (rule.label && rule.label !== ability.label) return false;
+    if (rule.any && !rule.any.some(has)) return false;
+    if (rule.all && !rule.all.every(has)) return false;
+    if (rule.none?.some(has)) return false;
+    if (rule.action === "Single Action" && !skill.actionPoints?.includes("singleuseaction")) return false;
+    if (rule.action === "Repeating" && !skill.actionPoints?.includes("repeating")) return false;
+    return true;
+}
+
+const breathStatuses = {
+    ELECTRIFIED: ["Electrified", "Наэлектризованность"], DISTRACTED: ["Distracted", "Рассеянный"],
+    BURNING: ["Burning", "Горение"], BLEEDING: ["Bleeding", "Кровотечение"],
+    POISON: ["Poisoned", "Отравление"], CHILLED: ["Chilled", "Озноб"],
+    FROZEN: ["Frozen", "Заморожен"], BLIND: ["Blind", "Слепота"],
+    GHOSTFIRE: ["Ghostfire", "Призрачный огонь"], MISFORTUNE: ["Misfortune", "Невезение"],
+    SUNDERED_ARMOR: ["Sundered Defense", "Пробитая защита"], SLOWED: ["Slowed", "Скорость снижена"],
+    WEAKENED: ["Weakened", "Слабость"]
+};
+
+function applyBreathPlugin(skill, plugin, major, ru) {
+    skill.damage = Object.entries(plugin.damage).map(([element, amount]) => {
+        const channel = element === "Shock" ? "lightning" : element.toLowerCase();
+        return amount + "<damage" + channel + "></damage" + channel + ">";
+    }).join(" ");
+
+    skill.modifiers = Object.entries(plugin.effects).map(([effect, chance]) => {
+        const name = breathStatuses[effect][ru ? 1 : 0];
+        let description = chance ? chance + "%" : (ru ? "Гарантированно" : "Guaranteed");
+        const turns = plugin.turns[effect];
+        if (chance) {
+            // Use localized game wording with the chance and duration of this plugin.
+            const en = breathStatuses[effect][0];
+            const match = m => m.name === en && m.description.includes("chance of inflicting");
+            const template = jsonUnitAbilities.find(a => a.modifiers?.some(match));
+            if (template) {
+                const index = template.modifiers.findIndex(match);
+                const local = findBy(jsonUnitAbilitiesLocalized, "slug", template.slug)?.modifiers?.[index];
+                if (local) description = local.description.replace(/\d+%/, chance + "%")
+                    .replace(/\d+(?=\s*<turn>)/i, String(turns));
+            }
+        }
+        if (turns && !description.includes("<turn>")) description += " · " + turns + " <turn></turn>";
+        return { name, description, count: 1 };
+    });
+    if (plugin.enemiesOnly) {
+        skill.description = ru
+            ? skill.description.replace("всем воинам", "врагам").replace("урон в конусе", "урон врагам в конусе")
+            : skill.description.replace("all units", "enemies").replace("damage in a", "damage to enemies in a");
+    }
+    if (major && !skill.slug.startsWith("line_")) {
+        skill.description = skill.description.replace(/\d+/, n => Number(n) + 1);
+    }
+}
+
+function dynamicEvocationCard(rule) {
+    const ru = document.documentElement.lang === "ru";
+    const text = findBy(jsonAllFromPOLocalized, "id", "HERO_SKILLS@MAGE@LESSER_EVOCATION");
+    const { slug, icon, range, plugin } = rule.dynamic;
+    const card = {
+        slug, name: text.name, icon, range, actionPoints: "<fullaction></fullaction>",
+        accuracy: ru ? "Всегда попадает в цель" : "Always Hits",
+        description: text.description, requisites: heroAbilityRequisites(rule.tags),
+        notes: [{ note: ru ? "Нельзя использовать в пределах вражеской <hyperlink>зоны контроля</hyperlink>." :
+            "Cannot be used when within an enemy <hyperlink>Zone of Control</hyperlink>." },
+            { note: (ru ? "Перезарядка: " : "Cooldown: ") + rule.cooldown + " <turn></turn>" }]
+    };
+    applyBreathPlugin(card, plugin, false, ru);
+    if (plugin.damage.Fire) {
+        card.description = text.flames_description.replace(/<eventColor>[^<]+<\/eventColor>/i, plugin.damage.Fire);
+    }
+    return card;
+}
+
+function applyHeroAbilityUpgrades(skill, subtype, source) {
+    // Hero.js is shared with the static skill list and search.
+    if (typeof heroAbilitiesRpk === "undefined" || !skill.accuracy) return;
+    const base = source ?? jsonHeroSkills.find(s => s.abilities?.some(a => a.slug === skill.slug));
+    if (!base || !heroAbilitiesRpk[base.id]) return;
+    const ru = document.documentElement.lang === "ru";
+    const perks = [...new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray, ...getHeroSignatures().filter(Boolean)])]
+        .map(resid => findBy(jsonHeroSkills, "resid", resid)).filter(Boolean);
+    // Follow Supercede Skill Link even if the export only contains upgrade text.
+    // Keep individual breath shapes available for comparison.
+    let ability = heroAbilitiesRpk[base.id];
+    let replacement;
+    const visited = new Set([base.id]);
+    while (!ability.tags.includes("000003E300004FCD")) {
+        const next = perks.find(p => !visited.has(p.id) &&
+            heroAbilitiesRpk[p.id]?.replaces === (replacement ?? base.id));
+        if (!next) break;
+        visited.add(next.id);
+        replacement = next.id;
+        ability = heroAbilitiesRpk[next.id];
+        const upgraded = next.abilities?.map(a => findBy(jsonUnitAbilitiesLocalized, "slug", a.slug))
+            .find(a => a?.accuracy);
+        if (upgraded) Object.assign(skill, upgraded, { modifiers: [...(upgraded.modifiers ?? [])] });
+    }
+    // A replacement may reuse the original wiki card but has its own RPK tags.
+    // Action cost is independent of Single Shot.
+    const originalTags = ability.tags;
+    ability = resolveHeroAbilityTags(ability, perks);
+    if (ability.replaces || ability.pluginTags || ability.tags !== originalTags) {
+        skill.requisites = heroAbilityRequisites(ability.tags);
+    }
+    if (ability.override) {
+        const { name, description, values } = ability.override;
+        skill.name = findBy(jsonAllFromPOLocalized, "id", name).name;
+        skill.description = findBy(jsonAllFromPOLocalized, "id", description).description
+            .replace(/<eventColor>[^<]*>(Radius|MaxJumps|MaxDistance)\}<\/eventColor>/gi, (_, key) => values[key]);
+        // The active card describes the final targeter. Keep the individual
+        // changes in purchase order in the drill-down, including both cooldown steps.
+        for (const id of visited) {
+            if (id === base.id) continue;
+            const upgrade = getLocalizedHeroSkill(findBy(jsonHeroSkills, "id", id));
+            (skill.modifiers ??= []).push({ name: heroSkillName(upgrade), description: upgrade.description,
+                count: 1, perkId: upgrade.resid, includedInDescription: true });
+        }
+    }
+    if (replacement === "hs_ranger_knockback_snapshot") {
+        skill.notes = skill.notes.filter(n => !/Zone of Control|зоны контроля/i.test(n.note));
+    }
+    const major = perks.find(p => heroBreathsRpk[p.id]?.[ability.label]);
+    const plugin = heroBreathsRpk[major?.id ?? subtype ?? rulerSubType]?.[ability.label];
+    if (plugin) applyBreathPlugin(skill, plugin, Boolean(major), ru);
+    if (major) {
+        skill.preferredDamage = { shadow: "frost", astral: "lightning", chaos: "fire",
+            order: "spirit", nature: "blight", materium: "phys" }[major.id.split("_")[0]];
+    }
+    if (ability.replaces && !ability.override && !ability.label.endsWith("BREATH_PLUGIN'") &&
+        replacement !== "hs_ranger_knockback_snapshot") {
+        const upgrade = findBy(jsonHeroSkills, "id", replacement ?? base.id);
+        const previous = findBy(jsonHeroSkills, "id", ability.replaces);
+        const original = previous?.abilities?.map(a => findBy(jsonUnitAbilitiesLocalized, "slug", a.slug))
+            .find(a => a?.accuracy);
+        if (original) {
+            const changes = [];
+            if (skill.range !== original.range) changes.push(original.range + " → " + skill.range + " <range></range>");
+            if (skill.actionPoints !== original.actionPoints) {
+                const actions = { freeaction: ru ? "Бесплатное действие" : "Free Action",
+                    singleuseaction: ru ? "Одиночное действие" : "Single Action" };
+                const action = actions[skill.actionPoints.split(">")[0].slice(1)];
+                if (action) changes.push(action);
+            }
+            if (heroAbilitiesRpk[previous.id].cooldown !== ability.cooldown) {
+                changes.push((ru ? "Перезарядка: " : "Cooldown: ") + ability.cooldown + " <turn></turn>");
+            }
+            // RPK selects the replacement. Compare localized clauses only to avoid
+            // repeating unchanged lines from its complete card in the perk list.
+            const clauses = text => text.split(/<br><\/br>|<\/?bullet(?:list)?>/i).map(t => t.trim()).filter(Boolean);
+            const normalize = line => line.replace(/\s+/g, '').replace(/[.;]$/, '');
+            const before = new Set(clauses(original.description).map(normalize));
+            changes.push(...clauses(skill.description).filter(line => !before.has(normalize(line))));
+            if (changes.length) (skill.modifiers ??= []).push({ name: heroSkillName(getLocalizedHeroSkill(upgrade)),
+                description: changes.join("<br>"), count: 1, perkId: upgrade.resid, includedInDescription: true });
+        }
+    }
+
+    // The exported base text includes the effect granted only by Defensive Swipe.
+    if (base.id === "hs_tail_swipe") skill.description = skill.description.split("<br></br>")[0];
+    if (ability.copy) {
+        const label = ru ? "Базовый урон без оружия" : "Base damage without a weapon";
+        const types = ["Repeating", "Single Action"].map((type, i) => {
+            const name = ru ? ["Повторяющаяся атака", "Одиночное действие"][i] : type;
+            return name + " ×" + ability.copy[type].toLocaleString(ru ? "ru" : "en");
+        });
+        skill.description += "<br><small>" + label + " · " + ability.copy.fallback +
+            "<br>" + types.join(" · ") + "</small>";
+    }
+    if (skill.damage) {
+        const types = new Set();
+        for (const perk of perks) {
+            for (const slug of heroSkillTypesRpk[perk.resid] ?? []) {
+                if (types.has(slug)) continue;
+                types.add(slug);
+                for (const rule of heroTypeModifiersRpk[slug] ?? []) {
+                    if (!matchesHeroAbility(rule, ability, skill)) continue;
+                    skill.critBonus = (skill.critBonus ?? 0) + rule.crit;
+                    const type = findBy(jsonUnitAbilitiesLocalized, "slug", slug);
+                    const label = ru ? "к шансу критического удара" : "Critical Hit Chance";
+                    const description = heroSkillName(type) + " · +" + rule.crit + "% " + label;
+                    (skill.modifiers ??= []).push({ name: heroSkillName(getLocalizedHeroSkill(perk)),
+                        description, count: 1, perkId: perk.resid });
+                }
+            }
+        }
+    }
+    const heroTags = new Set(perks.flatMap(perk => heroRequisitesRpk[perk.resid] ?? []));
+    let cooldown = ability.cooldown;
+    let bonus = 0;
+    const flatDamage = new Map();
+    for (const perk of effectiveHeroProperties(perks)) {
+        const id = perk.id;
+        if (id === base.id || (visited.has(id) && (ability.override || id !== replacement))) continue;
+        const rules = heroModifiersRpk[id]?.filter(rule => (!rule.crit || skill.damage) && matchesHeroAbility(rule, ability, skill, heroTags)) ?? [];
+        if (!rules.length && id !== replacement) continue;
+        if (skill.damage) {
+            for (const rule of rules) {
+                if (rule.crit) skill.critBonus = (skill.critBonus ?? 0) + rule.crit;
+            }
+        }
+        const localized = getLocalizedHeroSkill(perk);
+        const owner = rules.find(r => r.passive)?.passive;
+        let description = owner ? findBy(jsonUnitAbilitiesLocalized, "slug", owner)?.description : localized.description;
+        if (description && id.startsWith("hs_empowered_throw_")) {
+            const amount = rules.flatMap(r => Object.values(r.flatDamage ?? {})).reduce((a, b) => a + b, 0);
+            if (amount) description = description.split("<br></br>")[0].replace(/\+\d+/, "+" + amount);
+        }
+        if (!description && perk.abilities?.length === 1) {
+            const passive = findBy(jsonUnitAbilitiesLocalized, "slug", perk.abilities[0].slug);
+            if (!passive?.accuracy) description = passive?.description;
+        }
+        for (const rule of rules) {
+            for (const [channel, amount] of Object.entries(rule.flatDamage ?? {})) {
+                flatDamage.set(channel, (flatDamage.get(channel) ?? 0) + amount);
+            }
+            bonus += rule.bonus ?? 0;
+            cooldown += rule.cooldown ?? 0;
+        }
+
+        if (id === "hs_spellblade_devastating_evocation") {
+            skill.damage = skill.damage.replace(/^\d+/, base.id === "hs_spellblade_fire_evoker" ? "24" : "27");
+        }
+        const summon = rules.find(rule => rule.summons);
+        if (summon) {
+            const names = summon.summons.map(slug => "<hyperlink>" + heroSkillName(findBy(jsonUnitAbilitiesLocalized, "slug", slug)) + "</hyperlink>");
+            description = heroText("summonRecipient") + names.join(", ");
+        }
+        if (description && (id === "hs_tail_bash" || id === "hs_defensive_swipe")) {
+            description = description.slice(description.indexOf("<bulletlist>"));
+        }
+        const power = rules.find(r => r.showBonus);
+        if (power) {
+            const scaling = (ru ? "Урон" : "Damage") + " +" + power.bonus + "%";
+            description = rules.some(r => !r.showBonus) && description ? description + "<br>" + scaling : scaling;
+        }
+        const paragraph = rules.find(r => r.paragraph !== undefined);
+        if (paragraph) description = description?.split("<br></br><br></br>")[paragraph.paragraph];
+        if (!description) continue;
+        // Localize only the properties that passed the RPK filters.
+        if (rules.some(r => r.effect || r.clauses)) {
+            const bullets = Array.from(description.matchAll(/<bullet>(.*?)<\/bullet>/gs), m => m[1]);
+            const parts = new Set();
+            for (const rule of rules) {
+                if (rule.effect) {
+                    const [slug, index] = heroEffectTextRpk[rule.effect];
+                    const text = findBy(jsonUnitAbilitiesLocalized, "slug", slug)?.modifiers?.[index]?.description;
+                    if (text) parts.add(text);
+                }
+                for (const index of rule.clauses ?? []) {
+                    if (bullets[index]) parts.add(bullets[index].replace(/;$/, "."));
+                }
+            }
+            description = [...parts].join("<br>");
+            if (!description) continue;
+        }
+        if (id.endsWith("_sundering_strikes") || id === "hs_meteor_strikes") {
+            const bullets = description.split("<bullet>").slice(1).map(b => b.split("</bullet>")[0]);
+            description = rules.some(r => !r.demolisher) ? bullets.join("<br>") : bullets.at(-1);
+            if (id !== "hs_meteor_strikes" && ability.tags.includes("0000048B00000B1F")) description = description.replace("60%", "90%");
+        }
+        if (perk === major && skill.slug.startsWith("line_")) {
+            skill.description += ru ? " (+1 кл. к радиусу)" : " (+1 hex radius)";
+        }
+        if (perk === major) {
+            const bullets = description.split("<bullet>").slice(3);
+            // The plugin already supplies size, channels and individual status chances.
+            const details = bullets.map(b => b.split("</bullet>")[0]);
+            const affinity = id.split("_")[0];
+            const keep = { astral: [2], chaos: [2, 4], materium: [4], nature: [2, 3], order: [2], shadow: [2] };
+            description = keep[affinity].map(i => details[i]).filter(Boolean).join("<br>");
+            if (plugin.heal) {
+                description = description.replace(/\d+/, String(plugin.heal));
+                if (plugin.cleanse) description = description.replace(/\d+(?!.*\d)/, String(plugin.cleanse));
+                description = description.replace("2 отрицательных эффектов", "2 отрицательных эффекта");
+                skill.allyEffect = { perkId: perk.resid, description: description[0].toUpperCase() + description.slice(1) };
+            }
+
+        }
+        const spread = rules.find(r => r.jumps);
+        const march = rules.find(r => r.marchTurns);
+        if (spread) {
+            let index = 0;
+            skill.description = skill.description.replace(/^[^<]+/, title =>
+                title.replace(/\d+/g, value => spread.jumps[index++] ?? value));
+        }
+        if (march) {
+            const template = findBy(jsonAllFromPOLocalized, "id", march.template).ability_description;
+            const values = { Radius: 1, RandomHexes: 4, TimeToLive: march.marchTurns };
+            skill.description = template.replace(/<eventColor>[^<]*>(Radius|RandomHexes|TimeToLive)\}<\/eventColor>/g,
+                (_, key) => values[key]).replace("Undead", ru ? "нежити" : "Undead");
+        }
+        const rank = id.endsWith("_fighting_i") ? " I" : id.endsWith("_fighting_ii") ? " II" : "";
+        (skill.modifiers ??= []).push({ name: heroSkillName(localized) + rank, description, count: 1, perkId: perk.resid, includedInDescription: Boolean(spread || march) });
+    }
+    if (skill.notes && cooldown > 0) {
+        skill.notes = skill.notes.map(({ note }) => ({
+            note: note.replace(/^(Cooldown|Перезарядка): \d+/, (_, label) => label + ": " + cooldown)
+        }));
+    }
+    if (skill.damage && flatDamage.size) {
+        skill.damage = skill.damage.replace(/(\d+)(?=<damage([a-z]+)>)/gi, (n, _, element) => {
+            const channel = element.toLowerCase();
+            const amount = flatDamage.get(channel) ?? 0;
+            flatDamage.delete(channel);
+            return Number(n) + amount;
+        });
+        for (const [channel, amount] of flatDamage) {
+            skill.damage += " " + amount + "<damage" + channel + "></damage" + channel + ">";
+        }
+    }
+    if (bonus && skill.damage) {
+        skill.damage = skill.damage.replace(/\d+(?=<damage)/gi, n => Math.round(n * (100 + bonus) / 100));
+    }
+}
+
+function ReturnSkillItself(lookup, subTypeOverride, preview = true) {
     for (let j in jsonUnitAbilitiesLocalized) {
         if (jsonUnitAbilitiesLocalized[j].slug === lookup) {
             let originalSkill = jsonUnitAbilitiesLocalized[j];
@@ -1557,68 +1934,16 @@ function ReturnSkillItself(lookup, subTypeOverride) {
                 skill.description = skill.description.replace("+30", "+20");
             }
 
-            if (subTypeOverride !== undefined) {
-                // Shallow clone of skill — safe for top-level edits
-                //let skill = { ...originalSkill };
+            // The tree previews the base ability for the chosen origin.
+            if (preview && typeof heroAbilitiesRpk !== "undefined" && skill.slug.includes("_breath_ability_hs_")) {
+                const label = heroAbilitiesRpk[skill.slug.split("_ability_")[1]]?.label;
+                const plugin = heroBreathsRpk[subTypeOverride ?? rulerSubType]?.[label];
+                if (plugin) {
+                    applyBreathPlugin(skill, plugin, false, document.documentElement.lang === "ru");
 
-                const dragonBreath = [
-                    "limited_breath_ability_000003BD00002895",
-                    "cone_breath_ability_000003BD00002895",
-                    "line_breath_ability_000003BD00002895",
-                    "comet_breath_ability_000003BD00002895"
-                ];
-
-                //   console.log(skill.name);
-
-                if (dragonBreath.includes(skill.slug)) {
-                    switch (subTypeOverride) {
-                        case "AstralDragon":
-                            skill.damage = skill.damage.replaceAll("physical", "lightning");
-                            skill.modifiers[0].name = skill.modifiers[0].name.replaceAll("Bleeding", "Electrified");
-                            skill.modifiers[0].description = skill.modifiers[0].description.replaceAll(
-                                "Bleeding",
-                                "Electrified"
-                            );
-                            break;
-                        case "OrderDragon":
-                            skill.damage = skill.damage.replaceAll("physical", "spirit");
-                            skill.modifiers[0].name = skill.modifiers[0].name.replaceAll("Bleeding", "Distracted");
-                            skill.modifiers[0].description = skill.modifiers[0].description.replaceAll(
-                                "Bleeding",
-                                "Distracted"
-                            );
-                            break;
-                        case "ChaosDragon":
-                            skill.damage = skill.damage.replaceAll("physical", "fire");
-                            skill.modifiers[0].name = skill.modifiers[0].name.replaceAll("Bleeding", "Burning");
-                            skill.modifiers[0].description = skill.modifiers[0].description.replaceAll(
-                                "Bleeding",
-                                "Burning"
-                            );
-                            break;
-                        case "ShadowDragon":
-                            skill.damage = skill.damage.replaceAll("physical", "frost");
-                            skill.modifiers[0].name = skill.modifiers[0].name.replaceAll("Bleeding", "Slowed");
-                            skill.modifiers[0].description = skill.modifiers[0].description.replaceAll(
-                                "Bleeding",
-                                "Slowed"
-                            );
-                            break;
-                        case "NatureDragon":
-                            skill.damage = skill.damage.replaceAll("physical", "blight");
-                            skill.modifiers[0].name = skill.modifiers[0].name.replaceAll("Bleeding", "Poisoned");
-                            skill.modifiers[0].description = skill.modifiers[0].description.replaceAll(
-                                "Bleeding",
-                                "Poisoned"
-                            );
-                            break;
-                    }
                 }
-
-                return skill; // ✅ Return modified copy
             }
-
-            return skill; // No subtype override, return original
+            return skill;
         }
     }
 }
@@ -1649,6 +1974,81 @@ function ReturnHeroSkillItself(lookup, resid) {
     }
 }
 
+function appendHeroPerks(card, perks) {
+    const group = document.createElement("span");
+    group.className = "hero-perks";
+    const interactive = selectableTooltips();
+    for (const modifier of perks) {
+        const perk = findBy(jsonHeroSkills, "resid", modifier.perkId);
+        const item = document.createElement(interactive ? "button" : "span");
+        item.className = "hero-perk";
+        if (interactive) {
+            item.type = "button";
+            item.dataset.heroPerk = perk.resid;
+        }
+        const icon = document.createElement("img");
+        icon.src = "/rbbp/Icons/UnitIcons/" + perk.icon + ".png";
+        icon.width = icon.height = 28;
+        icon.alt = modifier.name;
+        item.setAttribute("aria-label", modifier.name);
+        item.append(icon);
+        const detail = document.createElement("span");
+        detail.className = "hero-perk-effect";
+        detail.innerHTML = AddTagIconsForStatusEffects(modifier.description);
+        const row = document.createElement("span");
+        row.className = "hero-perk-row";
+        row.append(item, detail);
+        group.append(row);
+    }
+    card.append(group);
+}
+
+function bindHeroSpellTooltip(row) {
+    addTooltipListeners(row, () => {
+        const spell = findBy(jsonSpellsLocalized, "resid", Number(row.dataset.heroSpell));
+        const ru = document.documentElement.lang === "ru";
+        const card = document.createElement("div");
+        const title = document.createElement("strong");
+        title.className = "hero-tooltip-title";
+        const icon = row.querySelector("img").cloneNode();
+        icon.width = icon.height = 40;
+        title.append(icon, heroSkillName(spell));
+        card.append(title);
+        function line(text) {
+            if (!text) return;
+            const el = document.createElement("div");
+            el.className = "hero-spell-detail";
+            el.innerHTML = AddTagIconsForStatusEffects(sanitizeLocalizationMacros(text));
+            card.append(el);
+        }
+        line(spell.spellType);
+        line(spell.description);
+        const points = spell.operation_point_cost;
+        const cost = [spell.casting_cost, points && points + (spell.tactical
+            ? "<casttactical></casttactical>" : "<caststrategic></caststrategic>")].filter(Boolean).join(" ");
+        if (cost) line((ru ? "Стоимость заклинания · " : "Casting cost · ") + cost);
+        const link = document.createElement("a");
+        link.href = row.href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.className = "hero-spell-wiki";
+        link.textContent = ru ? "Открыть в вики ↗" : "Open in wiki ↗";
+        card.append(link);
+        return card;
+    }, "hero-spell", false, true);
+}
+
+function bindHeroPerkTooltip(item) {
+    addTooltipListeners(item, () => {
+        const content = document.createElement("span");
+        const title = document.createElement("strong");
+        title.className = "hero-tooltip-title";
+        title.textContent = item.getAttribute("aria-label");
+        content.append(title);
+        return content;
+    }, "hero-perk", false, true, { openOnClick: true });
+}
+
 function GetSkillData(a, subtype) {
     var spa = "";
     if ("abilities" in a) {
@@ -1657,8 +2057,283 @@ function GetSkillData(a, subtype) {
         for (l in a.abilities) {
             let lookup = a.abilities[l].slug;
             let thisSkill = ReturnSkillItself(lookup, subtype);
-            if (thisSkill) spa += GetAbilityInfo(thisSkill).outerHTML + "<br>";
+            if (!thisSkill) continue;
+            if (a.resid === 4514010634590) thisSkill.icon = a.icon;
+            const card = GetAbilityInfo(thisSkill);
+            localizeHeroAbilityCard(card, thisSkill);
+            spa += card.outerHTML + "<br>";
         }
     }
     return spa;
+}
+
+let heroAbilitiesPending = false;
+function scheduleHeroAbilities() {
+    if (heroAbilitiesPending) return;
+    heroAbilitiesPending = true;
+    queueMicrotask(() => {
+        heroAbilitiesPending = false;
+        heroReferences.then(renderHeroAbilities);
+    });
+}
+
+function heroAbilityCard(thisSkill, expanded) {
+    const perks = thisSkill.modifiers?.filter(m => m.perkId && (expanded || (!m.includedInDescription && m.perkId !== thisSkill.allyEffect?.perkId))) ?? [];
+    const card = GetAbilityInfo({ ...thisSkill, modifiers: thisSkill.modifiers?.filter(m => !m.perkId) });
+    localizeHeroAbilityCard(card, thisSkill);
+    if (!expanded && thisSkill.allyEffect) {
+        const allies = document.createElement("div");
+        allies.className = "hero-ability-effects";
+        allies.innerHTML = AddTagIconsForStatusEffects(thisSkill.allyEffect.description);
+        card.querySelector("#abilityDescription").append(allies);
+    }
+    if (thisSkill.critBonus) {
+        const label = document.documentElement.lang === "ru" ?
+            "Бонус к шансу критического удара" : "Critical Hit Chance Bonus";
+        const crit = document.createElement("span");
+        crit.className = "hero-crit-bonus";
+        crit.title = label;
+        crit.innerHTML = "+" + thisSkill.critBonus + '%<img alt="' + label +
+            '" width="20" height="20" src="/rbbp/Icons/Text/crit.png">';
+        card.querySelector("#abilityDamage")?.prepend(crit);
+    }
+    const container = document.createElement("div");
+    container.append(card);
+    if (expanded) {
+        const heading = document.createElement("strong");
+        heading.className = "hero-applied-title";
+        heading.textContent = heroText(perks.length ? "modifiers" : "noModifiers");
+        container.append(heading);
+        if (perks.length) {
+            appendHeroPerks(container, perks);
+        }
+    } else if (perks.length) {
+        const effects = document.createElement("div");
+        effects.className = "hero-ability-effects";
+        for (const perk of perks) {
+            const line = document.createElement("div");
+            line.className = "hero-perk-effect";
+            line.innerHTML = AddTagIconsForStatusEffects(perk.description);
+            effects.append(line);
+        }
+        card.querySelector("#abilityMods .ability-notes").before(effects);
+    }
+    return container;
+}
+
+// Signature grants kept in ExtraToolTips rather than the skill's abilities list.
+const heroSignatureGrants = {
+    5046586575303: "hs_chaos_pulse", 5046586575294: "hs_eldritch_truth", 5046586575299: "hs_possession",
+    5046586575322: "hs_cosmic_pulse", 5046586575318: "hs_havoc_pulse",
+    5046586575314: "hs_greater_possession", 5046586575329: "hs_enrapturing_truth",
+    5046586575333: "hs_mind_shattering_truth", 5046586575310: "hs_puppeteers_possession"
+};
+
+function heroGrantedAbilities(source, ids) {
+    const grants = source.abilities?.map(a => a.slug) ?? [];
+    const dynamic = heroAbilitiesRpk[source.id]?.dynamic;
+    if (dynamic && !dynamic.unless.some(id => ids.has(id))) grants.push(dynamic.slug);
+    const key = source.resid;
+    if (heroSignatureGrants[key]) {
+        // Forgotten Tomes occupy slots two and four and never replace the first active.
+        const label = heroAbilitiesRpk[source.id]?.label;
+        if (label && [...ids].some(id => {
+            if (!heroSignatureGrants[id] || id === key) return false;
+            const other = findBy(jsonHeroSkills, "resid", id);
+            return heroModifiersRpk[other?.id]?.some(rule => rule.label === label);
+        })) return grants;
+        grants.push(heroSignatureGrants[key]);
+    }
+    if (key === 5046586575310) grants.push("hs_puppeteers_domination");
+    if (key === 5046586576674 && !ids.has(5046586575310)) grants.push(eldritchMindControlTextId);
+    if (forgottenTomeAbilities[key]) grants.push(...forgottenTomeAbilities[key]);
+    if (dragonSignatureAbilities[key] && dragonSignatureAbilities[key] !== dragonLifeStealSource) {
+        grants.push(dragonSignatureAbilities[key]);
+    }
+    return grants;
+}
+
+function heroPassiveInfo(grant) {
+    if (grant.slug) return findBy(jsonUnitAbilitiesLocalized, "slug", grant.slug);
+    if (grant.extra) {
+        const extra = findBy(jsonExtraTooltips, "slug", grant.extra);
+        const text = document.documentElement.lang === "ru" ? extra?.heroTooltipRU : extra;
+        if (text?.description) return { ...text, icon: grant.icon };
+    }
+    const text = tooltipReference(grant.ref);
+    if (text?.description) return { name: text.name, description: text.description, icon: grant.icon };
+}
+
+function heroPassiveTooltip(info, sources) {
+    const content = document.createElement("div");
+    const title = document.createElement("strong");
+    title.className = "hero-tooltip-title";
+    const icon = document.createElement("img");
+    icon.src = "/rbbp/Icons/UnitIcons/" + info.icon + ".png";
+    icon.alt = "";
+    icon.width = icon.height = 36;
+    title.append(icon, heroSkillName(info));
+    const origin = document.createElement("div");
+    origin.className = "hero-tooltip-subtitle";
+    origin.textContent = heroText("grantedBy") + sources.join(", ");
+    const detail = document.createElement("div");
+    detail.innerHTML = AddTagIconsForStatusEffects(info.description);
+    content.append(title);
+    if (sources.length) content.append(origin);
+    content.append(detail);
+    return content;
+}
+
+function getHeroUnitTypes(selected) {
+    const giant = rulerOrigin === "Giant";
+    const key = giant ? rulerSubType : rulerOrigin;
+    const base = heroRulerTypesRpk[key];
+    if (!base) return new Map();
+    const options = giant ? heroOptions.actionDropdownOriginGiant : heroOptions.actionDropdownOrigin;
+    const [en, ru] = options[key];
+    const name = document.documentElement.lang === "ru" ? ru : en;
+    const types = new Map(base.map(slug => [slug, new Set([name])]));
+    for (const skill of selected) {
+        for (const slug of heroSkillTypesRpk[skill.resid] ?? []) {
+            if (!types.has(slug)) types.set(slug, new Set());
+            types.get(slug).add(heroSkillName(getLocalizedHeroSkill(skill)));
+        }
+    }
+    return types;
+}
+
+function renderHeroUnitTypes(types) {
+    const list = document.getElementById("hero-unit-types");
+    list.replaceChildren();
+    function append(id, info, sources) {
+        const item = document.createElement("span");
+        item.tabIndex = 0;
+        item.dataset.unitType = id;
+        const image = document.createElement("img");
+        image.src = "/rbbp/Icons/UnitIcons/" + info.icon + ".png";
+        image.alt = heroSkillName(info);
+        item.append(image);
+        list.append(item);
+        addTooltipListeners(item, () => heroPassiveTooltip(info, sources), undefined, true, true);
+    }
+    for (const [slug, sources] of types) {
+        const info = findBy(jsonUnitAbilitiesLocalized, "slug", slug);
+        if (info) append(slug, info, [...sources]);
+    }
+    list.parentElement.hidden = !list.childElementCount;
+}
+
+function renderHeroPassives(selected, types) {
+    const list = document.getElementById("hero-passive-list");
+    const entries = new Map();
+    function add(grant, sourceName) {
+        const key = grant.slug ?? grant.ref;
+        const original = heroPassiveInfo(grant);
+        const info = original && grant.icon ? { ...original, icon: grant.icon } : original;
+        if (!info?.description || !info.icon) return;
+        if (!entries.has(key)) entries.set(key, { info, sources: new Set() });
+        entries.get(key).sources.add(sourceName);
+    }
+    for (const type of types.keys()) {
+        const info = findBy(jsonUnitAbilitiesLocalized, "slug", type);
+        for (const slug of heroTypePassivesRpk[type] ?? []) add({ slug }, heroSkillName(info));
+    }
+    for (const source of selected) {
+        for (const grant of heroPassiveGrantsRpk[source.resid] ?? []) {
+            if (grant.unless && selected.some(skill => skill.resid === grant.unless)) continue;
+            const display = source.resid === 4514010634590 ? { ...grant, icon: source.icon } : grant;
+            add(display, heroSkillName(getLocalizedHeroSkill(source)));
+        }
+    }
+    list.replaceChildren();
+    for (const [key, entry] of entries) {
+        const { info } = entry;
+        const sources = [...entry.sources];
+        const icon = document.createElement("img");
+        icon.src = "/rbbp/Icons/UnitIcons/" + info.icon + ".png";
+        icon.alt = heroSkillName(info) + ". " + heroText("grantedBy") + sources.join(", ");
+        icon.dataset.passive = key;
+        icon.tabIndex = 0;
+        list.append(icon);
+        addTooltipListeners(icon, () => heroPassiveTooltip(info, sources), undefined, true, true);
+    }
+    if (!entries.size) list.textContent = heroText("noPassives");
+}
+
+function renderHeroAbilities() {
+    const list = document.getElementById("hero-ability-list");
+    if (!list) return;
+    const ids = new Set([...currentSelectedSkillsArray, ...currentsignatureSelectionsArray, ...getHeroSignatures().filter(Boolean)]);
+    const selected = [...ids].map(id => findBy(jsonHeroSkills, "resid", id)).filter(Boolean);
+    const types = getHeroUnitTypes(selected);
+    renderHeroPassives(effectiveHeroProperties(selected), types);
+    renderHeroUnitTypes(types);
+    // Place an upgraded ability in the original slot, regardless of purchase order.
+    const upgrades = new Map();
+    for (const skill of selected) {
+        const parent = heroAbilitiesRpk[skill.id]?.replaces;
+        if (parent && skill.abilities?.some(a => findBy(jsonUnitAbilities, "slug", a.slug)?.accuracy)) {
+            upgrades.set(parent, skill);
+        }
+    }
+    const seen = new Set();
+    list.replaceChildren();
+    for (const original of selected) {
+        let source = original;
+        const path = new Set();
+        while (upgrades.has(source.id) && !path.has(source.id)) {
+            path.add(source.id);
+            source = upgrades.get(source.id);
+        }
+        for (const slug of heroGrantedAbilities(source, ids)) {
+            if (seen.has(slug)) continue;
+            const reference = slug === dragonStormcallTextId || slug === eldritchMindControlTextId;
+            const rule = heroAbilitiesRpk[source.id];
+            const ability = rule?.dynamic?.slug === slug ? dynamicEvocationCard(rule)
+                : reference ? { slug, icon: slug === dragonStormcallTextId ? source.icon : "hs_eldritch_mind_control" }
+                : ReturnSkillItself(slug, rulerSubType, false);
+            if (!reference && !ability?.accuracy) continue;
+            if (reference) {
+                const text = slug === dragonStormcallTextId ? getDragonStormcallDescription() :
+                    findBy(jsonAllFromPOLocalized, "id", slug);
+                if (!text?.description) continue;
+                Object.assign(ability, slug === dragonStormcallTextId ? text : { name: text.name, description: text.description });
+            }
+            if (ability.heroTooltipRU && document.documentElement.lang === "ru") {
+                Object.assign(ability, ability.heroTooltipRU);
+                if (ability.accuracy === "Always Hits") ability.accuracy = "Всегда попадает в цель";
+            }
+            seen.add(slug);
+            applyHeroAbilityUpgrades(ability, rulerSubType, source);
+            const button = document.createElement("button");
+            button.type = "button";
+            button.dataset.ability = slug;
+            button.setAttribute("aria-label", ability.name);
+            button.setAttribute("aria-haspopup", "dialog");
+            const icon = document.createElement("img");
+            icon.src = "/rbbp/Icons/UnitIcons/" + ability.icon + ".png";
+            icon.style.backgroundImage = "url(/rbbp/Icons/Interface/" + GetAbilityBackground(ability.damage, ability.preferredDamage) + ".png)";
+            icon.alt = "";
+            button.append(icon);
+            const count = ability.modifiers?.filter(m => m.perkId).length;
+            if (count) {
+                const badge = document.createElement("span");
+                badge.textContent = count;
+                button.append(badge);
+            }
+            list.append(button);
+            addTooltipListeners(button, () => heroReferences.then(() => heroAbilityCard(ability, false)), undefined, true, true);
+            button.onclick = () => {
+                closeTooltips();
+                const dialog = document.getElementById("hero-ability-detail");
+                const body = document.getElementById("hero-ability-content");
+                document.getElementById("hero-ability-title").textContent = ability.name;
+                body.replaceChildren(heroAbilityCard(ability, true));
+                dialog.showModal();
+                dialog.scrollTop = 0;
+                HandleExtraTooltips(body);
+            };
+        }
+    }
+    if (!seen.size) list.textContent = heroText("noAbilities");
 }

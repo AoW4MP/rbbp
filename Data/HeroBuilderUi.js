@@ -12,6 +12,15 @@ const heroStrings = {
     dragon: ["Dragon type", "Тип дракона"],
     giant: ["Giant type", "Тип великана"],
     class: ["Class", "Класс"],
+    abilities: ["Active abilities", "Активные способности"],
+    unitTypes: ["Unit types and subtypes", "Типы и подтипы юнита"],
+    passives: ["Passive abilities", "Пассивные способности"],
+    noPassives: ["No passive abilities selected", "Пассивные способности не выбраны"],
+    summonRecipient: ["Summoned units gain: ", "Призванные воины получают: "],
+    grantedBy: ["Source: ", "Источник: "],
+    noAbilities: ["No active abilities selected", "Активные способности не выбраны"],
+    noModifiers: ["No perks modify this ability", "На эту способность пока не влияют перки"],
+    modifiers: ["Applied perks", "Влияющие перки"],
     buildName: ["Build name", "Название билда"],
     defaultBuild: ["My Build", "Мой билд"],
     spentPoints: ["Points spent", "Потрачено очков"],
@@ -148,7 +157,7 @@ function HandlePage() {
         }
     });
     document.getElementById("buildNameInput").addEventListener("input", GetQuickLinkHero);
-    for (const id of ["hero-skill-detail", "selectionsHolder"]) {
+    for (const id of ["hero-skill-detail", "hero-ability-detail", "selectionsHolder"]) {
         document.getElementById(id).addEventListener("close", closeTooltips);
     }
     document.getElementById("copyButton").addEventListener("click", async () => {
