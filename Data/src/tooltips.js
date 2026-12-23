@@ -221,10 +221,11 @@ function placeTooltipBesideOrigin(dialog, origin, event) {
     clampToViewport(dialog, right ? anchor.right + 3 : anchor.left - box.width - 3, anchor.top);
 }
 
-function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, focusPreview = false) {
+function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, focusPreview = false, { dynamic = false, openOnClick = false } = {}) {
     if (!content) return;
     let span = typeof content === "function" ? undefined : content;
     const getContent = () => {
+        if (dynamic && typeof content === "function") return content();
         if (span === undefined) span = content() ?? null;
         return span;
     };
@@ -252,7 +253,7 @@ function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, foc
             return;
         }
         const dialog = document.getElementById(secondary != undefined ? "hoverDiv2" : "hoverDiv");
-        if (dialog.open && tooltipOrigins.get(dialog) === tooltip) return;
+        if (!dynamic && dialog.open && tooltipOrigins.get(dialog) === tooltip) return;
         const render = (shownContent) => {
             if (!shownContent || !stillTriggered()) return;
             TurnOnTooltip(shownContent, secondary, tooltip);
@@ -277,7 +278,7 @@ function addTooltipListeners(tooltip, content, secondary, hoverOnly = false, foc
         if (pendingTooltipHover?.origin === tooltip) cancelTooltipHover();
     });
     tooltip.addEventListener("click", (event) => {
-        if (hoverOnly || !tooltipTouchLayout.matches || tooltip.closest("a[href]")) return;
+        if (hoverOnly || (!openOnClick && !tooltipTouchLayout.matches) || tooltip.closest("a[href]")) return;
         open(event);
     });
     tooltip.addEventListener("mouseleave", () => TurnOffTooltip(secondary, tooltip));

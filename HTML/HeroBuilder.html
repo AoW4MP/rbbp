@@ -19,6 +19,7 @@
         <link rel="stylesheet" href="/rbbp/Style/catalog-tools.css" />
         <link rel="stylesheet" href="/rbbp/Style/hero-builder.css" />
         <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script defer src="/rbbp/Data/HeroAbilityRules.js"></script>
         <script defer src="/rbbp/Data/Hero.js"></script>
         <script defer src="/rbbp/Data/src/catalog-picker.js"></script>
         <script defer src="/rbbp/Data/HeroBuilderUi.js"></script>
@@ -87,6 +88,18 @@
                     <button type="button" id="copyButton" data-hero-text="copy">Copy</button>
                     <span id="hero-copy-status" role="status"></span>
                 </div>
+                <section class="hero-abilities catalog-panel" aria-labelledby="hero-abilities-title">
+                    <h2 id="hero-abilities-title" data-hero-text="abilities">Active abilities</h2>
+                    <div id="hero-ability-list"></div>
+                </section>
+                <section class="hero-abilities hero-passives catalog-panel" aria-labelledby="hero-passives-title">
+                    <h2 id="hero-passives-title" data-hero-text="passives">Passive abilities</h2>
+                    <div id="hero-passive-list"></div>
+                </section>
+                <section hidden class="hero-abilities hero-unit-types catalog-panel" aria-labelledby="hero-unit-types-title">
+                    <h2 id="hero-unit-types-title" data-hero-text="unitTypes">Unit types and subtypes</h2>
+                    <div id="hero-unit-types"></div>
+                </section>
                 <div class="hero-section-picker" role="group" aria-label="Skill trees" data-hero-label="trees">
                     <button type="button" data-hero-section-button="origin" data-hero-text="originTab" aria-controls="hero-origin" aria-pressed="false">Ruler</button>
                     <button type="button" data-hero-section-button="class" data-hero-text="class" aria-controls="hero-class" aria-pressed="true">Class</button>
@@ -121,6 +134,13 @@
                     </section>
                 </div>
             </div>
+            <dialog class="hero-dialog hero-detail" id="hero-ability-detail" data-tooltip-container aria-labelledby="hero-ability-title">
+                <div class="hero-dialog-heading">
+                    <h2 id="hero-ability-title"></h2>
+                    <button type="button" class="hero-close" data-hero-label="close" onclick="this.closest('dialog').close()">×</button>
+                </div>
+                <div id="hero-ability-content" class="hero-detail-content"></div>
+            </dialog>
             <dialog class="hero-dialog" id="selectionsHolder" data-tooltip-container aria-labelledby="selections">
                 <div class="hero-dialog-heading">
                     <h2 id="selections" data-hero-text="affinityChoose">Choose an affinity skill</h2>

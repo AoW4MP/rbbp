@@ -1926,7 +1926,8 @@
   },
   "GLOBAL.PROPERTIES.HS_SPIRITBREAKER_MOD": {
     "name": "Угнетатель",
-    "description": "Даёт:<bulletlist><bullet>«[hyperlink,GLOBAL.PROPERTIES.VICIOUS_KILLER]Жестокий убийца[/hyperlink]»;</bullet><bullet>«[hyperlink,GLOBAL.PROPERTIES.HS_SPIRITBREAKER_MOD]Угнетатель[/hyperlink]».</bullet></bulletlist>"
+    "description": "Когда этот воин убивает противника, враги в радиусе <eventColor>3</eventColor> кл. от цели получают:<bulletlist><bullet>эффект «[hyperlink,GLOBAL.PROPERTIES.WEAKENED]Слабость[/hyperlink]» (2) на <eventColor>3</eventColor> <turn></turn> х.;</bullet><bullet>эффект «[hyperlink,GLOBAL.PROPERTIES.REMORSE]Сожаление[/hyperlink]» на <eventColor>3</eventColor> <turn></turn> х.</bullet></bulletlist>",
+    "icon": "0000048D00001019"
   },
   "GLOBAL.PROPERTIES.HS_UNDYIND_LOYALTY": {
     "name": "Верность до гроба",
@@ -2214,7 +2215,8 @@
   },
   "GLOBAL.PROPERTIES.MATERIUM_DRAGON_ELDER_PROPERTY_AUTO_SPELL": {
     "name": "Чешуя материи",
-    "description": "В начале своего хода этот воин получает один уровень эффекта «[hyperlink,GLOBAL.PROPERTIES.MATERIUM_HARDENING]Закалка материи[/hyperlink]»."
+    "description": "В начале своего хода этот воин получает один уровень эффекта «[hyperlink,GLOBAL.PROPERTIES.MATERIUM_HARDENING]Закалка материи[/hyperlink]».",
+    "icon": "0000048D00000ED1"
   },
   "GLOBAL.PROPERTIES.MATERIUM_HARDENING": {
     "name": "Закалка материи",
@@ -4923,5 +4925,50 @@
   "GLOBAL.PROPERTIES.HEROTRAIT_GOVERNANCE_GIANT_GOVERNOR_ROCK": {
     "name": "Губернатор-король великанов",
     "description": "Если герой назначен губернатором, его город получает преимущества в зависимости от уровня славы героя:<bulletlist><bullet>[white]Уровень славы 1[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +5 к <structureprod></structureprod> [hyperlink,GLOBAL.StructureProductionConcept]производству[/hyperlink].</bullet><bullet>[white]Уровень славы 2[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] стоят на 20% меньше <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].</bullet><bullet>[white]Уровень славы 3[/white]<br>Каждая <quarry></quarry> [hyperlink,GLOBAL.QuarryConcept]Каменоломня[/hyperlink] даёт +1 <bindingfragment></bindingfragment> [hyperlink,GLOBAL.BindingEssenceConcept]связующий фрагмент[/hyperlink].</bullet><bullet>[white]Уровень славы 4[/white]<br>[hyperlink,GLOBAL.CityStructureConcept]Городские сооружения[/hyperlink] дополнительно дают +2 <gold></gold> [hyperlink,GLOBAL.GoldConcept]золота[/hyperlink].<br>Можно нанимать [hyperlink,GLOBAL.UNITS.ROCK_GIANT]каменных великанов[/hyperlink].</bullet></bulletlist>"
+  },
+  "GLOBAL.PROPERTIES.SHIELD_OF_FAITH_MAGIC_SHIELD": {
+    "name": "Щит веры",
+    "description": "К атакующим с вероятностью <eventColor>60</eventColor>% применяется эффект «[hyperlink,GLOBAL.PROPERTIES.REMORSE]Сожаление[/hyperlink]».",
+    "icon": "000004A6000009D5"
+  },
+  "GLOBAL.PROPERTIES.CHAOS_DRAGON_ABILITY_MOD_PROP": {
+    "name": "Старейшина хаоса",
+    "description": "При убийстве врагов даёт эффект «[hyperlink,GLOBAL.PROPERTIES.FIRES_OF_WAR]Пламя войны[/hyperlink]» до конца боя.",
+    "icon": "0000048D00000ED3"
+  },
+  "GLOBAL.PROPERTIES.DRAGON_MINOR_PROP_MOD": {
+    "name": "Аспект материи",
+    "description": "<hyperlink>Ответный ударa{1}n{2}</hyperlink> и <hyperlink>Неплановая атакаa{1}n{2}</hyperlink> наносят на <eventColor>50</eventColor>% больше урона.",
+    "icon": "0000048D00000ED2"
+  },
+  "GLOBAL.PROPERTIES.NATURE_DRAGON_MINOR_PROP_MOD": {
+    "name": "Аспект природы",
+    "description": "Способности, не являющиеся базовыми атаками, восстанавливают дружественным воинам в радиусе <eventColor>3</eventColor> кл. от цели <eventColor>10</eventColor> ед. <<gen,c:<temphp></temphp> <hyperlink>Временное здоровьеa{1}n{2}</hyperlink>>>",
+    "icon": "0000048D00000ED4"
+  },
+  "GLOBAL.PROPERTIES.DRAGON_MINOR_HALO": {
+    "name": "Аспект порядка",
+    "description": "Воины по соседству получают +<eventColor>2</eventColor> к <<dat,c:<resistance></resistance> <hyperlink>Сопротивление</hyperlink>>>.",
+    "icon": "0000048D00000ED5"
+  },
+  "HERO.PASSIVE.0000048D00000EAE": {
+    "name": "Старейшина природы",
+    "icon": "0000048D00000EAB",
+    "description": "<bulletlist><bullet>любые способности, за исключением атакующих, восстанавливают всем прочим дружественным воинам 10 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink>.</bullet></bulletlist>"
+  },
+  "HERO.PASSIVE.0000048D00000E4B": {
+    "name": "Старейшина порядка",
+    "icon": "0000048D00000E52",
+    "description": "<bulletlist><bullet>все дружественные воины в бою получают невосприимчивость: Потеря контроля;</bullet><bullet>в начале хода этого воина все дружественные воины получают +5 к <happiness></happiness> <hyperlink>боевому духу</hyperlink>.</bullet></bulletlist>"
+  },
+  "HERO.PASSIVE.0000048D00000D96": {
+    "name": "Личный пример",
+    "icon": "0000048D00000D9A",
+    "description": "<bulletlist><bullet>При убийстве: все дружественные воины получают +15 ед. <temphp></temphp> <hyperlink>временного здоровья</hyperlink> и +15 к <happiness></happiness> <hyperlink>боевому духу</hyperlink>.</bullet><bullet>При использовании способности поддержки: все дружественные воины получают +5 к <happiness></happiness> <hyperlink>боевому духу</hyperlink>.</bullet></bulletlist>"
+  },
+  "HERO.PASSIVE.0000049700002F03": {
+    "name": "Полёт вампира",
+    "icon": "0000049700002EFD",
+    "description": "Если воин не является всадником, он получает:<bulletlist><bullet>тип перемещения «Летающий»;</bullet><bullet>свойство «Увёртливость»;</bullet><bullet>свойство «Высокая скорость»;</bullet><bullet>30% к уклонению против <hyperlink>стрельбы</hyperlink> и <hyperlink>магических</hyperlink> атак.</bullet></bulletlist>"
   }
 }
